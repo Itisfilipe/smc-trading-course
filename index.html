@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SMC / ICT Trading Course — PT-BR · EN-US · ES-LATAM</title>
 <meta name="description" content="Complete, free, linear Smart Money Concepts (SMC) and Inner Circle Trader (ICT) day trading course with real market charts and interactive trading kit. Available in Português (BR), English (US), and Español (LatAm).">
-<link rel="alternate" hreflang="pt-BR" href="pt-br/">
-<link rel="alternate" hreflang="en-US" href="en-us/">
-<link rel="alternate" hreflang="es-419" href="es-latam/">
+<link rel="alternate" hreflang="pt-BR" href="pt-br/index.html">
+<link rel="alternate" hreflang="en-US" href="en-us/index.html">
+<link rel="alternate" hreflang="es-419" href="es-latam/index.html">
 <style>
   :root {
     --bg: #f6f7f9; --card: #ffffff; --ink: #171a21; --muted: #5a6475;
@@ -23,71 +23,62 @@
   body {
     margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
     padding: 28px 18px; background: var(--bg); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-family: system-ui, sans-serif;
     line-height: 1.55;
   }
   .wrap { max-width: 860px; width: 100%; }
-  .badge {
-    display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: .06em;
-    text-transform: uppercase; color: var(--accent); margin-bottom: 10px;
-  }
-  h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; }
-  .lead { margin: 0 0 28px; color: var(--muted); font-size: 1.05rem; max-width: 68ch; }
+  h1 { margin: 0 0 10px; font-size: 1.5rem; line-height: 1.15; }
+  .lead { margin: 0 0 28px; color: var(--muted); font-size: 1rem; max-width: 68ch; }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   a.card {
     display: flex; flex-direction: column; gap: 8px; padding: 22px 20px; border-radius: 12px;
     background: var(--card); border: 1.5px solid var(--line); color: inherit; text-decoration: none;
-    transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
   }
-  a.card:hover, a.card:focus-visible {
-    transform: translateY(-2px); border-color: var(--accent);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, .08); outline: none;
-  }
-  .code { font-size: 0.78rem; font-weight: 700; color: var(--accent2); letter-spacing: .05em; }
-  .card h2 { margin: 0; font-size: 1.25rem; }
-  .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
-  .cta { margin-top: auto; padding-top: 10px; font-weight: 700; font-size: 0.92rem; color: var(--accent); }
+  a.card:hover, a.card:focus-visible {outline: 2px solid var(--accent2); outline-offset: 2px}
+  .code { font-size: 0.9rem; font-weight: 700; color: var(--accent2); letter-spacing: .05em; }
+  .card h2 { margin: 0; font-size: 1.125rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+  .cta { margin-top: auto; padding-top: 10px; font-weight: 700; font-size: 0.9rem; color: var(--accent2); }
   .highlights {
     margin-top: 26px; padding: 16px 20px; border-radius: 10px;
     background: var(--card); border: 1px solid var(--line); color: var(--muted); font-size: 0.9rem;
   }
   .highlights strong { color: var(--ink); }
-  footer { margin-top: 20px; font-size: 0.82rem; color: var(--muted); }
+  footer { margin-top: 20px; font-size: 0.9rem; color: var(--muted); }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <span class="badge">Open Study Guide · Smart Money Concepts &amp; ICT</span>
   <h1>SMC / ICT Trading Course</h1>
-  <p class="lead">A linear, self-contained day-trading guide covering process, risk management, market structure, liquidity, PD Arrays, Order Block &amp; FVG/iFVG execution models, 100+ real market charts, and an interactive Trader's Kit.</p>
+  <p class="lead">Study market structure, compare two entry models and practice on historical charts.</p>
 
   <div class="cards">
-    <a class="card" href="pt-br/">
-      <span class="code">PT-BR · ORIGINAL</span>
+    <a class="card" lang="pt-BR" href="pt-br/index.html">
+      <span class="code">PT-BR</span>
       <h2>Português (Brasil)</h2>
-      <p>Curso completo de SMC/ICT dos fundamentos aos modelos de execução (Order Blocks e FVG/iFVG), com 105 gráficos reais e Kit do Trader interativo.</p>
-      <span class="cta">Abrir curso em Português →</span>
+      <p>Consulte os conceitos, pratique com gráficos e monte seu plano de trade.</p>
+      <span class="cta">Abrir em português →</span>
     </a>
-    <a class="card" href="en-us/">
-      <span class="code">EN-US · ENGLISH</span>
+    <a class="card" lang="en-US" href="en-us/index.html">
+      <span class="code">EN-US</span>
       <h2>English (US)</h2>
-      <p>Complete SMC/ICT course from fundamentals to execution models (Order Blocks &amp; FVG/iFVG), with 105 real market charts and interactive Trader's Kit.</p>
-      <span class="cta">Open course in English →</span>
+      <p>Look up a concept, practice with charts and build a trading plan.</p>
+      <span class="cta">Open in English →</span>
     </a>
-    <a class="card" href="es-latam/">
-      <span class="code">ES-LATAM · ESPAÑOL</span>
+    <a class="card" lang="es-419" href="es-latam/index.html">
+      <span class="code">ES-LATAM</span>
       <h2>Español (Latinoamérica)</h2>
-      <p>Curso completo de SMC/ICT desde los fundamentos hasta los modelos de ejecución (Order Blocks y FVG/iFVG), con 105 gráficos reales y Kit interactivo.</p>
-      <span class="cta">Abrir curso en Español →</span>
+      <p>Consulta los conceptos, practica con gráficos y prepara tu plan de trading.</p>
+      <span class="cta">Abrir en español →</span>
     </a>
   </div>
 
   <div class="highlights">
-    <strong>Included in all 3 editions:</strong> 8 structured chapters + canonical ICT/SMC glossary · 105 real market charts (NQ/MNQ &amp; WIN, zero synthetic candles) · Position Size Calculator · Pre-market &amp; execution checklists · Trade &amp; Daily Journal with automatic stats, CSV export &amp; JSON backup · Dark Mode &amp; Print-ready Kit.
+    Each edition includes 109 charts and diagrams, a glossary, a journal and downloadable checklists and trading plans in Markdown and PDF.
   </div>
 
   <footer>
-    Educational material only — not investment advice. Primary conceptual credits: Michael J. Huddleston (ICT), Richard Wyckoff, and Mark Douglas.
+    Educational material only — not investment advice.
   </footer>
 </main>
 </body>

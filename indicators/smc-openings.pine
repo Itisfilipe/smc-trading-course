@@ -1,0 +1,272 @@
+//@version=6
+// This source code is subject to the terms of the Mozilla Public License 2.0 at https://mozilla.org/MPL/2.0/
+// © Filipe Teixeira Amaral
+// -----------------------------------------------------------------------------
+// SMC Openings
+// Author: Filipe Teixeira Amaral
+// Version: 1.4
+//
+// Description:
+// NQ/MNQ examples: opening prices, optional prior PM and weekly open,
+// plus optional New Week and New Day Opening Gaps.
+// Every time is New York local, so daylight saving needs no adjustment.
+//
+// Features:
+// - Open lines at 00:00, 02:00, 08:30, 09:30, 13:30 and 20:00, each running to
+//   the extended daily bar close (normally 17:00 ET), capped 15 candles past the
+//   last one, captioned with their time; times and colors
+//   editable; 02:00 and 20:00 off by default
+// - NWOG: Friday's 17:00 close and Sunday's 18:00 open as solid lines
+//   ("NWOG C 13/11", "NWOG O 15/11") with the dotted midpoint ("NWOG CE 15/11") between,
+//   retained by gap count or by calendar week whether or not price has traded through them
+// - NDOG (off by default): the same for each weekday's 17:00 close and 18:00
+//   reopen
+// - Opens at one price ending together share a caption ("00:00 / 02:00")
+//
+// Notes:
+// - Live feed bars can develop. On historical charts and replay, a partial
+//   feed interval can show the preceding snapshot until the feed bar closes.
+// - Timed opens use five minutes and gaps use one hour (chart interval when larger).
+//   The weekly open needs the matching weekly bar or its exact extended open.
+// - An open time must sit on the 5-minute grid, or on the chart's own grid
+//   above 5 minutes. Missing or unaligned opens are omitted.
+// -----------------------------------------------------------------------------
+
+indicator('SMC Openings', 'SMC Openings', overlay = true, max_lines_count = 500, max_boxes_count = 500)
+
+TZ = 'America/New_York'
+MS_PER_DAY = 86400000
+
+GRP_OPENS = 'Timed opens · New York examples (HH:MM)'
+GRP_NWOG = 'Opening gaps'
+
+showLabels = input.bool(true, 'Show labels')
+dateFormatInput = input.string('DD/MM', 'Date format', options = ['DD/MM', 'MM/DD'], group = GRP_OPENS)
+history = input.int(0, 'Past trading days to show opens', minval = 0, maxval = 30, group = GRP_OPENS, tooltip = '0 shows only opens from the current trading day. Opening gaps have separate history settings.')
+open1On = input.bool(true, '', inline = 'o1', group = GRP_OPENS)
+open1Time = input.string('00:00', '', inline = 'o1', group = GRP_OPENS)
+open1Color = input.color(#000000, '', inline = 'o1', group = GRP_OPENS)
+open2On = input.bool(false, '', inline = 'o2', group = GRP_OPENS)
+open2Time = input.string('02:00', '', inline = 'o2', group = GRP_OPENS)
+open2Color = input.color(#000000, '', inline = 'o2', group = GRP_OPENS)
+open3On = input.bool(true, '', inline = 'o3', group = GRP_OPENS)
+open3Time = input.string('08:30', '', inline = 'o3', group = GRP_OPENS)
+open3Color = input.color(#000000, '', inline = 'o3', group = GRP_OPENS)
+open4On = input.bool(true, '', inline = 'o4', group = GRP_OPENS)
+open4Time = input.string('09:30', '', inline = 'o4', group = GRP_OPENS)
+open4Color = input.color(#000000, '', inline = 'o4', group = GRP_OPENS)
+open5On = input.bool(true, '', inline = 'o5', group = GRP_OPENS)
+open5Time = input.string('13:30', '', inline = 'o5', group = GRP_OPENS)
+open5Color = input.color(#000000, '', inline = 'o5', group = GRP_OPENS, tooltip = 'PM slot. Its time also controls the independent prior PM projection below.')
+open6On = input.bool(false, '', inline = 'o6', group = GRP_OPENS)
+open6Time = input.string('20:00', '', inline = 'o6', group = GRP_OPENS)
+open6Color = input.color(#000000, '', inline = 'o6', group = GRP_OPENS)
+nwogOn = input.bool(false, 'NWOG', inline = 'nwog', group = GRP_NWOG)
+nwogColor = input.color(#000000, '', inline = 'nwog', group = GRP_NWOG)
+nwogWeeks = input.int(4, 'Weekly gaps to show', minval = 1, maxval = 30, group = GRP_NWOG)
+ndogOn = input.bool(false, 'NDOG', inline = 'ndog', group = GRP_NWOG)
+ndogColor = input.color(#787b86, '', inline = 'ndog', group = GRP_NWOG)
+ndogDays = input.int(5, 'Daily gaps to show', minval = 1, maxval = 30, group = GRP_NWOG)
+calendarWeeks = input.bool(false, 'Count calendar weeks for NWOG', group = GRP_NWOG, active = nwogOn, tooltip = 'Use the current trading week plus N−1 earlier weeks, including weeks without a gap. Sunday evening belongs to Monday.')
+showProgress = input.bool(false, 'Label gap progress', group = GRP_NWOG, active = showLabels and (nwogOn or ndogOn), tooltip = 'Current status on the midpoint label. Partial = price moved inside. Through = reached or passed the prior close, including by wick or gap. * Open and Partial describe observed bars only. Missing bars may hide further progress.')
+
+GRP_REFS = 'Current references · intraday'
+priorPmOn = input.bool(false, 'Project prior PM open', inline = 'prior', group = GRP_REFS)
+priorPmColor = input.color(#795548, '', inline = 'prior', group = GRP_REFS, active = priorPmOn, tooltip = 'Uses the fifth timed open (13:30 ET example) even when hidden. Requires an exact bar on the previous trading day. Independent of open history.')
+weeklyOpenOn = input.bool(false, 'Weekly open', inline = 'week', group = GRP_REFS)
+weeklyOpenColor = input.color(#1565c0, '', inline = 'week', group = GRP_REFS, active = weeklyOpenOn, tooltip = 'First price of the extended-session weekly bar, even with no Sunday gap.')
+
+// With lookahead_off, the final historical chart bar can precede the
+// current feed close. Also export the preceding snapshot for that case.
+// Limit collection copies to the tail. Tracking itself runs on every bar.
+exportSnapshot() =>
+    barstate.islast or bar_index == last_bar_index - 1
+
+type Mark
+    int tradingDay
+    float price
+    int t
+    int endTime
+
+type Gap
+    float openPrice
+    int openTime
+    float closePrice
+    int closeTime
+    int weekKey
+    int progress
+
+// "HH:MM" to minutes after midnight; na when the text is not a time.
+parseClock(string clockText) =>
+    parts = str.split(str.trim(clockText), ':')
+    int result = na
+    if parts.size() == 2 and str.match(str.trim(clockText), '^[0-9]{1,2}:[0-9]{1,2}$') != ''
+        hours = str.tonumber(parts.get(0))
+        minutes = str.tonumber(parts.get(1))
+        if not na(hours) and not na(minutes) and hours >= 0 and hours < 24 and minutes >= 0 and minutes < 60
+            result := int(hours) * 60 + int(minutes)
+    result
+
+// A timed price requires a bar that opens at the requested local minute.
+// Use the requested extended session's daily boundary, including short days.
+// A gap in intraday observations alone says nothing about the session close.
+trackOpen(int openMinute, int keep) =>
+    var marks = array.new<Mark>()
+    dayClose = time_close('1D')
+    if hour(time, TZ) * 60 + minute(time, TZ) == openMinute and second(time, TZ) == 0
+        if marks.size() == 0 or marks.last().tradingDay != time_tradingday
+            marks.push(Mark.new(time_tradingday, open, time, dayClose))
+            if marks.size() > keep
+                marks.shift()
+    exportSnapshot() ? marks : na
+
+// Monday-based UTC trading dates. The Unix epoch was a Thursday.
+weekOfTradingDay(int t) =>
+    int(math.floor((t + 3 * MS_PER_DAY) / (7 * MS_PER_DAY)))
+
+// The gap across the 17:00-18:00 break: the Sunday reopen makes the NWOG, the weekday reopens the NDOGs.
+trackGaps(bool weekly, int keep) =>
+    var gaps = array.new<Gap>()
+    weekKey = weekOfTradingDay(time_tradingday)
+    if weekly and calendarWeeks
+        while gaps.size() > 0 and gaps.first().weekKey <= weekKey - keep
+            gaps.shift()
+    isReopen = hour(time, TZ) == 18 and minute(time, TZ) == 0
+    isSunday = dayofweek(time, TZ) == dayofweek.sunday
+    // Require the actual scheduled boundary. Never substitute a stale or early close.
+    validReopen = isSunday or (dayofweek(time, TZ) >= dayofweek.monday and dayofweek(time, TZ) <= dayofweek.thursday)
+    if isReopen and validReopen and isSunday == weekly and not na(close[1]) and open != close[1]
+        expectedClose = timestamp(TZ, year(time, TZ), month(time, TZ), dayofmonth(time, TZ) - (weekly ? 2 : 0), 17, 0)
+        if time_close[1] == expectedClose
+            gaps.push(Gap.new(open, time, close[1], expectedClose, weekKey, 0))
+            if gaps.size() > keep
+                gaps.shift()
+    if showProgress and showLabels and (weekly ? nwogOn : ndogOn)
+        for gap in gaps
+            if gap.progress < 2
+                upGap = gap.openPrice > gap.closePrice
+                through = upGap ? low <= gap.closePrice : high >= gap.closePrice
+                entered = upGap ? low < gap.openPrice : high > gap.openPrice
+                if through
+                    gap.progress := 2
+                else if entered
+                    gap.progress := 1
+    exportSnapshot() ? gaps : na
+
+// A feed below the chart's timeframe would only return its first sub-candle, so the chart's own timeframe takes over.
+feedTimeframe(string minimum) =>
+    timeframe.in_seconds() > timeframe.in_seconds(minimum) ? timeframe.period : minimum
+
+feed = ticker.modify(syminfo.tickerid, session.extended)
+// Read today's schedule in the extended chart context, including shortened
+// sessions. Above daily, use the last daily intrabar for the history cutoff.
+aboveDay = timeframe.in_seconds() > timeframe.in_seconds('1D')
+scheduleTf = aboveDay ? '1D' : timeframe.period
+[dayStartTime, dayEndTime, currentDay] = request.security(feed, scheduleTf, [time('1D'), time_close('1D'), time_tradingday], lookahead = barmerge.lookahead_off)
+// Only completed daily identifiers may use lookahead_on. Zero means today.
+historyOffset = math.max(1, history)
+[pastCutoff, priorDay] = request.security(feed, '1D', [time_tradingday[historyOffset], time_tradingday[1]], lookahead = aboveDay ? barmerge.lookahead_off : barmerge.lookahead_on)
+cutoff = history == 0 ? currentDay : pastCutoff
+
+// Historical weekly data with lookahead_off can still describe last week.
+// Capture the exact extended opening bar locally. Prefer the weekly feed
+// when already available, including live weeks with limited chart history.
+weekAnchor() =>
+    start = time('1W')
+    firstPrice = ta.valuewhen(time == start, open, 0)
+    firstTime = ta.valuewhen(time == start, time, 0)
+    [start, firstTime == start ? firstPrice : na]
+
+[weekStartTime, observedOpen] = request.security(feed, scheduleTf, weekAnchor(), lookahead = barmerge.lookahead_off)
+[weeklyTime, weeklyPrice] = request.security(feed, '1W', [time, open], lookahead = barmerge.lookahead_off)
+weekPrice = weeklyTime == weekStartTime ? weeklyPrice : observedOpen
+
+openFeedTf = feedTimeframe('5')
+
+opens1 = request.security(feed, openFeedTf, trackOpen(parseClock(open1Time), history + 1), lookahead = barmerge.lookahead_off)
+opens2 = request.security(feed, openFeedTf, trackOpen(parseClock(open2Time), history + 1), lookahead = barmerge.lookahead_off)
+opens3 = request.security(feed, openFeedTf, trackOpen(parseClock(open3Time), history + 1), lookahead = barmerge.lookahead_off)
+opens4 = request.security(feed, openFeedTf, trackOpen(parseClock(open4Time), history + 1), lookahead = barmerge.lookahead_off)
+pmKeep = priorPmOn ? math.max(history + 1, 2) : history + 1
+opens5 = request.security(feed, openFeedTf, trackOpen(parseClock(open5Time), pmKeep), lookahead = barmerge.lookahead_off)
+opens6 = request.security(feed, openFeedTf, trackOpen(parseClock(open6Time), history + 1), lookahead = barmerge.lookahead_off)
+weekGaps = request.security(feed, feedTimeframe('60'), trackGaps(true, nwogWeeks), lookahead = barmerge.lookahead_off)
+dayGaps = request.security(feed, feedTimeframe('60'), trackGaps(false, ndogDays), lookahead = barmerge.lookahead_off)
+
+var int firstBarTime = time
+dateFormat = dateFormatInput == 'MM/DD' ? 'MM/dd' : 'dd/MM'
+var openCaptions = map.new<string, box>()
+var openCaptionTexts = map.new<string, string>()
+
+// The caption starts right at the line's end (a borderless zero-height box, which has no label pointer gap); opens at one price ending together share one caption.
+openCaption(int x, float price, string caption, color tint) =>
+    key = str.tostring(x) + '|' + str.tostring(price)
+    existing = openCaptions.get(key)
+    merged = na(existing) ? caption : openCaptionTexts.get(key) + ' / ' + caption
+    openCaptionTexts.put(key, merged)
+    if na(existing)
+        openCaptions.put(key, box.new(x, price, x + 30 * timeframe.in_seconds() * 1000, price, xloc = xloc.bar_time, border_color = color(na), bgcolor = color(na), text = merged, text_color = tint, text_size = size.small, text_halign = text.align_left, text_valign = text.align_center))
+    else
+        existing.set_text(merged)
+    merged
+
+drawOpens(array<Mark> marks, string caption, color tint) =>
+    for mark in marks
+        x1 = math.max(mark.t, firstBarTime)
+        x2 = math.min(mark.endTime, time + 15 * timeframe.in_seconds() * 1000)
+        if not na(mark.endTime) and x2 > x1 and (na(cutoff) or mark.tradingDay >= cutoff)
+            line.new(x1, mark.price, x2, mark.price, xloc = xloc.bar_time, color = tint, style = line.style_dashed)
+            if showLabels
+                openCaption(x2, mark.price, caption, tint)
+
+drawReference(int startTime, float price, string caption, color tint) =>
+    x1 = math.max(startTime, firstBarTime)
+    x2 = math.min(dayEndTime, time + 15 * timeframe.in_seconds() * 1000)
+    if not na(price) and x2 > x1
+        line.new(x1, price, x2, price, xloc = xloc.bar_time, color = tint, style = line.style_dashed)
+        if showLabels
+            openCaption(x2, price, caption, tint)
+
+drawGaps(array<Gap> gaps, string name, color tint) =>
+    x2 = time + 15 * timeframe.in_seconds() * 1000
+    for gap in gaps
+        x1 = math.max(gap.openTime, firstBarTime)
+        middle = (gap.openPrice + gap.closePrice) / 2
+        line.new(x1, gap.openPrice, x2, gap.openPrice, xloc = xloc.bar_time, color = tint)
+        line.new(x1, gap.closePrice, x2, gap.closePrice, xloc = xloc.bar_time, color = tint)
+        line.new(x1, middle, x2, middle, xloc = xloc.bar_time, color = tint, style = line.style_dotted)
+        if showLabels
+            openCaption(x2, gap.openPrice, name + ' O ' + str.format_time(gap.openTime, dateFormat, TZ), tint)
+            openCaption(x2, gap.closePrice, name + ' C ' + str.format_time(gap.closeTime, dateFormat, TZ), tint)
+            status = showProgress ? (gap.progress == 2 ? ' Through' : gap.progress == 1 ? ' Partial*' : ' Open*') : ''
+            openCaption(x2, middle, name + ' CE ' + str.format_time(gap.openTime, dateFormat, TZ) + status, tint)
+
+if barstate.islast
+    for drawn in line.all
+        drawn.delete()
+    for drawn in box.all
+        drawn.delete()
+    openCaptions.clear()
+    openCaptionTexts.clear()
+    if nwogOn and not na(weekGaps)
+        drawGaps(weekGaps, 'NWOG', nwogColor)
+    if ndogOn and not na(dayGaps)
+        drawGaps(dayGaps, 'NDOG', ndogColor)
+    if open1On and not na(opens1)
+        drawOpens(opens1, open1Time, open1Color)
+    if open2On and not na(opens2)
+        drawOpens(opens2, open2Time, open2Color)
+    if open3On and not na(opens3)
+        drawOpens(opens3, open3Time, open3Color)
+    if open4On and not na(opens4)
+        drawOpens(opens4, open4Time, open4Color)
+    if open5On and not na(opens5)
+        drawOpens(opens5, open5Time, open5Color)
+    if open6On and not na(opens6)
+        drawOpens(opens6, open6Time, open6Color)
+    if timeframe.isintraday and weeklyOpenOn
+        drawReference(weekStartTime, weekPrice, 'Weekly Open', weeklyOpenColor)
+    if timeframe.isintraday and priorPmOn and not na(priorDay) and not na(opens5)
+        for mark in opens5
+            if mark.tradingDay == priorDay
+                drawReference(dayStartTime, mark.price, 'Prior PM ' + open5Time, priorPmColor)
