@@ -235,6 +235,7 @@ nav button.branch:hover { color:var(--blue) }
 #dismiss { display:none }
 #zoom { z-index:70; overscroll-behavior:contain }
 body:has(#zoom[style*="block"]) { overflow:hidden }
+figure.chart-detail {max-width:420px;margin-inline:auto}
 figure img:focus-visible { outline-offset: 1px }
 /* Keep the original screenshot intact. Enlarge its four labels on small screens. */
 .mnq-swings { position:relative; container-type:inline-size }
