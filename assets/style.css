@@ -235,6 +235,9 @@ nav button.branch:hover { color:var(--blue) }
 #dismiss { display:none }
 #zoom { z-index:70; overscroll-behavior:contain }
 body:has(#zoom[style*="block"]) { overflow:hidden }
+.part-label {display:block;font-size:1rem;font-weight:500;margin-bottom:.35em}
+.case-note {padding-block:.75rem;border-bottom:1px solid var(--line)}
+figure.chart-context {max-width:540px;margin-inline:auto}
 figure.chart-detail {max-width:420px;margin-inline:auto}
 figure img:focus-visible { outline-offset: 1px }
 /* Keep the original screenshot intact. Enlarge its four labels on small screens. */
@@ -297,6 +300,10 @@ figure img:focus-visible { outline-offset: 1px }
 @media screen and (max-width:700px) {
   .path:has(a[download]) {grid-template-columns:1fr 1fr}
   .path:has(a[download]) strong {grid-column:1/-1}
+}
+table.zone-times {overflow-wrap:normal;word-break:normal}
+@media (max-width:660px) {
+  .zone-times :is(th,td) {padding:6px 5px;line-height:1.45}
 }
 table.plan-compare {overflow-wrap:normal}
 @media screen and (max-width:600px) {

@@ -12,7 +12,7 @@ Para estudo e simulação. Adapte horários e limites ao seu mercado. Escolha D.
 
 - [ ] Checklist de prontidão feito.
 - [ ] Plano de trade lido, com o GR e as metas.
-- [ ] Calendário conferido: hora dos dados, feriados, FOMC.
+- [ ] Conferi o fuso, os pregões disponíveis, feriados e notícias do ativo. Omiti janelas sem negociação.
 - [ ] Mapa do método pronto. Revisei o roteiro da sessão.
 - [ ] Cenários escritos: principal, alternativo e não fazer nada.
 - [ ] Trava da plataforma ligada.
@@ -123,15 +123,15 @@ No capítulo 3, o OB é a última vela oposta ao impulso que rompe um swing por 
 - **Data**  …
 - **Mercado e sessão**  …
 
-## D.4 Método FVG/iFVG
+## D.4 Método FVG/iFVG · NQ / MNQ
 
 Exemplo histórico · NQ / MNQ · ET
 
 ### Mapa, antes das 09:30
 
 - [ ] H4 e 15m: direção principal, DOL diário (PDH/PDL, IRL → ERL) e espaço até o alvo.
-- [ ] Aberturas: midnight (00:00), 08:30, 09:30 (após abrir), PM anterior (13:30), NDOG visual (18:00) e NWOGs das últimas 5 semanas. Quais formam bloco?
-- [ ] Liquidez: ontem (PDH/PDL), segunda-feira, Ásia, Londres e range 08:00-09:30; à tarde, manhã e almoço.
+- [ ] NQ · Aberturas disponíveis (00:00, 08:30, 09:30 e 13:30 anterior, ET). NDOG às 18:00 e NWOG das cinco semanas anteriores, se houver.
+- [ ] NQ · PDH/PDL do último pregão, segunda, Ásia, Londres e 08:00-09:30 ET somente com negociação. À tarde, inclua a manhã e o almoço.
 - [ ] FVG, OB, breaker (e PB secundário) de 15m e H4 no caminho.
 - [ ] Hipótese do dia registrada (AMD, tendência, faixa ou consolidação). Defini o que a invalida.
 - [ ] "Só compro acima de X / só vendo abaixo de Y".
@@ -155,7 +155,7 @@ Exemplo histórico · NQ / MNQ · ET
 - **Data**  …
 - **Mercado e sessão**  …
 
-## D.4 Método FVG/iFVG
+## D.4 Método FVG/iFVG · NQ / MNQ
 
 ### O gatilho
 

@@ -12,7 +12,7 @@ For study and simulation. Adapt times and limits to your market. Choose D.3 or D
 
 - [ ] Readiness checklist completed.
 - [ ] Trading plan read, including risk limits and goals.
-- [ ] Economic calendar checked: news times, holidays, FOMC.
+- [ ] I checked the time zone, available sessions, holidays and news for this instrument. I skipped windows with no trading.
 - [ ] Chart mapped. Reviewed the session routine.
 - [ ] Scenarios written down: primary, alternative, and stand-aside.
 - [ ] Platform lockout turned on.
@@ -123,15 +123,15 @@ In chapter 3, the OB is the last candle opposing the impulse that closes beyond 
 - **Date**  …
 - **Market and session**  …
 
-## D.4 FVG/iFVG Method
+## D.4 FVG/iFVG Method · NQ / MNQ
 
 Historical example · NQ / MNQ · ET
 
 ### Map, Before 09:30
 
 - [ ] H4 and 15m: primary direction, daily DOL (PDH/PDL, IRL → ERL), and room to target.
-- [ ] Opens: Midnight (00:00), 08:30, 09:30 (once open), prior PM (13:30), visual NDOG (18:00), and last 5 weeks' NWOGs. Which ones form a cluster?
-- [ ] Liquidity: yesterday (PDH/PDL), Monday, Asia, London, and 08:00-09:30 range; in PM, morning and lunch highs/lows.
+- [ ] NQ · Available opens (00:00, 08:30, 09:30 and prior 13:30 ET). Check for the 18:00 NDOG and NWOGs from the prior five weeks.
+- [ ] NQ · Last trading day’s PDH/PDL, Monday, Asia, London and 08:00-09:30 ET only where traded. In the afternoon include the morning and lunch.
 - [ ] 15m and H4 FVG, OB, breaker (and secondary PB) in the path.
 - [ ] Recorded the day’s hypothesis (AMD, trend, range or consolidation) and what would invalidate it.
 - [ ] "I only buy above X / I only sell below Y."
@@ -155,7 +155,7 @@ Historical example · NQ / MNQ · ET
 - **Date**  …
 - **Market and session**  …
 
-## D.4 FVG/iFVG Method
+## D.4 FVG/iFVG Method · NQ / MNQ
 
 ### The Trigger
 

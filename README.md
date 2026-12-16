@@ -1,6 +1,6 @@
 # SMC / ICT Trading Course
 
-A free, linear, self-contained study guide on **Smart Money Concepts (SMC)** and **Inner Circle Trader (ICT)** day-trading methodology — featuring **109 diagrams and charts** (NQ/MNQ and WIN, including synthetic teaching examples) and a built-in **Interactive Trader's Kit** (Position Size Calculator, Checklists, Trade/Daily Journal with live stats, CSV export, and JSON backup).
+A multilingual handbook for reading price charts, comparing entry models and reviewing historical cases. Diagrams explain individual rules. Direct TradingView captures show market context. Historical case notes include simulated outcomes, not evidence of an edge.
 
 ### Read Online (GitHub Pages)
 
@@ -11,17 +11,15 @@ A free, linear, self-contained study guide on **Smart Money Concepts (SMC)** and
 
 ---
 
-## Course Structure (Linear Progression)
+## Course structure
 
-0. **Before You Start** — Pillars of SMC/ICT and how the execution models fit together.
-1. **Planning and Risk** — Trading plan, risk management, journaling, and tilt psychology.
-2. **Core Fundamentals** — Market structure (`BOS`, `CHoCH`, `MSS`, `CISD`), liquidity (`BSL/SSL`, `IRL → ERL`, `Strong/Weak`, `Inducement`, `SMT`), PD Arrays (`Order Block`, `Breaker`, `Mitigation Block`, `OB Flip`, `Propulsion Block`, `Rejection Block`, `FVG`, `iFVG`, `BPR`, `NWOG/NDOG`), Premium/Discount & `OTE`, HTF/LTF refinement, and Killzones (`ET × BRT`).
-3. **Execution Model: Order Blocks** — M15 map & range, `Risk / Sniper / Confirmation` entries, stops, breakeven, targets, advanced tools, checklist, common mistakes, and practice. Historical cases are in the appendix.
-4. **Execution Model: FVG & iFVG** — HTF map, accumulation, manipulation and distribution (AMD), bias & invalidation, `FPFVG`, triggers (`iFVG`, `FPFVG Rejection`, `Continuation FVG`, `BPR`, `Breaker`, `V-Reversal`), filters, trade management, and real market case gallery.
-5. **The Complete Process** — Daily routine, weekly review, and 4-week ramp-up.
-6. **One-Page Summary & Traffic Light** — Pre-session go/no-go decision matrix.
-7. **Interactive Trader's Kit** — Saved locally in your browser (`localStorage`), with Position Size Calculator, editable Trading Plan, Pre-Market sheet, daily checklists, 27-column Trade Journal, Daily Journal, Tilt Card, 20-Trade Challenge, CSV export, and JSON backup/restore.
-8. **Appendix** — Order Block cases, prop-firm rules, and SMC/ICT glossary.
+- **0–1 · Preparation** — TradingView setup, planning, position size and review.
+- **2 · Shared foundations** — Structure, liquidity, OB, FVG and iFVG, premium and discount, timeframes, trading calendars and AMD.
+- **3–4 · Entry models** — Order Block entries and FVG inversion or rejection.
+- **4A · NQ / MNQ application** — New York study windows, FPFVG, entry filters, management and historical case notes. Use the actual hours and data of the instrument being studied.
+
+- **5–7 · Practice and reference** — Review routine, quick comparisons, checklists, position sizing, journal, backups and study downloads.
+- **Appendix** — OB decision exercises, prop-firm conditions and glossary.
 
 ---
 
