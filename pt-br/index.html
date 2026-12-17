@@ -51,7 +51,6 @@
       <ol>
         <li><a href="#swings">Swings e Tendência (HH/HL/LH/LL)</a></li>
         <li><a href="#bos-choch">BOS e CHoCH</a></li>
-        <li><a href="#mss-cisd">MSS e CISD</a></li>
         <li><a href="#mtf">Multi-Timeframe (MTF) e Refinamento</a></li>
       </ol>
     </li>
@@ -218,24 +217,11 @@
   <figcaption><strong>Fake BOS e atualização do swing protegido.</strong> À esquerda, o pavio do Fake BOS desloca a régua do BOS real para cima — o rompimento só vale ao fechar acima dessa ponta. À direita, como o novo BOS nasceu do fundo interno, o HL protegido (nível de CHoCH) sobe automaticamente para ele.</figcaption>
 </figure>
 
-<h3 id="mss-cisd">1.3 MSS e CISD</h3>
-<p>Quando o preço varre uma liquidez importante ou toca um POI de tempo maior e vira com força, traders de SMC/ICT costumam usar três lentes diferentes para ler <strong>o mesmo ponto de inflexão</strong>:</p>
-<ul>
-  <li><strong>MSS (Market Structure Shift):</strong> é um CHoCH acompanhado de contexto e força — especificamente após uma varredura de liquidez (sweep), com <strong>deslocamento</strong> (velas fortes de corpo cheio que deixam um FVG pelo caminho).</li>
-  <li><strong>CISD (Change in State of Delivery):</strong> leitura ainda mais precoce. Marque a <strong>abertura da primeira vela</strong> da sequência consecutiva de mesma cor que levou o preço até o sweep ou POI. Quando uma vela fecha além dessa abertura na direção oposta, o estado de entrega mudou.</li>
-  <li><strong>iFVG da perna do sweep:</strong> o fechamento além do último FVG deixado na perna que varreu a liquidez. Costuma disparar muito perto do CISD.</li>
-</ul>
-
-<div class="box rule">
-  <p><strong>Não conte a mesma evidência três vezes.</strong> MSS, CISD e iFVG da perna do sweep são formas diferentes de medir a <em>mesma</em> reação. Escolha a que pertence ao seu playbook e trate-as como uma única confirmação de virada.</p>
+<div class="box note">
+  <p><strong>E as siglas MSS e CISD do ICT?</strong> Você vai encontrá-las com frequência por aí, mas todas descrevem o <em>mesmo</em> ponto de inflexão: <strong>MSS (Market Structure Shift)</strong> é simplesmente um CHoCH forte após sweep que deixa um FVG pelo caminho; <strong>CISD (Change in State of Delivery)</strong> é uma leitura ainda mais precoce baseada no fechamento além da abertura da sequência de velas que foi até a liquidez. Para evitar siglas sobrepostas e confusão, este manual usa <strong>CHoCH</strong> (no Playbook OB) e <strong>iFVG</strong> (no Playbook FVG) — ambos capturam exatamente essa mudança de controle.</p>
 </div>
 
-<figure>
-  <img src="../assets/img/g18_mss_cisd_chave2.png" alt="Comparação entre CISD (fechamento abaixo da abertura da 1ª vela verde do sweep) à esquerda e iFVG da perna do sweep à direita." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>CISD × iFVG após varredura de BSL.</strong> À esquerda, o corpo fecha abaixo da abertura da 1ª vela da sequência compradora que varreu o topo (CISD). À direita, o corpo fecha atravessando todo o FVG deixado na perna do sweep (iFVG).</figcaption>
-</figure>
-
-<h3 id="mtf">1.4 Multi-Timeframe (MTF) e Refinamento</h3>
+<h3 id="mtf">1.3 Multi-Timeframe (MTF) e Refinamento</h3>
 <p>Um gráfico isolado engana. O que parece reversão no M1 muitas vezes é apenas uma pequena correção dentro de uma perna forte de M15 ou H4. Por isso sempre pareamos um <strong>tempo maior (HTF)</strong> para direção e zonas-chave com um <strong>tempo menor (LTF)</strong> para gatilho:</p>
 
 <table>
@@ -404,8 +390,8 @@
 <p><em>Atenção:</em> não confunda <strong>Mitigation Block</strong> (este padrão estrutural específico) com o verbo <em>mitigar</em> (tocar um OB ou FVG pela primeira vez).</p>
 
 <figure>
-  <img src="../assets/img/g22_breaker_mitigation.png" alt="Exemplo real de Breaker Block de baixa à esquerda e Mitigation Block de alta à direita no NQ M5." width="1360" height="550" loading="lazy" decoding="async">
-  <figcaption><strong>BB × MB no gráfico real (NQ M5).</strong> À esquerda (Breaker de baixa): B (10:50) varre H (10:15), a vela das 11:05 rompe A e o preço retesta A às 11:20. À direita (Mitigation de alta): B (14:25) forma fundo mais alto que L (13:25), rompe o topo A às 14:35 e retesta A às 14:50.</figcaption>
+  <img src="../assets/img/g22_breaker_mitigation.png" alt="Comparação em velas entre Breaker Block (B varre H antes de quebrar A) à esquerda e Mitigation Block (B falha abaixo de H antes de quebrar A) à direita." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>BB × MB em velas.</strong> À esquerda (Breaker): B varre H (B &gt; H) antes de quebrar A — o bloco em A vira resistência forte no reteste. À direita (Mitigation): B não consegue superar H (B &lt; H), o preço quebra A e usa o bloco em A como Mitigation Block no retorno.</figcaption>
 </figure>
 
 <h3 id="flip-pb">3.6 OB Flip (FP) e Propulsion Block (PB)</h3>
@@ -413,12 +399,11 @@
 <ul>
   <li><strong>OB Flip (FP):</strong> acontece quando o preço bate em uma zona de oferta (OB vendedor), faz uma pequena reação de baixa — que <em>não</em> consegue segurar — e os compradores rompem com fechamento acima da oferta e do topo que a originou. A última vela de baixa criada nessa breve reação vira o <strong>OB Flip</strong>. Enquanto sua mínima se mantiver intacta até a quebra, o primeiro reteste nele após a confirmação é uma entrada de continuação muito limpa (bastante usada como ferramenta avançada no Playbook OB).</li>
   <li><strong>Propulsion Block (PB):</strong> em uma tendência de alta, o preço retorna a um OB de alta principal (“OB pai”) e uma nova vela de baixa desce até tocar esse OB pai antes de o preço disparar rompendo topo. Essa nova vela de baixa assume o bastão como <strong>Propulsion Block</strong> — um degrau intermediário de aceleração cujo ponto médio do corpo (MT) tende a segurar o próximo recuo.</li>
-  <li><strong>Reclaimed OB:</strong> variação próxima em que um OB antigo que já foi atravessado volta a ser respeitado depois que o preço retoma a direção original. Diferente do PB, não exige uma nova vela de toque criando um bloco secundário.</li>
 </ul>
 
 <figure>
-  <img src="../assets/img/g23_flip_propulsion.png" alt="Exemplo real de OB Flip no WIN M1 à esquerda e Propulsion Block no NQ M5 à direita." width="1360" height="550" loading="lazy" decoding="async">
-  <figcaption><strong>OB Flip × Propulsion Block na prática.</strong> À esquerda (WIN M1): o preço reage à oferta das 10:57, cria demanda às 11:05, rompe a oferta às 11:09 e retesta o Flip às 11:10. À direita (NQ M5): os pavios de 10:15–10:20 tocam o OB pai das 09:55 e formam um Propulsion Block que sustenta a continuação às 10:30.</figcaption>
+  <img src="../assets/img/g23_flip_propulsion.png" alt="Comparação em velas entre OB Flip (oferta rompida virando demanda) à esquerda e Propulsion Block (vela contrária tocando o OB pai) à direita." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>OB Flip × Propulsion Block.</strong> À esquerda: a reação à oferta cria um novo OB de alta; assim que o preço fecha acima da oferta, o primeiro reteste no Flip dispara a continuação. À direita: a nova vela contrária toca o OB pai e dispara BOS — o ponto médio do corpo dela (MT) defende o próximo recuo.</figcaption>
 </figure>
 
 <h3 id="rb">3.7 Rejection Block (RB)</h3>
@@ -443,8 +428,8 @@
 </figure>
 
 <figure>
-  <img src="../assets/img/g25_bpr_fvg_continuacao.png" alt="Gráfico real de iFVG formando BPR à esquerda e FVG de continuação pós-BOS à direita no NQ M1." width="1360" height="550" loading="lazy" decoding="async">
-  <figcaption><strong>iFVG → BPR e FVG de continuação (NQ M1).</strong> À esquerda, às 10:18 o fechamento confirma o iFVG (Entrada 1); às 10:19 o novo FVG de alta completa a sobreposição (BPR), que é retestada às 10:21 e dispara a Entrada 2 no fechamento das 10:22. À direita, após preservar o IRL, o BOS das 09:55 cria um FVG de continuação que defende o CE e entrega a queda às 09:58.</figcaption>
+  <img src="../assets/img/g25_bpr_fvg_continuacao.png" alt="Comparação em velas entre BPR (sobreposição de FVG de baixa e FVG de alta) à esquerda e FVG de continuação após BOS à direita." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>BPR × FVG de continuação.</strong> À esquerda: o fechamento acima do FVG de baixa confirma o iFVG (Entrada 1) e a sobreposição com o novo FVG de alta forma o BPR, que oferece a Entrada 2 no reteste. À direita: com o IRL preservado, o BOS cria um novo FVG de continuação cujo 1º reteste defendendo o CE dispara a favor.</figcaption>
 </figure>
 
 <h3 id="voids-gaps">3.9 Liquidity Void, Vacuum Block e Gaps (NDOG / NWOG)</h3>
@@ -637,8 +622,8 @@
 <p><strong>Ferramenta avançada · 2-Bar SFP (Sweep em duas velas):</strong> nem sempre a varredura fecha de volta dentro do nível na mesma vela de M1. Quando uma vela fecha fora da liquidez e a <em>imediatamente seguinte</em> fecha com força de volta dentro, as duas juntas formam um pavio de sweep limpo no M5. É uma leitura muito útil para confirmar viradas em POIs sem precisar esperar uma estrutura longa.</p>
 
 <figure>
-  <img src="../assets/img/g21_ff_fd.png" alt="Exemplo real de 2-Bar SFP no NQ M1 formando sweep limpo no M5 e três modos de execução." width="1320" height="540" loading="lazy" decoding="async">
-  <figcaption><strong>2-Bar SFP no gráfico real (NQ M1).</strong> A vela das 11:10 fecha acima da BSL e a das 11:11 devolve tudo fechando abaixo — no M5, é um pavio de sweep clássico antes de cair −98 pontos.</figcaption>
+  <img src="../assets/img/g21_ff_fd.png" alt="Esquema mostrando um 2-Bar SFP no M1 (fecha fora da BSL e devolve fechando dentro na vela seguinte) equivalendo a um pavio clássico de sweep no M5." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>2-Bar SFP (M1 → M5).</strong> À esquerda, dentro da mesma janela de 5 minutos, uma vela M1 fecha acima da BSL e a seguinte devolve tudo fechando de volta dentro. À direita, essas 5 velas de M1 se condensam em um único pavio clássico de sweep no M5.</figcaption>
 </figure>
 
 <div class="box rule">
@@ -768,7 +753,7 @@
     <p>Após um sweep ou reação em POI de 15m/H4, o preço atravessa e <strong>fecha com o corpo além de toda a zona oposta</strong> (FPFVG, FVG da perna do sweep, NWOG ou bloco de aberturas) e de qualquer abertura no caminho.</p>
     <ul>
       <li>Na abertura (FPFVG), o fechamento forte além do FPFVG e das aberturas já basta.</li>
-      <li>Em correções de HTF ou na Ásia, exija também quebra estrutural (CHoCH/MSS/CISD ou iFVG da perna do sweep).</li>
+      <li>Em correções de HTF ou na Ásia, exija também quebra estrutural (CHoCH ou iFVG da perna do sweep).</li>
       <li>O corpo deve engolfar pelo menos a abertura anterior (filtro estrito: engolfar a vela inteira do FVG).</li>
     </ul>
   </div>
@@ -816,7 +801,7 @@
   <tr><td><strong>NWOG / Aberturas</strong></td><td>1 ou 2</td><td>Engolfo forte atravessando o gap/bloco (T1) ou rejeição no reteste (T2)</td><td>Atrás da vela de engolfo ou nível defendido</td></tr>
   <tr><td><strong>iFVG de 15m</strong></td><td>1 ou 2</td><td>Inversão fechada no 15m (entrada direta ou gatilho LTF no reteste)</td><td>Atrás da defesa de 15m/LTF se couber no risco</td></tr>
   <tr><td><strong>Breaker de Continuação</strong></td><td>Tipo 2</td><td>Reteste no Breaker após sweep que não reverteu + fechamento a favor</td><td>Além do Breaker ou vela que falhou no reteste</td></tr>
-  <tr><td><strong>Reversão em V (Sweep + CISD)</strong></td><td>Tipo 1</td><td>Devolução completa fechando além das aberturas, zona e origem da perna</td><td>Atrás da defesa ou extremo varrido se couber</td></tr>
+  <tr><td><strong>Reversão em V (Sweep + devolução completa)</strong></td><td>Tipo 1</td><td>Devolução completa fechando além das aberturas, zona e origem da perna</td><td>Atrás da defesa ou extremo varrido se couber</td></tr>
 </table>
 
 <h3 id="fvg-gestao">6.6 Filtros de Caminho, Gestão 2R e Casos Especiais</h3>
@@ -849,7 +834,6 @@
   <tr><th>Situação</th><th>Como lidar no plano</th></tr>
   <tr><td><strong>Notícias (CPI / NFP / PPI)</strong></td><td>Fique zerado no minuto do dado. Depois que a vela da notícia fecha, marque máxima, mínima, OTE e o FVG deixado por ela — espere o reteste e um gatilho limpo fora da faixa (veja o Caso NQ 6 abaixo).</td></tr>
   <tr><td><strong>Máxima Histórica (ATH)</strong></td><td>Nunca tente adivinhar topo vendendo na ATH nem compre colado nela. Em tendência limpa, opere apenas pullbacks em POIs abaixo; em consolidação na ATH, fique fora.</td></tr>
-  <tr><td><strong>Venom (10:00–10:30 ET)</strong></td><td>Variação popular de SMC: marque o range das 08:00–09:30, espere varredura de uma ponta + FVG/iFVG/BPR entre 10:00 e 10:30 com deslocamento limpo e a favor do HTF.</td></tr>
   <tr><td><strong>Macros (xx:50–xx:10)</strong></td><td>Janelas de 20 minutos em torno da virada da hora (e MOC 15:45–16:00) onde o fluxo costuma acelerar. Use como referência de ritmo, nunca como direção isolada.</td></tr>
   <tr><td><strong>NY Tarde e Ásia</strong></td><td>Na tarde (13:30–15:30), confira quanto o mercado já andou de manhã e some os stops do dia inteiro (evite sexta PM). Na Ásia (18:15–21:00), foque em POI de 15m/H4 + sweep + iFVG.</td></tr>
 </table>
@@ -924,7 +908,7 @@
 </div>
 
 <div class="case-card">
-  <h4>Caso NQ 5 · Reversão em V (Sweep em FVG 15m + CISD) <span class="badge badge-be">Breakeven (0R)</span></h4>
+  <h4>Caso NQ 5 · Reversão em V (Sweep em FVG 15m) <span class="badge badge-be">Breakeven (0R)</span></h4>
   <p><strong>Leitura:</strong> às 09:32 o preço varre o fundo das 08:05 dentro de um FVG de 15m de alta e fecha de volta acima. Às 09:34, uma vela compradora devolve toda a perna de queda fechando acima das aberturas (08:30/09:30) e do topo das 09:27 (estrutura), deixando o próprio FPFVG de alta: compra em 29.778,75 com stop abaixo da mínima varrida (107 pts). Atinge +1R (protege no zero) e sai no breakeven às 10:15 antes da queda forte.</p>
   <figure>
     <img src="../assets/img/mnq/v_2026-07-09.png" alt="Caso real NQ 09/07/2026: Reversão em V após sweep em FVG 15m, protegida no breakeven." width="1200" height="600" loading="lazy" decoding="async">
@@ -1425,7 +1409,7 @@
   <tr><td>CE</td><td><em>Consequent Encroachment</em>: ponto médio (50%) de um FVG, gap ou pavio.</td></tr>
   <tr><td>CHoCH</td><td><em>Change of Character</em>: primeira quebra do swing protegido contra a tendência vigente. <a href="#bos-choch">Cap. 1.2</a></td></tr>
   <tr><td>Chop</td><td>Lateralização suja com cruzamentos repetidos de aberturas e FVGs — sinal para não operar.</td></tr>
-  <tr><td>CISD</td><td><em>Change in State of Delivery</em>: fechamento além da abertura da primeira vela da sequência contínua que foi ao sweep/POI. <a href="#mss-cisd">Cap. 1.3</a></td></tr>
+  <tr><td>CISD</td><td><em>Change in State of Delivery</em>: fechamento além da abertura da primeira vela da sequência contínua que foi ao sweep/POI. <a href="#bos-choch">Cap. 1.2</a></td></tr>
   <tr><td>Confirmation Entry</td><td>Entrada contra o M15 no Playbook OB: exige CHoCH + BOS no extremo do range e ordem no OB do CHoCH mirando o 0,5. <a href="#ob-entradas">Cap. 5.3</a></td></tr>
   <tr><td>DOL</td><td><em>Draw on Liquidity</em>: o principal bolsão de liquidez para onde o preço está sendo atraído.</td></tr>
   <tr><td>Displacement</td><td>Deslocamento forte de velas cheias que quebra estrutura e deixa FVG.</td></tr>
@@ -1443,7 +1427,7 @@
   <tr><td>Killzone</td><td>Janela horária de maior liquidez e deslocamento institucional (Ásia, Londres, NY AM/PM). <a href="#sessoes">Cap. 4.3</a></td></tr>
   <tr><td>Liquidity Void</td><td>Estirão amplo e rápido sem respiro, frequentemente contendo vários FVGs. <a href="#voids-gaps">Cap. 3.9</a></td></tr>
   <tr><td>MB (Mitigation Block)</td><td>Padrão de inversão onde o segundo extremo falha em superar o primeiro (B &lt; H) antes de quebrar A. <a href="#mb">Cap. 3.5</a></td></tr>
-  <tr><td>MSS</td><td><em>Market Structure Shift</em>: CHoCH após sweep de liquidez com deslocamento deixando FVG. <a href="#mss-cisd">Cap. 1.3</a></td></tr>
+  <tr><td>MSS</td><td><em>Market Structure Shift</em>: CHoCH após sweep de liquidez com deslocamento deixando FVG. <a href="#bos-choch">Cap. 1.2</a></td></tr>
   <tr><td>MT (Mean Threshold)</td><td>Ponto médio (50%) do <em>corpo</em> de um Order Block (sem pavios).</td></tr>
   <tr><td>NDOG / NWOG</td><td><em>New Day / New Week Opening Gap</em>: gap entre o fechamento de uma sessão/semana e a reabertura seguinte. <a href="#voids-gaps">Cap. 3.9</a></td></tr>
   <tr><td>OB (Order Block)</td><td>Última vela de absorção contrária antes do deslocamento que valida o bloco ou quebra estrutura. <a href="#ob-conceito">Cap. 3.1</a></td></tr>
@@ -1453,11 +1437,13 @@
   <tr><td>PDH / PDL</td><td>Máxima e mínima do último pregão completo.</td></tr>
   <tr><td>POI</td><td><em>Point of Interest</em>: zona de tempo maior (OB, FVG ou Breaker) onde buscamos reação. <a href="#poi">Cap. 4.2</a></td></tr>
   <tr><td>RB (Rejection Block)</td><td>Faixa formada por pavios longos no extremo de um swing (dos corpos até a ponta extrema). <a href="#rb">Cap. 3.7</a></td></tr>
+  <tr><td>Reclaimed OB</td><td>Order Block antigo que chegou a ser atravessado e volta a atuar como suporte/resistência depois que o preço retoma a direção original.</td></tr>
   <tr><td>Risk / Sniper Entry</td><td>Entradas a favor do M15 no Playbook OB: Risk usa o OB do CHoCH; Sniper espera CHoCH + BOS e usa o OB do BOS. <a href="#ob-entradas">Cap. 5.3</a></td></tr>
   <tr><td>SMT</td><td>Divergência entre extremos equivalentes de ativos correlacionados (ex.: NQ × ES).</td></tr>
   <tr><td>Sweep / 2-Bar SFP</td><td>Varredura de liquidez fechando de volta dentro da faixa em uma vela (sweep puro) ou duas velas consecutivas (2-bar SFP).</td></tr>
-  <tr><td>Unicorn</td><td>Sobreposição de um Breaker Block com um FVG formado após sweep + MSS. <a href="#bpr-unicorn">Cap. 3.8</a></td></tr>
+  <tr><td>Unicorn</td><td>Sobreposição de um Breaker Block com um FVG formado após sweep + CHoCH (MSS). <a href="#bpr-unicorn">Cap. 3.8</a></td></tr>
   <tr><td>Vacuum Block</td><td>Gap de ausência de liquidez aberto por evento súbito de volatilidade (notícia ou reabertura). <a href="#voids-gaps">Cap. 3.9</a></td></tr>
+  <tr><td>Venom</td><td>Setup intradiário de NY (10:00–10:30 ET) que busca varredura de uma ponta do range das 08:00–09:30 seguida de FVG/iFVG a favor do HTF.</td></tr>
 </table>
 
 </main>

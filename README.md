@@ -14,7 +14,7 @@ A self-contained, multilingual Smart Money Concepts (SMC) and ICT reference manu
 ## Handbook structure
 
 - **0 · How to Use This Handbook** — Four-step chart reading flow and study method.
-- **1 · Market Structure** — Swings (HH/HL/LH/LL), BOS & CHoCH, MSS & CISD, Multi-Timeframe alignment & OB refinement.
+- **1 · Market Structure** — Swings (HH/HL/LH/LL), BOS & CHoCH, Multi-Timeframe alignment & OB refinement.
 - **2 · Liquidity** — BSL/SSL, strong vs. weak extremes, sweeps vs. breakouts, inducement, IRL/ERL & Draw on Liquidity.
 - **3 · Zones & PD Arrays** — Dedicated sections for OB, FVG, iFVG, Breaker Block (BB), Mitigation Block (MB), OB Flip & Propulsion Block (PB), Rejection Block (RB), BPR & Unicorn, Liquidity Voids, Vacuum Blocks, and NDOG/NWOG.
 - **4 · Range, Time & Context** — Premium, Discount & OTE, Relevant POIs, Sessions & Killzones, AMD (Power of Three).

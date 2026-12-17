@@ -51,7 +51,6 @@
       <ol>
         <li><a href="#swings">Swings &amp; Trend (HH/HL/LH/LL)</a></li>
         <li><a href="#bos-choch">BOS &amp; CHoCH</a></li>
-        <li><a href="#mss-cisd">MSS &amp; CISD</a></li>
         <li><a href="#mtf">Multi-Timeframe (MTF) &amp; Refinement</a></li>
       </ol>
     </li>
@@ -218,24 +217,11 @@
   <figcaption><strong>Fake BOS &amp; protected swing update.</strong> Left: the Fake BOS wick raises the threshold — the real BOS only confirms once a candle closes above that wick tip. Right: because the new BOS launched from the internal low, the protected HL (CHoCH level) moves up to it.</figcaption>
 </figure>
 
-<h3 id="mss-cisd">1.3 MSS &amp; CISD</h3>
-<p>When price sweeps a key pool of liquidity or taps a higher-timeframe POI and snaps back hard, SMC/ICT traders read <strong>the same turning point</strong> through three closely related lenses:</p>
-<ul>
-  <li><strong>MSS (Market Structure Shift):</strong> a CHoCH with context and energy — specifically after a liquidity sweep, accompanied by <strong>displacement</strong> (strong full-bodied candles leaving an FVG behind).</li>
-  <li><strong>CISD (Change in State of Delivery):</strong> an even earlier read. Mark the <strong>open of the first candle</strong> in the consecutive same-color run that drove price into the sweep or POI. When a candle closes beyond that open in the opposite direction, delivery has shifted.</li>
-  <li><strong>Sweep-leg iFVG:</strong> a close through the last FVG formed inside the leg that swept liquidity. It often triggers right around the CISD.</li>
-</ul>
-
-<div class="box rule">
-  <p><strong>Don’t triple-count one reaction.</strong> MSS, CISD, and sweep-leg iFVG are three ways of measuring the <em>same</em> shift. Pick the one your playbook calls for and treat them as a single confirmation.</p>
+<div class="box note">
+  <p><strong>What about ICT’s MSS and CISD?</strong> You will see both terms often, but they describe the <em>same</em> turning point: <strong>MSS (Market Structure Shift)</strong> is simply a strong CHoCH after a sweep that leaves an FVG behind; <strong>CISD (Change in State of Delivery)</strong> is an earlier read triggered when price closes past the open of the candle run into liquidity. To keep your chart clean and avoid stacking overlapping acronyms, this handbook sticks to <strong>CHoCH</strong> (in Playbook OB) and <strong>iFVG</strong> (in Playbook FVG) — they capture that exact shift in control.</p>
 </div>
 
-<figure>
-  <img src="../assets/img/en-us/g18_mss_cisd_chave2.png" alt="Comparison between CISD (close below the open of the first up candle in the sweep run) on the left and sweep-leg iFVG on the right." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>CISD vs. iFVG after a BSL sweep.</strong> Left: price closes below the open of the first bullish bar in the consecutive run that swept the high (CISD). Right: price closes completely past the FVG created during the sweep leg (iFVG).</figcaption>
-</figure>
-
-<h3 id="mtf">1.4 Multi-Timeframe (MTF) &amp; Refinement</h3>
+<h3 id="mtf">1.3 Multi-Timeframe (MTF) &amp; Refinement</h3>
 <p>Reading one timeframe in isolation is how traders get chopped up. What looks like a crash on M1 is often just a normal pullback inside a strong M15 or H4 uptrend. Always pair a <strong>Higher Timeframe (HTF)</strong> for bias and key zones with a <strong>Lower Timeframe (LTF)</strong> for execution:</p>
 
 <table>
@@ -404,8 +390,8 @@
 <p><em>Don’t confuse</em> a <strong>Mitigation Block</strong> (this specific structural pattern) with the verb <em>mitigating</em> (retesting a regular OB or FVG).</p>
 
 <figure>
-  <img src="../assets/img/en-us/g22_breaker_mitigation.png" alt="Real NQ 5m examples of a bearish Breaker Block on the left and a bullish Mitigation Block on the right." width="1360" height="550" loading="lazy" decoding="async">
-  <figcaption><strong>BB vs. MB on real charts (NQ 5m).</strong> Left (Bearish Breaker): B (10:50) sweeps H (10:15), 11:05 breaks low A, and 11:20 cleanly retests A. Right (Bullish Mitigation): B (14:25) holds above L (13:25), price breaks high A at 14:35, and retests A at 14:50.</figcaption>
+  <img src="../assets/img/en-us/g22_breaker_mitigation.png" alt="Candlestick comparison between a Breaker Block (B sweeps H before breaking A) on the left and a Mitigation Block (B falls short of H before breaking A) on the right." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>BB vs. MB in candles.</strong> Left (Breaker): B sweeps H (B &gt; H) before breaking A — the block at A flips into firm resistance on retest. Right (Mitigation): B falls short of H (B &lt; H), price breaks A, and the block at A acts as a Mitigation Block on the pullback.</figcaption>
 </figure>
 
 <h3 id="flip-pb">3.6 OB Flip (FP) &amp; Propulsion Block (PB)</h3>
@@ -413,12 +399,11 @@
 <ul>
   <li><strong>OB Flip (FP):</strong> price hits a supply OB, prints a brief bearish reaction that <em>fails to hold</em>, and buyers close above both the supply zone and the swing high that created it. The last down candle formed during that brief reaction becomes the <strong>OB Flip</strong>. As long as its low holds until the breakout, the first retest after confirmation offers a sharp continuation entry (popular as an advanced tool in Playbook 1).</li>
   <li><strong>Propulsion Block (PB):</strong> in an uptrend, price pulls back into a primary bullish OB (“parent OB”) and a new down-close candle dips into that parent OB right before price rips to a new high. That new down candle takes over as a <strong>Propulsion Block</strong> — an intermediate launchpad whose body midpoint (MT) often defends the next pullback.</li>
-  <li><strong>Reclaimed OB:</strong> a close cousin where an older OB that was previously crossed gets reused as support/resistance once price reclaims the original direction, without requiring a fresh dipping candle to form a secondary block.</li>
 </ul>
 
 <figure>
-  <img src="../assets/img/en-us/g23_flip_propulsion.png" alt="Real chart examples of an OB Flip on WIN 1m on the left and a Propulsion Block on NQ 5m on the right." width="1360" height="550" loading="lazy" decoding="async">
-  <figcaption><strong>OB Flip vs. Propulsion Block in practice.</strong> Left (WIN 1m): price reacts to the 10:57 supply, creates demand at 11:05, breaks supply at 11:09, and retests the Flip at 11:10. Right (NQ 5m): the 10:15–10:20 wicks dip into the 09:55 parent OB, creating a Propulsion Block that supports continuation at 10:30.</figcaption>
+  <img src="../assets/img/en-us/g23_flip_propulsion.png" alt="Candlestick comparison between an OB Flip (broken supply creating new demand) on the left and a Propulsion Block (opposing candle dipping into the parent OB) on the right." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>OB Flip vs. Propulsion Block.</strong> Left: the brief reaction off supply prints a fresh bullish OB; once price closes above supply, the first retest of the Flip triggers continuation. Right: a fresh down candle dips into the parent OB and launches BOS — its body midpoint (MT) defends the next pullback.</figcaption>
 </figure>
 
 <h3 id="rb">3.7 Rejection Block (RB)</h3>
@@ -443,8 +428,8 @@
 </figure>
 
 <figure>
-  <img src="../assets/img/en-us/g25_bpr_fvg_continuacao.png" alt="Real NQ 1m charts showing an iFVG forming a BPR on the left and a Continuation FVG after BOS on the right." width="1360" height="550" loading="lazy" decoding="async">
-  <figcaption><strong>iFVG → BPR &amp; Continuation FVG (NQ 1m).</strong> Left: 10:18 confirms the iFVG (Entry 1); 10:19 completes the overlapping bullish FVG (BPR), which retests at 10:21 and triggers Entry 2 at 10:22. Right: after IRL holds, the 09:55 BOS creates a Continuation FVG whose CE defends before the 09:58 breakdown.</figcaption>
+  <img src="../assets/img/en-us/g25_bpr_fvg_continuacao.png" alt="Candlestick comparison between a BPR (overlap of bearish and bullish FVGs) on the left and a Continuation FVG after BOS on the right." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>BPR vs. Continuation FVG.</strong> Left: the close above the bearish FVG confirms the iFVG (Entry 1), and the overlap with the fresh bullish FVG forms the BPR, giving Entry 2 on retest. Right: with IRL respected, BOS prints a fresh Continuation FVG whose 1st retest holding CE triggers with trend.</figcaption>
 </figure>
 
 <h3 id="voids-gaps">3.9 Liquidity Void, Vacuum Block &amp; Gaps (NDOG / NWOG)</h3>
@@ -637,8 +622,8 @@
 <p><strong>Advanced tool · 2-Bar SFP (2-bar Sweep):</strong> liquidity sweeps don’t always close back inside on a single M1 candle. When one M1 bar closes beyond liquidity and the <em>very next</em> bar closes strongly back inside, together they print a textbook M5 sweep wick — a crisp confirmation at major POIs.</p>
 
 <figure>
-  <img src="../assets/img/en-us/g21_ff_fd.png" alt="Real NQ 1m example of a 2-bar SFP forming a clean M5 sweep before dropping 98 points." width="1320" height="540" loading="lazy" decoding="async">
-  <figcaption><strong>2-Bar SFP on a live chart (NQ 1m).</strong> 11:10 closes above BSL and 11:11 snaps back below — printing a literal M5 sweep wick before falling −98 points.</figcaption>
+  <img src="../assets/img/en-us/g21_ff_fd.png" alt="Schematic showing an M1 2-Bar SFP (closes above BSL then closes back inside on the next bar) condensing into a classic M5 sweep wick." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>2-Bar SFP (M1 → M5).</strong> Left: within one 5-minute window, an M1 candle closes above BSL and the very next candle snaps back below. Right: those same five M1 bars compress into a literal single-candle sweep wick on M5.</figcaption>
 </figure>
 
 <div class="box rule">
@@ -768,7 +753,7 @@
     <p>After a sweep or reaction at a 15m/H4 POI, price drives through and <strong>closes its body completely past the opposing zone</strong> (FPFVG, sweep-leg FVG, NWOG, or open cluster) plus any opens in the way.</p>
     <ul>
       <li>At the open (FPFVG), a strong close beyond the FPFVG and nearby opens is enough.</li>
-      <li>On HTF pullbacks or in Asia, also require a structure shift (CHoCH/MSS/CISD or sweep-leg iFVG).</li>
+      <li>On HTF pullbacks or in Asia, also require a structure shift (CHoCH or sweep-leg iFVG).</li>
       <li>The trigger body must engulf at least the prior open (strict filter: engulf the entire FVG candle).</li>
     </ul>
   </div>
@@ -816,7 +801,7 @@
   <tr><td><strong>NWOG / Opens</strong></td><td>1 or 2</td><td>Strong engulf through gap/cluster (T1) or retest failure (T2)</td><td>Behind engulfing candle or defended level</td></tr>
   <tr><td><strong>15m iFVG</strong></td><td>1 or 2</td><td>Closed 15m inversion (direct or LTF retest trigger)</td><td>Behind 15m/LTF defense if within risk</td></tr>
   <tr><td><strong>Continuation Breaker</strong></td><td>Type 2</td><td>Retest of Breaker after non-reversing sweep + strong close</td><td>Beyond Breaker or failed retest bar</td></tr>
-  <tr><td><strong>V-Reversal (Sweep + CISD)</strong></td><td>Type 1</td><td>Full retracement closing past opens, zone, and origin extreme</td><td>Behind defense or swept extreme if it fits</td></tr>
+  <tr><td><strong>V-Reversal (Sweep + Full Retracement)</strong></td><td>Type 1</td><td>Full retracement closing past opens, zone, and origin extreme</td><td>Behind defense or swept extreme if it fits</td></tr>
 </table>
 
 <h3 id="fvg-gestao">6.6 Path Filters, 2R Management &amp; Special Cases</h3>
@@ -849,7 +834,6 @@
   <tr><th>Situation</th><th>How the plan handles it</th></tr>
   <tr><td><strong>News (CPI / NFP / PPI)</strong></td><td>Stay completely flat at release time. Once the news candle closes, mark its high, low, OTE, and the FVG it created — wait for a pullback and clean trigger outside the zone (see NQ Case 6 below).</td></tr>
   <tr><td><strong>All-Time High (ATH)</strong></td><td>Never short the top guessing a reversal and never buy right underneath ATH. In a clean trend, buy pullbacks into POIs below; skip chop at the high.</td></tr>
-  <tr><td><strong>Venom (10:00–10:30 ET)</strong></td><td>Popular SMC variant: mark the 08:00–09:30 range, wait for a sweep of either edge + FVG/iFVG/BPR between 10:00 and 10:30 with clean displacement aligned with HTF.</td></tr>
   <tr><td><strong>Macros (xx:50–xx:10)</strong></td><td>20-minute timing windows around the turn of each hour (plus MOC 15:45–16:00) where price often accelerates. Use for pacing, never standalone direction.</td></tr>
   <tr><td><strong>NY PM &amp; Asia</strong></td><td>In NY PM (13:30–15:30), check how much range the morning already used and count stops across the whole day (skip Friday PM). In Asia (18:15–21:00), focus on 15m/H4 POI + sweep + iFVG.</td></tr>
 </table>
@@ -924,7 +908,7 @@
 </div>
 
 <div class="case-card">
-  <h4>NQ Case 5 · V-Reversal (Sweep in 15m FVG + CISD) <span class="badge badge-be">Breakeven (0R)</span></h4>
+  <h4>NQ Case 5 · V-Reversal (Sweep in 15m FVG) <span class="badge badge-be">Breakeven (0R)</span></h4>
   <p><strong>Read:</strong> at 09:32 price sweeps the 08:05 low inside a bullish 15m FVG and closes back above. At 09:34 a powerful bullish bar erases the entire sell leg — closing above both opens (08:30/09:30) and the 09:27 high (structure) while forming the bullish FPFVG: long at 29,778.75 (107-pt stop below the sweep). Reaches +1R (BE armed) and saves the trade at 10:15 right before a sharp drop.</p>
   <figure>
     <img src="../assets/img/en-us/mnq/v_2026-07-09.png" alt="Real NQ chart (Jul 9, 2026): V-Reversal after sweeping into a 15m FVG, saved at breakeven." width="1200" height="600" loading="lazy" decoding="async">
@@ -1425,7 +1409,7 @@
   <tr><td>CE</td><td><em>Consequent Encroachment</em>: exact midpoint (50%) of an FVG, gap, or wick.</td></tr>
   <tr><td>CHoCH</td><td><em>Change of Character</em>: first break of the protected swing against the current trend. <a href="#bos-choch">Ch. 1.2</a></td></tr>
   <tr><td>Chop</td><td>Messy consolidation with repeated crosses of opens and FVGs — signal to stay flat.</td></tr>
-  <tr><td>CISD</td><td><em>Change in State of Delivery</em>: close beyond the open of the first bar in the consecutive run into a sweep/POI. <a href="#mss-cisd">Ch. 1.3</a></td></tr>
+  <tr><td>CISD</td><td><em>Change in State of Delivery</em>: close beyond the open of the first bar in the consecutive run into a sweep/POI. <a href="#bos-choch">Ch. 1.2</a></td></tr>
   <tr><td>Confirmation Entry</td><td>Counter-M15 entry in Playbook 1: requires M1 CHoCH + BOS at the extreme and limit at the CHoCH OB targeting M15 0.5. <a href="#ob-entradas">Ch. 5.3</a></td></tr>
   <tr><td>DOL</td><td><em>Draw on Liquidity</em>: the primary liquidity pool attracting price.</td></tr>
   <tr><td>Displacement</td><td>Strong full-bodied move that breaks structure and leaves an FVG behind.</td></tr>
@@ -1443,7 +1427,7 @@
   <tr><td>Killzone</td><td>Peak-liquidity intraday window (Asia, London, NY AM/PM). <a href="#sessoes">Ch. 4.3</a></td></tr>
   <tr><td>Liquidity Void</td><td>Extended rapid expansion with little pullback, often containing multiple FVGs. <a href="#voids-gaps">Ch. 3.9</a></td></tr>
   <tr><td>MB (Mitigation Block)</td><td>Inversion pattern where the second extreme falls short of the first (B &lt; H) before breaking pivot A. <a href="#mb">Ch. 3.5</a></td></tr>
-  <tr><td>MSS</td><td><em>Market Structure Shift</em>: CHoCH following a liquidity sweep with displacement leaving an FVG. <a href="#mss-cisd">Ch. 1.3</a></td></tr>
+  <tr><td>MSS</td><td><em>Market Structure Shift</em>: CHoCH following a liquidity sweep with displacement leaving an FVG. <a href="#bos-choch">Ch. 1.2</a></td></tr>
   <tr><td>MT (Mean Threshold)</td><td>Midpoint (50%) of an Order Block’s candle <em>body</em> (excluding wicks).</td></tr>
   <tr><td>NDOG / NWOG</td><td><em>New Day / New Week Opening Gap</em>: gap from session/weekly close to reopen. <a href="#voids-gaps">Ch. 3.9</a></td></tr>
   <tr><td>OB (Order Block)</td><td>Final opposing absorption candle before displacement validates the block or breaks structure. <a href="#ob-conceito">Ch. 3.1</a></td></tr>
@@ -1453,11 +1437,13 @@
   <tr><td>PDH / PDL</td><td>Prior Trading Day High and Low.</td></tr>
   <tr><td>POI</td><td><em>Point of Interest</em>: higher-timeframe zone (OB, FVG, or Breaker) where a reaction is expected. <a href="#poi">Ch. 4.2</a></td></tr>
   <tr><td>RB (Rejection Block)</td><td>Band formed by long rejection wicks at a swing extreme (body edges to extreme wick tip). <a href="#rb">Ch. 3.7</a></td></tr>
+  <tr><td>Reclaimed OB</td><td>An older Order Block that was previously crossed and gets reused as support/resistance once price reclaims the original direction.</td></tr>
   <tr><td>Risk / Sniper Entry</td><td>With-M15 entries in Playbook 1: Risk uses the CHoCH OB; Sniper waits for CHoCH + BOS and uses the BOS OB. <a href="#ob-entradas">Ch. 5.3</a></td></tr>
   <tr><td>SMT</td><td>Divergence between comparable swings on correlated instruments (e.g., NQ vs. ES).</td></tr>
   <tr><td>Sweep / 2-Bar SFP</td><td>Liquidity run closing back inside the level on one candle (pure sweep) or two consecutive bars (2-bar SFP).</td></tr>
-  <tr><td>Unicorn</td><td>Overlap of a Breaker Block and an FVG created after sweep + MSS. <a href="#bpr-unicorn">Ch. 3.8</a></td></tr>
+  <tr><td>Unicorn</td><td>Overlap of a Breaker Block and an FVG created after sweep + CHoCH (MSS). <a href="#bpr-unicorn">Ch. 3.8</a></td></tr>
   <tr><td>Vacuum Block</td><td>Volatility-driven liquidity gap created by a news shock or session reopen. <a href="#voids-gaps">Ch. 3.9</a></td></tr>
+  <tr><td>Venom</td><td>Intraday NY setup (10:00–10:30 ET) looking for a sweep of either edge of the 08:00–09:30 range followed by an HTF-aligned FVG/iFVG.</td></tr>
 </table>
 
 </main>
