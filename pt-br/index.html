@@ -175,13 +175,9 @@
 </ul>
 <p>Um <strong>swing válido</strong> se confirma apenas quando a terceira vela fecha: no topo, a máxima da vela central supera as duas vizinhas; no fundo, a mínima da vela central fica abaixo das duas vizinhas. Em modelos mais rigorosos de estrutura (como o Playbook OB, no Cap. 5), exigimos também que exista pelo menos uma vela de cor oposta formando o recuo e que dois pivôs consecutivos não compartilhem a mesma vela.</p>
 
-<figure class="mnq-swings">
-  <span aria-hidden="true" style="left:17.95%;top:max(11px,3.1cqw)">H</span>
-  <span aria-hidden="true" style="left:46.3%;top:45.25cqw">L</span>
-  <span aria-hidden="true" style="left:57.94%;top:22cqw">LH</span>
-  <span aria-hidden="true" style="left:67.83%;top:63.9cqw">LL</span>
-  <img src="../assets/img/f01_estrutura.png" alt="O preço cai de H até L, corrige até LH e fecha abaixo de L formando LL." width="2039" height="1346" loading="lazy" decoding="async">
-  <figcaption><strong>Estrutura de baixa na prática.</strong> Partindo da referência H → L, o repique para abaixo de H (LH) e o preço fecha abaixo de L para marcar um fundo mais baixo (LL).<br>MNQ1! · CME · 1 min · TradingView</figcaption>
+<figure>
+  <img src="../assets/img/f01_estrutura.png" alt="Comparação em velas entre tendência de alta (HH e HL ascendentes com BOS) à esquerda e tendência de baixa (LH e LL descendentes com BOS) à direita." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Estrutura de alta × estrutura de baixa.</strong> À esquerda, cada BOS acima do topo anterior confirma a alta e eleva o HL protegido. À direita, cada BOS abaixo do fundo anterior confirma a baixa e rebaixa o LH protegido.</figcaption>
 </figure>
 
 <h3 id="bos-choch">1.2 BOS e CHoCH</h3>
@@ -337,8 +333,8 @@
 <p>Se os pavios da vela 1 e da vela 3 se encostarem, não existe FVG. Espere sempre o fechamento da vela 3 antes de desenhar a caixa. O meio exato do gap chama-se <strong>CE (Consequent Encroachment)</strong> — é a régua mais importante para medir se a zona está defendendo ou cedendo.</p>
 
 <figure>
-  <img src="../assets/img/g01_fvg_anatomia.png" alt="Detalhe de um FVG de alta formado entre a máxima da vela 1 e a mínima da vela 3, com pavio retestando a zona logo em seguida." width="900" height="660" loading="lazy" decoding="async">
-  <figcaption><strong>Anatomia do FVG de alta (MNQ M1).</strong> A máxima da vela 1 (26.094,00) e a mínima da vela 3 (26.111,25) delimitam o desequilíbrio de 17,25 pontos; logo depois apenas o pavio retesta a faixa antes de o preço retomar a alta.</figcaption>
+  <img src="../assets/img/g01_fvg_anatomia.png" alt="Anatomia do FVG de alta (BISI) à esquerda e do FVG de baixa (SIBI) à direita mostrando as velas 1, 2 e 3, o CE (50%) e o reteste limpo de pavio." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Anatomia do FVG (BISI × SIBI).</strong> À esquerda (alta), o gap nasce entre a máxima da vela 1 e a mínima da vela 3. À direita (baixa), entre a mínima da vela 1 e a máxima da vela 3. Em ambos, o CE (50%) serve de régua no reteste.</figcaption>
 </figure>
 
 <p><strong>Como ler a defesa do FVG:</strong> quando o preço volta ao gap, observe os fechamentos em relação ao CE. Um pavio que para antes do CE, toca o CE ou fura o CE mas fecha fora mostra <strong>defesa ativa</strong>. Um corpo fechando além do CE já liga o alerta amarelo; dois fechamentos além do CE — ou um fechamento atravessando toda a borda oposta — mostram que a defesa falhou.</p>
@@ -354,8 +350,8 @@
 <p>No Playbook 2 (Cap. 6), o fechamento limpo que inverte um FVG oposto após um sweep ou reação de POI é um dos gatilhos mais rápidos e objetivos que existem, pois sinaliza na hora quem venceu a briga naquela região.</p>
 
 <figure>
-  <img src="../assets/img/g03_ifvg.png" alt="FVG de baixa sendo atravessado e fechado acima na última vela formando um iFVG de alta no MNQ M1." width="835" height="616" loading="lazy" decoding="async">
-  <figcaption><strong>Formação de um iFVG de alta (MNQ M1).</strong> A penúltima vela ainda para perto do CE do FVG de baixa. Só a vela final fecha com o corpo acima de toda a faixa, confirmando a inversão.</figcaption>
+  <img src="../assets/img/g03_ifvg.png" alt="Formação de iFVG de alta à esquerda (fechamento acima do FVG de baixa) e iFVG de baixa à direita (fechamento abaixo do FVG de alta)." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Formação do iFVG (alta × baixa).</strong> Parar perto do CE (①) ainda não inverte o gap; o iFVG só confirma quando uma vela fecha o corpo inteiro além da borda oposta (②), invertendo o papel da zona no reteste.</figcaption>
 </figure>
 
 <h3 id="bb">3.4 Breaker Block (BB)</h3>
