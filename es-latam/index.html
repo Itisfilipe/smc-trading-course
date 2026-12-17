@@ -522,7 +522,7 @@
 </figure>
 
 <h3 id="ob-entradas">5.3 Las Tres Entradas: Risk, Sniper y Confirmation</h3>
-<p>Las tres exigen al menos un <strong>CHoCH de swing en M1 con cierre de cuerpo</strong> y swings independientes (≥3 velas, al menos una de color contrario, sin velas compartidas):</p>
+<p>Las tres exigen al menos un <strong>CHoCH de swing en M1</strong> (usamos aquí el filtro conservador con cierre de cuerpo, aunque en las clases originales el CHoCH ya vale con mecha) y swings independientes (≥3 velas, al menos una de color contrario, sin velas compartidas):</p>
 
 <table>
   <tr><th>Entrada</th><th>Alineación M15</th><th>Estructura M1</th><th>Dónde va la orden limitada</th></tr>
@@ -566,15 +566,15 @@
 
 <h3 id="ob-ordem">5.4 Orden, Stop, Objetivo y Gestión</h3>
 <ul>
-  <li><strong>Entrada:</strong> siempre en el <strong>borde más cercano</strong> (inferior en ventas, superior en compras). Buscar entradas más profundas te deja fuera de los mejores movimientos.</li>
-  <li><strong>Stop técnico:</strong> más allá del extremo del OB y de cualquier liquidez pegada, considerando spread y volatilidad. En bloques muy grandes, una opción agresiva es el <strong>MT (50% del cuerpo)</strong>, sabiendo que puede saltar mientras el bloque sigue vivo.</li>
+  <li><strong>Entrada:</strong> en bloques normales, siempre en el <strong>borde más cercano</strong> (inferior en ventas, superior en compras). En un OB <em>muy grande</em> donde el borde encarece demasiado el stop (&lt; 3R), mantén el stop protegido detrás del bloque y refina la <strong>entrada</strong> al <strong>MT (50% del cuerpo)</strong> para recuperar la relación ≥ 3R.</li>
+  <li><strong>Stop técnico:</strong> siempre más allá del extremo del OB y de cualquier liquidez pegada, considerando spread y volatilidad (nunca metas el stop estructural dentro del bloque).</li>
   <li><strong>Espacio mínimo de 3R:</strong> mide la distancia hasta la primera barrera real y divídela entre tu stop. Si no hay <strong>al menos 3R libres</strong>, descarta el trade — <em>nunca</em> achiques el stop artificialmente.</li>
   <li><strong>Tamaño de posición:</strong> calcula los contratos en la <a href="#kit-calc">Calculadora de Position Size</a> para mantener constante el riesgo en dinero y define tu regla de breakeven (ej.: +1,33R o +1,5R) antes de enviar la orden.</li>
 </ul>
 
 <figure>
-  <img src="../assets/img/es-latam/f09_ob_grande.png" alt="Entrada en el borde cercano, stop estructural más allá del OB y opción de stop en MT en bloques anchos." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption>Entrada siempre en el borde cercano. Stop estándar más allá del bloque; la línea MT punteada es opcional en velas sobredimensionadas.</figcaption>
+  <img src="../assets/img/es-latam/f09_ob_grande.png" alt="Refinamiento de Order Block muy grande: el stop estructural permanece más allá del OB mientras la entrada limitada pasa al MT (50% del cuerpo) para recuperar ≥ 3R." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>OB muy grande (refinamiento en MT · 50%).</strong> El stop estructural queda protegido más allá del OB; mover la orden limitada al punto medio del cuerpo (MT) recorta el stop y recupera ≥ 3R.</figcaption>
 </figure>
 
 <figure>
@@ -754,19 +754,20 @@
 <h4>Calidad de la vela gatillo (filtro visual)</h4>
 <p>Incluso en la zona correcta, <strong>la vela debe mostrar convicción</strong>:</p>
 <ol>
-  <li><strong>Mecha contraria ≤ cuerpo:</strong> en compras, la mecha inferior no puede superar al cuerpo (mecha superior en ventas). Dojis y peonzas son espera.</li>
-  <li><strong>Cuerpo cerrado fuera de la zona:</strong> cerrar dentro del FVG todavía no confirma.</li>
+  <li><strong>Respeto al CE (50%):</strong> en rechazos (Tipo 2), prioriza retrocesos cuyo cuerpo se mantenga <em>antes</em> del CE (50%); cierres más allá del CE debilitan la defensa.</li>
+  <li><strong>Sin mecha opuesta &gt; cuerpo:</strong> la mecha opuesta rechaza la <em>continuidad</em> — en compras evita <strong>mecha superior</strong> mayor al cuerpo; en ventas evita <strong>mecha inferior</strong> mayor al cuerpo. Dojis y peonzas son espera.</li>
+  <li><strong>Cuerpo lleno o vela de rechazo fuera de la zona:</strong> sirven tanto un <strong>cuerpo lleno fuerte</strong> cerrando fuera del FVG como una <strong>vela de absorción/rechazo</strong> (martillo en compras con mecha inferior rechazando el CE; estrella fugaz / martillo invertido en ventas con mecha superior rechazando el CE), siempre cerrando firme por fuera.</li>
   <li><strong>Extensión:</strong> si cierra más allá de <strong>2× el ancho del FVG</strong>, detente y reevalúa si queda espacio para 2R o espera retesteo.</li>
 </ol>
 
 <figure>
-  <img src="../assets/img/es-latam/g11_gatilho_nao_entre.png" alt="Seis velas distintas en el mismo FVG alcista mostrando cuándo esperar y cuál es el gatillo válido." width="1440" height="760" loading="lazy" decoding="async">
-  <figcaption><strong>Radiografía de la vela gatillo (Tipo 2 en FVG alcista).</strong> Cierre en contra, mecha larga, doji, cierre adentro y vela sobreextendida se esperan o descartan; la entrada es el cierre firme fuera de la zona.</figcaption>
+  <img src="../assets/img/es-latam/g11_gatilho_nao_entre.png" alt="Seis velas en el mismo FVG alcista con CE (50%): cuatro casos de espera/descarte y dos gatillos válidos (cuerpo lleno fuerte y martillo de absorción en CE)." width="1440" height="760" loading="lazy" decoding="async">
+  <figcaption><strong>Radiografía de la vela gatillo (Tipo 2 en FVG alcista).</strong> Cierre en contra, mecha superior enorme (en contra), cuerpo bajo el CE/dentro del FVG y vela estirada son espera/descarte; valen el cuerpo lleno firme (caso 5) y el martillo de rechazo en el CE (caso 6).</figcaption>
 </figure>
 
 <figure>
-  <img src="../assets/img/es-latam/g12_falha_na_correcao.png" alt="Secuencia vela a vela de una venta por falla en la corrección en FVG bajista." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Falla en retroceso vela a vela (venta).</strong> La vela alcista de toque no sirve; la bajista con mecha superior enorme tampoco; la entrada dispara en la envolvente firme saliendo de la zona.</figcaption>
+  <img src="../assets/img/es-latam/g12_falha_na_correcao.png" alt="Secuencia vela a vela de una venta en FVG bajista: vela verde de toque y mecha inferior enorme en contra son espera; cierre firme debajo del FVG rechazando el CE dispara la venta." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Falla en retroceso vela a vela (venta).</strong> La vela alcista de toque (①) no sirve; la bajista con mecha inferior gigante en contra (②) tampoco; la entrada dispara al cierre firme por debajo de la zona rechazando el CE (③).</figcaption>
 </figure>
 
 <h4>Tabla rápida de variantes del Playbook 2</h4>
@@ -798,7 +799,7 @@
 <h4>Gestión mecánica 2R</h4>
 <ul>
   <li><strong>Stop técnico:</strong> prioridad: (1) detrás del extremo barrido/defendido si cabe en el riesgo y deja 2R libres; (2) detrás de la vela gatillo / mecha del FVG; (3) apertura del cuerpo solo en vela gigante anómala. <em>Nunca</em> pongas stop exactamente sobre una apertura.</li>
-  <li><strong>Objetivo y Breakeven:</strong> al tocar <strong>+1R</strong>, mueve el stop a la entrada (0R). Sin parciales ni cierres manuales anticipados — salida total en <strong>+2R</strong>.</li>
+  <li><strong>Objetivo y Breakeven:</strong> al tocar <strong>+1R</strong>, mueve el stop a la entrada (+1–2 ticks para comisiones). Sin parciales ni cierres anticipados — salida total en <strong>+2R</strong> (pudiendo extender a <strong>+3R</strong> solo con liquidez muy limpia, protegiendo +1R al pasar +2R).</li>
   <li><strong>Límite diario (ejemplo):</strong> máximo <strong>2 trades por día</strong> (sumando AM y PM) — termina tras 2 stops o 1 gain de +2R. Bloqueo de plataforma en 3 stops o 2 gains.</li>
 </ul>
 

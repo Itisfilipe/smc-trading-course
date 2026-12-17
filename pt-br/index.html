@@ -522,7 +522,7 @@
 </figure>
 
 <h3 id="ob-entradas">5.3 As Três Entradas: Risk, Sniper e Confirmation</h3>
-<p>Todas as três entradas deste playbook exigem pelo menos um <strong>CHoCH de swing no M1 com fechamento de corpo</strong> e swings independentes (mínimo de 3 velas, pelo menos uma de cor oposta, sem compartilhar velas entre pivôs). A diferença está em estar a favor ou contra o M15 e na quantidade de confirmação exigida:</p>
+<p>Todas as três entradas deste playbook exigem pelo menos um <strong>CHoCH de swing no M1</strong> (adotamos aqui a regra conservadora com fechamento de corpo, embora nas aulas originais o CHoCH já valha com pavio) e swings independentes (mínimo de 3 velas, pelo menos uma de cor oposta, sem compartilhar velas entre pivôs). A diferença está em estar a favor ou contra o M15 e na quantidade de confirmação exigida:</p>
 
 <table>
   <tr><th>Entrada</th><th>Alinhamento M15</th><th>Estrutura no M1</th><th>Onde entra a ordem limitada</th></tr>
@@ -566,15 +566,15 @@
 
 <h3 id="ob-ordem">5.4 Ordem, Stop, Alvo e Gestão</h3>
 <ul>
-  <li><strong>Entrada:</strong> sempre na <strong>borda mais próxima do preço</strong> (borda inferior na venda, superior na compra). Tentar refinar a ordem no meio do bloco aumenta muito a chance de ficar chupando dedo vendo o trade ir sem você.</li>
-  <li><strong>Stop técnico:</strong> além do extremo do OB e de qualquer liquidez colada atrás dele, dando folga para spread e ruído do ativo. Em blocos muito largos, uma alternativa mais agressiva é posicionar o stop no <strong>MT (50% do corpo)</strong> — sabendo que ele pode acionar enquanto o bloco ainda está tecnicamente vivo.</li>
+  <li><strong>Entrada:</strong> em blocos normais, sempre na <strong>borda mais próxima do preço</strong> (borda inferior na venda, superior na compra). Quando o OB é <em>muito largo</em> e a borda deixa o stop caro demais (abaixo de 3R), mantenha o stop protegido atrás do bloco e refine a <strong>entrada</strong> para o <strong>MT (50% do corpo)</strong> — aceitando perder toques rasos em troca de preservar a assimetria ≥ 3R.</li>
+  <li><strong>Stop técnico:</strong> sempre além do extremo do OB e de qualquer liquidez colada atrás dele, dando folga para spread e ruído do ativo (nunca encurte o stop estrutural para dentro do bloco).</li>
   <li><strong>Alvo mínimo 3R:</strong> meça a distância da entrada até a primeira barreira real (liquidez oposta, OB intacto ou 0,5 do M15 na Confirmation). Divida essa distância pelo tamanho do stop. Se não houver <strong>pelo menos 3R livres</strong>, descarte a operação — <em>jamais</em> encurte o stop artificialmente só para fazer a conta fechar.</li>
   <li><strong>Tamanho de mão:</strong> ajuste a quantidade de contratos pelo tamanho do stop na <a href="#kit-calc">Calculadora de Position Size</a> para manter seu risco em dinheiro sempre constante. Defina a regra de breakeven (ex.: mover ao zero em +1,33R ou +1,5R) antes de enviar a ordem.</li>
 </ul>
 
 <figure>
-  <img src="../assets/img/f09_ob_grande.png" alt="Posicionamento de entrada na borda próxima, stop estrutural além do bloco e alternativa de stop no MT em blocos largos." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption>Entrada sempre na borda próxima. O stop padrão fica além do bloco; o stop no MT (linha tracejada) é uma variante opcional para blocos desproporcionais.</figcaption>
+  <img src="../assets/img/f09_ob_grande.png" alt="Refinamento de Order Block muito grande: stop estrutural permanece além do bloco e a entrada limitada é posicionada no MT (50% do corpo) para recuperar ≥ 3R." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>OB muito grande (refinamento no MT · 50%).</strong> O stop estrutural permanece protegido além do OB; mover a entrada limitada para o ponto médio do corpo (MT) encurta o stop e recupera a relação ≥ 3R.</figcaption>
 </figure>
 
 <figure>
@@ -752,21 +752,22 @@
 </figure>
 
 <h4>Qualidade da vela gatilho (regra visual)</h4>
-<p>Mesmo no lugar certo, <strong>a vela precisa mostrar convicção</strong>. Três regras eliminam quase todas as entradas fracas:</p>
+<p>Mesmo no lugar certo, <strong>a vela precisa mostrar convicção</strong>. Quatro regras eliminam quase todas as entradas fracas:</p>
 <ol>
-  <li><strong>Pavio contrário ≤ corpo:</strong> na compra, o pavio inferior não pode ser maior que o corpo (na venda, o pavio superior). Dojis e piões são espera.</li>
-  <li><strong>Corpo fechado fora da faixa:</strong> fechamento dentro do FVG ainda não confirmou.</li>
+  <li><strong>Respeito ao CE (50%):</strong> na rejeição (Tipo 2), prefira correções cujo corpo segura <em>antes</em> do ponto médio (CE 50%) do FVG; fechamentos além do CE ligam alerta e enfraquecem a defesa.</li>
+  <li><strong>Sem pavio contra &gt; corpo:</strong> pavio contrário é o que rejeita a <em>continuidade</em> do trade — na compra, evite <strong>pavio superior</strong> maior que o corpo; na venda, evite <strong>pavio inferior</strong> maior que o corpo. Dojis e piões são espera.</li>
+  <li><strong>Corpo cheio ou vela de rejeição fora da faixa:</strong> valem tanto uma <strong>vela cheia forte</strong> fechando fora do FVG quanto uma <strong>vela de absorção/rejeição</strong> (martelo na compra com pavio inferior rejeitando o CE; estrela cadente / martelo invertido na venda com pavio superior rejeitando o CE), sempre fechando firme fora do gap.</li>
   <li><strong>Distância do fechamento:</strong> se a vela gatilho esticou demais e fechou além de <strong>2× a largura do FVG</strong>, pare e reavalie — confira se ainda sobra espaço para 2R ou prefira esperar um reteste.</li>
 </ol>
 
 <figure>
-  <img src="../assets/img/g11_gatilho_nao_entre.png" alt="Seis velas diferentes reagindo ao mesmo FVG de alta mostrando quais são espera e qual é entrada válida." width="1440" height="760" loading="lazy" decoding="async">
-  <figcaption><strong>Raio-X da vela gatilho (Tipo 2 em FVG de alta).</strong> Fechamento contra, pavio longo, doji, corpo dentro e vela esticada demais são espera/descarte; a entrada é o corpo cheio fora da faixa com pavio curto.</figcaption>
+  <img src="../assets/img/g11_gatilho_nao_entre.png" alt="Seis velas diferentes reagindo ao mesmo FVG de alta com CE (50%): quatro casos de espera/descarte e dois gatilhos válidos (corpo cheio forte e martelo de absorção no CE)." width="1440" height="760" loading="lazy" decoding="async">
+  <figcaption><strong>Raio-X da vela gatilho (Tipo 2 em FVG de alta).</strong> Fechamento contra, pavio superior grande (contra a compra), corpo abaixo do CE/dentro do FVG e vela esticada são espera/descarte; valem o corpo cheio forte fora da faixa (caso 5) e o martelo de absorção rejeitando o CE (caso 6).</figcaption>
 </figure>
 
 <figure>
-  <img src="../assets/img/g12_falha_na_correcao.png" alt="Sequência vela a vela de uma venda por falha na correção em FVG de baixa." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Falha na correção vela a vela (venda).</strong> A vela verde que toca o FVG não autoriza; a vela preta com pavio superior grande também não; a entrada sai apenas no fechamento forte que engolfa e sai da faixa.</figcaption>
+  <img src="../assets/img/g12_falha_na_correcao.png" alt="Sequência vela a vela de uma venda por falha na correção em FVG de baixa: vela verde de toque e pavio inferior gigante contra são espera; fechamento firme abaixo do FVG dispara a venda." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Falha na correção vela a vela (venda).</strong> A vela verde que toca o FVG (①) não autoriza; a vela preta com pavio inferior gigante contra a venda (②) também não; a entrada sai no fechamento firme abaixo da faixa rejeitando o CE (③).</figcaption>
 </figure>
 
 <h4>Tabela rápida de variantes do Playbook FVG/iFVG</h4>
@@ -798,7 +799,7 @@
 <h4>Gestão padrão 2R (simples e mecânica)</h4>
 <ul>
   <li><strong>Stop técnico:</strong> prioridade em ordem: (1) além do extremo varrido/defendido se couber no risco e deixar 2R antes da liquidez; (2) além da vela gatilho / pavio do FVG; (3) abertura do corpo apenas em vela desproporcionalmente gigante. <em>Nunca</em> coloque stop exatamente em cima de uma abertura.</li>
-  <li><strong>Alvo e Breakeven:</strong> ao tocar <strong>+1R</strong>, mova o stop para a entrada (0R). Sem parciais e sem sair no dedo antes da hora — saída integral em <strong>+2R</strong>.</li>
+  <li><strong>Alvo e Breakeven:</strong> ao tocar <strong>+1R</strong>, mova o stop para a entrada (+1–2 ticks a favor para cobrir taxas). Sem parciais e sem sair no dedo — saída integral em <strong>+2R</strong> (podendo estender a <strong>+3R</strong> apenas quando a liquidez-alvo estiver muito limpa, travando +1R ao passar de +2R).</li>
   <li><strong>Limite do dia (exemplo de plano):</strong> máximo de <strong>2 trades no dia</strong> (somando manhã e tarde) — encerra após 2 stops ou 1 gain cheio de +2R. Trava de plataforma em 3 stops ou 2 gains.</li>
 </ul>
 

@@ -522,7 +522,7 @@
 </figure>
 
 <h3 id="ob-entradas">5.3 The Three Entries: Risk, Sniper &amp; Confirmation</h3>
-<p>All three entries require at least an <strong>M1 swing CHoCH with a body close</strong> and independent swings (three or more candles, at least one opposite-color candle, no shared bars between pivots). The difference is M15 alignment and confirmation depth:</p>
+<p>All three entries require at least an <strong>M1 swing CHoCH</strong> (we use the conservative body-close filter here, even though original lessons already count a wick-pierced CHoCH) and independent swings (three or more candles, at least one opposite-color candle, no shared bars between pivots). The difference is M15 alignment and confirmation depth:</p>
 
 <table>
   <tr><th>Entry</th><th>M15 Alignment</th><th>M1 Structure</th><th>Where the limit order sits</th></tr>
@@ -566,15 +566,15 @@
 
 <h3 id="ob-ordem">5.4 Order Placement, Stop, Target &amp; Management</h3>
 <ul>
-  <li><strong>Entry:</strong> always at the <strong>near edge</strong> (lower edge for shorts, upper edge for longs). Trying to get cute inside the block is the fastest way to miss winning trades.</li>
-  <li><strong>Technical stop:</strong> beyond the OB extreme and any resting liquidity right behind it, allowing for spread and volatility. On unusually wide blocks, a more aggressive option is placing the stop at the <strong>MT (50% of the candle body)</strong> — knowing it can trigger while the block is still technically valid.</li>
+  <li><strong>Entry:</strong> on normal blocks, always at the <strong>near edge</strong> (lower edge for shorts, upper edge for longs). On an <em>oversized</em> OB where edge entry shrinks reward below 3R, keep your structural stop behind the block and refine the <strong>entry</strong> inward to <strong>MT (50% of the body)</strong> — accepting missed shallow tags in exchange for preserving ≥ 3R.</li>
+  <li><strong>Technical stop:</strong> always beyond the OB extreme and any resting liquidity right behind it, allowing for spread and volatility (never pull a structural stop inside the block).</li>
   <li><strong>Minimum 3R target:</strong> measure distance from entry to the first real barrier (opposing liquidity, intact OB, or M15 0.5 on Confirmation) and divide by your stop distance. If there isn’t <strong>at least 3R of clean room</strong>, skip it — <em>never</em> tighten a structural stop artificially just to force 3R.</li>
   <li><strong>Position size:</strong> size contracts to your stop using the <a href="#kit-calc">Position Size Calculator</a> so cash risk stays fixed. Define your breakeven trigger (e.g., move to entry at +1.33R or +1.5R) before placing the order.</li>
 </ul>
 
 <figure>
-  <img src="../assets/img/en-us/f09_ob_grande.png" alt="Entry at the near edge, structural stop beyond the OB, and optional MT stop on wide blocks." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption>Always enter at the near edge. Standard stop sits beyond the block; the dashed MT stop is an optional variant for oversized candles.</figcaption>
+  <img src="../assets/img/en-us/f09_ob_grande.png" alt="Oversized Order Block refinement: structural stop stays beyond the OB while the limit entry moves inward to MT (50% of the body) to recover ≥ 3R." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Oversized OB (MT · 50% refinement).</strong> The structural stop stays protected beyond the OB; moving the limit entry to the body midpoint (MT) cuts stop distance and restores ≥ 3R.</figcaption>
 </figure>
 
 <figure>
@@ -752,21 +752,22 @@
 </figure>
 
 <h4>Trigger candle quality (visual filter)</h4>
-<p>Even in the right location, <strong>the trigger bar must show conviction</strong>. Three quick rules filter out weak closes:</p>
+<p>Even in the right location, <strong>the trigger bar must show conviction</strong>. Four quick rules filter out weak closes:</p>
 <ol>
-  <li><strong>Opposing wick ≤ body:</strong> on longs, the bottom wick cannot exceed the body (top wick on shorts). Dojis and spinning tops are wait.</li>
-  <li><strong>Body closed cleanly outside:</strong> closing inside the FVG is not confirmation.</li>
+  <li><strong>Respect CE (50%):</strong> on Type 2 rejections, prefer pullbacks whose candle bodies hold <em>short of</em> the FVG midpoint (CE 50%); body closes past CE weaken the defense.</li>
+  <li><strong>No opposing wick &gt; body:</strong> an opposing wick rejects <em>continuation</em> — on longs, skip an <strong>upper wick</strong> larger than the body; on shorts, skip a <strong>lower wick</strong> larger than the body. Dojis and spinning tops are wait.</li>
+  <li><strong>Full strong body or rejection candle outside the zone:</strong> both a <strong>strong full-bodied close</strong> outside the FVG and a <strong>rejection/absorption candle</strong> (bullish hammer with lower wick rejecting CE on longs; shooting star / inverted hammer with upper wick rejecting CE on shorts) qualify as long as they close cleanly outside the gap.</li>
   <li><strong>Extension check:</strong> if the trigger closes more than <strong>2× the FVG’s height</strong> past the edge, pause and reassess — verify room to 2R or wait for a retest.</li>
 </ol>
 
 <figure>
-  <img src="../assets/img/en-us/g11_gatilho_nao_entre.png" alt="Six candles reacting at the same bullish FVG showing wait/skip conditions versus the single valid trigger close." width="1440" height="760" loading="lazy" decoding="async">
-  <figcaption><strong>Trigger candle X-ray (Type 2 on bullish FVG).</strong> Opposite close, oversized wick, doji, inside close, and overextended bar are all wait/skip; entry is the clean full-bodied close outside the zone.</figcaption>
+  <img src="../assets/img/en-us/g11_gatilho_nao_entre.png" alt="Six candles reacting at the same bullish FVG with CE (50%): four wait/skip cases and two valid triggers (strong full body and hammer rejection off CE)." width="1440" height="760" loading="lazy" decoding="async">
+  <figcaption><strong>Trigger candle X-ray (Type 2 on bullish FVG).</strong> Opposite close, large opposing upper wick, body closing below CE / inside FVG, and overextended bar are wait/skip; both the strong full body (case 5) and hammer rejection off CE (case 6) are valid triggers.</figcaption>
 </figure>
 
 <figure>
-  <img src="../assets/img/en-us/g12_falha_na_correcao.png" alt="Candle-by-candle sequence of a short entry on pullback failure at a bearish FVG." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Pullback failure candle by candle (short).</strong> The bullish touch bar doesn’t qualify; the bearish bar with a huge upper wick doesn’t qualify; entry fires on the strong engulfing close exiting the zone.</figcaption>
+  <img src="../assets/img/en-us/g12_falha_na_correcao.png" alt="Candle-by-candle short sequence at a bearish FVG: green touch bar and huge opposing lower wick are wait; firm close below FVG rejecting CE triggers the short." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Pullback failure candle by candle (short).</strong> The bullish touch bar (①) doesn’t qualify; the bearish bar with a giant opposing lower wick (②) doesn’t qualify; entry fires on the firm close below the zone rejecting CE (③).</figcaption>
 </figure>
 
 <h4>Quick reference of Playbook 2 variants</h4>
@@ -798,7 +799,7 @@
 <h4>Mechanical 2R management</h4>
 <ul>
   <li><strong>Technical stop:</strong> priority order: (1) beyond the swept/defended extreme if it fits risk and leaves 2R to liquidity; (2) beyond the trigger candle / FVG wick; (3) body open only on an anomalously giant trigger bar. <em>Never</em> place a stop directly on an opening price.</li>
-  <li><strong>Target &amp; Breakeven:</strong> once price touches <strong>+1R</strong>, move the stop to entry (0R). No partials and no manual early exits — full exit at <strong>+2R</strong>.</li>
+  <li><strong>Target &amp; Breakeven:</strong> once price touches <strong>+1R</strong>, move the stop to entry (+1–2 ticks to cover commissions). No partials and no manual early exits — full exit at <strong>+2R</strong> (optionally stretching to <strong>+3R</strong> only when target liquidity is crystal clear, locking +1R past +2R).</li>
   <li><strong>Daily cap (sample plan):</strong> max <strong>2 trades per day</strong> (combining AM and PM) — stop after 2 losses or 1 clean +2R win. Platform hard-lock at 3 losses or 2 wins.</li>
 </ul>
 
