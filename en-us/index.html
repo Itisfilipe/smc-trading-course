@@ -231,7 +231,7 @@
 
 <figure>
   <img src="../assets/img/en-us/g32_mtf_real_nq.png" alt="Real Multi-Timeframe walkthrough on NQ (Nov 20, 2026 · H4 → M15 → M1): H4 confirms bearish BOS and 26,000 SSL DOL; M15 draws Fibonacci (26,603.50 → 26,000) proving Premium + 15m FVG + London High sweep; M1 executes on the main 09:54 iFVG with a buffered stop delivering +2R." width="1440" height="1520" loading="lazy" decoding="async">
-  <figcaption><strong>Complete real-chart MTF walkthrough (NQ · Nov 20, 2026 · ET · H4 → M15 → M1).</strong> H4 confirms the bearish BOS and draw on liquidity (26,000 SSL); M15 anchors Fibonacci on the leg (26,603.50 → 26,000) proving that the 15m FVG and 10:00 London High sweep sit deep in Premium (above 0.786); M1 tracks the main 09:54 FVG (27.75 pts), waits for 10:12 to clear the stacked 09:53 FVG too, and enters with a buffered stop (+20 ticks above the retest/iFVG at 26,345), hitting +2R at 10:19 (full breakdown in <a href="#fvg-exemplos">NQ Case 1</a>).</figcaption>
+  <figcaption><strong>Complete real-chart MTF walkthrough (NQ · Nov 20, 2026 · ET · H4 → M15 → M1).</strong> H4 confirms the bearish BOS and draw on liquidity (26,000 SSL); M15 anchors Fibonacci on the leg (26,603.50 → 26,000) proving that the 15m FVG and 10:00 London High sweep sit deep in Premium (above 0.79); M1 tracks the main 09:54 FVG (27.75 pts), waits for 10:12 to clear the stacked 09:53 FVG too, and enters with a buffered stop (+20 ticks above the retest/iFVG at 26,345), hitting +2R at 10:19 (full breakdown in <a href="#fvg-exemplos">NQ Case 1</a>).</figcaption>
 </figure>
 
 <p><strong>The classic refinement trap (“OB inside OB”):</strong> many traders mark an M15 OB, drop to M1, and pick a tiny nested micro-OB buried at the far edge of the M15 zone hoping for a sniper fill. Most of the time, price reacts at the near edge of the M15 POI, turns, and leaves their limit order behind.</p>
@@ -454,7 +454,7 @@
 <p><em>Keep in mind:</em> location selects the battlefield, not the trigger. In strong trends, price often resumes before reaching OTE — always pair location with live price reaction.</p>
 
 <figure>
-  <img src="../assets/img/en-us/g09_premium_discount.png" alt="Dealing range split into Premium above 50%, Discount below 50%, and OTE between 62% and 79%." width="1440" height="620" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g09_premium_discount.png" alt="Bullish and bearish legs split with the OTE Fibonacci tool (0 to 0.5 shaded red; 0.5 to 1 with 0.62, 0.705, and 0.79 shaded green)." width="1440" height="680" loading="lazy" decoding="async">
   <figcaption><strong>Premium, Discount &amp; OTE.</strong> In a bullish leg, buying below 50% (especially in the 62%–79% OTE band) keeps stops tight and leaves wide room to the high.</figcaption>
 </figure>
 
@@ -522,7 +522,7 @@
 </ol>
 
 <figure>
-  <img src="../assets/img/en-us/f05_mapa_m15.png" alt="Bearish M15 map showing the range, 50% midpoint, and unmitigated M15 OB POI in premium." width="1440" height="620" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f05_mapa_m15.png" alt="Bearish M15 map showing the OTE Fibonacci leg, 50% midpoint, and unmitigated M15 OB POI in premium." width="1440" height="660" loading="lazy" decoding="async">
   <figcaption><strong>Bearish M15 map.</strong> Above 50% is premium (with-trend short zone); the M15 OB at the top of the leg acts as the main POI.</figcaption>
 </figure>
 
@@ -563,18 +563,18 @@
 </figure>
 
 <h4>3) Confirmation Entry (counter-M15)</h4>
-<p>Fading M15 only makes sense when price stretches to the <strong>opposite extreme of the range</strong> (~0.79 of the smaller leg) leaving wide room back to equilibrium (M15 50%). Require <strong>M1 CHoCH + BOS</strong> counter-M15, stronger confluence (POI or clean sweep), and enter <strong>only at the CHoCH OB at the extreme</strong> — never the BOS OB. Target the M15 midpoint, requiring at least <strong>3:1</strong>.</p>
+<p>Fading M15 only makes sense when price stretches to the <strong>opposite extreme of the range</strong> (~79% of the smaller leg) leaving wide room back to <strong>50% of the current M15 leg</strong>. Require <strong>M1 CHoCH + BOS</strong> counter-M15, stronger confluence (POI or clean sweep), and enter <strong>only at the CHoCH OB at the extreme</strong> — never the BOS OB. Target <strong>50% of the current M15 leg</strong>, requiring at least <strong>3:1</strong>.</p>
 <figure>
-  <img src="../assets/img/en-us/f08_confirmation.png" alt="Confirmation Entry buying against bearish M15 at the range extreme after M1 CHoCH + BOS, targeting M15 50%." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Confirmation Entry.</strong> Against a bearish M15, M1 reverses at the bottom with CHoCH + BOS. Skip the BOS OB and bid the extreme CHoCH OB targeting the M15 0.5 level.</figcaption>
+  <img src="../assets/img/en-us/f08_confirmation.png" alt="Confirmation Entry buying against bearish M15 at the range extreme after M1 CHoCH + BOS, targeting 50% of the current M15 leg." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Confirmation Entry.</strong> Against a bearish M15, M1 reverses at the bottom with CHoCH + BOS. Skip the BOS OB and bid the extreme CHoCH OB targeting 50% of the current M15 leg.</figcaption>
 </figure>
 
 <h3 id="ob-ordem">5.4 Order Placement, Stop, Target &amp; Management</h3>
 <ul>
-  <li><strong>Entry:</strong> on normal blocks, always at the <strong>near edge</strong> (lower edge for shorts, upper edge for longs). On an <em>oversized</em> OB where edge entry shrinks reward below 3R, keep your structural stop behind the block and refine the <strong>entry</strong> inward to <strong>MT (50% of the body)</strong> — accepting missed shallow tags in exchange for preserving ≥ 3R.</li>
-  <li><strong>Technical stop:</strong> always beyond the OB extreme and any resting liquidity right behind it, allowing for spread and volatility (never pull a structural stop inside the block).</li>
-  <li><strong>Minimum 3R target:</strong> measure distance from entry to the first real barrier (opposing liquidity, intact OB, or M15 0.5 on Confirmation) and divide by your stop distance. If there isn’t <strong>at least 3R of clean room</strong>, skip it — <em>never</em> tighten a structural stop artificially just to force 3R.</li>
-  <li><strong>Position size:</strong> size contracts to your stop using the <a href="#kit-calc">Position Size Calculator</a> so cash risk stays fixed. Define your breakeven trigger (e.g., move to entry at +1.33R or +1.5R) before placing the order.</li>
+  <li><strong>Entry (human-reproducible):</strong> on standard blocks, place your limit order <strong>2–3 ticks in front of the OB edge</strong> (just below a bearish OB or just above a bullish OB) so you don’t get front-run by a tick. On an <em>oversized</em> OB where edge entry shrinks reward below 3R, keep your structural stop behind the block and move the <strong>entry</strong> inward to <strong>50% of the OB (MT)</strong> — accepting missed shallow tags in exchange for preserving ≥ 3R.</li>
+  <li><strong>Technical stop:</strong> always <strong>a few ticks beyond</strong> the OB / reversal extreme and any resting liquidity right behind it, allowing for spread and volatility — never pull a structural stop inside the block.</li>
+  <li><strong>Minimum 3R target:</strong> measure distance from entry to the first real barrier (opposing liquidity, intact OB, or 50% of the current M15 leg on Confirmation) and divide by your stop distance. If there isn’t <strong>at least 3R of clean room</strong>, skip it — <em>never</em> tighten a structural stop artificially just to force 3R.</li>
+  <li><strong>Position size:</strong> size contracts to your stop using the <a href="#kit-calc">Position Size Calculator</a> so cash risk stays fixed. Define your breakeven trigger (e.g., move to entry at +1.33R, +1.5R, or +200 pts on WIN) before placing the order.</li>
 </ul>
 
 <figure>
@@ -617,56 +617,56 @@
 <p>Here are six real M15 + M1 cases (Brazilian WIN index futures, BRT, tick-verified execution) spanning every live outcome: two full +3R Premium winners, a breakeven save, a clean planned stop, a disciplined cancel when target hit first, and a counter-M15 Confirmation entry.</p>
 
 <div class="case-card">
-  <h4>OB Case 1 · Short Risk Entry in Premium Sweeping the M15 Low <span class="badge badge-win">Win (+3R)</span></h4>
-  <p><strong>Read:</strong> clean bearish M15 range (172,015 → 170,855, 50% at 171,435). Price retraces into Premium OTE and breaks the M1 swing origin at 10:16 (CHoCH). Sell limit placed at the lower edge of the M1 OB (171,660) with a structural stop behind the extreme (171,955, 295-pt risk). Fills at 10:20, absorbs a deep OB retest without threatening the stop, triggers breakeven (+1.5R) at 10:31, and hits <strong>+3R (+885 pts)</strong> at 10:56 sweeping the M15 range low.</p>
+  <h4>OB Case 1 · Short Risk Entry on Oversized OB Refined at 50% MT <span class="badge badge-win">Win (+3R)</span></h4>
+  <p><strong>Read:</strong> clean bearish M15 leg (172,015 → 170,855, 50% at 171,435) pulling back into Premium/OTE. On M1, the <strong>prior BOS</strong> (10:06) validates the protected 10:01 HL; at 10:16, closing below it confirms the <strong>CHoCH</strong>. Because the 10:11 OB is oversized (285 pts: 171,660–171,945), we refine the limit sell to <strong>50% of the OB (171,800)</strong> with stop 3 ticks above the high (171,960, only 160 pts risk). Fills at 10:26, activates BE (+200 pts) at 10:29, and hits <strong>+3R (+480 pts)</strong> at 10:31 — five minutes later.</p>
   <figure>
-    <img src="../assets/img/en-us/win/risk_2026-06-19_1016.png" alt="Real WIN chart (Jun 19): bearish M15 Premium retracement and M1 OB short Risk Entry delivering +3R (+885 pts) at 10:56." width="1200" height="900" loading="lazy" decoding="async">
-    <figcaption>WIN · M15 (context) &amp; M1 (execution) · Jun 19, 2026 · Tick-verified. Notice how placing the structural stop behind the OB survived the deep retest before delivering +3R.</figcaption>
+    <img src="../assets/img/en-us/win/risk_2026-06-19_1016.png" alt="Real WIN chart (Jun 19): bearish M15 Premium/OTE, prior BOS + M1 CHoCH, and 50% MT entry on oversized OB delivering +3R (+480 pts) at 10:31." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · M15 (context) &amp; M1 (execution) · Jun 19, 2026 · Tick-verified. Real example of refining an oversized OB to 50% MT, cutting risk nearly in half.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>OB Case 2 · Surgical Short Risk Entry (+3R in 10 Minutes) <span class="badge badge-win">Win (+3R)</span></h4>
-  <p><strong>Read:</strong> bearish M15 leg (174,345 → 172,065, 50% at 173,205) pulling back into Premium. On M1, the 10:05 bar closes below the 09:47 origin confirming the CHoCH. Sell limit rests at the 10:00 OB edge (173,540) with structural stop at 173,810 (270 pts). Fills at 10:07 with just 25 pts of drawdown, triggers BE at 10:13, and smashes <strong>+3R (+810 pts)</strong> at 10:17 — ten minutes from fill to target.</p>
+  <h4>OB Case 2 · Short Risk Entry 2 Ticks in Front of OB (+3R in 10 min) <span class="badge badge-win">Win (+3R)</span></h4>
+  <p><strong>Read:</strong> bearish M15 leg (174,345 → 172,065, 50% at 173,205) pulling back into Premium/OTE. On M1, after the <strong>prior BOS</strong> (09:55), the 10:05 bar closes below the 09:47 HL confirming the <strong>CHoCH</strong>. Sell limit rests <strong>2 ticks below the OB edge</strong> (173,530) with stop 3 ticks above the 10:00 high (173,815, 285-pt risk). Fills at 10:07 with just 35 pts of heat, triggers BE (+200 pts) at 10:10, and hits <strong>+3R (+855 pts)</strong> at 10:17.</p>
   <figure>
-    <img src="../assets/img/en-us/win/risk_2026-07-08_1005.png" alt="Real WIN chart (Jul 8): M15 Premium retracement and surgical M1 OB short Risk Entry hitting +3R (+810 pts) in 10 minutes." width="1200" height="900" loading="lazy" decoding="async">
-    <figcaption>WIN · M15 &amp; M1 · Jul 8, 2026 · Tick-verified. Pinpoint OB edge fill in Premium with virtually zero heat.</figcaption>
+    <img src="../assets/img/en-us/win/risk_2026-07-08_1005.png" alt="Real WIN chart (Jul 8): M15 Premium/OTE, prior BOS + M1 CHoCH, and 2-tick OB front-run hitting +3R (+855 pts) in 10 minutes." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · M15 &amp; M1 · Jul 8, 2026 · Tick-verified. Natural 2-tick front-run on the OB edge with minimal heat.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>OB Case 3 · Bullish Risk Entry in Discount <span class="badge badge-be">Breakeven (0R)</span></h4>
-  <p><strong>Read:</strong> bullish M15 structure with price pulling back into an M15 Discount POI. On M1, after printing a fresh low (168,915), price delivers a clean CHoCH above the swing origin. Buy limit placed at 10:52 on the upper edge of the M1 OB. Filled at 11:00, rallies +200 pts triggering breakeven, and exits flat at 11:03 — clean process, capital protected.</p>
+  <h4>OB Case 3 · Bullish Risk Entry in Discount (50% MT on Large OB) <span class="badge badge-be">Breakeven (0R)</span></h4>
+  <p><strong>Read:</strong> bullish M15 leg (168,390 → 170,105) pulling back into an M15 Discount POI. On M1, after a <strong>prior bearish BOS</strong> (10:42) and fresh low (168,915), the 10:52 bar closes above the protected LH confirming <strong>CHoCH</strong>. Because the 10:49 OB spans 245 pts, the buy limit sits at <strong>50% of the OB (169,125)</strong> with stop 3 ticks below the low (168,900). Fills at 11:00, rallies +305 pts triggering BE (+200 pts) at 11:06, and exits flat at 11:10 before the reversal.</p>
   <figure>
-    <img src="../assets/img/en-us/win/risk_2026-06-11_1052.png" alt="Real WIN chart (Jun 11): bullish M15 Discount POI and M1 Risk Entry protected at breakeven." width="1200" height="900" loading="lazy" decoding="async">
-    <figcaption>WIN · M15 (context) &amp; M1 (execution) · Jun 11, 2026. Click to enlarge and trace the M15 POI → M1 CHoCH sequence.</figcaption>
+    <img src="../assets/img/en-us/win/risk_2026-06-11_1052.png" alt="Real WIN chart (Jun 11): bullish M15 Discount POI, prior BOS + M1 CHoCH, and 50% MT long protected at breakeven." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · M15 (context) &amp; M1 (execution) · Jun 11, 2026 · Tick-verified. Clean execution and breakeven protection before price rolled over.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>OB Case 4 · Risk Entry Stopped Within Plan <span class="badge badge-loss">Stop (−1R)</span></h4>
-  <p><strong>Read:</strong> textbook setup — bullish M15, Discount POI below 0.618, and a crisp M1 CHoCH at 10:01. Buy limit at the M1 OB fills at 10:11 and stops out a minute later. Why include it? Because even A+ setups lose, and taking −1R cleanly is just the normal cost of a 3R model.</p>
+  <p><strong>Read:</strong> textbook setup — shortened bullish M15 leg (177,140 → 179,220), Discount/OTE POI, and on M1 a <strong>prior bearish BOS</strong> (10:00) followed by a sharp bullish <strong>CHoCH</strong> at 10:01. Buy limit <strong>2 ticks above the OB</strong> (178,290) with stop 3 ticks below the low (178,085, 205-pt risk). Fills at 10:10 and stops cleanly at 178,085 at 10:12. Even A+ setups lose; taking −1R cleanly is just the normal cost of a 3R model.</p>
   <figure>
-    <img src="../assets/img/en-us/win/risk_2026-07-14_1001.png" alt="Real WIN chart (Jul 14): textbook bullish Risk Entry in M15 Discount stopped out in 11 minutes." width="1200" height="900" loading="lazy" decoding="async">
-    <figcaption>WIN · M15 &amp; M1 · Jul 14, 2026. Technically valid trade resulting in a planned −1R stop.</figcaption>
+    <img src="../assets/img/en-us/win/risk_2026-07-14_1001.png" alt="Real WIN chart (Jul 14): textbook bullish Risk Entry 2 ticks above OB in M15 Discount stopped at −1R at 10:12." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · M15 &amp; M1 · Jul 14, 2026 · Tick-verified. Technically valid trade with a tight −1R stop honored before a deeper selloff.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>OB Case 5 · Sniper Entry Canceled (Target Hit First) <span class="badge badge-skip">Canceled</span></h4>
-  <p><strong>Read:</strong> bullish M15 with price around 0.5. M1 prints a sweep, CHoCH, and BOS at 11:00 — textbook Sniper bid on the BOS OB (176,010). Instead of pulling back, price rips straight to the 3R target (176,460) at 11:05. Rule applied: cancel the resting order immediately.</p>
+  <p><strong>Read:</strong> bullish M15 leg (175,105 → 176,790) reacting near 50% of the range. M1 prints a <strong>prior BOS</strong> (10:21), <strong>CHoCH</strong> (10:43), and bullish <strong>BOS</strong> at 11:00 — textbook Sniper bid <strong>2 ticks above the BOS OB</strong> (176,110) with stop 3 ticks below (175,990, 120-pt risk). Price rips straight to <strong>+3R (176,470)</strong> at 11:05 without pulling back: rule applied, cancel immediately.</p>
   <figure>
-    <img src="../assets/img/en-us/win/sniper_2026-07-03_1100.png" alt="Real WIN chart (Jul 3): bullish Sniper Entry canceled at 11:05 because price hit the 3R target before filling." width="1200" height="900" loading="lazy" decoding="async">
-    <figcaption>WIN · M15 &amp; M1 · Jul 3, 2026. Canceling when target hits first keeps you from chasing exhausted moves.</figcaption>
+    <img src="../assets/img/en-us/win/sniper_2026-07-03_1100.png" alt="Real WIN chart (Jul 3): bullish Sniper Entry canceled at 11:05 because price hit +3R (176,470) before filling." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · M15 &amp; M1 · Jul 3, 2026 · Tick-verified. Canceling when target hits first keeps you from chasing exhausted moves.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>OB Case 6 · Counter-M15 Confirmation at Range Extreme <span class="badge badge-be">Breakeven (0R)</span></h4>
-  <p><strong>Read:</strong> bullish M15, but price stretches to the top of the range. M1 prints bearish CHoCH + BOS at 10:08. Because this fades M15, we ignore the BOS OB and place the sell limit at the <strong>extreme CHoCH OB</strong> (179,675), targeting M15 0.5 (5.0R of room). Fills at 10:16, drops +200 pts to trigger BE, and protects the trade before M15 resumes higher.</p>
+  <p><strong>Read:</strong> bullish M15 leg stretched to the top (178,020 → 179,815). On M1, notice the <strong>prior bullish BOS at 09:54</strong> up top — that is what validates the 09:32 low as the exact <strong>CHoCH</strong> level (10:00), followed by a bearish <strong>BOS</strong> at 10:08. Because this fades M15, we skip the BOS OB and place the sell limit <strong>2 ticks below the extreme CHoCH OB</strong> (179,620), stop 3 ticks above the high (179,830, 210-pt risk), targeting <strong>50% of the current M15 leg</strong> (178,920 · 3.3R). Fills at 10:14, drops +215 pts at 10:15 triggering BE, and exits flat at 10:16 before M15 resumes higher.</p>
   <figure>
-    <img src="../assets/img/en-us/win/confirmation_2026-08-05_1008.png" alt="Real WIN chart (Aug 5): bearish Confirmation Entry fading M15 at the range high, saved at breakeven." width="1200" height="900" loading="lazy" decoding="async">
-    <figcaption>WIN · M15 &amp; M1 · Aug 5, 2026. Note the 5R room back to M15 0.5 and how breakeven protected a countertrend play.</figcaption>
+    <img src="../assets/img/en-us/win/confirmation_2026-08-05_1008.png" alt="Real WIN chart (Aug 5): prior bullish BOS explains the CHoCH; Confirmation short 2 ticks below CHoCH OB targeting 50% of M15 leg, saved at BE." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · M15 &amp; M1 · Aug 5, 2026 · Tick-verified. Note the prior bullish BOS explaining the CHoCH, 3.3R room to 50% of the M15 leg, and the breakeven save.</figcaption>
   </figure>
 </div>
 
@@ -682,7 +682,7 @@
   <div class="grid2">
     <div class="checklist box rule"><p><strong>1. M15 Context Map</strong></p>
       <label><input type="checkbox" data-key="pb1-m15-struct">Latest M15 CHoCH and BOS marked on closed candles.</label>
-      <label><input type="checkbox" data-key="pb1-m15-fibo">Fibonacci anchored on the leg (0 at end, 0.5 as region; shortened if over-extended).</label>
+      <label><input type="checkbox" data-key="pb1-m15-fibo">Fibonacci anchored on the current M15 leg (1 at origin, 0 at extreme, 50% as zone; shortened if over-extended).</label>
       <label><input type="checkbox" data-key="pb1-m15-poi">Unmitigated M15 POI marked inside Premium/Discount (confluence).</label>
       <label><input type="checkbox" data-key="pb1-m15-liq">Liquidity marked: EQH/EQL, PDH/PDL, weekly high/low, and open gaps.</label>
     </div>
@@ -690,12 +690,12 @@
       <label><input type="checkbox" data-key="pb1-loc">Price sits in M15 Premium (shorts) or Discount (longs).</label>
       <label><input type="checkbox" data-key="pb1-risk"><strong>Risk (with-M15):</strong> body-close M1 swing CHoCH + intact OB that originated the CHoCH.</label>
       <label><input type="checkbox" data-key="pb1-sniper"><strong>Sniper (with-M15):</strong> M1 CHoCH + BOS (independent swings) + intact BOS OB (CHoCH OB kept for one re-entry).</label>
-      <label><input type="checkbox" data-key="pb1-conf"><strong>Confirmation (counter-M15):</strong> opposite range extreme (~0.79), M1 CHoCH + BOS, order at extreme CHoCH OB with ≥ 3R to 0.5.</label>
+      <label><input type="checkbox" data-key="pb1-conf"><strong>Confirmation (counter-M15):</strong> opposite range extreme (~79%), M1 CHoCH + BOS, order at extreme CHoCH OB with ≥ 3R to 50% of the current M15 leg.</label>
     </div>
     <div class="checklist box rule"><p><strong>3. Order, Stop &amp; Target</strong></p>
-      <label><input type="checkbox" data-key="pb1-entry">Limit entry on the near OB edge (or refined inward to MT 50% on oversized OBs).</label>
-      <label><input type="checkbox" data-key="pb1-stop">Structural stop buffered beyond the OB/extreme — no untouched liquidity parked right behind the stop.</label>
-      <label><input type="checkbox" data-key="pb1-rr">Clean ≥ 3R room to the first barrier (or M15 0.5 on Confirmation) and target not yet touched.</label>
+      <label><input type="checkbox" data-key="pb1-entry">Limit entry 2–3 ticks in front of the OB edge (or refined inward to 50% MT on oversized OBs).</label>
+      <label><input type="checkbox" data-key="pb1-stop">Structural stop buffered a few ticks beyond the OB/extreme — no untouched liquidity parked right behind the stop.</label>
+      <label><input type="checkbox" data-key="pb1-rr">Clean ≥ 3R room to the first barrier (or 50% of the current M15 leg on Confirmation) and target not yet touched.</label>
       <label><input type="checkbox" data-key="pb1-be">Breakeven rule defined in R before placing the order; within session window and risk budget.</label>
     </div>
     <div class="checklist box warn"><p><strong>4. Hard Vetoes</strong></p>
@@ -1297,7 +1297,7 @@
       <label><input type="checkbox" data-key="caixa-extremidade-do-range-m15">At opposite extreme of M15 range (~0.79).</label>
       <label><input type="checkbox" data-key="caixa-choch-e-depois-bos-no-m1-contra-o-m15-com-swings">M1 CHoCH + BOS counter-M15, independent swings.</label>
       <label><input type="checkbox" data-key="caixa-ordem-no-ob-do-choch-na-extremidade-da-perna-nun">Order at extreme CHoCH OB (never BOS OB).</label>
-      <label><input type="checkbox" data-key="caixa-o-0-5-do-range-do-m15-da-pelo-menos-3-1-ate-a-en">At least 3:1 room back to M15 0.5.</label>
+      <label><input type="checkbox" data-key="caixa-o-0-5-do-range-do-m15-da-pelo-menos-3-1-ate-a-en">At least 3:1 room back to 50% of the current M15 leg.</label>
       <label><input type="checkbox" data-key="caixa-mais-confluencia-que-nas-entradas-a-favor-poi-li">Strong confluence (POI + sweep + clear behind stop).</label>
     </div>
     <div class="checklist box rule"><p><strong>Before Submitting Order</strong></p>
@@ -1485,7 +1485,7 @@
   <tr><td>CHoCH</td><td><em>Change of Character</em>: first break of the protected swing against the current trend. <a href="#bos-choch">Ch. 1.2</a></td></tr>
   <tr><td>Chop</td><td>Messy consolidation with repeated crosses of opens and FVGs — signal to stay flat.</td></tr>
   <tr><td>CISD</td><td><em>Change in State of Delivery</em>: close beyond the open of the first bar in the consecutive run into a sweep/POI. <a href="#bos-choch">Ch. 1.2</a></td></tr>
-  <tr><td>Confirmation Entry</td><td>Counter-M15 entry in Playbook 1: requires M1 CHoCH + BOS at the extreme and limit at the CHoCH OB targeting M15 0.5. <a href="#ob-entradas">Ch. 5.3</a></td></tr>
+  <tr><td>Confirmation Entry</td><td>Counter-M15 entry in Playbook 1: requires M1 CHoCH + BOS at the extreme and limit at the CHoCH OB targeting 50% of the current M15 leg. <a href="#ob-entradas">Ch. 5.3</a></td></tr>
   <tr><td>DOL</td><td><em>Draw on Liquidity</em>: the primary liquidity pool attracting price.</td></tr>
   <tr><td>Displacement</td><td>Strong full-bodied move that breaks structure and leaves an FVG behind.</td></tr>
   <tr><td>EQ (Equilibrium)</td><td>Midpoint (50%) of a dealing range dividing Premium (above) from Discount (below). <a href="#range">Ch. 4.1</a></td></tr>
