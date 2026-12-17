@@ -14,36 +14,33 @@
 <body>
 <a class="skip" href="#reading">Skip to content</a>
 
-<header class="mobile-bar">
-  <button type="button" id="btn-menu" aria-label="Open table of contents and tools" aria-expanded="false" aria-controls="curso-nav">☰ Menu</button>
-  <span class="mob-title">SMC / ICT Handbook</span>
-  <a class="mob-cta" href="#kit-checklists">Checklists</a>
-  <button type="button" id="btn-tema-mob" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
+<header class="topbar">
+  <button type="button" id="btn-menu" class="mob-only" aria-label="Open table of contents" aria-expanded="false" aria-controls="curso-nav">☰</button>
+  <a class="brand" href="#intro">SMC / ICT Handbook</a>
+  <div class="topbar-search">
+    <input type="search" id="curso-busca" placeholder="Search concept (e.g., BB, iFVG, OTE)..." aria-label="Search the handbook">
+    <div class="search-nav" id="search-nav" hidden>
+      <span id="search-status"></span>
+      <button type="button" id="search-prev" title="Previous result">◀</button>
+      <button type="button" id="search-next" title="Next result">▶</button>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <select id="lang-select" class="lang-select" aria-label="Language">
+      <option value="../pt-br/index.html">🇧🇷 Português</option>
+      <option value="../en-us/index.html" selected>🇺🇸 English</option>
+      <option value="../es-latam/index.html">🇪🇸 Español</option>
+    </select>
+    <button type="button" id="btn-toggle-all" class="desk-only" title="Expand or collapse all sections">Expand all</button>
+    <button type="button" id="btn-tema" title="Toggle light/dark theme">Dark mode</button>
+  </div>
 </header>
 <div class="nav-backdrop" id="nav-backdrop" hidden></div>
 
 <div class="layout">
 <nav id="curso-nav" aria-label="Handbook table of contents">
-  <div class="lang-switch" role="navigation" aria-label="Language">
-    <a href="../pt-br/index.html">PT-BR</a>
-    <a class="active" href="../en-us/index.html">EN-US</a>
-    <a href="../es-latam/index.html">ES-LATAM</a>
-  </div>
   <button type="button" id="dismiss">Close menu</button>
-  <p class="navtitle">SMC / ICT Handbook</p>
-  <div class="nav-tools">
-    <a class="nav-cta" href="#kit-checklists">Session checklists</a>
-    <input type="search" id="curso-busca" placeholder="Search concept (e.g., BB, iFVG, OTE)..." aria-label="Search the handbook">
-    <div class="nav-tools-row" id="search-nav" hidden>
-      <span id="search-status"></span>
-      <button type="button" id="search-prev" title="Previous result">◀</button>
-      <button type="button" id="search-next" title="Next result">▶</button>
-    </div>
-    <div class="nav-tools-row">
-      <button type="button" id="btn-tema" title="Toggle light/dark theme">Dark mode</button>
-      <button type="button" id="btn-toggle-all" title="Expand or collapse all sections">Expand all</button>
-    </div>
-  </div>
+  <p class="navtitle">Contents</p>
 
   <ol start="0">
     <li><a href="#intro">How to Use This Handbook</a></li>
@@ -90,6 +87,7 @@
         <li><a href="#ob-ordem">Order, Stop &amp; Target</a></li>
         <li><a href="#ob-filtros">Filters, Vetoes &amp; 2-Bar SFP</a></li>
         <li><a href="#ob-exemplos">Real Chart Cases (M15 + M1)</a></li>
+        <li><a href="#ob-checklist">OB Playbook Checklist</a></li>
       </ol>
     </li>
     <li><a href="#fvg">Playbook 2 · FVG / iFVG (NQ)</a>
@@ -102,6 +100,7 @@
         <li><a href="#fvg-gestao">Filters, 2R Management &amp; Edge Cases</a></li>
         <li><a href="#semaforo">Context Traffic Light</a></li>
         <li><a href="#fvg-exemplos">Real NQ Cases (M1)</a></li>
+        <li><a href="#fvg-checklist">FVG Playbook Checklist</a></li>
       </ol>
     </li>
     <li><a href="#processo">Risk, Routine &amp; Psychology</a>
@@ -229,11 +228,11 @@
   <figcaption><strong>HTF + LTF working together (schematic).</strong> M15 tells you <em>where</em> to look for longs and where the target sits; M1 tells you <em>when</em> the pullback is over and gives you a tight stop.</figcaption>
 </figure>
 
-<p><strong>Now trace the exact same cascade on real NQ futures data (Nov 20, 2026)</strong> across three synchronized timeframes — <strong>H1 → M15 → M1</strong>:</p>
+<p><strong>Now trace the exact same cascade on real NQ futures data (Nov 20, 2026)</strong> in the true institutional alignment <strong>H4 → M15 → M1</strong>, with Fibonacci drawn on the M15 leg to prove Premium and every line/zone starting at its origin candle and ending right where swept or mitigated:</p>
 
 <figure>
-  <img src="../assets/img/en-us/g32_mtf_real_nq.png" alt="Real Multi-Timeframe walkthrough on NQ (Nov 20, 2026): H1 sets bearish displacement and 26,000 SSL DOL; M15 frames the London High sweep into the 15m FVG; M1 triggers via iFVG for +2R in 6 minutes." width="1600" height="920" loading="lazy" decoding="async">
-  <figcaption><strong>Complete real-chart MTF walkthrough (NQ · Nov 20, 2026 · ET).</strong> H1 sets bearish bias and draw on liquidity (26,000 SSL); M15 frames the 10:00 London High sweep into the 15m FVG; M1 delivers the 10:12 iFVG + structure-break short hitting +2R in 6 minutes (full breakdown in <a href="#fvg-exemplos">NQ Case 1</a>). Click to enlarge.</figcaption>
+  <img src="../assets/img/en-us/g32_mtf_real_nq.png" alt="Real Multi-Timeframe walkthrough on NQ (Nov 20, 2026 · H4 → M15 → M1): H4 confirms bearish BOS and 26,000 SSL DOL; M15 draws Fibonacci (26,603.50 → 26,000) proving Premium + 15m FVG + London High sweep; M1 executes on the main 09:54 iFVG with a buffered stop delivering +2R." width="1440" height="1520" loading="lazy" decoding="async">
+  <figcaption><strong>Complete real-chart MTF walkthrough (NQ · Nov 20, 2026 · ET · H4 → M15 → M1).</strong> H4 confirms the bearish BOS and draw on liquidity (26,000 SSL); M15 anchors Fibonacci on the leg (26,603.50 → 26,000) proving that the 15m FVG and 10:00 London High sweep sit deep in Premium (above 0.786); M1 tracks the main 09:54 FVG (27.75 pts), waits for 10:12 to clear the stacked 09:53 FVG too, and enters with a buffered stop (+20 ticks above the retest/iFVG at 26,345), hitting +2R at 10:19 (full breakdown in <a href="#fvg-exemplos">NQ Case 1</a>).</figcaption>
 </figure>
 
 <p><strong>The classic refinement trap (“OB inside OB”):</strong> many traders mark an M15 OB, drop to M1, and pick a tiny nested micro-OB buried at the far edge of the M15 zone hoping for a sniper fill. Most of the time, price reacts at the near edge of the M15 POI, turns, and leaves their limit order behind.</p>
@@ -672,6 +671,42 @@
   </figure>
 </div>
 
+<h3 id="ob-checklist">5.7 Playbook 1 Checklist (Order Block)</h3>
+<div class="pb-ck-wrap">
+  <div class="pb-ck-head">
+    <h4>Checklist · Playbook 1 (Order Block · M15 + M1)</h4>
+    <div class="pb-ck-actions">
+      <button type="button" class="pb-ck-btn primary" data-copy-checklist>Copy checklist</button>
+      <button type="button" class="pb-ck-btn" data-clear-checklist>Clear</button>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="checklist box rule"><p><strong>1. M15 Context Map</strong></p>
+      <label><input type="checkbox" data-key="pb1-m15-struct">Latest M15 CHoCH and BOS marked on closed candles.</label>
+      <label><input type="checkbox" data-key="pb1-m15-fibo">Fibonacci anchored on the leg (0 at end, 0.5 as region; shortened if over-extended).</label>
+      <label><input type="checkbox" data-key="pb1-m15-poi">Unmitigated M15 POI marked inside Premium/Discount (confluence).</label>
+      <label><input type="checkbox" data-key="pb1-m15-liq">Liquidity marked: EQH/EQL, PDH/PDL, weekly high/low, and open gaps.</label>
+    </div>
+    <div class="checklist box rule"><p><strong>2. M1 Trigger (Pick One Model)</strong></p>
+      <label><input type="checkbox" data-key="pb1-loc">Price sits in M15 Premium (shorts) or Discount (longs).</label>
+      <label><input type="checkbox" data-key="pb1-risk"><strong>Risk (with-M15):</strong> body-close M1 swing CHoCH + intact OB that originated the CHoCH.</label>
+      <label><input type="checkbox" data-key="pb1-sniper"><strong>Sniper (with-M15):</strong> M1 CHoCH + BOS (independent swings) + intact BOS OB (CHoCH OB kept for one re-entry).</label>
+      <label><input type="checkbox" data-key="pb1-conf"><strong>Confirmation (counter-M15):</strong> opposite range extreme (~0.79), M1 CHoCH + BOS, order at extreme CHoCH OB with ≥ 3R to 0.5.</label>
+    </div>
+    <div class="checklist box rule"><p><strong>3. Order, Stop &amp; Target</strong></p>
+      <label><input type="checkbox" data-key="pb1-entry">Limit entry on the near OB edge (or refined inward to MT 50% on oversized OBs).</label>
+      <label><input type="checkbox" data-key="pb1-stop">Structural stop buffered beyond the OB/extreme — no untouched liquidity parked right behind the stop.</label>
+      <label><input type="checkbox" data-key="pb1-rr">Clean ≥ 3R room to the first barrier (or M15 0.5 on Confirmation) and target not yet touched.</label>
+      <label><input type="checkbox" data-key="pb1-be">Breakeven rule defined in R before placing the order; within session window and risk budget.</label>
+    </div>
+    <div class="checklist box warn"><p><strong>4. Hard Vetoes</strong></p>
+      <label><input type="checkbox" data-key="pb1-v1">OB far edge was never violated before the confirming break.</label>
+      <label><input type="checkbox" data-key="pb1-v2">If price hits the target before filling the limit order, cancel immediately.</label>
+      <label><input type="checkbox" data-key="pb1-v3">No high-impact news in the window and no fading M15 outside the range extreme.</label>
+    </div>
+  </div>
+</div>
+
 <!-- ===================================================================== -->
 <h2 id="fvg">6. Playbook 2 · FVG / iFVG (NQ / MNQ)</h2>
 <!-- ===================================================================== -->
@@ -954,6 +989,43 @@
     <img src="../assets/img/en-us/mnq/semtrade_2025-10-30.png" alt="Real NQ chart (Oct 30, 2025): price repeatedly crossing the FPFVG with zero directional flow." width="1200" height="600" loading="lazy" decoding="async">
     <figcaption>NQ M1 · Oct 30, 2025 (ET) · Nine crossings of the FPFVG = textbook red-light session.</figcaption>
   </figure>
+</div>
+
+<h3 id="fvg-checklist">6.9 Playbook 2 Checklist (FVG / iFVG · NQ)</h3>
+<div class="pb-ck-wrap">
+  <div class="pb-ck-head">
+    <h4>Checklist · Playbook 2 (FVG / iFVG · NQ / MNQ)</h4>
+    <div class="pb-ck-actions">
+      <button type="button" class="pb-ck-btn primary" data-copy-checklist>Copy checklist</button>
+      <button type="button" class="pb-ck-btn" data-clear-checklist>Clear</button>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="checklist box rule"><p><strong>1. Pre-Market Map (Before 09:30 ET)</strong></p>
+      <label><input type="checkbox" data-key="pb2-htf">H4 and M15 read: main bias, M15 Fibonacci (Premium/Discount), and DOL (IRL ↔ ERL).</label>
+      <label><input type="checkbox" data-key="pb2-opens">Opens marked (00:00 Midnight, 08:30, 09:30, prior 13:30) + open NDOG and NWOGs.</label>
+      <label><input type="checkbox" data-key="pb2-liq">Liquidity marked: PDH/PDL, Asia, London, 08:00–09:30 (plus AM/Lunch for PM session).</label>
+      <label><input type="checkbox" data-key="pb2-poi">15m &amp; H4 POIs (FVGs, OBs, Breakers) mapped + economic calendar checked.</label>
+    </div>
+    <div class="checklist box rule"><p><strong>2. Context &amp; Zone</strong></p>
+      <label><input type="checkbox" data-key="pb2-side">Price on the right side of the opening block and aligned with 15m flow (or at range edges if sideways).</label>
+      <label><input type="checkbox" data-key="pb2-fpfvg">Well-proportioned FPFVG (skip micro-FVGs &lt; 5 pts or repeatedly chopped zones).</label>
+      <label><input type="checkbox" data-key="pb2-react">Clear reaction to a liquidity sweep or 15m/H4 POI (or post-BOS continuation).</label>
+      <label><input type="checkbox" data-key="pb2-clean">Singular clean FVG (when opposing FVGs are stacked, wait to clear the whole stack).</label>
+    </div>
+    <div class="checklist box rule"><p><strong>3. Trigger Candle Quality (M1–M5)</strong></p>
+      <label><input type="checkbox" data-key="pb2-t1"><strong>Type 1 (iFVG / V):</strong> full body closes beyond the entire opposing FVG, opens, and structure.</label>
+      <label><input type="checkbox" data-key="pb2-t2"><strong>Type 2 (Rejection / BPR / Cont.):</strong> respected CE 50% and closed firmly outside (strong full body or hammer/shooting star).</label>
+      <label><input type="checkbox" data-key="pb2-wick">No opposing wick &gt; body (upper on longs / lower on shorts) and not overextended &gt; 2× FVG.</label>
+      <label><input type="checkbox" data-key="pb2-barrier">Clear path to +1R: no uncleared open or opposing 15m/H4 POI blocking before +1R.</label>
+    </div>
+    <div class="checklist box warn"><p><strong>4. Order, Stop &amp; 2R Management</strong></p>
+      <label><input type="checkbox" data-key="pb2-order">Market entry on trigger candle close (never front-run a touch bar closing against you).</label>
+      <label><input type="checkbox" data-key="pb2-stop">Technical stop with clear buffer (ticks beyond swept extreme or trigger/iFVG — never right on an open).</label>
+      <label><input type="checkbox" data-key="pb2-size">Position sized to max $ risk with clean room to liquidity ≥ 2R.</label>
+      <label><input type="checkbox" data-key="pb2-be">Move stop to BE (+1–2 ticks) at +1R; standard exit at +2R (or +3R only if DOL is crystal clear).</label>
+    </div>
+  </div>
 </div>
 
 <!-- ===================================================================== -->

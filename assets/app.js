@@ -48,6 +48,9 @@
       eraseConfirm: "Clique de novo para apagar TUDO",
       eraseDone: "Tudo apagado",
       eraseLabel: "Apagar tudo do kit",
+      copyDone: "Copiado ✓",
+      copyLabel: "Copiar checklist",
+      clearListDone: "Limpo ✓",
     },
     en: {
       numberFormat: "en-US",
@@ -92,6 +95,9 @@
       eraseConfirm: "Click again to erase ALL",
       eraseDone: "All erased",
       eraseLabel: "Erase entire kit",
+      copyDone: "Copied ✓",
+      copyLabel: "Copy checklist",
+      clearListDone: "Cleared ✓",
     },
     es: {
       numberFormat: "es-419",
@@ -136,6 +142,9 @@
       eraseConfirm: "Haz clic otra vez para borrar TODO",
       eraseDone: "Todo borrado",
       eraseLabel: "Borrar todo el kit",
+      copyDone: "Copiado ✓",
+      copyLabel: "Copiar checklist",
+      clearListDone: "Limpio ✓",
     },
   };
 
@@ -240,21 +249,32 @@
     observed.forEach(h => io.observe(h));
   }
 
-  // --- Preserve current anchor when switching language ---
-  if (toc && article) {
+  // --- Preserve current anchor when switching language (dropdown or legacy links) ---
+  if (article) {
     const headings = [...article.querySelectorAll("h2[id], h3[id], h4[id], details[id]")];
     function currentSection() {
-      return headings.filter(h => h.getClientRects().length && h.getBoundingClientRect().top <= 110).pop();
+      return headings.filter(h => h.getClientRects().length && h.getBoundingClientRect().top <= 115).pop();
     }
-    function updateLinks() {
-      const current = currentSection();
-      for (const a of toc.querySelectorAll(".lang-switch a")) {
-        a.hash = current ? current.id : "";
+    const langSelect = document.getElementById("lang-select");
+    if (langSelect) {
+      langSelect.addEventListener("change", () => {
+        const dest = langSelect.value;
+        if (!dest) return;
+        const current = currentSection();
+        location.href = dest + (current ? "#" + current.id : "");
+      });
+    }
+    if (toc) {
+      function updateLinks() {
+        const current = currentSection();
+        for (const a of toc.querySelectorAll(".lang-switch a")) {
+          a.hash = current ? current.id : "";
+        }
       }
+      toc.addEventListener("focusin", updateLinks);
+      toc.addEventListener("pointerdown", updateLinks);
+      toc.querySelector(".lang-switch")?.addEventListener("click", updateLinks);
     }
-    toc.addEventListener("focusin", updateLinks);
-    toc.addEventListener("pointerdown", updateLinks);
-    toc.querySelector(".lang-switch")?.addEventListener("click", updateLinks);
   }
 
   // --- Details navigation & expand/collapse all ---
@@ -996,5 +1016,74 @@
   });
   document.getElementById("daily-reset")?.addEventListener("click", () => {
     if (dailyStatus && clearDayBtn && confirm(dailyStatus.dataset.confirm)) clearDayBtn.click();
+  });
+
+  // --- Playbook interactive checklist Copy (Markdown) & Clear ---
+  function buildChecklistMarkdown(container) {
+    const lines = [];
+    const title = container.querySelector(".pb-ck-head h4")?.textContent?.trim();
+    if (title) lines.push("## " + title, "");
+    container.querySelectorAll(".checklist").forEach(block => {
+      const sub = block.querySelector("p strong")?.textContent?.trim();
+      if (sub) lines.push("### " + sub);
+      block.querySelectorAll("label").forEach(lbl => {
+        const cb = lbl.querySelector('input[type="checkbox"]');
+        const mark = cb && cb.checked ? "x" : " ";
+        const text = lbl.textContent.replace(/\s+/g, " ").trim();
+        if (text) lines.push(`- [${mark}] ${text}`);
+      });
+      lines.push("");
+    });
+    return lines.join("\n").trim() + "\n";
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch {}
+    document.body.removeChild(ta);
+  }
+
+  document.querySelectorAll("[data-copy-checklist]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const wrap = btn.closest(".pb-ck-wrap");
+      if (!wrap) return;
+      const md = buildChecklistMarkdown(wrap);
+      const orig = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = orig;
+      copyText(md).then(() => {
+        btn.textContent = T.copyDone;
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.classList.remove("copied");
+        }, 1800);
+      });
+    });
+  });
+
+  document.querySelectorAll("[data-clear-checklist]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const wrap = btn.closest(".pb-ck-wrap");
+      if (!wrap) return;
+      wrap.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+        if (cb.dataset.key) save(cb.dataset.key, "0");
+      });
+      const orig = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = orig;
+      btn.textContent = T.clearListDone;
+      setTimeout(() => { btn.textContent = orig; }, 1400);
+    });
   });
 })();
