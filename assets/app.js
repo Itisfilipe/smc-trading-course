@@ -10,8 +10,6 @@
       storageFull: "<strong>Espaço de salvamento cheio neste navegador. Exporte um backup JSON agora.</strong>",
       lightMode: "Modo claro",
       darkMode: "Modo escuro",
-      expandAll: "Abrir tudo",
-      collapseAll: "Fechar tudo",
       zeroResults: "0 resultados",
       calcZero: "Nenhum contrato cabe no limite de risco.",
       calcInvalid: "Use valores positivos e risco de até 100%.",
@@ -57,8 +55,6 @@
       storageFull: "<strong>Browser storage is full. Export a JSON backup now.</strong>",
       lightMode: "Light mode",
       darkMode: "Dark mode",
-      expandAll: "Expand all",
-      collapseAll: "Collapse all",
       zeroResults: "0 results",
       calcZero: "No whole contract fits this risk budget.",
       calcInvalid: "Enter positive values and risk no greater than 100%.",
@@ -104,8 +100,6 @@
       storageFull: "<strong>El almacenamiento del navegador está lleno. Exporta un respaldo JSON ahora.</strong>",
       lightMode: "Modo claro",
       darkMode: "Modo oscuro",
-      expandAll: "Abrir todo",
-      collapseAll: "Cerrar todo",
       zeroResults: "0 resultados",
       calcZero: "Ningún contrato cabe dentro del límite de riesgo.",
       calcInvalid: "Usa valores positivos y un riesgo de hasta 100%.",
@@ -277,15 +271,7 @@
     }
   }
 
-  // --- Details navigation & expand/collapse all ---
-  const toggleAllBtn = document.getElementById("btn-toggle-all");
-  function syncToggleAllLabel() {
-    if (!toggleAllBtn) return;
-    const all = [...document.querySelectorAll("details")];
-    const anyClosed = all.some(d => !d.open);
-    toggleAllBtn.textContent = anyClosed ? T.expandAll : T.collapseAll;
-  }
-
+  // --- Details anchor navigation ---
   function openTarget(hash, smooth = false) {
     const id = (hash || location.hash).replace(/^#/, "");
     const target = id && document.getElementById(id);
@@ -302,7 +288,6 @@
     if (smooth || openedDetails) {
       target.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
     }
-    syncToggleAllLabel();
   }
 
   window.addEventListener("hashchange", () => openTarget());
@@ -323,17 +308,7 @@
     });
   });
 
-  document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", syncToggleAllLabel));
-  if (toggleAllBtn) {
-    toggleAllBtn.addEventListener("click", () => {
-      const all = [...document.querySelectorAll("details")];
-      const openNext = all.some(d => !d.open);
-      all.forEach(d => { d.open = openNext; });
-      syncToggleAllLabel();
-    });
-  }
   openTarget();
-  syncToggleAllLabel();
 
   // --- Print state ---
   let prePrintDetailsState = null;
@@ -349,7 +324,6 @@
       prePrintDetailsState.forEach(([d, wasOpen]) => { d.open = wasOpen; });
       prePrintDetailsState = null;
     }
-    syncToggleAllLabel();
   });
 
   // --- LocalStorage helpers ---
@@ -425,7 +399,6 @@
     }
     mark.scrollIntoView({ behavior: "instant", block: "center" });
     if (searchStatus) searchStatus.textContent = `${searchPos + 1}/${searchMarks.length}`;
-    syncToggleAllLabel();
   }
   function runSearch(term) {
     lastQuery = term.trim();

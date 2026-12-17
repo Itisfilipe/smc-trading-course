@@ -428,7 +428,6 @@ body.dark .badge-skip { background: #332712; color: #ffb74d; }
 @media (max-width: 900px) {
   .topbar { padding: 0 10px; gap: 8px; }
   .topbar .mob-only { display: inline-flex; align-items: center; justify-content: center; padding: 0 10px; }
-  .topbar .desk-only { display: none; }
   .topbar .brand { font-size: 14px; }
   .topbar-search { max-width: none; }
   .topbar-search input[type="search"] { font-size: 15px; }
