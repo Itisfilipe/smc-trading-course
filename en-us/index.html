@@ -193,23 +193,23 @@
 
 <p>To confirm a true structural reversal, price must complete <strong>three separate steps</strong> — the BOS is <em>never</em> the same candle that closed the CHoCH:</p>
 <ol>
-  <li><strong>CHoCH:</strong> a candle <em>closes its body</em> below the protected HL (merely touching the line is not enough), and that leg runs down to print a new low (<strong>Low 1</strong>).</li>
+  <li><strong>CHoCH:</strong> price breaks the protected HL — in SMC, even a <em>wick</em> piercing that level already acts as an early CHoCH alert (though a body close carries stronger conviction) — and the leg runs down to print a new low (<strong>Low 1</strong>).</li>
   <li><strong>Pullback (LH):</strong> price bounces back up <em>without breaking</em> the HH origin, forming a Lower High (LH). This pullback is what locks in Low 1 as the BOS trigger level.</li>
-  <li><strong>BOS:</strong> price drops from the LH and closes below <strong>Low 1</strong>. Only now is the new downtrend confirmed.</li>
+  <li><strong>BOS:</strong> price drops from the LH and <strong>closes its body</strong> below <strong>Low 1</strong>. Only now is the new downtrend confirmed.</li>
 </ol>
 <p>If price reverses back above the HH origin <em>before</em> closing below Low 1, the bearish CHoCH failed and the uptrend resumes. Alternating CHoCHs in both directions with no BOS simply mean <strong>consolidation</strong>.</p>
 
 <figure>
   <img src="../assets/img/en-us/g15_choch_sem_bos.png" alt="Confirmed reversal sequence (CHoCH, pullback to LH, and BOS breaking Low 1) on the left versus a failed CHoCH clearing the HH origin on the right." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>CHoCH → Pullback → BOS vs. failed CHoCH.</strong> Left: body closes below HL (CHoCH), bounces into an LH while respecting HH, and only then prints a BOS below Low 1. Right: with no BOS below Low 1, price breaks above the HH origin and resumes higher.</figcaption>
+  <figcaption><strong>CHoCH → Pullback → BOS vs. failed CHoCH.</strong> Left: price breaks HL (CHoCH), bounces into an LH while respecting HH, and only then closes a BOS below Low 1. Right: with no BOS below Low 1, price breaks above the HH origin and resumes higher.</figcaption>
 </figure>
 
 <h4>Body vs. wick: what is a Fake BOS?</h4>
-<p>To validate a BOS or CHoCH, require a <strong>candle body close</strong> beyond the level on the timeframe you are reading. When only a wick pokes past the level and the body closes back inside, structure did not break — that’s usually a liquidity sweep. If the <em>immediately following</em> candle closes beyond the original level, the break still validates; if it also fails, you have a <strong>Fake BOS</strong>, and that wick tip becomes the new threshold for the real BOS.</p>
+<p>While a CHoCH can already alert you on a wick pierce, validating a <strong>BOS</strong> strictly requires a <strong>candle body close</strong> beyond the level on the timeframe you are reading. When only a wick pokes past the level and the body closes back inside, structure did not break — that’s usually a liquidity sweep. If the <em>immediately following</em> candle closes beyond the original level, the BOS still validates; if it also fails, you have a <strong>Fake BOS</strong>, and that wick tip becomes the new threshold for the real BOS.</p>
 
 <figure>
-  <img src="../assets/img/en-us/g31_estrutura_completa.png" alt="Complete continuous market structure map: real BOS, 2nd-bar confirmed BOS, Fake BOS raising the threshold, Fake BOS as BSL sweep, 1st CHoCH, multi-CHoCH congestion without BOS, LH pullback, and bearish BOS confirming reversal." width="2200" height="920" loading="lazy" decoding="async">
-  <figcaption><strong>Complete market structure map (every scenario in one continuous sequence — click/tap to zoom).</strong> ① Real BOS + protected HL; ② wick confirmed by 2nd bar’s close; ③ Fake BOS raises the threshold until real BOS (updating internal HL4); ④ Fake BOS = BSL sweep (no BOS, protected HL stays put); ⑤ 1st CHoCH breaks protected HL4; ⑥ alternating CHoCHs without BOS = congestion/chop; ⑦ pullback (LH) respecting origin; ⑧ bearish BOS picks a side, confirms downtrend, and locks the new protected LH.</figcaption>
+  <img src="../assets/img/en-us/g31_estrutura_completa.png" alt="Complete continuous market structure map: real BOS, 2nd-bar confirmed BOS, Fake BOS raising the threshold, Fake BOS as BSL sweep, 1st wick-only CHoCH, multi-CHoCH congestion without BOS, LH pullback, and bearish BOS confirming reversal." width="2200" height="920" loading="lazy" decoding="async">
+  <figcaption><strong>Complete market structure map (every scenario in one continuous sequence — click/tap to zoom).</strong> ① Real BOS + protected HL; ② wick confirmed by 2nd bar’s close; ③ Fake BOS raises the threshold until real BOS (updating internal HL4); ④ Fake BOS = BSL sweep (no BOS, protected HL stays put); ⑤ 1st CHoCH (even a wick pierce alerts you, but without a BOS nothing is confirmed); ⑥ alternating CHoCHs without BOS = congestion/chop; ⑦ pullback (LH) respecting origin; ⑧ bearish BOS with body close picks a side, confirms downtrend, and locks the new protected LH.</figcaption>
 </figure>
 
 <div class="box note">
@@ -270,7 +270,7 @@
 </ul>
 
 <figure>
-  <img src="../assets/img/en-us/g04_sweep.png" alt="Comparison between a liquidity sweep closing back inside 60 and a breakout closing and holding above 60." width="1760" height="736" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g04_sweep.png" alt="Comparison between a liquidity sweep closing back inside 60 and a breakout closing and holding above 60." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Sweep vs. Breakout.</strong> Both pierce 60. In the sweep (left), price snaps back and closes below at 58. In the breakout (right), price closes at 63.5 and holds above.</figcaption>
 </figure>
 
@@ -284,7 +284,7 @@
 <p><strong>Golden stop rule:</strong> the same logic applies whenever equal highs or lows sit right behind an Order Block — never park your stop just inside untouched liquidity.</p>
 
 <figure>
-  <img src="../assets/img/en-us/f04_liquidez.png" alt="Equal highs resting just above the lower OB, getting swept before price reacts at the upper OB." width="1300" height="540" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f04_liquidez.png" alt="Equal highs resting just above the lower OB, getting swept before price reacts at the upper OB." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Liquidity behind the stop.</strong> Here the lower OB gets stopped out on the sweep of the equal highs; waiting for the sweep or using the upper OB catches the whole drop.</figcaption>
 </figure>
 
@@ -297,7 +297,7 @@
 <p>This cycle — <strong>ERL → IRL → ERL</strong> — defines the <strong>DOL (Draw on Liquidity)</strong>, the magnet price is drawn toward. When price sweeps an ERL and pulls back into an internal FVG (IRL) <em>without inverting it</em>, the corrective leg typically ends there and the impulsive leg expands toward the opposing ERL. When multiple FVGs sit in the same leg, the last unmitigated FVG inside current structure usually acts as the primary IRL.</p>
 
 <figure>
-  <img src="../assets/img/en-us/g10_irl_erl.png" alt="Price pulls back into an internal FVG (IRL) and expands to clear the external swing high (ERL)." width="1100" height="500" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g10_irl_erl.png" alt="Price pulls back into an internal FVG (IRL) and expands to clear the external swing high (ERL)." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>The IRL → ERL cycle.</strong> The pullback into the FVG is the corrective leg; the expansion out of IRL in line with HTF toward the opposing ERL is the leg you want to trade.</figcaption>
 </figure>
 
@@ -316,12 +316,12 @@
 </ol>
 
 <figure>
-  <img src="../assets/img/en-us/g26_ob_ict.png" alt="ICT Order Block highlighting the candle body, Mean Threshold (MT), validation above the high, and clean retest." width="1440" height="800" loading="lazy" decoding="async">
-  <figcaption><strong>ICT Order Block.</strong> Box covers the body (96–104) with Mean Threshold at 100. Candle 5 trades above the high (106) to validate the block; the last bar cleanly retests 106.</figcaption>
+  <img src="../assets/img/en-us/g26_ob_ict.png" alt="Bullish and bearish Order Block anatomy highlighting the candle body, Mean Threshold (MT 50%), validation, and clean retest." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>OB Anatomy &amp; Mean Threshold (MT · 50%).</strong> Left (Bullish OB) and right (Bearish OB): the box marks the final opposing candle body, the blue dashed line marks MT (50%), and subsequent displacement validates the block for retest.</figcaption>
 </figure>
 
 <figure>
-  <img src="../assets/img/en-us/f03_order_block.png" alt="Operational Order Block: last opposing candle before a bullish CHoCH on the left and bearish CHoCH on the right." width="1100" height="480" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f03_order_block.png" alt="Operational Order Block: last opposing candle before a bullish CHoCH on the left and bearish CHoCH on the right." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Operational OB (Playbook 1).</strong> Full range (including wicks) of the last opposing candle that launched the structure break. Arrows show the retest trigger.</figcaption>
 </figure>
 
@@ -344,7 +344,7 @@
 <p><strong>Reading FVG defense:</strong> when price revisits the gap, watch candle closes relative to CE. A wick stopping short of CE, touching CE, or piercing CE while closing outside shows <strong>active defense</strong>. One body close past CE is a yellow warning; two closes past CE — or a single close beyond the entire far edge — means defense failed.</p>
 
 <figure>
-  <img src="../assets/img/en-us/g02_defesa.png" alt="Four reactions at a bullish FVG: defense before CE, at CE, wick past CE, and invalidation by a close below the zone." width="1440" height="1120" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g02_defesa.png" alt="Four reactions at a bullish FVG: defense before CE, at CE, wick past CE, and invalidation by a close below the zone." width="1440" height="760" loading="lazy" decoding="async">
   <figcaption><strong>FVG defense quality.</strong> In cases 1–3, candle bodies respect the gap and defense holds. In case 4, the body closes below the entire zone: the FVG fails and turns into an iFVG candidate.</figcaption>
 </figure>
 
@@ -393,20 +393,20 @@
 <p>Sometimes price aggressively sweeps a high or low and leaves <strong>one or more long rejection wicks</strong> without printing a clean traditional OB. The band spanning from the <strong>outermost body edge</strong> (highest open/close at a top; lowest open/close at a bottom) to the <strong>extreme wick tip</strong> is a <strong>Rejection Block</strong>. When price returns into that wick band, it often reacts well before ever reaching the absolute tip.</p>
 
 <figure>
-  <img src="../assets/img/en-us/g24_rejection_block.png" alt="Bearish Rejection Block schematic on top and real bullish Rejection Block on NQ 15m below." width="1080" height="870" loading="lazy" decoding="async">
-  <figcaption><strong>Rejection Block (schematic + NQ 15m).</strong> Top: red band (111–116) spans the highest body close to the tallest wick. Bottom: the long lower wick of the 10:15 bar on NQ 15m catches the 10:30 retest before price expands higher.</figcaption>
+  <img src="../assets/img/en-us/g24_rejection_block.png" alt="Side-by-side schematic of a bearish Rejection Block (upper wick band) on the left and a bullish Rejection Block (lower wick band) on the right." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Rejection Block (Bearish vs. Bullish).</strong> In both cases, the zone spans from the outer body edge to the extreme wick tip; retests into that wick band typically react before reaching the absolute tip.</figcaption>
 </figure>
 
 <h3 id="bpr-unicorn">3.8 BPR &amp; Unicorn</h3>
 <p>Two <strong>confluence setups</strong> where two institutional zones overlap at the exact same price:</p>
 <ul>
   <li><strong>BPR (Balanced Price Range):</strong> the exact overlap between a bearish FVG (SIBI) and a bullish FVG (BISI) formed by consecutive opposing legs. <em>How it differs from an iFVG:</em> on an iFVG you enter on the inversion candle close; on a BPR you wait for the new FVG to confirm (candle 3 closes), then wait for a retest into the overlap and a strong close back outside it.</li>
-  <li><strong>Unicorn:</strong> the overlap between a <strong>Breaker Block (BB)</strong> and an <strong>FVG</strong> left by the displacement that broke structure after a sweep. The hatched intersection concentrates both signals into one tight entry zone.</li>
+  <li><strong>Unicorn:</strong> the overlap between a <strong>Breaker Block (BB)</strong> and an <strong>FVG</strong> left by the displacement that broke structure after a sweep. The highlighted intersection concentrates both signals into one tight entry zone.</li>
 </ul>
 
 <figure>
-  <img src="../assets/img/en-us/g28_unicorn_ifvg.png" alt="Comparison between Unicorn (Breaker + FVG overlap) and iFVG in both bullish and bearish orientations." width="1250" height="750" loading="lazy" decoding="async">
-  <figcaption><strong>Unicorn vs. iFVG.</strong> Left: the hatched overlap of Breaker and FVG forms the Unicorn. Right: a single prior FVG flips polarity once closed through (iFVG). Both can occur together.</figcaption>
+  <img src="../assets/img/en-us/g28_unicorn_ifvg.png" alt="Candlestick comparison between a Unicorn (Breaker + FVG overlap) on the left and an iFVG (single inverted FVG) on the right." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Unicorn vs. iFVG.</strong> Left: the green highlighted overlap of Breaker and FVG forms the Unicorn. Right: a single prior bearish FVG flips polarity once closed above (iFVG). Both can occur together.</figcaption>
 </figure>
 
 <figure>
@@ -453,7 +453,7 @@
 <p><em>Keep in mind:</em> location selects the battlefield, not the trigger. In strong trends, price often resumes before reaching OTE — always pair location with live price reaction.</p>
 
 <figure>
-  <img src="../assets/img/en-us/g09_premium_discount.png" alt="Dealing range split into Premium above 50%, Discount below 50%, and OTE between 62% and 79%." width="1100" height="500" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g09_premium_discount.png" alt="Dealing range split into Premium above 50%, Discount below 50%, and OTE between 62% and 79%." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Premium, Discount &amp; OTE.</strong> In a bullish leg, buying below 50% (especially in the 62%–79% OTE band) keeps stops tight and leaves wide room to the high.</figcaption>
 </figure>
 
@@ -467,7 +467,7 @@
 <p>Favor POIs on the right side of the range (discount for longs, premium for shorts). And remember: a POI is strong confluence, not a brick wall — sometimes price turns a few points ahead of it. When it does, read the LTF shift and trade what the chart actually prints.</p>
 
 <figure>
-  <img src="../assets/img/en-us/g08_poi_relevante.png" alt="Anatomy of a relevant POI combining a liquidity sweep, displacement with FVG, and a structure break." width="1100" height="500" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g08_poi_relevante.png" alt="Anatomy of a relevant POI combining a liquidity sweep, displacement with FVG, and a structure break." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption>The three pillars of a clean POI: liquidity sweep, displacement leaving an FVG, and a structural break.</figcaption>
 </figure>
 
@@ -490,7 +490,7 @@
 <p>AMD is fractal: it plays out inside a single daily candle (open → fake wick → body expansion → close), across the three daily sessions (Asia accumulates → London manipulates → New York distributes), and even within a 90-minute intraday cycle.</p>
 
 <figure>
-  <img src="../assets/img/en-us/g20_rota_killzones_amd.png" alt="Classic intraday AMD diagram: Asia accumulates a range, London sweeps the low, and New York distributes higher." width="1440" height="672" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g20_rota_killzones_amd.png" alt="Classic intraday AMD diagram: Asia accumulates a range, London sweeps the low, and New York distributes higher." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Classic intraday AMD.</strong> Asia builds the range, London sweeps the low (Judas Swing) and returns inside, and New York delivers the expansion toward opposing liquidity.</figcaption>
 </figure>
 
@@ -521,7 +521,7 @@
 </ol>
 
 <figure>
-  <img src="../assets/img/en-us/f05_mapa_m15.png" alt="Bearish M15 map showing the range, 50% midpoint, and unmitigated M15 OB POI in premium." width="1200" height="600" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f05_mapa_m15.png" alt="Bearish M15 map showing the range, 50% midpoint, and unmitigated M15 OB POI in premium." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Bearish M15 map.</strong> Above 50% is premium (with-trend short zone); the M15 OB at the top of the leg acts as the main POI.</figcaption>
 </figure>
 
@@ -540,31 +540,31 @@
 <h4>1) Risk Entry (with M15)</h4>
 <p>With price on the right side of the M15 range (premium for shorts, discount for longs — ideally reacting at a POI), wait for M1 to break the swing that originated the extreme (CHoCH). Place a limit order at the near edge of the <strong>OB that launched the CHoCH</strong>.</p>
 <figure>
-  <img src="../assets/img/en-us/f06_risk.png" alt="Risk Entry schematic: bearish M15, premium zone, M1 CHoCH, sell limit on the lower edge of the OB." width="1200" height="620" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f06_risk.png" alt="Risk Entry schematic: bearish M15, premium zone, M1 CHoCH, sell limit on the lower edge of the OB." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Risk Entry.</strong> Bearish M15 + premium reaction + M1 CHoCH → sell limit at the OB’s lower edge, stop above the block, 3R target.</figcaption>
 </figure>
 
 <p><strong>POI failure variant (at market):</strong> if price sweeps into the M15 POI, fails, and closes sharply back on the other side of the block without offering a clean pullback, you can enter at market on that close with the stop beyond the failed high/low.</p>
 <figure>
-  <img src="../assets/img/en-us/f12_falha_poi.png" alt="Market-order variant entering on the close after a failed sweep of the POI." width="1200" height="560" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f12_falha_poi.png" alt="Market-order variant entering on the close after a failed sweep of the POI." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>POI failure variant.</strong> Market entry on the close back below the POI; stop goes above the failed extreme.</figcaption>
 </figure>
 
 <h4>2) Sniper Entry (with M15, after BOS)</h4>
 <p>Often price prints the M1 CHoCH and takes off without revisiting the origin OB, forming a shallow pullback and a <strong>BOS</strong> in the new direction. Place your limit at the <strong>BOS OB</strong> (or base/inside bar along the move) and <strong>reserve the original CHoCH OB for one planned re-entry</strong> if the Sniper gets swept out.</p>
 <figure>
-  <img src="../assets/img/en-us/f07_sniper.png" alt="Sniper Entry schematic: M1 CHoCH followed by BOS, sell limit placed on the BOS OB." width="1200" height="620" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f07_sniper.png" alt="Sniper Entry schematic: M1 CHoCH followed by BOS, sell limit placed on the BOS OB." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Sniper Entry.</strong> Limit rests at the BOS OB; the extreme CHoCH OB stays reserved as Plan B.</figcaption>
 </figure>
 <figure>
-  <img src="../assets/img/en-us/f11_reentrada.png" alt="Stopped Sniper (-1R) followed by planned re-entry at the CHoCH OB (+3R) for +2R net." width="1200" height="600" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f11_reentrada.png" alt="Stopped Sniper (-1R) followed by planned re-entry at the CHoCH OB (+3R) for +2R net." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Re-entry math.</strong> If the Sniper stops out (−1R) on a deeper pullback, the planned re-entry at the CHoCH OB (+3R) closes the sequence at +2R net (with identical cash risk).</figcaption>
 </figure>
 
 <h4>3) Confirmation Entry (counter-M15)</h4>
 <p>Fading M15 only makes sense when price stretches to the <strong>opposite extreme of the range</strong> (~0.79 of the smaller leg) leaving wide room back to equilibrium (M15 50%). Require <strong>M1 CHoCH + BOS</strong> counter-M15, stronger confluence (POI or clean sweep), and enter <strong>only at the CHoCH OB at the extreme</strong> — never the BOS OB. Target the M15 midpoint, requiring at least <strong>3:1</strong>.</p>
 <figure>
-  <img src="../assets/img/en-us/f08_confirmation.png" alt="Confirmation Entry buying against bearish M15 at the range extreme after M1 CHoCH + BOS, targeting M15 50%." width="1200" height="640" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f08_confirmation.png" alt="Confirmation Entry buying against bearish M15 at the range extreme after M1 CHoCH + BOS, targeting M15 50%." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Confirmation Entry.</strong> Against a bearish M15, M1 reverses at the bottom with CHoCH + BOS. Skip the BOS OB and bid the extreme CHoCH OB targeting the M15 0.5 level.</figcaption>
 </figure>
 
@@ -577,12 +577,12 @@
 </ul>
 
 <figure>
-  <img src="../assets/img/en-us/f09_ob_grande.png" alt="Entry at the near edge, structural stop beyond the OB, and optional MT stop on wide blocks." width="1440" height="800" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f09_ob_grande.png" alt="Entry at the near edge, structural stop beyond the OB, and optional MT stop on wide blocks." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption>Always enter at the near edge. Standard stop sits beyond the block; the dashed MT stop is an optional variant for oversized candles.</figcaption>
 </figure>
 
 <figure>
-  <img src="../assets/img/en-us/f10_gestao.png" alt="Same target with two different stops: a 50% wider stop cuts room from 3R to 2R and disqualifies trade B." width="1440" height="736" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f10_gestao.png" alt="Same target with two different stops: a 50% wider stop cuts room from 3R to 2R and disqualifies trade B." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Room-to-target math.</strong> Same target, different stops: trade A has 3R (valid); trade B’s wider stop drops room to 2R (skipped by rule).</figcaption>
 </figure>
 
@@ -597,7 +597,7 @@
 </ul>
 
 <figure>
-  <img src="../assets/img/en-us/g14_ob_negativos.png" alt="Four invalid setups in the OB model: internal break, shared candles, target reached before fill, and target passed at BOS." width="1300" height="900" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g14_ob_negativos.png" alt="Four invalid setups in the OB model: internal break, shared candles, target reached before fill, and target passed at BOS." width="1440" height="760" loading="lazy" decoding="async">
   <figcaption><strong>The four classic OB vetoes.</strong> Drill these four patterns — avoiding them eliminates most avoidable stop-outs.</figcaption>
 </figure>
 
@@ -705,7 +705,7 @@
 </ul>
 
 <figure>
-  <img src="../assets/img/en-us/g05_aberturas.png" alt="Open cluster defining bullish bias above and level X marking clean exit from congestion." width="1200" height="480" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g05_aberturas.png" alt="Open cluster defining bullish bias above and level X marking clean exit from congestion." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Bias via opens &amp; levels X/Y.</strong> Left: closing above the open cluster unlocks longs. Right: X marks the outer edge of congestion where the path to liquidity finally opens.</figcaption>
 </figure>
 
@@ -751,7 +751,7 @@
 </div>
 
 <figure>
-  <img src="../assets/img/en-us/g06_fpfvg_gatilhos.png" alt="Side-by-side comparison of Type 1 (FPFVG inversion after sweep) on the left and Type 2 (clean FPFVG rejection) on the right." width="1300" height="520" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g06_fpfvg_gatilhos.png" alt="Side-by-side comparison of Type 1 (FPFVG inversion after sweep) on the left and Type 2 (clean FPFVG rejection) on the right." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>The two core engines on the FPFVG.</strong> Left (Type 1): sweep of pre-open low + strong close above bearish FPFVG and open → long. Right (Type 2): pullback respects CE of bullish FPFVG and next bar closes strong above → long.</figcaption>
 </figure>
 
@@ -764,12 +764,12 @@
 </ol>
 
 <figure>
-  <img src="../assets/img/en-us/g11_gatilho_nao_entre.png" alt="Six candles reacting at the same bullish FVG showing wait/skip conditions versus the single valid trigger close." width="1300" height="760" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g11_gatilho_nao_entre.png" alt="Six candles reacting at the same bullish FVG showing wait/skip conditions versus the single valid trigger close." width="1440" height="760" loading="lazy" decoding="async">
   <figcaption><strong>Trigger candle X-ray (Type 2 on bullish FVG).</strong> Opposite close, oversized wick, doji, inside close, and overextended bar are all wait/skip; entry is the clean full-bodied close outside the zone.</figcaption>
 </figure>
 
 <figure>
-  <img src="../assets/img/en-us/g12_falha_na_correcao.png" alt="Candle-by-candle sequence of a short entry on pullback failure at a bearish FVG." width="1100" height="560" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g12_falha_na_correcao.png" alt="Candle-by-candle sequence of a short entry on pullback failure at a bearish FVG." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Pullback failure candle by candle (short).</strong> The bullish touch bar doesn’t qualify; the bearish bar with a huge upper wick doesn’t qualify; entry fires on the strong engulfing close exiting the zone.</figcaption>
 </figure>
 
@@ -795,7 +795,7 @@
 </ul>
 
 <figure>
-  <img src="../assets/img/en-us/g13_defesa_1r.png" alt="Opposing barrier at 0.65R disqualifies entry; barrier at 1R or 1.25R allows breakeven protection first." width="1300" height="460" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g13_defesa_1r.png" alt="Opposing barrier at 0.65R disqualifies entry; barrier at 1R or 1.25R allows breakeven protection first." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>The +1R barrier rule.</strong> An opposing defense at 0.65R vetoes the setup. If the barrier sits at +1R or beyond, your stop is already protected at breakeven before price hits it.</figcaption>
 </figure>
 
@@ -807,7 +807,7 @@
 </ul>
 
 <figure>
-  <img src="../assets/img/en-us/g07_gestao_2r.png" alt="Standard 2R management: -1R stop, breakeven at +1R, full exit at +2R." width="1100" height="500" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/g07_gestao_2r.png" alt="Standard 2R management: -1R stop, breakeven at +1R, full exit at +2R." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption>Simple, repeatable execution: fixed 1R risk, automatic breakeven at +1R, full exit at +2R.</figcaption>
 </figure>
 
