@@ -208,13 +208,8 @@
 <p>To validate a BOS or CHoCH, require a <strong>candle body close</strong> beyond the level on the timeframe you are reading. When only a wick pokes past the level and the body closes back inside, structure did not break — that’s usually a liquidity sweep. If the <em>immediately following</em> candle closes beyond the original level, the break still validates; if it also fails, you have a <strong>Fake BOS</strong>, and that wick tip becomes the new threshold for the real BOS.</p>
 
 <figure>
-  <img src="../assets/img/en-us/f02_bos_valido.png" alt="Valid BOS confirmed by a close on the following candle versus Fake BOS with wick only." width="1100" height="460" loading="lazy" decoding="async">
-  <figcaption>Left: the wick pierces and the very next candle closes above — valid BOS. Right: two candles fail to close above — Fake BOS.</figcaption>
-</figure>
-
-<figure>
-  <img src="../assets/img/en-us/g17_fake_bos_atualizacao.png" alt="Fake BOS raising the real BOS threshold on the left and internal swing updating the protected HL on the right." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Fake BOS &amp; protected swing update.</strong> Left: the Fake BOS wick raises the threshold — the real BOS only confirms once a candle closes above that wick tip. Right: because the new BOS launched from the internal low, the protected HL (CHoCH level) moves up to it.</figcaption>
+  <img src="../assets/img/en-us/g31_estrutura_completa.png" alt="Complete continuous market structure map: real BOS, 2nd-bar confirmed BOS, Fake BOS raising the threshold, Fake BOS as BSL sweep, 1st CHoCH, multi-CHoCH congestion without BOS, LH pullback, and bearish BOS confirming reversal." width="2200" height="920" loading="lazy" decoding="async">
+  <figcaption><strong>Complete market structure map (every scenario in one continuous sequence — click/tap to zoom).</strong> ① Real BOS + protected HL; ② wick confirmed by 2nd bar’s close; ③ Fake BOS raises the threshold until real BOS (updating internal HL4); ④ Fake BOS = BSL sweep (no BOS, protected HL stays put); ⑤ 1st CHoCH breaks protected HL4; ⑥ alternating CHoCHs without BOS = congestion/chop; ⑦ pullback (LH) respecting origin; ⑧ bearish BOS picks a side, confirms downtrend, and locks the new protected LH.</figcaption>
 </figure>
 
 <div class="box note">
@@ -242,8 +237,8 @@
 <p><strong>The right way to refine</strong> is <em>reaction-based</em>: let price enter the M15 POI, wait for M1 to print a clear CHoCH, and mark the real M1 OB that originated that shift — even if that block sits slightly outside the original M15 box.</p>
 
 <figure>
-  <img src="../assets/img/en-us/g19_refinamento_ob.png" alt="Side-by-side schematic comparing a missed nested micro-OB deep inside the M15 POI versus waiting for the M1 CHoCH and trading the real M1 OB." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Reaction-based refinement.</strong> Left: the nested micro-OB deep in the POI never gets tagged. Right: waiting for the M1 CHoCH reveals the real reaction OB that price cleanly retests.</figcaption>
+  <img src="../assets/img/en-us/g19_refinamento_ob.png" alt="Side-by-side schematic comparing a missed nested micro-OB deep inside the M15 POI versus waiting for M1 to print BOS, break the protected HL (CHoCH) + BOS, and trade the real M1 OB." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Reaction-based refinement.</strong> Left: the nested micro-OB deep in the POI never gets tagged. Right: M1 prints a BOS into the POI, then breaks its protected HL (CHoCH) + BOS, revealing the real M1 OB that price cleanly retests — even outside the M15 box.</figcaption>
 </figure>
 
 <!-- ===================================================================== -->
@@ -341,18 +336,10 @@
 </ul>
 <p>If the wicks of candles 1 and 3 touch, no gap exists. Always wait for candle 3 to close before marking the zone. The exact midpoint of the gap is called <strong>CE (Consequent Encroachment)</strong> — your main gauge of whether the gap is defending or failing.</p>
 
-<figure class="chart-context">
-  <img src="../assets/img/g01_fvg_contexto.png" alt="Bullish FVG formed by candles 1, 2, and 3 on MNQ 1m with a clean wick retest shortly afterward." width="864" height="790" loading="lazy" decoding="async">
-  <figcaption><strong>Bullish FVG on a live chart (MNQ 1m).</strong> Candles 1, 2, and 3 (11:12–11:14) leave the shaded gap. At 11:16, only the wick dips inside before price expands higher.</figcaption>
+<figure>
+  <img src="../assets/img/g01_fvg_anatomia.png" alt="Close-up of a bullish FVG bounded by candle 1 high and candle 3 low with a clean wick retest." width="900" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Bullish FVG anatomy (MNQ 1m).</strong> Candle 1’s high (26,094.00) and candle 3’s low (26,111.25) define the exact 17.25-point gap; shortly after, only a wick dips inside before price expands higher.</figcaption>
 </figure>
-
-<details>
-  <summary>Zoom in on the wicks and exact FVG boundaries</summary>
-  <figure class="chart-detail">
-    <img src="../assets/img/g01_fvg_anatomia.png" alt="Close-up showing candle 1 high and candle 3 low bounding the bullish FVG." width="900" height="660" loading="lazy" decoding="async">
-    <figcaption>Candle 1’s high (26,094.00) and candle 3’s low (26,111.25) define the exact 17.25-point bullish FVG.</figcaption>
-  </figure>
-</details>
 
 <p><strong>Reading FVG defense:</strong> when price revisits the gap, watch candle closes relative to CE. A wick stopping short of CE, touching CE, or piercing CE while closing outside shows <strong>active defense</strong>. One body close past CE is a yellow warning; two closes past CE — or a single close beyond the entire far edge — means defense failed.</p>
 
@@ -378,11 +365,6 @@
   <li><strong>Bearish Breaker:</strong> price sets high <strong>H</strong>, pulls back to low <strong>A</strong>, rallies to a higher high <strong>B above H</strong> (sweeping H’s buy-side liquidity), then collapses through low <strong>A</strong> down to <strong>C</strong>. The down-close candle (or support range) at <strong>A</strong> — which failed to hold — becomes the Breaker Block. When price returns to <strong>A</strong> from below, it often meets strong resistance.</li>
   <li><strong>Bullish Breaker:</strong> exact mirror — low <strong>L</strong>, bounce to <strong>A</strong>, sweep below L at <strong>B</strong>, break above <strong>A</strong>, and retest of <strong>A</strong> from above as support.</li>
 </ul>
-
-<figure>
-  <img src="../assets/img/en-us/g27_bb_mb_ict.png" alt="Structural comparison between a Breaker Block (B sweeps H) and a Mitigation Block (B falls short of H)." width="1440" height="704" loading="lazy" decoding="async">
-  <figcaption><strong>Breaker (BB) vs. Mitigation (MB).</strong> The only structural difference is B: in a Breaker, B sweeps H before breaking A; in a Mitigation Block, B fails to reach H before breaking A. Both retest zone A.</figcaption>
-</figure>
 
 <h3 id="mb">3.5 Mitigation Block (MB)</h3>
 <div class="concept-meta"><span><strong>Signature:</strong> Failed new extreme (B &lt; H) + break of A</span><span><strong>Role:</strong> Retest after momentum failure</span></div>

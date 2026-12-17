@@ -208,13 +208,8 @@
 <p>Para validar BOS o CHoCH exige <strong>cierre de cuerpo</strong> más allá del nivel en la temporalidad analizada. Cuando solo la mecha atraviesa el nivel y el cuerpo cierra de vuelta adentro, no hubo ruptura — suele ser una barrida de liquidez. Si la vela <em>inmediatamente siguiente</em> cierra más allá del nivel original, la ruptura se valida; si también falla, es un <strong>Fake BOS</strong> y la punta de esa mecha pasa a ser la nueva referencia del BOS real.</p>
 
 <figure>
-  <img src="../assets/img/es-latam/f02_bos_valido.png" alt="Comparación entre BOS válido con cierre en la vela siguiente y Fake BOS solo con mecha." width="1100" height="460" loading="lazy" decoding="async">
-  <figcaption>Izquierda: la mecha perfora y la vela siguiente cierra arriba — BOS válido. Derecha: dos velas fallan en cerrar arriba — Fake BOS.</figcaption>
-</figure>
-
-<figure>
-  <img src="../assets/img/es-latam/g17_fake_bos_atualizacao.png" alt="Fake BOS elevando el nivel del BOS real a la izquierda y BOS interno actualizando el HL protegido a la derecha." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Fake BOS y actualización del swing protegido.</strong> Izquierda: la mecha del Fake BOS sube el listón — el BOS real solo se confirma al cerrar por encima de esa punta. Derecha: como el nuevo BOS nació del mínimo interno, el HL protegido (nivel de CHoCH) sube hasta él.</figcaption>
+  <img src="../assets/img/es-latam/g31_estrutura_completa.png" alt="Mapa completo y continuo de estructura de mercado: BOS real, BOS confirmado en la 2ª vela, Fake BOS elevando el listón, Fake BOS como sweep de BSL, 1er CHoCH, congestión con múltiples CHoCHs sin BOS, retroceso LH y BOS bajista confirmando el giro." width="2200" height="920" loading="lazy" decoding="async">
+  <figcaption><strong>Mapa completo de estructura (todos los escenarios en una secuencia — clic/toque para ampliar).</strong> ① BOS real + HL protegido; ② mecha confirmada por el cuerpo de la 2ª vela; ③ Fake BOS sube el listón hasta el BOS real (actualiza HL4 interno); ④ Fake BOS = Sweep de BSL (sin BOS, HL protegido no sube); ⑤ 1er CHoCH rompe el HL4 protegido; ⑥ múltiples CHoCHs alternos sin BOS = congestión/chop; ⑦ retroceso (LH) respetando el origen; ⑧ BOS bajista elige lado, confirma tendencia y fija el nuevo LH protegido.</figcaption>
 </figure>
 
 <div class="box note">
@@ -242,8 +237,8 @@
 <p><strong>El refinamiento correcto</strong> se basa en la <em>reacción</em>: deja que el precio entre al POI de M15, espera a que M1 confirme el giro (CHoCH) y marca el OB real de M1 que originó ese CHoCH — incluso si queda ligeramente fuera del rectángulo original de M15.</p>
 
 <figure>
-  <img src="../assets/img/es-latam/g19_refinamento_ob.png" alt="Esquema comparando micro-OB al fondo del POI de M15 (orden sin llenar) frente a esperar el CHoCH y el OB real en M1." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Refinamiento por reacción.</strong> Izquierda: el micro-OB al fondo del POI nunca es tocado. Derecha: esperar el CHoCH en M1 revela el OB real donde el precio sí retestea.</figcaption>
+  <img src="../assets/img/es-latam/g19_refinamento_ob.png" alt="Esquema comparando micro-OB al fondo del POI de M15 (orden sin llenar) frente a esperar que M1 haga BOS, rompa el HL protegido (CHoCH) + BOS y deje un OB real." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Refinamiento por reacción.</strong> Izquierda: el micro-OB al fondo del POI nunca es tocado. Derecha: M1 hace BOS al entrar al POI, luego rompe su HL protegido (CHoCH) + BOS y revela el OB real donde el precio retestea — incluso fuera de la caja de M15.</figcaption>
 </figure>
 
 <!-- ===================================================================== -->
@@ -341,18 +336,10 @@
 </ul>
 <p>Si las mechas de las velas 1 y 3 se tocan, no existe gap. Espera siempre al cierre de la vela 3. El punto medio exacto se llama <strong>CE (Consequent Encroachment)</strong> y mide la salud de la defensa.</p>
 
-<figure class="chart-context">
-  <img src="../assets/img/g01_fvg_contexto.png" alt="FVG alcista formado por las velas 1, 2 y 3 en MNQ 1m con retesteo limpio de mecha." width="864" height="790" loading="lazy" decoding="async">
-  <figcaption><strong>FVG alcista en gráfico real (MNQ 1m).</strong> Las velas 1, 2 y 3 (11:12–11:14) dejan la franja sombreada. A las 11:16 solo la mecha entra y el precio sigue subiendo.</figcaption>
+<figure>
+  <img src="../assets/img/g01_fvg_anatomia.png" alt="Detalle de un FVG alcista delimitado entre el máximo de la vela 1 y el mínimo de la vela 3 con retesteo de mecha." width="900" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Anatomía del FVG alcista (MNQ 1m).</strong> El máximo de la vela 1 (26.094,00) y el mínimo de la vela 3 (26.111,25) delimitan exactamente el FVG de 17,25 puntos; luego solo la mecha entra antes de continuar al alza.</figcaption>
 </figure>
-
-<details>
-  <summary>Ver zoom de mechas y límites exactos del FVG</summary>
-  <figure class="chart-detail">
-    <img src="../assets/img/g01_fvg_anatomia.png" alt="Zoom del máximo de la vela 1 y mínimo de la vela 3 delimitando el FVG alcista." width="900" height="660" loading="lazy" decoding="async">
-    <figcaption>El máximo de la vela 1 (26.094,00) y el mínimo de la vela 3 (26.111,25) delimitan exactamente el FVG de 17,25 puntos.</figcaption>
-  </figure>
-</details>
 
 <p><strong>Lectura de defensa del FVG:</strong> una mecha que frena antes del CE, toca el CE o lo perfora cerrando fuera muestra <strong>defensa activa</strong>. Un cuerpo cerrando más allá del CE es advertencia; dos cierres más allá del CE — o un cierre atravesando todo el borde opuesto — invalidan la defensa.</p>
 
@@ -378,11 +365,6 @@
   <li><strong>Breaker bajista:</strong> el precio forma un máximo <strong>H</strong>, retrocede a un mínimo <strong>A</strong>, sube a un máximo más alto <strong>B sobre H</strong> (barriendo la BSL de H) y se desploma rompiendo <strong>A</strong> hasta <strong>C</strong>. La vela bajista (o bloque de soporte) en <strong>A</strong> pasa a ser el Breaker Block: cuando el precio regresa a <strong>A</strong> desde abajo, suele actuar como resistencia fuerte.</li>
   <li><strong>Breaker alcista:</strong> el espejo exacto — mínimo <strong>L</strong>, rebote a <strong>A</strong>, barrida bajo L en <strong>B</strong>, ruptura sobre <strong>A</strong> y retesteo de <strong>A</strong> desde arriba como soporte.</li>
 </ul>
-
-<figure>
-  <img src="../assets/img/es-latam/g27_bb_mb_ict.png" alt="Comparación estructural entre Breaker Block (B barre H) y Mitigation Block (B queda debajo de H)." width="1440" height="704" loading="lazy" decoding="async">
-  <figcaption><strong>Breaker (BB) × Mitigation (MB).</strong> La única diferencia está en B: en el Breaker, B barre H antes de romper A; en el Mitigation, B no alcanza H antes de romper A. Ambos retestean la zona A.</figcaption>
-</figure>
 
 <h3 id="mb">3.5 Mitigation Block (MB)</h3>
 <div class="concept-meta"><span><strong>Firma:</strong> Falla en renovar extremo (B &lt; H) + ruptura de A</span><span><strong>Rol:</strong> Retesteo tras pérdida de impulso</span></div>
