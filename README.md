@@ -1,6 +1,6 @@
-# SMC / ICT Trading Course
+# SMC / ICT Handbook
 
-A multilingual handbook for reading price charts, comparing entry models and reviewing historical cases. Diagrams explain individual rules. Direct TradingView captures show market context. Historical case notes include simulated outcomes, not evidence of an edge.
+A self-contained, multilingual Smart Money Concepts (SMC) and ICT reference manual — organized for fast concept lookup, clear visual examples, and disciplined execution across two complete playbooks.
 
 ### Read Online (GitHub Pages)
 
@@ -11,15 +11,18 @@ A multilingual handbook for reading price charts, comparing entry models and rev
 
 ---
 
-## Course structure
+## Handbook structure
 
-- **0–1 · Preparation** — TradingView setup, planning, position size and review.
-- **2 · Shared foundations** — Structure, liquidity, OB, FVG and iFVG, premium and discount, timeframes, trading calendars and AMD.
-- **3–4 · Entry models** — Order Block entries and FVG inversion or rejection.
-- **4A · NQ / MNQ application** — New York study windows, FPFVG, entry filters, management and historical case notes. Use the actual hours and data of the instrument being studied.
-
-- **5–7 · Practice and reference** — Review routine, quick comparisons, checklists, position sizing, journal, backups and study downloads.
-- **Appendix** — OB decision exercises, prop-firm conditions and glossary.
+- **0 · How to Use This Handbook** — Four-step chart reading flow and study method.
+- **1 · Market Structure** — Swings (HH/HL/LH/LL), BOS & CHoCH, MSS & CISD, Multi-Timeframe alignment & OB refinement.
+- **2 · Liquidity** — BSL/SSL, strong vs. weak extremes, sweeps vs. breakouts, inducement, IRL/ERL & Draw on Liquidity.
+- **3 · Zones & PD Arrays** — Dedicated sections for OB, FVG, iFVG, Breaker Block (BB), Mitigation Block (MB), OB Flip & Propulsion Block (PB), Rejection Block (RB), BPR & Unicorn, Liquidity Voids, Vacuum Blocks, and NDOG/NWOG.
+- **4 · Range, Time & Context** — Premium, Discount & OTE, Relevant POIs, Sessions & Killzones, AMD (Power of Three).
+- **5 · Playbook 1 · Order Block (M15/M1)** — Model comparison, M15 map, Risk / Sniper / Confirmation entries, risk management, vetoes, 2-Bar SFP, and 4 real M15+M1 chart cases.
+- **6 · Playbook 2 · FVG / iFVG (NQ/MNQ)** — Hours & opens (ET), AMD scenarios, directional bias, FPFVG, Type 1 & Type 2 triggers, 2R management, traffic light, and 9 real annotated M1 chart cases.
+- **7 · Risk, Routine & Psychology** — Trading plan, position sizing, daily/weekly routine, replay practice, 20-Trade Challenge, tilt protocol, and prop-firm rules.
+- **8 · Trader's Kit** — Interactive calculator, fillable trading plan, deduplicated checklists (D.1–D.7), trade & daily journals with CSV export, JSON backup, and printable PDF/Markdown downloads.
+- **9 · Appendix & Tools** — Optional TradingView Pine Script v6 indicators, TradingView color guide, and A–Z Glossary.
 
 ---
 
