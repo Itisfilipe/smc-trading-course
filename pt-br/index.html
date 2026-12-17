@@ -226,7 +226,14 @@
 
 <figure>
   <img src="../assets/img/g29_replay_mtf.png" alt="Alinhamento Multi-Timeframe: M15 define direção de alta e POI no discount à esquerda; M1 mostra o zoom da virada com CHoCH e OB dentro do POI à direita." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>HTF + LTF juntos.</strong> O M15 responde <em>onde</em> procurar compras e qual é o alvo; o M1 responde <em>quando</em> o recuo terminou e onde colocar um stop curto.</figcaption>
+  <figcaption><strong>HTF + LTF juntos (esquema).</strong> O M15 responde <em>onde</em> procurar compras e qual é o alvo; o M1 responde <em>quando</em> o recuo terminou e onde colocar um stop curto.</figcaption>
+</figure>
+
+<p><strong>Agora veja exatamente a mesma lógica em dados reais de mercado (NQ · 20/11/2026)</strong> descendo em cascata por três tempos gráficos — <strong>H1 → M15 → M1</strong>:</p>
+
+<figure>
+  <img src="../assets/img/g32_mtf_real_nq.png" alt="Análise Multi-Timeframe real no NQ em 20/11/2026: H1 define deslocamento vendedor e DOL em 26.000; M15 mostra sweep do topo de Londres no FVG 15m; M1 executa a venda por iFVG entregando +2R em 6 minutos." width="1600" height="920" loading="lazy" decoding="async">
+  <figcaption><strong>Análise MTF completa em gráfico real (NQ · 20/11/2026 · ET).</strong> O H1 estabelece o viés vendedor e o alvo (SSL em 26.000); o M15 enquadra o sweep do Topo de Londres dentro do FVG de 15m às 10:00; o M1 entrega a venda por iFVG + quebra estrutural às 10:12 batendo +2R em 6 minutos (detalhado no <a href="#fvg-exemplos">Caso NQ 1</a>). Clique para ampliar.</figcaption>
 </figure>
 
 <p><strong>O erro clássico do refinamento (“OB dentro de OB”):</strong> muita gente pega um OB de M15, desce para o M1 e marca um micro-OB lá no fundo do POI esperando que o preço chegue milimetricamente nele. Na maioria das vezes, o preço apenas toca a borda do POI de M15, vira e vai embora deixando sua ordem para trás.</p>
@@ -609,10 +616,28 @@
 </div>
 
 <h3 id="ob-exemplos">5.6 Casos Reais (M15 + M1)</h3>
-<p>Abaixo estão quatro leituras reais de M15 + M1 (mini-índice WIN, horário de Brasília) mostrando exatamente como o método se comporta no pregão ao vivo: uma proteção no zero, um stop limpo dentro do plano, uma ordem cancelada por disciplina e uma Confirmation contra o M15.</p>
+<p>Abaixo estão seis leituras reais de M15 + M1 (mini-índice WIN, horário de Brasília, execução verificada tick a tick) cobrindo o espectro completo do pregão ao vivo: dois alvos cheios de +3R no Premium, uma proteção no zero, um stop limpo dentro do plano, uma ordem cancelada por disciplina e uma Confirmation contra o M15.</p>
 
 <div class="case-card">
-  <h4>Caso OB 1 · Risk Entry de compra no discount <span class="badge badge-be">Breakeven (0R)</span></h4>
+  <h4>Caso OB 1 · Risk Entry de venda no Premium varrendo o fundo do M15 <span class="badge badge-win">Gain (+3R)</span></h4>
+  <p><strong>Leitura:</strong> range limpo de baixa no M15 (172.015 → 170.855, 50% em 171.435). O preço retrai até a OTE no Premium e no M1 perde a origem da perna às 10:16 (CHoCH). Venda limite na borda inferior do OB do M1 (171.660) com stop estrutural acima do extremo (171.955, risco de 295 pts). Preenche às 10:20, suporta o reteste profundo dentro do OB sem ameaçar o stop, ativa breakeven (+1,5R) às 10:31 e crava <strong>+3R (+885 pts)</strong> às 10:56 varrendo o fundo do M15.</p>
+  <figure>
+    <img src="../assets/img/win/risk_2026-06-19_1016.png" alt="Caso real WIN 19/06: M15 em baixa no Premium e Risk Entry de venda no OB do M1 entregando +3R (+885 pts) às 10:56." width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>WIN · M15 (contexto) e M1 (execução) · 19/06/2026 · Verificado tick a tick. Note como o stop estrutural atrás do OB absorveu o reteste antes da entrega de +3R.</figcaption>
+  </figure>
+</div>
+
+<div class="case-card">
+  <h4>Caso OB 2 · Risk Entry de venda com toque cirúrgico (+3R em 10 min) <span class="badge badge-win">Gain (+3R)</span></h4>
+  <p><strong>Leitura:</strong> M15 vendedor (174.345 → 172.065, 50% em 173.205) com correção no Premium. No M1, a vela das 10:05 fecha abaixo da origem das 09:47 confirmando o CHoCH. Ordem limite posicionada na borda do OB das 10:00 (173.540), stop estrutural em 173.810 (270 pts). Executa às 10:07 passando apenas 25 pts contra, aciona BE às 10:13 e atinge <strong>+3R (+810 pts)</strong> às 10:17 — apenas dez minutos após o preenchimento.</p>
+  <figure>
+    <img src="../assets/img/win/risk_2026-07-08_1005.png" alt="Caso real WIN 08/07: M15 no Premium e Risk Entry de venda no OB do M1 atingindo +3R (+810 pts) em 10 minutos." width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>WIN · M15 e M1 · 08/07/2026 · Verificado tick a tick. Toque exato na borda do OB em zona Premium com calor mínimo.</figcaption>
+  </figure>
+</div>
+
+<div class="case-card">
+  <h4>Caso OB 3 · Risk Entry de compra no discount <span class="badge badge-be">Breakeven (0R)</span></h4>
   <p><strong>Leitura:</strong> M15 em estrutura de alta com preço no discount reagindo ao POI de M15. No M1, após o novo fundo (168.915), o preço faz CHoCH limpo acima da origem. Ordem limitada posicionada às 10:52 na borda superior do OB do M1. O trade executa às 11:00, anda +200 pontos acionando o breakeven e volta ao zero às 11:03 — execução impecável, risco protegido.</p>
   <figure>
     <img src="../assets/img/win/risk_2026-06-11_1052.png" alt="Caso real WIN 11/06: M15 no discount com POI e Risk Entry de compra no M1 protegida no zero." width="1200" height="900" loading="lazy" decoding="async">
@@ -621,7 +646,7 @@
 </div>
 
 <div class="case-card">
-  <h4>Caso OB 2 · Risk Entry com stop dentro do plano <span class="badge badge-loss">Stop (−1R)</span></h4>
+  <h4>Caso OB 4 · Risk Entry com stop dentro do plano <span class="badge badge-loss">Stop (−1R)</span></h4>
   <p><strong>Leitura:</strong> contexto muito limpo — M15 em alta, POI no discount (abaixo do 0,618) e CHoCH de compra forte no M1 às 10:01. Ordem limitada na borda do OB do M1 é preenchida às 10:11 e stopada no minuto seguinte. Por que manter este caso no manual? Porque mesmo quando todos os critérios alinham, o stop faz parte da estatística de um modelo 3:1.</p>
   <figure>
     <img src="../assets/img/win/risk_2026-07-14_1001.png" alt="Caso real WIN 14/07: Risk Entry de compra no discount do M15 stopada em 11 minutos." width="1200" height="900" loading="lazy" decoding="async">
@@ -630,7 +655,7 @@
 </div>
 
 <div class="case-card">
-  <h4>Caso OB 3 · Sniper Entry cancelada (alvo antes da execução) <span class="badge badge-skip">Cancelada</span></h4>
+  <h4>Caso OB 5 · Sniper Entry cancelada (alvo antes da execução) <span class="badge badge-skip">Cancelada</span></h4>
   <p><strong>Leitura:</strong> M15 de alta, preço na região do 0,5. No M1 há sweep, CHoCH e depois BOS às 11:00 — setup clássico de Sniper Entry no OB do BOS (176.010). Só que o mercado não volta para buscar a ordem e dispara direto até o alvo de 3R (176.460) às 11:05. Pela regra de ouro, a ordem é cancelada imediatamente.</p>
   <figure>
     <img src="../assets/img/win/sniper_2026-07-03_1100.png" alt="Caso real WIN 03/07: Sniper Entry de compra cancelada às 11:05 porque o preço atingiu o alvo de 3R antes de voltar ao OB." width="1200" height="900" loading="lazy" decoding="async">
@@ -639,7 +664,7 @@
 </div>
 
 <div class="case-card">
-  <h4>Caso OB 4 · Confirmation Entry contra o M15 no extremo <span class="badge badge-be">Breakeven (0R)</span></h4>
+  <h4>Caso OB 6 · Confirmation Entry contra o M15 no extremo <span class="badge badge-be">Breakeven (0R)</span></h4>
   <p><strong>Leitura:</strong> M15 de alta, mas o preço estica lá no topo do range. No M1, imprime CHoCH e depois BOS de baixa às 10:08. Como é contra o M15, ignoramos o OB do BOS e apregoamos no <strong>OB do CHoCH na extremidade</strong> (179.675), com alvo no 0,5 do M15 (5,0R de espaço!). Preenche às 10:16, anda +200 pts ativando o BE e protege a operação antes de o M15 retomar a alta.</p>
   <figure>
     <img src="../assets/img/win/confirmation_2026-08-05_1008.png" alt="Caso real WIN 05/08: Confirmation Entry vendida contra o M15 no topo do range, protegida no zero." width="1200" height="900" loading="lazy" decoding="async">
@@ -906,7 +931,7 @@
 
 <div class="case-card">
   <h4>Caso NQ 7 · Filtro salvando do stop: vela fraca + aberturas antes de 1R <span class="badge badge-skip">Filtrado (Pular)</span></h4>
-  <p><strong>Por que pular:</strong> após varrer o fundo das 09:13 dentro de um FVG de 15m, a vela das 09:35 fecha acima do FPFVG — mas olhe dois vetos simultâneos: (1) o corpo tem apenas 6,5 pts contra um pavio inferior de 12 pts (<strong>pavio contrário &gt; corpo</strong>) e (2) tanto a abertura das 09:30 (0,42R) quanto a das 08:30 (0,63R) estão na frente <strong>antes de +1R</strong>. Quem respeitou o filtro ficou fora e escapou do stop às 09:41.</p>
+  <p><strong>Por que pular:</strong> após varrer o fundo das 09:13 dentro de um FVG de 15m, a vela das 09:35 fecha acima do FPFVG — mas olhe dois vetos simultâneos: (1) a inversão é fraca (corpo pequeno de 6,5 pts passando apenas <strong>0,75 pt</strong> além da borda superior do FPFVG, sem convicção de rompimento) e (2) tanto a abertura das 09:30 (0,42R) quanto a das 08:30 (0,63R) estão na frente <strong>antes de +1R</strong>. Quem respeitou o filtro ficou fora e escapou do stop às 09:41.</p>
   <figure>
     <img src="../assets/img/mnq/forafiltro_2025-10-21.png" alt="Caso real NQ 21/10/2025: iFVG fraco com duas aberturas antes de +1R que teria levado stop." width="1200" height="600" loading="lazy" decoding="async">
     <figcaption>NQ M1 · 21/10/2025 (ET) · Dois filtros convergentes (qualidade da vela + barreira antes de 1R) vetam o trade.</figcaption>

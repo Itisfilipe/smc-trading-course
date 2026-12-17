@@ -226,7 +226,14 @@
 
 <figure>
   <img src="../assets/img/es-latam/g29_replay_mtf.png" alt="Alineación Multi-Timeframe: M15 marca tendencia alcista y POI en Discount a la izquierda; el zoom en M1 muestra CHoCH y OB dentro del POI a la derecha." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>HTF + LTF trabajando juntos.</strong> M15 dice <em>dónde</em> buscar compras y cuál es el objetivo; M1 dice <em>cuándo</em> terminó el retroceso y te da un stop ajustado.</figcaption>
+  <figcaption><strong>HTF + LTF trabajando juntos (esquema).</strong> M15 dice <em>dónde</em> buscar compras y cuál es el objetivo; M1 dice <em>cuándo</em> terminó el retroceso y te da un stop ajustado.</figcaption>
+</figure>
+
+<p><strong>Ahora sigue exactamente la misma cascada en datos reales del NQ (20/11/2026)</strong> en tres temporalidades sincronizadas — <strong>H1 → M15 → M1</strong>:</p>
+
+<figure>
+  <img src="../assets/img/es-latam/g32_mtf_real_nq.png" alt="Análisis Multi-Timeframe real en NQ (20/11/2026): H1 define sesgo bajista y DOL en 26.000; M15 enmarca el sweep de Londres en FVG 15m; M1 ejecuta la venta por iFVG entregando +2R en 6 minutos." width="1600" height="920" loading="lazy" decoding="async">
+  <figcaption><strong>Análisis MTF completo en gráfico real (NQ · 20/11/2026 · ET).</strong> H1 fija el sesgo bajista y la liquidez objetivo (SSL en 26.000); M15 ubica el sweep del Máximo de Londres dentro del FVG de 15m a las 10:00; M1 dispara la venta por iFVG + quiebre estructural a las 10:12 alcanzando +2R en 6 minutos (detalle en el <a href="#fvg-exemplos">Caso NQ 1</a>). Haz clic para ampliar.</figcaption>
 </figure>
 
 <p><strong>La trampa clásica del refinamiento (“OB dentro de OB”):</strong> muchos traders toman un OB de M15, bajan a M1 y marcan un micro-OB escondido al fondo del POI esperando una entrada milimétrica. La mayoría de las veces el precio reacciona en el borde del POI de M15, gira y se va dejando la orden sin llenar.</p>
@@ -609,10 +616,28 @@
 </div>
 
 <h3 id="ob-exemplos">5.6 Casos Reales (M15 + M1)</h3>
-<p>Cuatro casos reales de M15 + M1 (futuros WIN, hora de Brasilia) mostrando el playbook en condiciones reales: breakeven, stop planeado, orden cancelada por disciplina y Confirmation contra M15.</p>
+<p>Seis casos reales de M15 + M1 (futuros WIN, hora de Brasilia, verificados tick a tick) que cubren todo el espectro del mercado en vivo: dos objetivos completos de +3R en Premium, un breakeven, un stop planeado, una orden cancelada por disciplina y una Confirmation contra M15.</p>
 
 <div class="case-card">
-  <h4>Caso OB 1 · Risk Entry alcista en Discount <span class="badge badge-be">Breakeven (0R)</span></h4>
+  <h4>Caso OB 1 · Risk Entry de venta en Premium barriendo el mínimo de M15 <span class="badge badge-win">Gain (+3R)</span></h4>
+  <p><strong>Lectura:</strong> rango bajista limpio en M15 (172.015 → 170.855, 50% en 171.435). El precio retrocede a OTE en Premium y rompe el origen de la pierna en M1 a las 10:16 (CHoCH). Venta límite en el borde inferior del OB de M1 (171.660) con stop estructural tras el extremo (171.955, riesgo de 295 pts). Se llena a las 10:20, aguanta el retesteo profundo del OB sin amenazar el stop, activa BE (+1,5R) a las 10:31 y cumple <strong>+3R (+885 pts)</strong> a las 10:56 barriendo el mínimo de M15.</p>
+  <figure>
+    <img src="../assets/img/es-latam/win/risk_2026-06-19_1016.png" alt="Caso real WIN 19/06: M15 bajista en Premium y Risk Entry de venta en el OB de M1 entregando +3R (+885 pts) a las 10:56." width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>WIN · M15 (contexto) y M1 (ejecución) · 19/06/2026 · Verificado tick a tick. Observa cómo el stop estructural absorbió el retesteo antes del +3R.</figcaption>
+  </figure>
+</div>
+
+<div class="case-card">
+  <h4>Caso OB 2 · Risk Entry de venta con toque exacto (+3R en 10 min) <span class="badge badge-win">Gain (+3R)</span></h4>
+  <p><strong>Lectura:</strong> impulso bajista en M15 (174.345 → 172.065, 50% en 173.205) con retroceso a Premium. En M1, la vela de las 10:05 cierra bajo el origen de las 09:47 confirmando el CHoCH. Venta límite en el borde del OB de las 10:00 (173.540), stop estructural en 173.810 (270 pts). Se llena a las 10:07 con solo 25 pts en contra, activa BE a las 10:13 y alcanza <strong>+3R (+810 pts)</strong> a las 10:17 — diez minutos después de la entrada.</p>
+  <figure>
+    <img src="../assets/img/es-latam/win/risk_2026-07-08_1005.png" alt="Caso real WIN 08/07: M15 en Premium y Risk Entry de venta en el OB de M1 logrando +3R (+810 pts) en 10 minutos." width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>WIN · M15 y M1 · 08/07/2026 · Verificado tick a tick. Toque preciso en el borde del OB en zona Premium con calor mínimo.</figcaption>
+  </figure>
+</div>
+
+<div class="case-card">
+  <h4>Caso OB 3 · Risk Entry alcista en Discount <span class="badge badge-be">Breakeven (0R)</span></h4>
   <p><strong>Lectura:</strong> M15 alcista retrocediendo al POI en Discount. En M1, tras nuevo mínimo (168.915), imprime CHoCH limpio. Compra limitada a las 10:52 en el borde superior del OB de M1; se llena a las 11:00, avanza +200 pts activando BE y sale en cero a las 11:03 — ejecución impecable.</p>
   <figure>
     <img src="../assets/img/es-latam/win/risk_2026-06-11_1052.png" alt="Caso real WIN 11/06: M15 en Discount con POI y Risk Entry en M1 protegida en breakeven." width="1200" height="900" loading="lazy" decoding="async">
@@ -621,7 +646,7 @@
 </div>
 
 <div class="case-card">
-  <h4>Caso OB 2 · Risk Entry con stop dentro del plan <span class="badge badge-loss">Stop (−1R)</span></h4>
+  <h4>Caso OB 4 · Risk Entry con stop dentro del plan <span class="badge badge-loss">Stop (−1R)</span></h4>
   <p><strong>Lectura:</strong> configuración de libro — M15 alcista, POI en Discount bajo 0,618 y CHoCH claro en M1 a las 10:01. La limitada se llena a las 10:11 y salta el stop al minuto siguiente. Incluso los mejores setups pierden; aceptar −1R es parte normal de un modelo 3R.</p>
   <figure>
     <img src="../assets/img/es-latam/win/risk_2026-07-14_1001.png" alt="Caso real WIN 14/07: Risk Entry alcista en Discount del M15 que toca stop en 11 minutos." width="1200" height="900" loading="lazy" decoding="async">
@@ -630,7 +655,7 @@
 </div>
 
 <div class="case-card">
-  <h4>Caso OB 3 · Sniper Entry cancelada (objetivo antes de ejecución) <span class="badge badge-skip">Cancelada</span></h4>
+  <h4>Caso OB 5 · Sniper Entry cancelada (objetivo antes de ejecución) <span class="badge badge-skip">Cancelada</span></h4>
   <p><strong>Lectura:</strong> M15 alcista en zona 0,5. M1 imprime sweep, CHoCH y BOS a las 11:00 — Sniper clásica en el OB del BOS (176.010). Sin retroceder, el precio vuela al objetivo 3R (176.460) a las 11:05: orden cancelada de inmediato.</p>
   <figure>
     <img src="../assets/img/es-latam/win/sniper_2026-07-03_1100.png" alt="Caso real WIN 03/07: Sniper Entry alcista cancelada a las 11:05 al llegar primero al objetivo 3R." width="1200" height="900" loading="lazy" decoding="async">
@@ -639,7 +664,7 @@
 </div>
 
 <div class="case-card">
-  <h4>Caso OB 4 · Confirmation contra M15 en el extremo <span class="badge badge-be">Breakeven (0R)</span></h4>
+  <h4>Caso OB 6 · Confirmation contra M15 en el extremo <span class="badge badge-be">Breakeven (0R)</span></h4>
   <p><strong>Lectura:</strong> M15 alcista, pero el precio se estira al techo del rango. M1 imprime CHoCH + BOS bajistas a las 10:08. Al ir contra M15 ignoramos el OB del BOS y vendemos en el <strong>OB del CHoCH en la punta</strong> (179.675), apuntando al 0,5 de M15 (5,0R de espacio). Se llena a las 10:16, avanza +200 pts activando BE y protege antes de que M15 retome el alza.</p>
   <figure>
     <img src="../assets/img/es-latam/win/confirmation_2026-08-05_1008.png" alt="Caso real WIN 05/08: Confirmation Entry bajista contra M15 en el extremo del rango, protegida en cero." width="1200" height="900" loading="lazy" decoding="async">
@@ -906,7 +931,7 @@
 
 <div class="case-card">
   <h4>Caso NQ 7 · Filtro salvando del stop: vela débil + aperturas antes de 1R <span class="badge badge-skip">Filtrado (Saltar)</span></h4>
-  <p><strong>Por qué saltar:</strong> tras barrer el mínimo de 09:13 en un FVG de 15m, la vela de 09:35 cierra sobre el FPFVG — pero hay dos vetos claros: (1) cuerpo de 6,5 pts contra mecha inferior de 12 pts (<strong>mecha contraria &gt; cuerpo</strong>) y (2) las aperturas de 09:30 (0,42R) y 08:30 (0,63R) bloquean el paso <strong>antes de +1R</strong>. Saltarlo evitó el stop de las 09:41.</p>
+  <p><strong>Por qué saltar:</strong> tras barrer el mínimo de 09:13 en un FVG de 15m, la vela de 09:35 cierra sobre el FPFVG — pero hay dos vetos claros: (1) la inversión es débil (cuerpo pequeño de 6,5 pts superando apenas <strong>0,75 pt</strong> el borde superior del FPFVG, sin cierre decisivo fuera) y (2) las aperturas de 09:30 (0,42R) y 08:30 (0,63R) bloquean el paso <strong>antes de +1R</strong>. Saltarlo evitó el stop de las 09:41.</p>
   <figure>
     <img src="../assets/img/es-latam/mnq/forafiltro_2025-10-21.png" alt="Caso real NQ 21/10/2025: iFVG débil con dos aperturas antes de +1R que terminó en stop." width="1200" height="600" loading="lazy" decoding="async">
     <figcaption>NQ M1 · 21/10/2025 (ET) · Dos filtros convergentes (calidad de vela + barreras antes de 1R) te mantienen fuera.</figcaption>

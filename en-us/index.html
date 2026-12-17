@@ -226,7 +226,14 @@
 
 <figure>
   <img src="../assets/img/en-us/g29_replay_mtf.png" alt="Multi-Timeframe alignment: M15 sets bullish bias and Discount POI on the left; M1 zoom inside the POI shows a clean bullish CHoCH and OB entry on the right." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>HTF + LTF working together.</strong> M15 tells you <em>where</em> to look for longs and where the target sits; M1 tells you <em>when</em> the pullback is over and gives you a tight stop.</figcaption>
+  <figcaption><strong>HTF + LTF working together (schematic).</strong> M15 tells you <em>where</em> to look for longs and where the target sits; M1 tells you <em>when</em> the pullback is over and gives you a tight stop.</figcaption>
+</figure>
+
+<p><strong>Now trace the exact same cascade on real NQ futures data (Nov 20, 2026)</strong> across three synchronized timeframes — <strong>H1 → M15 → M1</strong>:</p>
+
+<figure>
+  <img src="../assets/img/en-us/g32_mtf_real_nq.png" alt="Real Multi-Timeframe walkthrough on NQ (Nov 20, 2026): H1 sets bearish displacement and 26,000 SSL DOL; M15 frames the London High sweep into the 15m FVG; M1 triggers via iFVG for +2R in 6 minutes." width="1600" height="920" loading="lazy" decoding="async">
+  <figcaption><strong>Complete real-chart MTF walkthrough (NQ · Nov 20, 2026 · ET).</strong> H1 sets bearish bias and draw on liquidity (26,000 SSL); M15 frames the 10:00 London High sweep into the 15m FVG; M1 delivers the 10:12 iFVG + structure-break short hitting +2R in 6 minutes (full breakdown in <a href="#fvg-exemplos">NQ Case 1</a>). Click to enlarge.</figcaption>
 </figure>
 
 <p><strong>The classic refinement trap (“OB inside OB”):</strong> many traders mark an M15 OB, drop to M1, and pick a tiny nested micro-OB buried at the far edge of the M15 zone hoping for a sniper fill. Most of the time, price reacts at the near edge of the M15 POI, turns, and leaves their limit order behind.</p>
@@ -609,10 +616,28 @@
 </div>
 
 <h3 id="ob-exemplos">5.6 Real Chart Cases (M15 + M1)</h3>
-<p>Here are four real M15 + M1 cases (Brazilian WIN index futures, BRT) showing the OB playbook in live conditions: a breakeven save, a clean planned stop, a disciplined cancel when target hit first, and a counter-M15 Confirmation entry.</p>
+<p>Here are six real M15 + M1 cases (Brazilian WIN index futures, BRT, tick-verified execution) spanning every live outcome: two full +3R Premium winners, a breakeven save, a clean planned stop, a disciplined cancel when target hit first, and a counter-M15 Confirmation entry.</p>
 
 <div class="case-card">
-  <h4>OB Case 1 · Bullish Risk Entry in Discount <span class="badge badge-be">Breakeven (0R)</span></h4>
+  <h4>OB Case 1 · Short Risk Entry in Premium Sweeping the M15 Low <span class="badge badge-win">Win (+3R)</span></h4>
+  <p><strong>Read:</strong> clean bearish M15 range (172,015 → 170,855, 50% at 171,435). Price retraces into Premium OTE and breaks the M1 swing origin at 10:16 (CHoCH). Sell limit placed at the lower edge of the M1 OB (171,660) with a structural stop behind the extreme (171,955, 295-pt risk). Fills at 10:20, absorbs a deep OB retest without threatening the stop, triggers breakeven (+1.5R) at 10:31, and hits <strong>+3R (+885 pts)</strong> at 10:56 sweeping the M15 range low.</p>
+  <figure>
+    <img src="../assets/img/en-us/win/risk_2026-06-19_1016.png" alt="Real WIN chart (Jun 19): bearish M15 Premium retracement and M1 OB short Risk Entry delivering +3R (+885 pts) at 10:56." width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>WIN · M15 (context) &amp; M1 (execution) · Jun 19, 2026 · Tick-verified. Notice how placing the structural stop behind the OB survived the deep retest before delivering +3R.</figcaption>
+  </figure>
+</div>
+
+<div class="case-card">
+  <h4>OB Case 2 · Surgical Short Risk Entry (+3R in 10 Minutes) <span class="badge badge-win">Win (+3R)</span></h4>
+  <p><strong>Read:</strong> bearish M15 leg (174,345 → 172,065, 50% at 173,205) pulling back into Premium. On M1, the 10:05 bar closes below the 09:47 origin confirming the CHoCH. Sell limit rests at the 10:00 OB edge (173,540) with structural stop at 173,810 (270 pts). Fills at 10:07 with just 25 pts of drawdown, triggers BE at 10:13, and smashes <strong>+3R (+810 pts)</strong> at 10:17 — ten minutes from fill to target.</p>
+  <figure>
+    <img src="../assets/img/en-us/win/risk_2026-07-08_1005.png" alt="Real WIN chart (Jul 8): M15 Premium retracement and surgical M1 OB short Risk Entry hitting +3R (+810 pts) in 10 minutes." width="1200" height="900" loading="lazy" decoding="async">
+    <figcaption>WIN · M15 &amp; M1 · Jul 8, 2026 · Tick-verified. Pinpoint OB edge fill in Premium with virtually zero heat.</figcaption>
+  </figure>
+</div>
+
+<div class="case-card">
+  <h4>OB Case 3 · Bullish Risk Entry in Discount <span class="badge badge-be">Breakeven (0R)</span></h4>
   <p><strong>Read:</strong> bullish M15 structure with price pulling back into an M15 Discount POI. On M1, after printing a fresh low (168,915), price delivers a clean CHoCH above the swing origin. Buy limit placed at 10:52 on the upper edge of the M1 OB. Filled at 11:00, rallies +200 pts triggering breakeven, and exits flat at 11:03 — clean process, capital protected.</p>
   <figure>
     <img src="../assets/img/en-us/win/risk_2026-06-11_1052.png" alt="Real WIN chart (Jun 11): bullish M15 Discount POI and M1 Risk Entry protected at breakeven." width="1200" height="900" loading="lazy" decoding="async">
@@ -621,7 +646,7 @@
 </div>
 
 <div class="case-card">
-  <h4>OB Case 2 · Risk Entry Stopped Within Plan <span class="badge badge-loss">Stop (−1R)</span></h4>
+  <h4>OB Case 4 · Risk Entry Stopped Within Plan <span class="badge badge-loss">Stop (−1R)</span></h4>
   <p><strong>Read:</strong> textbook setup — bullish M15, Discount POI below 0.618, and a crisp M1 CHoCH at 10:01. Buy limit at the M1 OB fills at 10:11 and stops out a minute later. Why include it? Because even A+ setups lose, and taking −1R cleanly is just the normal cost of a 3R model.</p>
   <figure>
     <img src="../assets/img/en-us/win/risk_2026-07-14_1001.png" alt="Real WIN chart (Jul 14): textbook bullish Risk Entry in M15 Discount stopped out in 11 minutes." width="1200" height="900" loading="lazy" decoding="async">
@@ -630,7 +655,7 @@
 </div>
 
 <div class="case-card">
-  <h4>OB Case 3 · Sniper Entry Canceled (Target Hit First) <span class="badge badge-skip">Canceled</span></h4>
+  <h4>OB Case 5 · Sniper Entry Canceled (Target Hit First) <span class="badge badge-skip">Canceled</span></h4>
   <p><strong>Read:</strong> bullish M15 with price around 0.5. M1 prints a sweep, CHoCH, and BOS at 11:00 — textbook Sniper bid on the BOS OB (176,010). Instead of pulling back, price rips straight to the 3R target (176,460) at 11:05. Rule applied: cancel the resting order immediately.</p>
   <figure>
     <img src="../assets/img/en-us/win/sniper_2026-07-03_1100.png" alt="Real WIN chart (Jul 3): bullish Sniper Entry canceled at 11:05 because price hit the 3R target before filling." width="1200" height="900" loading="lazy" decoding="async">
@@ -639,7 +664,7 @@
 </div>
 
 <div class="case-card">
-  <h4>OB Case 4 · Counter-M15 Confirmation at Range Extreme <span class="badge badge-be">Breakeven (0R)</span></h4>
+  <h4>OB Case 6 · Counter-M15 Confirmation at Range Extreme <span class="badge badge-be">Breakeven (0R)</span></h4>
   <p><strong>Read:</strong> bullish M15, but price stretches to the top of the range. M1 prints bearish CHoCH + BOS at 10:08. Because this fades M15, we ignore the BOS OB and place the sell limit at the <strong>extreme CHoCH OB</strong> (179,675), targeting M15 0.5 (5.0R of room). Fills at 10:16, drops +200 pts to trigger BE, and protects the trade before M15 resumes higher.</p>
   <figure>
     <img src="../assets/img/en-us/win/confirmation_2026-08-05_1008.png" alt="Real WIN chart (Aug 5): bearish Confirmation Entry fading M15 at the range high, saved at breakeven." width="1200" height="900" loading="lazy" decoding="async">
@@ -906,7 +931,7 @@
 
 <div class="case-card">
   <h4>NQ Case 7 · Filter Save: Weak Candle + Opens Before +1R <span class="badge badge-skip">Filtered (Skip)</span></h4>
-  <p><strong>Why skip:</strong> after sweeping the 09:13 low inside a 15m FVG, the 09:35 bar closes above the FPFVG — but look at two simultaneous red flags: (1) its 6.5-pt body is dwarfed by a 12-pt bottom wick (<strong>opposing wick &gt; body</strong>) and (2) both the 09:30 open (0.42R) and 08:30 open (0.63R) sit right in front <strong>before +1R</strong>. Passing saved a fast stop-out at 09:41.</p>
+  <p><strong>Why skip:</strong> after sweeping the 09:13 low inside a 15m FVG, the 09:35 bar closes above the FPFVG — but look at two simultaneous red flags: (1) the inversion is weak (tiny 6.5-pt body clearing the upper FPFVG edge by just <strong>0.75 pt</strong> with no decisive close outside) and (2) both the 09:30 open (0.42R) and 08:30 open (0.63R) sit right in front <strong>before +1R</strong>. Passing saved a fast stop-out at 09:41.</p>
   <figure>
     <img src="../assets/img/en-us/mnq/forafiltro_2025-10-21.png" alt="Real NQ chart (Oct 21, 2025): weak iFVG with two opens sitting before +1R that stopped out." width="1200" height="600" loading="lazy" decoding="async">
     <figcaption>NQ M1 · Oct 21, 2025 (ET) · Two converging vetoes (candle quality + pre-1R barriers) keep you out.</figcaption>
