@@ -174,21 +174,48 @@ nav ol ol { list-style: none; padding-left: 14px; } figcaption .result { display
     .stats-bar { gap: 8px; font-size: 0.86em; }
   }
   @media print {
-    .mobile-bar, .nav-backdrop, #btn-top, #zoom-close { display: none !important; }
-    body, body.dark { background: #fff !important; color: #111 !important; --bg: #fff; --paper: #fff; --ink: #111; --muted: #555; --line: #ccc; --red: #c62828; --green: #1a7f37; --blue: #1565c0; --amber: #ef6c00; }
-    body.dark main, body.dark .box, body.dark details.kit, body.dark .calc-kpi, body.dark table th { background: #fff !important; color: #111 !important; border-color: #ccc !important; }
+    @page { margin: 14mm 14mm; }
+    @page landscape { size: landscape; margin: 10mm; }
+    .topbar, nav, .mobile-bar, .nav-backdrop, #btn-top, #zoom-close, .kit-tools, .nav-tools, .pb-ck-actions, #calc-aviso, #kit-calc, .step-links, .path, .skip, #daily-reset, #daily-status, .lang-switch { display: none !important; }
+    .layout { display: block !important; grid-template-columns: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    body, body.dark {
+      background: #fff !important; color: #111 !important; font-size: 9.5pt !important; line-height: 1.42 !important;
+      --bg: #fff; --soft: #f8f9fa; --paper: #fff; --ink: #111; --muted: #444; --line: #cfd5dd; --red: #b71c1c; --green: #156534; --blue: #1565c0; --amber: #b45309;
+    }
+    main, body.print-kit main { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    main p, main li { max-width: none !important; }
+    body.dark main, body.dark .box, body.dark details.kit, body.dark .calc-kpi, body.dark table th,
+    body.dark .pb-ck-wrap, body.dark .pb-ck-wrap .checklist, body.dark .case-card,
+    body.dark .semaforo > div, body.dark .stats-bar {
+      background: #fff !important; color: #111 !important; border-color: #cfd5dd !important;
+    }
+    body.dark .badge, body.dark .favor, body.dark .contra {
+      background: #f2f4f7 !important; color: #111 !important; border: 1px solid #cfd5dd !important;
+    }
+    body.dark a, a { color: #111 !important; text-decoration: none !important; }
     body.dark code { background: #f2f4f7 !important; color: #111 !important; }
-    details.kit, .box { max-width: 100% !important; }
-    #kit-diario, #kit-tilt { break-before: page; }
-    .card, .calc-out, .semaforo { break-inside: avoid; }
+    details.kit { border: 0 !important; border-top: 1.5px solid #cfd5dd !important; border-radius: 0 !important; padding: 10px 0 6px !important; margin: 10px 0 14px !important; max-width: 100% !important; background: #fff !important; }
+    details.kit > summary { list-style: none !important; padding: 0 0 6px !important; margin: 0 !important; cursor: default; }
+    details.kit > summary::-webkit-details-marker, details.kit > summary::marker { display: none !important; content: "" !important; }
+    details.kit > summary h3 { font-size: 12.5pt !important; margin: 0 !important; color: #111 !important; }
+    h2 { font-size: 15pt !important; margin: 0 0 10px !important; border-bottom: 2px solid #111; padding-bottom: 4px; }
+    h4 { font-size: 10.5pt !important; margin: 10px 0 4px !important; break-after: avoid; }
+    .box { max-width: 100% !important; padding: 8px 10px !important; margin: 8px 0 !important; border-radius: 4px !important; break-inside: avoid; }
+    .grid2 { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+    .checklist label { padding: 2px 0 !important; min-height: 0 !important; font-size: 9pt !important; }
+    .checklist input[type="checkbox"] { transform: scale(0.95); }
+    table { width: 100% !important; border-collapse: collapse !important; font-size: 8.8pt !important; margin: 6px 0 10px !important; }
+    th, td { padding: 4px 6px !important; border: 1px solid #cfd5dd !important; }
+    tr { break-inside: avoid; }
+    #kit-checklists, #kit-diario, #kit-tilt { break-before: page; }
+    #kit-diario { page: landscape; }
+    .card, .semaforo, .case-card, .pb-ck-wrap { break-inside: avoid; }
     [data-hint]:empty::before { content: ""; }
     [data-hint]:focus { background: none; outline: none; }
-    .kit-tools button, .nav-tools, #calc-aviso { display: none !important; }
     .table-scroll { overflow: visible !important; }
-    #kit-trades, #kit-dias { display: table !important; overflow: visible !important; width: 100% !important; table-layout: fixed; font-size: 6.5pt; }
+    #kit-trades, #kit-dias { display: table !important; overflow: visible !important; width: 100% !important; table-layout: fixed; font-size: 6.8pt !important; }
     #kit-trades th, #kit-trades td, #kit-dias th, #kit-dias td { min-width: 0 !important; padding: 2px 3px !important; word-break: break-word; }
-    body.print-kit nav, body.print-kit main > :not(.print-kit-keep) { display: none !important; }
-    body.print-kit main { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    body.print-kit main > :not(.print-kit-keep) { display: none !important; }
   }
 
 /* Optional TradingView guide */
@@ -370,7 +397,6 @@ body.dark .badge-skip { background: #332712; color: #ffb74d; }
   color: var(--muted); margin: -4px 0 12px;
 }
 .concept-meta strong { color: var(--ink); }
-@media print { .concept-chips, .topbar, .pb-ck-actions { display: none !important; } .case-card { break-inside: avoid; } }
 
 /* Unified Sticky Top Navbar */
 .topbar {
@@ -385,7 +411,7 @@ body.dark .badge-skip { background: #332712; color: #ffb74d; }
 }
 .topbar .brand:hover { color: var(--blue); }
 .topbar-search {
-  display: flex; align-items: center; gap: 6px; flex: 1; max-width: 420px; margin-left: auto;
+  display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; max-width: 420px; margin-left: auto;
 }
 .topbar-search input[type="search"] {
   width: 100%; height: 34px; padding: 0 10px; font: inherit; font-size: 13.5px;
@@ -435,7 +461,11 @@ body.dark .badge-skip { background: #332712; color: #ffb74d; }
   main :is(h2, h3, h4, details, [id]), mark.hit { scroll-margin-top: 70px; }
 }
 @media (max-width: 560px) {
+  .topbar { gap: 6px; padding: 0 8px; }
   .topbar .brand { display: none; }
+  .topbar-actions { gap: 5px; }
+  .topbar-actions button { padding: 0 8px; font-size: 12px; }
+  .lang-select { padding: 0 14px 0 6px; font-size: 12px; max-width: 112px; }
 }
 
 body.dark .topbar { background: rgba(22, 26, 33, 0.94); border-color: #2d3440; }

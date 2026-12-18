@@ -1,224 +1,168 @@
-# Checklists
+# Checklists Operativos
 
-SMC / ICT   ·   ES-LATAM   ·   D.1-D.7
+Manual SMC / ICT  ·  Español  ·  D.1–D.7
 
-Para estudio y simulación. Adapta horarios y límites a tu mercado. Elige D.3 o D.4 según tu modelo. Usa solo el bloque del escenario en estudio.
+Para estudio, replay y sesión en vivo. Usa D.3 (Playbook 1 · Order Block) o D.4 (Playbook 2 · FVG / iFVG) según tu modelo operativo.
 
-- **Fecha**  …
-- **Mercado y sesión**  …
-- **Zona horaria**  …
+- **Fecha:** …
+- **Mercado y sesión:** …
+- **Zona horaria:** …
 
-## D.1 Pre-mercado (5 a 10 minutos)
+## D.1 Pre-mercado (5–10 min)
 
-- [ ] Checklist de preparación hecho.
-- [ ] Plan de trading leído, con el GR y las metas.
-- [ ] Comprobé la zona horaria, las sesiones disponibles, los festivos y las noticias del instrumento. Omití las ventanas sin negociación.
-- [ ] Mapa listo. Revisé la rutina de la sesión.
-- [ ] Escenarios escritos: principal, alternativo y no hacer nada.
-- [ ] Bloqueo de la plataforma activado.
-- [ ] Decidí si hoy es día para operar.
+- [ ] Checklist de preparación listo (sin vetos).
+- [ ] Plan de trading y límites leídos.
+- [ ] Calendario, noticias y feriados revisados en el huso del activo.
+- [ ] Mapa del gráfico listo (Prep B).
+- [ ] Escenarios escritos: principal, alternativo y quedarse fuera.
+- [ ] Bloqueo automático de plataforma activado.
+- [ ] Decidí conscientemente operar hoy.
 
 ## D.2 Ficha opcional de contexto
 
-Opcional y por probar. No sustituye el checklist del método: ningún ítem de esta ficha es obligatorio para una entrada válida. Sirve para darle una calificación de contexto al trade y ver en el diario si esa calificación importa.
+### HTF (H4 / M15)
 
-### Contexto en el HTF (H4, M15)
+- [ ] Liquidez clave marcada (M, W, D, H4, M15).
+- [ ] Ciclo IRL ↔ ERL claro.
+- [ ] Última ruptura HTF a favor.
+- [ ] POI de HTF (OB, FVG o Breaker).
+- [ ] OTE en H4 / M15 (confluencia).
 
-- [ ] Liquidez del mes, de la semana, del día, del H4 y del M15.
-- [ ] IRL y ERL: ¿el precio viene de uno y va hacia el otro?
-- [ ] Última ruptura del HTF a favor.
-- [ ] POI de HTF: OB, FVG o breaker.
-- [ ] OTE en H4 y M15 (factor secundario).
+### LTF (M5 / M1)
 
-### Contexto en el LTF (M5, M1)
-
-- [ ] Liquidez de la sesión.
-- [ ] Liquidez del LTF.
+- [ ] Liquidez de la sesión identificada.
+- [ ] Liquidez local / sweep claro.
 - [ ] IRL y ERL en M5.
-- [ ] CHoCH o BOS en el LTF.
-- [ ] Zona de reacción: OB, FVG o breaker.
-- [ ] OTE en el LTF.
-- [ ] El setup de tu método.
-
-Califica los puntos de HTF marcados. Alta con 4 o 5, media con 3, baja con 0 a 2. Comprueba en el diario si la nota importa. No mide la probabilidad de acierto ni define el tamaño de la posición.
+- [ ] CHoCH o BOS confirmado en LTF.
+- [ ] Zona limpia de reacción (OB, FVG o Breaker).
+- [ ] OTE en LTF.
+- [ ] Setup completo de mi playbook.
 
 ---
 
-- **Fecha**  …
-- **Mercado y sesión**  …
-
-## D.3 Método OB
-
-En el capítulo 3, el OB es la última vela opuesta al impulso que rompe un swing al cierre. Define el riesgo según la estructura y la volatilidad.
+## D.3 Playbook 1 · Order Block
 
 ### Mapa del M15
 
-- [ ] Último CHoCH y último BOS del M15.
-- [ ] Rango del tramo del BOS (o del CHoCH si aún no hay BOS), con 0 al final y 0.5 como zona.
-- [ ] ¿El BOS vino de un retroceso hasta el Equilibrium (~50%)? Si no, es continuación de flujo (extiende el rango).
-- [ ] POI: OB del M15 dentro del rango, con reacción seguida en M5, sin mitigar (confluencia, no obligación).
-- [ ] Liquidez y gap del M15 marcados: máximos y mínimos iguales, máximos/mínimos del día y de la semana y gap de apertura.
-- [ ] Comparé la amplitud con la volatilidad de la sesión y revisé la estructura en H1, M15 y M5.
+- [ ] Último CHoCH y BOS en velas cerradas.
+- [ ] Rango trazado (0 al final, 0,5 como zona).
+- [ ] ¿BOS tras retroceso de 50%? Si no, estirar rango.
+- [ ] POI de M15 sin consumir marcado (confluencia).
+- [ ] EQH/EQL, PDH/PDL y gaps marcados.
+- [ ] Amplitud revisada frente a volatilidad de la sesión.
 
-### Risk Entry, a favor del M15
+### Risk Entry (a favor del M15)
 
-- [ ] Precio en premium (venta) o discount (compra) del M15, leyendo el 0.5 como zona.
-- [ ] CHoCH de swing en M1, con cierre: rompió el swing que originó el último extremo.
-- [ ] Swings independientes: tres velas o más, una de color opuesto, sin vela compartida.
-- [ ] Orden en el OB intacto que originó el CHoCH (no violado antes de la ruptura).
-- [ ] Ninguna liquidez intacta justo detrás del OB, cerca del stop.
-- [ ] ¿POI del M15 cerca? Refuerza; no es obligatorio.
+- [ ] Precio en premium (ventas) o discount (compras) del M15.
+- [ ] CHoCH de swing en M1 con cierre de cuerpo.
+- [ ] Swings independientes (≥3 velas, color opuesto, sin compartir).
+- [ ] Orden en OB intacto origen del CHoCH.
+- [ ] Sin liquidez intacta pegada detrás del stop.
+- [ ] POI de M15 cercano (confluencia).
 
-### Sniper Entry, a favor del M15
+### Sniper Entry (a favor del M15)
 
-- [ ] Precio en premium (venta) o discount (compra) del M15, leyendo el 0.5 como zona.
-- [ ] CHoCH y luego BOS en M1, en la misma dirección, con swings independientes.
-- [ ] Orden en el OB intacto del BOS (o base, inside bar o imbalance en el camino).
-- [ ] Ninguna liquidez intacta justo detrás del OB, cerca del stop.
-- [ ] OB del CHoCH reservado para la reentrada, si la Sniper toca stop.
+- [ ] Precio en premium (ventas) o discount (compras) del M15.
+- [ ] CHoCH + BOS en M1 con swings independientes.
+- [ ] Orden en OB intacto del BOS (o base/inside bar).
+- [ ] Sin liquidez intacta pegada detrás del stop.
+- [ ] OB del CHoCH reservado para reentrada única si salta.
 
-## Notas
+### Confirmation Entry (contra el M15)
 
-- …
-- …
+- [ ] Dentro de ventana y límite contratendencia del plan.
+- [ ] En el extremo opuesto del rango M15 (~0,79).
+- [ ] CHoCH + BOS en M1 contra M15, swings independientes.
+- [ ] Orden en OB del CHoCH en la punta (nunca BOS OB).
+- [ ] Al menos 3:1 hasta el 50% del tramo actual de M15.
+- [ ] Confluencia fuerte (POI + sweep + libre detrás del stop).
 
----
+### Antes de enviar la orden
 
-- **Fecha**  …
-- **Mercado y sesión**  …
+- [ ] Orden limitada 2–3 ticks antes del borde del OB (o 50% MT si el OB es muy grande).
+- [ ] Stop unos ticks más allá del bloque y liquidez; tamaño al presupuesto.
+- [ ] Espacio libre de ≥ 3R antes de la primera barrera.
+- [ ] El precio no tocó el objetivo aún (si llega antes, cancelar).
+- [ ] Regla de breakeven definida en R.
+- [ ] Sin vetos de la sección 5.5 y dentro del límite diario.
 
-## D.3 Método OB
+### Vetos obligatorios (Sección 5.5)
 
-### Confirmation Entry, contra el M15
-
-- [ ] Ventana y límite de pérdida para contratendencia definidos en el plan.
-- [ ] Orden en el extremo del lado opuesto del rango del M15 (~0.79 de la pierna menor).
-- [ ] CHoCH y luego BOS en M1 contra el M15, con swings independientes.
-- [ ] Orden en el OB intacto del CHoCH, en el extremo de la pierna; nunca en el OB del BOS.
-- [ ] El 0.5 del rango del M15 ofrece al menos 3:1 hasta la entrada.
-- [ ] Más confluencia que en las entradas a favor (POI, liquidez barrida, sin liquidez detrás del stop).
-
-### La orden, antes de enviarla
-
-- [ ] Orden limitada en el borde cercano (inferior en venta, superior en compra). Una entrada más profunda puede quedar sin ejecutar.
-- [ ] Stop estructural más allá del bloque y la liquidez cercana. Tamaño ajustado al riesgo en dinero.
-- [ ] Espacio para al menos 3R antes de la primera barrera. En Confirmation, objetivo en la mitad del rango de M15.
-- [ ] El precio aún no llegó al objetivo. Si llega antes de la ejecución, la orden se cancela.
-- [ ] Regla de breakeven definida en R antes de enviar la orden.
-- [ ] Dentro del horario, sin veto de la sección 3.3.1 y dentro del límite de trades del día.
-
-### Anticipaciones (opcional - Flip / Breaker / Imbalance / Vela M5)
-
-- [ ] Siempre a favor del M15 y en la zona correcta (premium/discount) - nunca fuera de zona.
-- [ ] Flip validado (rompió estructura) / Breaker en swap zone (ideal 50%-61% o gap) / Vela a vela únicamente en M5.
-- [ ] Stop más allá del extremo de la estructura. Si el riesgo supera el límite, espera o descarta.
-
-## Notas
-
-- …
-- …
+- [ ] El borde lejano del OB nunca fue violado antes del CHoCH/BOS.
+- [ ] Sin noticias de alto impacto en la ventana de la orden.
+- [ ] Sin operar contra M15 fuera del extremo opuesto del rango (~79%–100%).
 
 ---
 
-- **Fecha**  …
-- **Mercado y sesión**  …
+## D.4 Playbook 2 · FVG / iFVG (NQ / MNQ)
 
-## D.4 Método FVG/iFVG · NQ / MNQ
+### Mapa pre-apertura
 
-Ejemplo histórico · NQ / MNQ · ET
+- [ ] H4 y 15m: dirección principal, DOL (IRL → ERL) y espacio.
+- [ ] Aperturas (00:00, 08:30, 09:30, 13:30 ant.), NDOG y NWOGs.
+- [ ] Liquidez: PDH/PDL, lunes, Asia, Londres, 08:00–09:30 (+ AM/almuerzo en PM).
+- [ ] POIs de 15m y H4 en el camino marcados.
+- [ ] Hipótesis del día (AMD / tendencia / rango) e invalidación.
+- [ ] Niveles X y Y definidos (“solo compro arriba de X / vendo abajo de Y”).
 
-### Mapa, antes de las 09:30
+### Gatillo y Filtros
 
-- [ ] H4 y 15m: dirección principal, DOL diario (PDH/PDL, IRL → ERL) y espacio hasta el objetivo.
-- [ ] NQ · Aperturas disponibles (00:00, 08:30, 09:30 y 13:30 anterior, ET). NDOG a las 18:00 y NWOG de las últimas cinco semanas si existen.
-- [ ] NQ · PDH/PDL de la última jornada, lunes, Asia, Londres y 08:00-09:30 ET solo si hubo negociación. Por la tarde incluye la mañana y el almuerzo.
-- [ ] FVG, OB, breaker (y PB secundario) de 15m y H4 en el camino.
-- [ ] Registré la hipótesis del día (AMD, tendencia, rango o consolidación) y qué la invalidaría.
-- [ ] "Solo compro arriba de X / solo vendo abajo de Y".
+- [ ] Del lado correcto del bloque de aperturas.
+- [ ] Alineado al flujo de 15m (o solo extremos en rango).
+- [ ] FPFVG bien proporcionado (o POI + sweep + iFVG en Asia/HTF).
+- [ ] Reacción a sweep, POI 15m/H4 o continuación/Breaker.
+- [ ] Zona limpia (sin FVGs opuestos apilados).
+- [ ] Tipo 1 (iFVG/V): cuerpo cerró más allá de toda la zona + aperturas.
+- [ ] Tipo 2 (Rechazo/BPR/Cont.): cierre firme fuera de zona (no vela en contra).
+- [ ] Mecha contraria ≤ cuerpo (envolvente presente en Tipo 1).
+- [ ] Primera vela fuerte y no sobreextendida (≤ 2× ancho del FVG).
+- [ ] Sin defensa contraria (apertura, FVG/OB 15m, NWOG) antes de +1R.
+- [ ] Espacio libre hasta +2R y sin noticia inminente.
 
-### El gatillo
+### Orden y Gestión
 
-- [ ] El precio está del lado correcto del bloque de aperturas (una apertura cercana en el camino debe ser superada por la vela).
-- [ ] A favor del flujo del 15m/HTF (evitar ir contra la tendencia principal; en 15m lateral, operar solo en los extremos).
-- [ ] Si es NY AM/PM: FPFVG marcado (regla fija del plan p/ la vela de las 09:30) y de buen tamaño. (En Asia o corrección de HTF: POI + sweep + iFVG / iFVG de la pierna del sweep.)
-- [ ] Reacción a un sweep o a un POI de 15m/H4 (cerrado en el timeframe del POI), o continuación/breaker. Si hubo sweep, corresponde a esta reacción.
-- [ ] Zona marcada (FPFVG, FVG 1m-5m, iFVG 15m, BPR, NWOG o Breaker), FVG singular (sin secuencia de FVGs en contra) y estructura marcada si es corrección de HTF/Asia (en el FPFVG de apertura no exige estructura previa).
-- [ ] Si es Tipo 1 (iFVG / iFVG 15m / iFVG de la pierna / NWOG / Reversión en V): el cuerpo cerró más allá de toda la zona elegida en el TF marcado (FVG entero o NWOG/bloque de aperturas) y de las aperturas en el camino; en corrección de HTF/Asia, exige CHoCH/MSS/CISD o iFVG de la pierna del sweep.
+- [ ] A mercado al cierre de la vela gatillo.
+- [ ] Stop detrás de la defensa (nunca sobre una apertura).
+- [ ] Tamaño calculado según stop dentro del riesgo y drawdown.
+- [ ] BE planeado en +1R y salida integral en +2R.
+- [ ] Dentro de ventana, semáforo y límite diario.
 
-## Notas
+### Chequeo de sesgo (2 “sí” = no entres)
 
-- …
-- …
-
----
-
-- **Fecha**  …
-- **Mercado y sesión**  …
-
-## D.4 Método FVG/iFVG · NQ / MNQ
-
-### El gatillo
-
-- [ ] Si es Tipo 2 (rechazo FPFVG / FVG continuación / BPR / Breaker / retest NWOG o iFVG 15m): la vela de entrada cierra fuerte fuera de la zona (en el BPR, fuera del solapamiento ya confirmado; en continuación, tras IRL preservado con BOS). Una vela de toque que cerró en contra no sirve.
-- [ ] Mecha contraria ≤ cuerpo. El tipo 1 cubre la apertura anterior. El filtro estricto exige envolver toda la vela del FVG. En el tipo 2 es opcional.
-- [ ] Es la primera vela fuerte; si cerró > 2x el rango más allá de la zona, reevaluar si esperar retest u omitir.
-- [ ] Ninguna defensa contraria antes de +1R (apertura sin superar, FVG/iFVG/OB/breaker 15m recientes, POI H4 o NWOG abierto).
-- [ ] Espacio hasta 2R y calendario revisado.
-
-### ¿El sesgo está en duda? Dos "sí" y no entres a favor de él.
-
-- [ ] ¿El último impulso a favor se detuvo antes de la liquidez?
-- [ ] ¿El máximo (o mínimo) de esta pierna quedó por debajo/arriba del anterior sin superarlo?
-- [ ] ¿Un FVG a favor acaba de convertirse en iFVG en contra?
-
-### La orden
-
-- [ ] A mercado, al cierre de la vela gatillo.
-- [ ] Stop detrás de la defensa (prioridad: extremo → mecha del FVG / vela de entrada → apertura del cuerpo en vela gigante). Nunca encima de una apertura.
-- [ ] Calculé el tamaño según el stop y mi límite de pérdida por operación. Revisé el margen de pérdida disponible. Si el lote mínimo supera el límite, no entro.
-- [ ] Exige espacio hasta 2R. En +1R mueve el stop a la entrada. Salida total en +2R. Registra costos y deslizamiento.
-- [ ] Verifiqué horario, eventos y límites de pérdidas y operaciones del plan. El semáforo clasifica el contexto. Ningún color predice el resultado.
-
-## Notas
-
-- …
-- …
+- [ ] ¿El último impulso se frenó antes de la liquidez?
+- [ ] ¿El extremo de esta pierna quedó corto frente al previo?
+- [ ] ¿Un FVG a favor acaba de invertirse en iFVG en contra?
 
 ---
 
-- **Fecha**  …
-- **Mercado y sesión**  …
+## D.5 Filtro de 3 segundos antes del clic
 
-## D.5 Antes del clic
-
-- [ ] ¿Está en el plan?
+- [ ] ¿Está en mi plan?
 - [ ] ¿El contexto lo permite?
-- [ ] ¿El riesgo está dentro de los límites?
+- [ ] ¿El riesgo entra en el límite?
 
-Escribe una línea: qué veo y por qué voy a entrar. Un solo "no" y no haces clic.
+> Resume en una línea por qué entras. Un solo "no" = manos quietas.
 
-- …
-- …
+## D.6 Post-sesión
 
-## D.6 Después de la sesión (incluyendo Revisión del Día)
-
-- [ ] Captura ANTES de la entrada y captura post-sesión con todas las entradas (tomadas y omitidas por duda).
-- [ ] Guía de Revisión del Día hecha: tipo de día previsto × real, minuto exacto del cambio de sesgo y veredicto de proceso (sección 1.3).
-- [ ] Cada trade registrado en el diario (E.1) con error, emoción y si siguió el plan.
-- [ ] Línea del día registrada en E.2 (trades, resultado, tipo de día, emoción, actitud y dudas).
-- [ ] Círculos del desafío de las 20 operaciones actualizados.
-- [ ] Revisé los límites de la próxima sesión y la regla de pausa tras pérdidas de mi plan.
+- [ ] Capturas antes y después guardadas (incluyendo setups saltados).
+- [ ] Revisión diaria hecha: día previsto × real y veredicto de proceso.
+- [ ] Cada trade registrado en E.1.
+- [ ] Resumen diario registrado en E.2.
+- [ ] Reto de las 20 operaciones actualizado.
+- [ ] Límites de la próxima sesión revisados.
 
 ## D.7 Revisión semanal (día fijo)
 
-- [ ] Cuántos trades, cuántos dentro del plan, resultado en R.
-- [ ] Qué acerté.
-- [ ] Dónde fallé y dónde dudé (señal válida que no tomé).
-- [ ] Resultado por sesión, setup, día de la semana y emoción: ¿algún patrón?
-- [ ] Un ajuste para la próxima semana, como máximo.
-- [ ] ¿Se alcanzó algún límite semanal o mensual? ¿Respeté la pausa?
+- [ ] Total de trades, % dentro del plan y resultado neto en R.
+- [ ] Qué ejecuté bien esta semana.
+- [ ] Errores y dudas principales.
+- [ ] Patrones por sesión, setup, día y emoción.
+- [ ] Máximo un ajuste concreto para la próxima semana.
+- [ ] Límites semanales/mensuales y pausas respetados.
 
-## Notas
+## Notas de la sesión
 
+- …
 - …
 - …

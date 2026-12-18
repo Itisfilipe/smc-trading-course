@@ -231,7 +231,7 @@
 
 <figure>
   <img src="../assets/img/en-us/g32_mtf_real_nq.png" alt="Real Multi-Timeframe walkthrough on NQ (Nov 20, 2026 · H4 → M15 → M1): H4 confirms bearish BOS and 26,000 SSL DOL; M15 draws Fibonacci (26,603.50 → 26,000) proving Premium + 15m FVG + London High sweep; M1 executes on the main 09:54 iFVG with a buffered stop delivering +2R." width="1440" height="1520" loading="lazy" decoding="async">
-  <figcaption><strong>Complete real-chart MTF walkthrough (NQ · Nov 20, 2026 · ET · H4 → M15 → M1).</strong> H4 confirms the bearish BOS and draw on liquidity (26,000 SSL); M15 anchors Fibonacci on the leg (26,603.50 → 26,000) proving that the 15m FVG and 10:00 London High sweep sit deep in Premium (above 0.79); M1 tracks the main 09:54 FVG (27.75 pts), waits for 10:12 to clear the stacked 09:53 FVG too, and enters with a buffered stop (+20 ticks above the retest/iFVG at 26,345), hitting +2R at 10:19 (full breakdown in <a href="#fvg-exemplos">NQ Case 1</a>).</figcaption>
+  <figcaption><strong>Complete real-chart MTF walkthrough (NQ · Nov 20, 2026 · ET · H4 → M15 → M1).</strong> H4 confirms the bearish BOS and draw on liquidity (26,000 SSL); M15 anchors Fibonacci on the leg (26,603.50 → 26,000) proving that the 15m FVG and 10:00 London High sweep sit deep in Premium (above 0.79); M1 tracks the main 09:54 FVG (27.75 pts), waits for 10:12 to clear the stacked 09:53 FVG too, and enters with a buffered stop at 26,345 (+20 ticks above the iFVG), hitting +2R at 10:19 (full breakdown in <a href="#fvg-exemplos">NQ Case 1</a>).</figcaption>
 </figure>
 
 <p><strong>The classic refinement trap (“OB inside OB”):</strong> many traders mark an M15 OB, drop to M1, and pick a tiny nested micro-OB buried at the far edge of the M15 zone hoping for a sniper fill. Most of the time, price reacts at the near edge of the M15 POI, turns, and leaves their limit order behind.</p>
@@ -517,7 +517,7 @@
 <p>Before touching M1, build your M15 map using <strong>closed candles only</strong>:</p>
 <ol>
   <li><strong>Direction:</strong> mark the latest BOS (confirmed trend) or latest CHoCH (reversal alert).</li>
-  <li><strong>Dealing range:</strong> pull Fibonacci from origin to end of the latest BOS leg (or CHoCH leg if no BOS yet), with 0 at the end. If a new BOS prints <em>without</em> price first retracing to ~50%, that’s order-flow continuation — extend the range rather than resetting it. Only redraw on the new leg after a healthy 50% pullback followed by a BOS.</li>
+  <li><strong>Dealing range:</strong> pull Fibonacci from origin to end of the latest BOS leg (or CHoCH leg if no BOS yet), with 0 at the end. If a new BOS prints <em>without</em> price first retracing to ~50%, that’s order-flow continuation — extend the range rather than resetting it. Only redraw on the new leg after a healthy 50% pullback followed by a BOS. <em>Practical exception:</em> if a leg becomes over-extended relative to normal session volatility (e.g., &gt; 1,500 pts on WIN), shorten the range to the latest clean leg that produced a BOS and clear POI.</li>
   <li><strong>POI &amp; liquidity:</strong> mark the unmitigated M15 OB on the right side (premium for shorts, discount for longs), plus equal highs/lows, PDH/PDL, and open gaps.</li>
 </ol>
 
@@ -541,8 +541,8 @@
 <h4>1) Risk Entry (with M15)</h4>
 <p>With price on the right side of the M15 range (premium for shorts, discount for longs — ideally reacting at a POI), wait for M1 to break the swing that originated the extreme (CHoCH). Place a limit order at the near edge of the <strong>OB that launched the CHoCH</strong>.</p>
 <figure>
-  <img src="../assets/img/en-us/f06_risk.png" alt="Risk Entry schematic: bearish M15, premium zone, M1 CHoCH, sell limit on the lower edge of the OB." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Risk Entry.</strong> Bearish M15 + premium reaction + M1 CHoCH → sell limit at the OB’s lower edge, stop above the block, 3R target.</figcaption>
+  <img src="../assets/img/en-us/f06_risk.png" alt="Risk Entry schematic: bearish M15, premium zone, M1 CHoCH, sell limit on the M1 OB with stop just above the M1 OB." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Risk Entry.</strong> Bearish M15 + premium reaction + M1 CHoCH → sell limit at the M1 OB with stop just above the M1 OB (inside the M15 POI), 3R target.</figcaption>
 </figure>
 
 <p><strong>POI failure variant (at market):</strong> if price sweeps into the M15 POI, fails, and closes sharply back on the other side of the block without offering a clean pullback, you can enter at market on that close with the stop beyond the failed high/low.</p>
@@ -554,24 +554,24 @@
 <h4>2) Sniper Entry (with M15, after BOS)</h4>
 <p>Often price prints the M1 CHoCH and takes off without revisiting the origin OB, forming a shallow pullback and a <strong>BOS</strong> in the new direction. Place your limit at the <strong>BOS OB</strong> (or base/inside bar along the move) and <strong>reserve the original CHoCH OB for one planned re-entry</strong> if the Sniper gets swept out.</p>
 <figure>
-  <img src="../assets/img/en-us/f07_sniper.png" alt="Sniper Entry schematic: M1 CHoCH followed by BOS, sell limit placed on the BOS OB." width="1440" height="620" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f07_sniper.png" alt="Sniper Entry schematic: M1 CHoCH followed by BOS, sell limit placed on the BOS OB." width="1440" height="660" loading="lazy" decoding="async">
   <figcaption><strong>Sniper Entry.</strong> Limit rests at the BOS OB; the extreme CHoCH OB stays reserved as Plan B.</figcaption>
 </figure>
 <figure>
-  <img src="../assets/img/en-us/f11_reentrada.png" alt="Stopped Sniper (-1R) followed by planned re-entry at the CHoCH OB (+3R) for +2R net." width="1440" height="620" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f11_reentrada.png" alt="Stopped Sniper (-1R) followed by planned re-entry at the CHoCH OB (+3R) for +2R net." width="1440" height="660" loading="lazy" decoding="async">
   <figcaption><strong>Re-entry math.</strong> If the Sniper stops out (−1R) on a deeper pullback, the planned re-entry at the CHoCH OB (+3R) closes the sequence at +2R net (with identical cash risk).</figcaption>
 </figure>
 
 <h4>3) Confirmation Entry (counter-M15)</h4>
-<p>Fading M15 only makes sense when price stretches to the <strong>opposite extreme of the range</strong> (~79% of the smaller leg) leaving wide room back to <strong>50% of the current M15 leg</strong>. Require <strong>M1 CHoCH + BOS</strong> counter-M15, stronger confluence (POI or clean sweep), and enter <strong>only at the CHoCH OB at the extreme</strong> — never the BOS OB. Target <strong>50% of the current M15 leg</strong>, requiring at least <strong>3:1</strong>.</p>
+<p>Fading M15 only makes sense when price stretches to the <strong>opposite extreme of the range (~79%–100%)</strong> leaving wide room back to <strong>50% of the current M15 leg</strong>. Require <strong>M1 CHoCH + BOS</strong> counter-M15, stronger confluence (POI or clean sweep), and enter <strong>only at the CHoCH OB at the extreme</strong> — never the BOS OB. Target <strong>50% of the current M15 leg</strong>, requiring at least <strong>3:1</strong>.</p>
 <figure>
-  <img src="../assets/img/en-us/f08_confirmation.png" alt="Confirmation Entry buying against bearish M15 at the range extreme after M1 CHoCH + BOS, targeting 50% of the current M15 leg." width="1440" height="620" loading="lazy" decoding="async">
+  <img src="../assets/img/en-us/f08_confirmation.png" alt="Confirmation Entry buying against bearish M15 at the range extreme after M1 CHoCH + BOS, targeting 50% of the current M15 leg." width="1440" height="660" loading="lazy" decoding="async">
   <figcaption><strong>Confirmation Entry.</strong> Against a bearish M15, M1 reverses at the bottom with CHoCH + BOS. Skip the BOS OB and bid the extreme CHoCH OB targeting 50% of the current M15 leg.</figcaption>
 </figure>
 
 <h3 id="ob-ordem">5.4 Order Placement, Stop, Target &amp; Management</h3>
 <ul>
-  <li><strong>Entry (human-reproducible):</strong> on standard blocks, place your limit order <strong>2–3 ticks in front of the OB edge</strong> (just below a bearish OB or just above a bullish OB) so you don’t get front-run by a tick. On an <em>oversized</em> OB where edge entry shrinks reward below 3R, keep your structural stop behind the block and move the <strong>entry</strong> inward to <strong>50% of the OB (MT)</strong> — accepting missed shallow tags in exchange for preserving ≥ 3R.</li>
+  <li><strong>Entry (human-reproducible):</strong> on standard blocks, place your limit order <strong>2–3 ticks in front of the OB edge</strong> (just below a bearish OB or just above a bullish OB) so you don’t get front-run by a tick. On an <em>oversized</em> OB where edge entry shrinks reward below 3R, keep your structural stop behind the block and move the <strong>entry</strong> inward to <strong>50% of the OB (MT)</strong> — accepting missed shallow tags in exchange for preserving ≥ 3R. <em>(Note: in this playbook, 50% MT may be measured across the full operational OB range, wicks included, as shown in OB Cases 1 &amp; 3.)</em></li>
   <li><strong>Technical stop:</strong> always <strong>a few ticks beyond</strong> the OB / reversal extreme and any resting liquidity right behind it, allowing for spread and volatility — never pull a structural stop inside the block.</li>
   <li><strong>Minimum 3R target:</strong> measure distance from entry to the first real barrier (opposing liquidity, intact OB, or 50% of the current M15 leg on Confirmation) and divide by your stop distance. If there isn’t <strong>at least 3R of clean room</strong>, skip it — <em>never</em> tighten a structural stop artificially just to force 3R.</li>
   <li><strong>Position size:</strong> size contracts to your stop using the <a href="#kit-calc">Position Size Calculator</a> so cash risk stays fixed. Define your breakeven trigger (e.g., move to entry at +1.33R, +1.5R, or +200 pts on WIN) before placing the order.</li>
@@ -610,7 +610,7 @@
 </figure>
 
 <div class="box rule">
-  <p><strong>Official Playbook 1 checklist:</strong> run through <a href="#kit-ck-ob">Checklist D.3 · OB Method</a> in the Trader's Kit before placing any order.</p>
+  <p><strong>Official Playbook 1 checklist:</strong> run through the <a href="#ob-checklist">Playbook 1 Checklist (Section 5.7)</a> right below (with Markdown copy button) or the full review version in <a href="#kit-ck-ob">D.3 of the Trader's Kit</a>.</p>
 </div>
 
 <h3 id="ob-exemplos">5.6 Real Chart Cases (M15 + M1)</h3>
@@ -626,11 +626,11 @@
 </div>
 
 <div class="case-card">
-  <h4>OB Case 2 · Short Risk Entry 2 Ticks in Front of OB (+3R in 10 min) <span class="badge badge-win">Win (+3R)</span></h4>
-  <p><strong>Read:</strong> bearish M15 leg (174,345 → 172,065, 50% at 173,205) pulling back into Premium/OTE. On M1, after the <strong>prior BOS</strong> (09:55), the 10:05 bar closes below the 09:47 HL confirming the <strong>CHoCH</strong>. Sell limit rests <strong>2 ticks below the OB edge</strong> (173,530) with stop 3 ticks above the 10:00 high (173,815, 285-pt risk). Fills at 10:07 with just 35 pts of heat, triggers BE (+200 pts) at 10:10, and hits <strong>+3R (+855 pts)</strong> at 10:17.</p>
+  <h4>OB Case 2 · Long Risk Entry With Clean Prominent Swings (+3R in 4 min) <span class="badge badge-win">Win (+3R)</span></h4>
+  <p><strong>Read:</strong> clean bullish M15 leg (167,355 → 168,870, 50% at 168,113) pulling back into equilibrium. On M1, the selloff prints wide, unmistakable swings: a <strong>bearish BOS</strong> at 10:53 validates the 10:49 protected LH; at 11:03, a decisive body close above it confirms the <strong>CHoCH</strong>. Buy limit sits <strong>2 ticks above the 10:57 OB</strong> (168,250) with stop 3 ticks below the low (168,110, 140-pt risk). Fills at 11:06 with only 25 pts of heat, arms BE (+200 pts) at 11:08, and rips to <strong>+3R (+420 pts)</strong> at 11:10.</p>
   <figure>
-    <img src="../assets/img/en-us/win/risk_2026-07-08_1005.png" alt="Real WIN chart (Jul 8): M15 Premium/OTE, prior BOS + M1 CHoCH, and 2-tick OB front-run hitting +3R (+855 pts) in 10 minutes." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>WIN · M15 &amp; M1 · Jul 8, 2026 · Tick-verified. Natural 2-tick front-run on the OB edge with minimal heat.</figcaption>
+    <img src="../assets/img/en-us/win/risk_2026-11-06_1103.png" alt="Real WIN chart (Nov 6): bullish M15 leg pulling back to 50%, prominent M1 BOS + CHoCH swings, and 2-tick OB front-run delivering +3R (+420 pts) in 4 minutes." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · M15 &amp; M1 · Nov 6, 2026 · Tick-verified. Clean M1 swings and natural 2-tick OB front-run with minimal heat.</figcaption>
   </figure>
 </div>
 
@@ -682,7 +682,7 @@
   <div class="grid2">
     <div class="checklist box rule"><p><strong>1. M15 Context Map</strong></p>
       <label><input type="checkbox" data-key="pb1-m15-struct">Latest M15 CHoCH and BOS marked on closed candles.</label>
-      <label><input type="checkbox" data-key="pb1-m15-fibo">Fibonacci anchored on the current M15 leg (1 at origin, 0 at extreme, 50% as zone; shortened if over-extended).</label>
+      <label><input type="checkbox" data-key="pb1-m15-fibo">Fibonacci anchored on the current M15 leg (1 at origin, 0 at extreme, 50% as zone; shortened if over-extended, e.g. &gt; 1,500 pts on WIN).</label>
       <label><input type="checkbox" data-key="pb1-m15-poi">Unmitigated M15 POI marked inside Premium/Discount (confluence).</label>
       <label><input type="checkbox" data-key="pb1-m15-liq">Liquidity marked: EQH/EQL, PDH/PDL, weekly high/low, and open gaps.</label>
     </div>
@@ -733,13 +733,13 @@
 <h3 id="fvg-mapa">6.2 Pre-Open Map &amp; AMD Scenarios on NQ</h3>
 <p>Before 09:30 ET, build your chart map in three minutes:</p>
 <ol>
-  <li><strong>Macro (D1 / H4 / M15):</strong> primary direction and zones sitting <em>directly in price’s path</em> (15m and H4 FVGs, OBs, and Breakers; Propulsion Blocks and round numbers as secondary levels).</li>
+  <li><strong>Macro (D1 / H4 / M15):</strong> primary direction, M15 leg Fibonacci (Premium/Discount), and zones sitting <em>directly in price’s path</em> (15m and H4 FVGs, OBs, and Breakers; Propulsion Blocks and round numbers as secondary levels).</li>
   <li><strong>Liquidity (DOL):</strong> mark PDH/PDL, highs/lows of the prior 3 sessions, Monday, Asia, London, and pre-market (08:00–09:30). In the afternoon, add morning and lunch extremes. If PDH or PDL has already been swept, retire that target and locate the next one.</li>
   <li><strong>Opens &amp; Gaps:</strong> mark 00:00, 08:30 (and 09:30 once it prints), NDOG (18:00), and open NWOGs from the prior 5 weeks.</li>
 </ol>
 
 <h4>The 5 AMD scenarios across Asia, London &amp; New York</h4>
-<p>Compare what Asia (20:00–00:00) and London (02:00–05:00) already accomplished so you know what to expect at 09:30 ET:</p>
+<p>Compare what the Asia liquidity range (20:00–00:00; distinct from the optional ~18:15–21:00 trading window) and London (02:00–05:00) already accomplished so you know what to expect at 09:30 ET:</p>
 <table class="amd">
   <thead><tr><th scope="col">Asia</th><th scope="col">London</th><th scope="col">New York (09:30) Expectation</th></tr></thead>
   <tbody>
@@ -903,7 +903,7 @@
 </div>
 
 <div class="box rule">
-  <p><strong>Official Playbook 2 checklist:</strong> run through <a href="#kit-ck-fvg">Checklist D.4 · FVG/iFVG Method</a> in the Trader's Kit before and during the session.</p>
+  <p><strong>Official Playbook 2 checklist:</strong> run through the <a href="#fvg-checklist">Playbook 2 Checklist (Section 6.9)</a> right below (with Markdown copy button) or the full version in <a href="#kit-ck-fvg">D.4 of the Trader's Kit</a>.</p>
 </div>
 
 <h3 id="fvg-exemplos">6.8 Real NQ Cases (M1)</h3>
@@ -911,27 +911,27 @@
 
 <div class="case-card">
   <h4>NQ Case 1 · Type 1 (iFVG) After London High Sweep + 15m POI <span class="badge badge-win">Win (+2R)</span></h4>
-  <p><strong>Read:</strong> at 10:00 NQ sweeps the London high (26,447.75) into a bearish 15m FVG above. At 10:12 a strong candle closes below the 09:53 bullish FVG, the FPFVG, the opens, and structure (09:58 low): <strong>market short (26,264.50)</strong>. Notice the path filter: the 08:45 bullish 15m FVG sits at <strong>1.04R</strong> — just <em>beyond</em> +1R, so breakeven protects the trade before reaching it. +2R hit cleanly at 10:18.</p>
+  <p><strong>Read:</strong> at 10:00 NQ sweeps the London high (26,447.75) into a bearish 15m FVG above. At 10:12 a strong candle closes below the main 09:54 M1 FVG and the FPFVG: <strong>market short (26,264.50)</strong> with a buffered stop above the iFVG (26,345, 80.50-pt risk). Notice the path filter: the bullish 15m FVG sits <em>beyond</em> +1R, so breakeven protects the trade before reaching it. +2R hit cleanly at 10:19.</p>
   <figure>
-    <img src="../assets/img/en-us/mnq/ifvg_2026-11-20.png" alt="Real NQ chart (Nov 20, 2026): London high sweep into 15m FVG followed by bearish iFVG delivering +2R." width="1200" height="600" loading="lazy" decoding="async">
-    <figcaption>NQ M1 · Nov 20, 2026 (ET) · 75.75-pt risk · Full +2R exit at 10:18.</figcaption>
+    <img src="../assets/img/en-us/mnq/ifvg_2026-11-20.png" alt="Real NQ chart (Nov 20, 2026): London high sweep into 15m FVG followed by bearish iFVG delivering +2R." width="1400" height="820" loading="lazy" decoding="async">
+    <figcaption>NQ M1 · Nov 20, 2026 (ET) · 80.50-pt risk (buffered stop) · Full +2R exit at 10:19.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>NQ Case 2 · Type 1 (iFVG) Stopped Within Plan <span class="badge badge-loss">Stop (−1R)</span></h4>
-  <p><strong>Read:</strong> after clearing the 08:13 high and snapping back, the 09:40 bar closes decisively below the bullish FPFVG, both opens (08:30/09:30), and the 09:27 swing low (structure). Short at 29,806.00 with a 62-pt stop above the trigger bar. Price whips right back and stops out at 09:42. 100% by the book — take the −1R cleanly and don’t revenge trade.</p>
+  <p><strong>Read:</strong> after sweeping pre-NY buy-side liquidity (BSL) and snapping back, the 09:40 bar closes decisively below the bullish FPFVG and both opens (08:30/09:30). Short at 29,806.00 with a 62-pt stop above the trigger bar. Price whips right back and stops out at 09:42. 100% by the book — take the −1R cleanly and don’t revenge trade.</p>
   <figure>
-    <img src="../assets/img/en-us/mnq/ifvg_2026-07-10.png" alt="Real NQ chart (Jul 10, 2026): valid bearish iFVG on the FPFVG that stops out two minutes later." width="1200" height="600" loading="lazy" decoding="async">
+    <img src="../assets/img/en-us/mnq/ifvg_2026-07-10.png" alt="Real NQ chart (Jul 10, 2026): valid bearish iFVG on the FPFVG that stops out two minutes later." width="1400" height="820" loading="lazy" decoding="async">
     <figcaption>NQ M1 · Jul 10, 2026 (ET) · 62.00-pt risk · Clean technical stop at 09:42.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>NQ Case 3 · Type 2 (FPFVG Rejection After 3-Bar Pullback) <span class="badge badge-win">Win (+2R)</span></h4>
-  <p><strong>Read:</strong> strong drop off 09:30 leaves a bearish FPFVG. From 09:36 to 09:38 price retraces into the box and closes green on the touch bar (09:38) — <strong>never short a bullish touch bar</strong>. At 09:39 a strong bearish bar closes below both the FPFVG and 08:30 open: short at 29,568.00 (45.50-pt stop) with clear liquidity at the Sep 4 low (2.20R). +2R delivered in five minutes.</p>
+  <p><strong>Read:</strong> strong drop off 09:30 leaves a bearish FPFVG. From 09:36 to 09:38 price retraces into the box and closes green on the touch bar (09:38) — <strong>never short a bullish touch bar</strong>. At 09:39 a strong bearish bar closes below both the FPFVG and 08:30 open: short at 29,568.00 (45.50-pt stop) with clear liquidity at the prior day low (PDL · 2.20R). +2R delivered in five minutes.</p>
   <figure>
-    <img src="../assets/img/en-us/mnq/rej_2026-09-08.png" alt="Real NQ chart (Sep 8, 2026): clean bearish FPFVG rejection hitting +2R at 09:44." width="1200" height="600" loading="lazy" decoding="async">
+    <img src="../assets/img/en-us/mnq/rej_2026-09-08.png" alt="Real NQ chart (Sep 8, 2026): clean bearish FPFVG rejection hitting +2R at 09:44." width="1400" height="820" loading="lazy" decoding="async">
     <figcaption>NQ M1 · Sep 8, 2026 (ET) · 45.50-pt risk · +2R exit at 09:44.</figcaption>
   </figure>
 </div>
@@ -940,34 +940,34 @@
   <h4>NQ Case 4 · Type 2 in the Afternoon Session (NY PM) <span class="badge badge-be">Breakeven (0R)</span></h4>
   <p><strong>Read:</strong> heavily bearish morning. In NY PM (13:30 ET), price continues lower and prints the afternoon FPFVG at 13:35. The 13:37 bar taps the gap short of CE and closes green (wait); 13:38 closes strong below: short at 27,002.50 with a 40-pt stop above the defended extreme. Hits +1R (BE armed), stalls into 14:00, and exits flat at 14:10.</p>
   <figure>
-    <img src="../assets/img/en-us/mnq/rej_2026-11-17_pm.png" alt="Real NQ chart (Nov 17, 2026 PM): afternoon FPFVG rejection protected at breakeven." width="1200" height="600" loading="lazy" decoding="async">
+    <img src="../assets/img/en-us/mnq/rej_2026-11-17_pm.png" alt="Real NQ chart (Nov 17, 2026 PM): afternoon FPFVG rejection protected at breakeven." width="1400" height="820" loading="lazy" decoding="async">
     <figcaption>NQ M1 · Nov 17, 2026 PM (ET) · 40.00-pt risk · Protected at +1R, flat exit at 14:10.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>NQ Case 5 · V-Reversal (Sweep in 15m FVG) <span class="badge badge-be">Breakeven (0R)</span></h4>
-  <p><strong>Read:</strong> at 09:32 price sweeps the 08:05 low inside a bullish 15m FVG and closes back above. At 09:34 a powerful bullish bar erases the entire sell leg — closing above both opens (08:30/09:30) and the 09:27 high (structure) while forming the bullish FPFVG: long at 29,778.75 (107-pt stop below the sweep). Reaches +1R (BE armed) and saves the trade at 10:15 right before a sharp drop.</p>
+  <p><strong>Read:</strong> at 09:32 price sweeps pre-NY sell-side liquidity (SSL) inside a bullish 15m FVG and closes back above. At 09:34 a powerful bullish bar erases the entire sell leg — closing above both opens (08:30/09:30) while forming the bullish FPFVG: long at 29,778.75 (107-pt stop below the sweep). Reaches +1R (BE armed) and saves the trade at 10:15 right before a sharp drop.</p>
   <figure>
-    <img src="../assets/img/en-us/mnq/v_2026-07-09.png" alt="Real NQ chart (Jul 9, 2026): V-Reversal after sweeping into a 15m FVG, saved at breakeven." width="1200" height="600" loading="lazy" decoding="async">
+    <img src="../assets/img/en-us/mnq/v_2026-07-09.png" alt="Real NQ chart (Jul 9, 2026): V-Reversal after sweeping into a 15m FVG, saved at breakeven." width="1400" height="820" loading="lazy" decoding="async">
     <figcaption>NQ M1 · Jul 9, 2026 (ET) · 107.00-pt risk · Textbook example of +1R breakeven preserving capital on reversal.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>NQ Case 6 · Post-News Trade (08:30 Payroll FVG) <span class="badge badge-win">Win (+2R)</span></h4>
-  <p><strong>Read:</strong> Non-Farm Payrolls at 08:30 ET — we stay completely flat during the spike. Once the 08:30 bar closes, we mark its bullish FVG. Price pulls back into the news FVG, sweeps the 08:36 low, and at 08:41 closes strong above the 08:39 bearish FVG and midnight open: long at 25,198.25 (30.75-pt stop), delivering +2R at 08:51.</p>
+  <p><strong>Read:</strong> Non-Farm Payrolls at 08:30 ET — we stay completely flat during the spike. Once the 08:30 bar closes, we mark its bullish news FVG. Price pulls back into the news FVG, sweeps the <strong>internal pullback low (SSL / inducement)</strong> while respecting the 50% CE of the news FVG, and at 08:41 closes strong above the small iFVG and midnight open: long at 25,198.25 (30.75-pt stop), delivering +2R at 08:51.</p>
   <figure>
-    <img src="../assets/img/en-us/mnq/not_2025-11-20.png" alt="Real NQ chart (Nov 20, 2025): disciplined post-Payroll long using the 08:30 news FVG." width="1200" height="600" loading="lazy" decoding="async">
+    <img src="../assets/img/en-us/mnq/not_2025-11-20.png" alt="Real NQ chart (Nov 20, 2025): disciplined post-Payroll long using the 08:30 news FVG and internal SSL inducement sweep." width="1400" height="820" loading="lazy" decoding="async">
     <figcaption>NQ M1 · Nov 20, 2025 (ET) · 30.75-pt risk · Trading post-news imbalance cleanly after the dust settles.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>NQ Case 7 · Filter Save: Weak Candle + Opens Before +1R <span class="badge badge-skip">Filtered (Skip)</span></h4>
-  <p><strong>Why skip:</strong> after sweeping the 09:13 low inside a 15m FVG, the 09:35 bar closes above the FPFVG — but look at two simultaneous red flags: (1) the inversion is weak (tiny 6.5-pt body clearing the upper FPFVG edge by just <strong>0.75 pt</strong> with no decisive close outside) and (2) both the 09:30 open (0.42R) and 08:30 open (0.63R) sit right in front <strong>before +1R</strong>. Passing saved a fast stop-out at 09:41.</p>
+  <p><strong>Why skip:</strong> after sweeping pre-NY SSL inside a 15m FVG, the 09:35 bar closes above the FPFVG — but look at two simultaneous red flags: (1) the inversion is weak (tiny 6.5-pt body clearing the upper FPFVG edge by just <strong>0.75 pt</strong> with no decisive close outside) and (2) both the 09:30 open (0.42R) and 08:30 open (0.63R) sit right in front <strong>before +1R</strong>. Passing saved a fast stop-out at 09:41.</p>
   <figure>
-    <img src="../assets/img/en-us/mnq/forafiltro_2025-10-21.png" alt="Real NQ chart (Oct 21, 2025): weak iFVG with two opens sitting before +1R that stopped out." width="1200" height="600" loading="lazy" decoding="async">
+    <img src="../assets/img/en-us/mnq/forafiltro_2025-10-21.png" alt="Real NQ chart (Oct 21, 2025): weak iFVG with two opens sitting before +1R that stopped out." width="1400" height="820" loading="lazy" decoding="async">
     <figcaption>NQ M1 · Oct 21, 2025 (ET) · Two converging vetoes (candle quality + pre-1R barriers) keep you out.</figcaption>
   </figure>
 </div>
@@ -976,7 +976,7 @@
   <h4>NQ Case 8 · Path Filter: Shorting Straight Into a 15m FVG <span class="badge badge-skip">Filtered (Skip)</span></h4>
   <p><strong>Why skip:</strong> on M1 alone, the 09:33 bearish FPFVG rejection looks sharp. Zoom out to the 15m map and the entry fires <strong>directly inside an intact bullish 15m FVG</strong> (with a second one sitting at 0.47R). Selling straight into two 15m defenses before +1R invites an instant bounce — which stopped it out at 09:38.</p>
   <figure>
-    <img src="../assets/img/en-us/mnq/forafiltro_2026-04-16.png" alt="Real NQ chart (Apr 16, 2026): M1 rejection firing straight into two bullish 15m FVGs before +1R." width="1200" height="600" loading="lazy" decoding="async">
+    <img src="../assets/img/en-us/mnq/forafiltro_2026-04-16.png" alt="Real NQ chart (Apr 16, 2026): M1 rejection firing straight into two bullish 15m FVGs before +1R." width="1400" height="820" loading="lazy" decoding="async">
     <figcaption>NQ M1 · Apr 16, 2026 (ET) · Always check the 15m map before pulling an M1 trigger.</figcaption>
   </figure>
 </div>
@@ -985,7 +985,7 @@
   <h4>NQ Case 9 · No-Trade Day: Price Chopping Through the FPFVG <span class="badge badge-skip">No Trade</span></h4>
   <p><strong>Why sit out:</strong> after dropping to 09:40 and retracing everything by 10:00, price turns into a meat grinder and <strong>crosses the FPFVG nine times</strong> between 10:17 and 11:00. When the session anchor turns into a pivot axis, there is no directional edge — ending the morning flat is a win.</p>
   <figure>
-    <img src="../assets/img/en-us/mnq/semtrade_2025-10-30.png" alt="Real NQ chart (Oct 30, 2025): price repeatedly crossing the FPFVG with zero directional flow." width="1200" height="600" loading="lazy" decoding="async">
+    <img src="../assets/img/en-us/mnq/semtrade_2025-10-30.png" alt="Real NQ chart (Oct 30, 2025): price repeatedly crossing the FPFVG with zero directional flow." width="1400" height="820" loading="lazy" decoding="async">
     <figcaption>NQ M1 · Oct 30, 2025 (ET) · Nine crossings of the FPFVG = textbook red-light session.</figcaption>
   </figure>
 </div>
@@ -1106,7 +1106,7 @@
   </div>
 </details>
 
-<details class="kit print-kit-keep" id="kit-calc"><summary><h3>Position Size Calculator</h3></summary>
+<details class="kit" id="kit-calc"><summary><h3>Position Size Calculator</h3></summary>
   <p>Enter the value of 1 point per contract (in your account currency) and your technical stop distance in points. Estimates whole contracts before commissions and slippage.</p>
   <p id="calc-source" class="disclaimer" hidden></p>
   <div class="calc-grid">
@@ -1217,11 +1217,12 @@
 </details>
 
 <details class="kit print-kit-keep" id="kit-gr"><summary><h3>Risk &amp; Scaling Plan (C.1–C.2)</h3></summary>
-  <h3 id="kit-gr-arvore">C.1 Daily R Outcomes (3R model · max 2 trades)</h3>
+  <h3 id="kit-gr-arvore">C.1 Daily R Outcomes (max 2 trades/day)</h3>
   <table>
-    <tr><td>1st trade hits target</td><td><strong>+3R</strong> (done)</td></tr>
-    <tr><td>Loss + 2nd trade hits target</td><td><strong>+2R</strong> (−1R + 3R)</td></tr>
-    <tr><td>Two losses</td><td><strong>−2R</strong> (done)</td></tr>
+    <tr><th>Day Scenario</th><th>Playbook 1 (OB · 3R)</th><th>Playbook 2 (FVG/iFVG · 2R)</th></tr>
+    <tr><td>1st trade hits target</td><td><strong>+3R</strong> (done)</td><td><strong>+2R</strong> (done)</td></tr>
+    <tr><td>Loss + 2nd trade hits target</td><td><strong>+2R</strong> (−1R + 3R)</td><td><strong>+1R</strong> (−1R + 2R)</td></tr>
+    <tr><td>Two losses</td><td><strong>−2R</strong> (done)</td><td><strong>−2R</strong> (done)</td></tr>
   </table>
   <h3 id="kit-pdc">C.2 Position Scaling Plan</h3>
   <table class="fill">
@@ -1301,17 +1302,17 @@
       <label><input type="checkbox" data-key="caixa-mais-confluencia-que-nas-entradas-a-favor-poi-li">Strong confluence (POI + sweep + clear behind stop).</label>
     </div>
     <div class="checklist box rule"><p><strong>Before Submitting Order</strong></p>
-      <label><input type="checkbox" data-key="caixa-limite-na-borda-do-ob-mais-proxima-do-preco-ou-p">Limit order at the near edge of the OB.</label>
-      <label><input type="checkbox" data-key="caixa-stop-de-150-ou-menor-se-o-ob-permite-alem-do-ob">Stop beyond block &amp; liquidity; size fits risk budget.</label>
+      <label><input type="checkbox" data-key="caixa-limite-na-borda-do-ob-mais-proxima-do-preco-ou-p">Limit order 2–3 ticks in front of OB edge (or 50% MT on oversized OBs).</label>
+      <label><input type="checkbox" data-key="caixa-stop-de-150-ou-menor-se-o-ob-permite-alem-do-ob">Stop buffered a few ticks beyond block &amp; liquidity; size fits risk budget.</label>
       <label><input type="checkbox" data-key="caixa-alvo-de-no-minimo-3-1-e-300-pontos-nos-obs-e-na">At least 3R clean room before first barrier.</label>
       <label><input type="checkbox" data-key="caixa-o-preco-ainda-nao-chegou-ao-alvo-se-chegar-antes">Target not yet reached (if hit before fill, cancel).</label>
       <label><input type="checkbox" data-key="caixa-breakeven-programado-em-200">Breakeven rule set in R.</label>
       <label><input type="checkbox" data-key="caixa-dentro-do-horario-e-do-limite-de-trades-do-dia">No Section 5.5 vetoes and within daily trade limit.</label>
     </div>
-    <div class="checklist box note"><p><strong>Anticipations (optional: Flip / Breaker)</strong></p>
-      <label><input type="checkbox" data-key="caixa-antecipacao-favor-m15">Always with M15 and in right zone (premium/discount).</label>
-      <label><input type="checkbox" data-key="caixa-antecipacao-validada">Validated OB Flip or Breaker in swap zone (50%–61%).</label>
-      <label><input type="checkbox" data-key="caixa-antecipacao-stop-extremidade">Structural stop beyond extreme fits risk budget.</label>
+    <div class="checklist box warn"><p><strong>Hard Vetoes (Section 5.5)</strong></p>
+      <label><input type="checkbox" data-key="caixa-antecipacao-favor-m15">OB far edge was never violated before the CHoCH/BOS.</label>
+      <label><input type="checkbox" data-key="caixa-antecipacao-validada">No high-impact news in the active order window.</label>
+      <label><input type="checkbox" data-key="caixa-antecipacao-stop-extremidade">No fading M15 outside the opposite range extreme (~79%–100%).</label>
     </div>
   </div>
 

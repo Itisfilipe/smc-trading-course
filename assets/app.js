@@ -149,14 +149,12 @@
   const navBackdrop = document.getElementById("nav-backdrop");
   const btnTop = document.getElementById("btn-top");
   const dismiss = document.getElementById("dismiss");
-  const mobileBar = document.querySelector(".mobile-bar");
   const narrow = matchMedia("(max-width:900px)");
 
   function drawerState(open) {
     if (!toc || !article) return;
     toc.inert = narrow.matches && !open;
     article.inert = open;
-    if (mobileBar) mobileBar.inert = open;
     if (open && dismiss) dismiss.focus();
   }
 
@@ -243,7 +241,7 @@
     observed.forEach(h => io.observe(h));
   }
 
-  // --- Preserve current anchor when switching language (dropdown or legacy links) ---
+  // --- Preserve current anchor when switching language ---
   if (article) {
     const headings = [...article.querySelectorAll("h2[id], h3[id], h4[id], details[id]")];
     function currentSection() {
@@ -257,17 +255,6 @@
         const current = currentSection();
         location.href = dest + (current ? "#" + current.id : "");
       });
-    }
-    if (toc) {
-      function updateLinks() {
-        const current = currentSection();
-        for (const a of toc.querySelectorAll(".lang-switch a")) {
-          a.hash = current ? current.id : "";
-        }
-      }
-      toc.addEventListener("focusin", updateLinks);
-      toc.addEventListener("pointerdown", updateLinks);
-      toc.querySelector(".lang-switch")?.addEventListener("click", updateLinks);
     }
   }
 
@@ -354,16 +341,13 @@
 
   // --- Dark mode ---
   const themeBtn = document.getElementById("btn-tema");
-  const themeBtnMob = document.getElementById("btn-tema-mob");
   function applyTheme(dark) {
     document.body.classList.toggle("dark", dark);
     if (themeBtn) themeBtn.textContent = dark ? T.lightMode : T.darkMode;
-    if (themeBtnMob) themeBtnMob.textContent = dark ? "◑" : "◐";
     save("pref-dark", dark ? "1" : "0");
   }
   if (load("pref-dark") === "1") applyTheme(true);
   if (themeBtn) themeBtn.addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
-  if (themeBtnMob) themeBtnMob.addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
 
   // --- Internal search ---
   const searchInput = document.getElementById("curso-busca");
@@ -717,7 +701,7 @@
       const at = (r[5] || "").trim().toLowerCase();
       if (at) {
         discCount++;
-        if (!T.noDiscRegex.test(at) && /\bdisc/i.test(at)) disc++;
+        if (!T.noDiscRegex.test(at) && /\b(disc|sim|yes|s[ií]|segu)/i.test(at)) disc++;
       }
     });
     document.getElementById("sd-total").textContent = String(filled.length);
@@ -780,8 +764,8 @@
       document.querySelectorAll("input[type=checkbox][data-key]").forEach(box => {
         if (weeklyBox && weeklyBox.contains(box)) return;
         const inDailyKit = box.closest("#kit-checklists") || box.closest("#kit-premercado") || box.closest("#kit-plano");
-        const inObChapter = box.dataset.key && box.dataset.key.startsWith("ob-checklist-");
-        if (inDailyKit || inObChapter) {
+        const inPlaybookChecklist = box.dataset.key && (box.dataset.key.startsWith("pb1-") || box.dataset.key.startsWith("pb2-"));
+        if (inDailyKit || inPlaybookChecklist) {
           box.checked = false;
           save(box.dataset.key, "");
         }
@@ -1051,7 +1035,7 @@
       if (!wrap) return;
       wrap.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.checked = false;
-        if (cb.dataset.key) save(cb.dataset.key, "0");
+        if (cb.dataset.key) save(cb.dataset.key, "");
       });
       const orig = btn.dataset.origLabel || btn.textContent;
       btn.dataset.origLabel = orig;
