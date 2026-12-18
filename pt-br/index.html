@@ -299,6 +299,11 @@
   <p><strong>Divergência SMT (Smart Money Technique) e Força Relativa:</strong> quando ativos altamente correlacionados (como <strong>NQ × ES × YM</strong> ou <strong>EURUSD × GBPUSD</strong>) chegam juntos a um <strong>POI de HTF</strong> e um deles varre o extremo enquanto o outro falha em rompê-lo (<em>medido sempre nos pavios</em> — fundos para confirmação compradora, topos para vendedora), forma-se uma <strong>SMT</strong>. Use a SMT <strong>apenas como confluência final dentro de um POI já mapeado</strong>, nunca como motivo isolado para inventar viés. <em>Regra prática de seleção:</em> com viés comprador, prefira o índice mais forte (o que <em>não</em> renovou mínima); com viés vendedor, prefira o mais fraco (o que <em>não</em> renovou máxima).</p>
 </div>
 
+<figure>
+  <img src="../assets/img/g33_smt_divergencia.png" alt="Divergência SMT e Força Relativa entre NQ e ES dentro de POIs de HTF: SMT de alta (NQ varre SSL, ES segura fundo mais alto) à esquerda e SMT de baixa (NQ varre BSL, ES falha no topo) à direita." width="1440" height="760" loading="lazy" decoding="async">
+  <figcaption><strong>Divergência SMT e Força Relativa (NQ × ES).</strong> Sempre medida nos pavios e usada apenas dentro de um POI de HTF: na alta (esquerda), o ES segura fundo mais alto e lidera a compra; na baixa (direita), o ES falha em renovar máxima e lidera a venda.</figcaption>
+</figure>
+
 <h3 id="irl-erl">2.3 IRL, ERL e Draw on Liquidity (DOL)</h3>
 <p>O mercado se move em ciclo contínuo entre dois tipos de liquidez dentro de qualquer perna (range):</p>
 <ul>
@@ -532,6 +537,11 @@
   <li><strong>Detector de Consolidação / Seek &amp; Destroy (3 sinais):</strong> (1) o mercado varreu <em>ambos</em> os lados (BSL e SSL) ou acabou de entregar um grande DOL do HTF; (2) o preço fica gravitando em torno do <strong>equilíbrio de 50%</strong> do range; (3) PD Arrays de HTF deixam de gerar continuidade (velas cheias de pavio, sem FVGs limpos). <em>Como sair do chop:</em> não tente adivinhar rompimentos — espere um deslocamento real de HTF deixando FVG para fora da congestão (muitas vezes disparado por notícia).</li>
   <li><strong>Viés diário simples e corredor de contexto:</strong> observe o primeiro toque nos FVGs de HTF (se respeita BISI e atravessa SIBI, o viés segue comprador; se inverte, reavalie) e opere apenas dentro do <strong>corredor</strong> entre um <strong>POI de HTF intacto</strong> e o <strong>primeiro POI/DOL oposto de HTF</strong>. No instante em que esse alvo de HTF for atingido, pare de clicar no LTF e aguarde a formação de um novo contexto.</li>
 </ul>
+
+<figure>
+  <img src="../assets/img/g34_condicoes_hp_lp.png" alt="Comparação visual entre condição de Alta Probabilidade (corredor unilateral respeitando FVGs de Discount até o DOL de HTF) à esquerda e Baixa Probabilidade Seek & Destroy (varredura de BSL e SSL gravitando nos 50% com velas cheias de pavio) à direita." width="1440" height="680" loading="lazy" decoding="async">
+  <figcaption><strong>Alta Probabilidade (HP) × Seek &amp; Destroy (LP).</strong> À esquerda, o preço sai de um POI de HTF respeitando FVGs em cadeia rumo ao DOL (apenas um lado faz sentido). À direita, ambos os extremos são varridos e o preço gravita aos 50% — fique fora até haver deslocamento real de HTF.</figcaption>
+</figure>
 
 <!-- ===================================================================== -->
 <h2 id="ob">5. Playbook 1 · Order Block (M15 / M1)</h2>

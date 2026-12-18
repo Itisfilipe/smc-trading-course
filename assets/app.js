@@ -49,6 +49,12 @@
       copyDone: "Copiado ✓",
       copyLabel: "Copiar checklist",
       clearListDone: "Limpo ✓",
+      studyOff: "Modo estudo: ocultar desfechos",
+      studyOn: "Modo estudo ativo · Mostrar tudo",
+      studyHint: "Esconde o resultado e o lado direito de cada gráfico para testar sua leitura antes de revelar.",
+      revealCase: "Revelar leitura e desfecho",
+      hideCase: "Ocultar novamente",
+      curtainLabel: "Clique para revelar",
     },
     en: {
       numberFormat: "en-US",
@@ -94,6 +100,12 @@
       copyDone: "Copied ✓",
       copyLabel: "Copy checklist",
       clearListDone: "Cleared ✓",
+      studyOff: "Study mode: hide outcomes",
+      studyOn: "Study mode on · Show all",
+      studyHint: "Masks the verdict and right side of each chart so you can test your read before revealing.",
+      revealCase: "Reveal read & outcome",
+      hideCase: "Hide again",
+      curtainLabel: "Click to reveal",
     },
     es: {
       numberFormat: "es-419",
@@ -139,6 +151,12 @@
       copyDone: "Copiado ✓",
       copyLabel: "Copiar checklist",
       clearListDone: "Limpio ✓",
+      studyOff: "Modo estudio: ocultar resultados",
+      studyOn: "Modo estudio activo · Mostrar todo",
+      studyHint: "Oculta el veredicto y el lado derecho de cada gráfico para probar tu lectura antes de revelar.",
+      revealCase: "Revelar lectura y resultado",
+      hideCase: "Ocultar de nuevo",
+      curtainLabel: "Clic para revelar",
     },
   };
 
@@ -1043,4 +1061,76 @@
       setTimeout(() => { btn.textContent = orig; }, 1400);
     });
   });
+
+  // --- Study Mode: hide/reveal outcomes on real chart cases ---
+  const caseCards = Array.from(document.querySelectorAll(".case-card"));
+  if (caseCards.length) {
+    const studyButtons = [];
+    const syncStudyUI = (active) => {
+      document.body.classList.toggle("study-mode", active);
+      studyButtons.forEach(b => {
+        b.textContent = active ? T.studyOn : T.studyOff;
+        b.setAttribute("aria-pressed", String(active));
+      });
+      if (!active) {
+        caseCards.forEach(c => {
+          c.classList.remove("revealed");
+          const rb = c.querySelector(".case-reveal-btn");
+          if (rb) rb.textContent = T.revealCase;
+        });
+      }
+    };
+
+    ["ob-exemplos", "fvg-exemplos"].forEach(secId => {
+      const h = document.getElementById(secId);
+      if (!h) return;
+      const anchor = h.nextElementSibling && h.nextElementSibling.tagName === "P" ? h.nextElementSibling : h;
+      const bar = document.createElement("div");
+      bar.className = "study-bar";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "study-toggle";
+      btn.textContent = T.studyOff;
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", () => syncStudyUI(!document.body.classList.contains("study-mode")));
+      const hint = document.createElement("span");
+      hint.className = "study-hint";
+      hint.textContent = T.studyHint;
+      bar.append(btn, hint);
+      anchor.insertAdjacentElement("afterend", bar);
+      studyButtons.push(btn);
+    });
+
+    caseCards.forEach(card => {
+      const fig = card.querySelector("figure");
+      const img = fig?.querySelector("img");
+      const toggleCard = () => {
+        const rev = card.classList.toggle("revealed");
+        btn.textContent = rev ? T.hideCase : T.revealCase;
+      };
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "case-reveal-btn";
+      btn.textContent = T.revealCase;
+      btn.addEventListener("click", toggleCard);
+      if (fig) {
+        fig.insertAdjacentElement("beforebegin", btn);
+        if (img) {
+          const wrap = document.createElement("div");
+          wrap.className = "case-fig-wrap";
+          img.parentNode.insertBefore(wrap, img);
+          wrap.appendChild(img);
+          const curtain = document.createElement("button");
+          curtain.type = "button";
+          curtain.className = "case-curtain";
+          curtain.setAttribute("aria-label", T.revealCase);
+          const lbl = document.createElement("span");
+          lbl.textContent = T.curtainLabel;
+          curtain.appendChild(lbl);
+          curtain.addEventListener("click", toggleCard);
+          wrap.appendChild(curtain);
+        }
+      }
+    });
+  }
 })();
