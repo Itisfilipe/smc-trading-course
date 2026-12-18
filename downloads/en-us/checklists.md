@@ -47,7 +47,7 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block) or D.
 - [ ] Latest CHoCH & BOS marked on closed candles.
 - [ ] Range drawn (0 at end, 0.5 as a zone).
 - [ ] BOS followed 50% pullback? Otherwise extend range.
-- [ ] Unmitigated M15 POI marked (confluence).
+- [ ] Unmitigated M15 POI marked + verified H4/D1 doesn’t block the target.
 - [ ] EQH/EQL, PDH/PDL, and gaps marked.
 - [ ] Range width checked against session volatility.
 

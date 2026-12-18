@@ -47,7 +47,7 @@ Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block) o
 - [ ] Último CHoCH e último BOS marcados em velas fechadas.
 - [ ] Range traçado (0 no fim, 0,5 como região).
 - [ ] BOS veio de retração de 50%? Se não, range esticado.
-- [ ] POI de M15 não consumido marcado (confluência).
+- [ ] POI de M15 intacto marcado + verificado que H4/D1 não bloqueia o alvo.
 - [ ] EQH/EQL, PDH/PDL e gaps marcados.
 - [ ] Amplitude conferida com a volatilidade da sessão.
 

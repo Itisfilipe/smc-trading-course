@@ -47,7 +47,7 @@ Para estudio, replay y sesión en vivo. Usa D.3 (Playbook 1 · Order Block) o D.
 - [ ] Último CHoCH y BOS en velas cerradas.
 - [ ] Rango trazado (0 al final, 0,5 como zona).
 - [ ] ¿BOS tras retroceso de 50%? Si no, estirar rango.
-- [ ] POI de M15 sin consumir marcado (confluencia).
+- [ ] POI de M15 intacto marcado + verificado que H4/D1 no bloquea el objetivo.
 - [ ] EQH/EQL, PDH/PDL y gaps marcados.
 - [ ] Amplitud revisada frente a volatilidad de la sesión.
 

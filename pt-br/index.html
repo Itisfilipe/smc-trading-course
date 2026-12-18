@@ -76,6 +76,7 @@
         <li><a href="#poi">POI Relevante</a></li>
         <li><a href="#sessoes">Sessões e Killzones</a></li>
         <li><a href="#amd">AMD (Power of Three)</a></li>
+        <li><a href="#condicoes">Condições de Mercado e Viés</a></li>
       </ol>
     </li>
     <li><a href="#ob">Playbook 1 · Order Block</a>
@@ -171,7 +172,8 @@
   <li><strong>Tendência de alta:</strong> topos mais altos (<strong>HH</strong> — <em>Higher High</em>) e fundos mais altos (<strong>HL</strong> — <em>Higher Low</em>).</li>
   <li><strong>Tendência de baixa:</strong> topos mais baixos (<strong>LH</strong> — <em>Lower High</em>) e fundos mais baixos (<strong>LL</strong> — <em>Lower Low</em>).</li>
 </ul>
-<p>Um <strong>swing válido</strong> se confirma apenas quando a terceira vela fecha: no topo, a máxima da vela central supera as duas vizinhas; no fundo, a mínima da vela central fica abaixo das duas vizinhas. Para evitar marcar ruído como quebra de estrutura (como um BOS num recuo de 1 vela), exigimos também pelo menos uma vela de cor oposta formando o recuo (≥ 3 velas por pivô) e que dois pivôs consecutivos não compartilhem a mesma vela.</p>
+<p>Um <strong>swing válido</strong> se confirma apenas quando a terceira vela fecha: no topo, a máxima da vela central supera as duas vizinhas; no fundo, a mínima da vela central fica abaixo das duas vizinhas. Para evitar marcar ruído como quebra de estrutura no tempo operacional (BOS em M15/M1 com recuo de 1 vela), exigimos também pelo menos uma vela de cor oposta formando o recuo (≥ 3 velas por pivô) e que dois pivôs consecutivos não compartilhem a mesma vela — já nos <strong>tempos maiores (D1/H4)</strong>, o fractal clássico de 3 velas basta para marcar liquidez relevante, independentemente da cor das velas.</p>
+<p><strong>Estrutura de Mercado × Fluxo de Ordens (Order Flow):</strong> a <em>estrutura</em> marca os swings externos que delimitam o range macro e o alvo de liquidez (DOL); o <em>order flow</em> são as pernas internas sustentadas por FVGs que vão empurrando o preço em direção a esse alvo. Enquanto o order flow respeita seus FVGs e fundos/topos internos, o caminho até o DOL segue ativo; assim que o DOL externo é entregue, espere uma retração mais funda antes de buscar continuação.</p>
 
 <figure>
   <img src="../assets/img/f01_estrutura.png" alt="Comparação em velas entre tendência de alta (HH e HL ascendentes com BOS) à esquerda e tendência de baixa (LH e LL descendentes com BOS) à direita." width="1440" height="620" loading="lazy" decoding="async">
@@ -187,7 +189,7 @@
 
 <p>Para confirmar uma virada estrutural de fato, o preço precisa cumprir <strong>três passos separados</strong> — o BOS <em>nunca</em> acontece na mesma vela do CHoCH:</p>
 <ol>
-  <li><strong>CHoCH:</strong> o preço rompe o HL protegido — no SMC, até mesmo um <em>pavio</em> furando esse nível já serve como primeiro alerta de CHoCH (embora fechamento de corpo traga mais convicção) — e a perna segue até marcar um novo fundo (<strong>Fundo 1</strong>).</li>
+  <li><strong>CHoCH:</strong> o preço rompe o HL protegido — no SMC, até mesmo um <em>pavio</em> furando esse nível já serve como primeiro alerta de CHoCH, mas atenção: sozinho, um pavio isolado é indistinguível de uma varredura (rejeição) de liquidez até ser seguido por deslocamento com fechamento de corpo/FVG ou pelo passo ③ (BOS) — e a perna segue até marcar um novo fundo (<strong>Fundo 1</strong>).</li>
   <li><strong>Pullback (LH):</strong> o preço respira para cima <em>sem romper</em> o topo de origem (HH), formando um topo mais baixo (LH). É esse recuo que trava o Fundo 1 como referência.</li>
   <li><strong>BOS:</strong> a perna seguinte cai a partir do LH e <strong>fecha com corpo</strong> abaixo do <strong>Fundo 1</strong>. Agora sim a tendência de baixa está confirmada.</li>
 </ol>
@@ -207,7 +209,7 @@
 </figure>
 
 <div class="box note">
-  <p><strong>E as siglas MSS e CISD do ICT?</strong> Você vai encontrá-las com frequência por aí, mas todas descrevem o <em>mesmo</em> ponto de inflexão: <strong>MSS (Market Structure Shift)</strong> é simplesmente um CHoCH forte após sweep que deixa um FVG pelo caminho; <strong>CISD (Change in State of Delivery)</strong> é uma leitura ainda mais precoce baseada no fechamento além da abertura da sequência de velas que foi até a liquidez. Para evitar siglas sobrepostas e confusão, este manual usa <strong>CHoCH</strong> (no Playbook OB) e <strong>iFVG</strong> (no Playbook FVG) — ambos capturam exatamente essa mudança de controle.</p>
+  <p><strong>E as siglas MSS e CISD do ICT?</strong> Você vai encontrá-las com frequência por aí, mas todas descrevem o <em>mesmo</em> ponto de inflexão: <strong>MSS (Market Structure Shift)</strong> é simplesmente um CHoCH forte no swing de curto prazo mais recente, após sweep, com deslocamento deixando FVG pelo caminho; <strong>CISD (Change in State of Delivery)</strong> é uma leitura ainda mais precoce baseada no fechamento além da abertura da sequência de velas que foi até a liquidez. Para evitar siglas sobrepostas e confusão, este manual usa <strong>CHoCH</strong> (no Playbook OB) e <strong>iFVG</strong> (no Playbook FVG) — ambos capturam exatamente essa mudança de controle.</p>
 </div>
 
 <h3 id="mtf">1.3 Multi-Timeframe (MTF) e Refinamento</h3>
@@ -223,7 +225,7 @@
 <p><strong>Como o alinhamento funciona na prática:</strong> primeiro o tempo maior (M15) define a direção e marca o POI no lado certo do range (ex.: OB de demanda no discount em tendência de alta). Quando o preço recua até essa zona, você dá zoom no tempo menor (M1), espera o M1 virar a favor do M15 com um CHoCH limpo e entra no OB do M1 com stop curto mirando a máxima do M15.</p>
 
 <figure>
-  <img src="../assets/img/g29_replay_mtf.png" alt="Alinhamento Multi-Timeframe: M15 define direção de alta e POI no discount à esquerda; M1 mostra o zoom da virada com CHoCH e OB dentro do POI à direita." width="1440" height="620" loading="lazy" decoding="async">
+  <img src="../assets/img/g29_replay_mtf.png" alt="Alinhamento Multi-Timeframe: M15 define direção de alta e POI no discount à esquerda; M1 mostra o zoom da virada com CHoCH e OB dentro do POI à direita." width="1440" height="640" loading="lazy" decoding="async">
   <figcaption><strong>HTF + LTF juntos (esquema).</strong> O M15 responde <em>onde</em> procurar compras e qual é o alvo; o M1 responde <em>quando</em> o recuo terminou e onde colocar um stop curto.</figcaption>
 </figure>
 
@@ -236,6 +238,10 @@
 
 <p><strong>O erro clássico do refinamento (“OB dentro de OB”):</strong> muita gente pega um OB de M15, desce para o M1 e marca um micro-OB lá no fundo do POI esperando que o preço chegue milimetricamente nele. Na maioria das vezes, o preço apenas toca a borda do POI de M15, vira e vai embora deixando sua ordem para trás.</p>
 <p><strong>O refinamento correto</strong> é orientado pela <em>reação</em>: deixe o preço entrar no POI do M15, espere o M1 formar pullback válido (HL) + BOS + CHoCH e marque o OB real que originou a virada — mesmo que ele fique parcialmente fora do retângulo original do M15. <em>Regra de contexto:</em> cada tempo gráfico só faz sentido dentro do tempo acima dele — um topo de M1 parado logo abaixo de um FVG/OB de M15 não está protegido; costuma ser apenas combustível até o POI maior.</p>
+<ul>
+  <li><strong>Disciplina Top-Down (“dê zoom para cima, nunca para baixo, para justificar”):</strong> uma leitura MTF sólida exige <strong>Direção (DOL)</strong> e <strong>Narrativa (POI de HTF ativo)</strong>. Nunca desça do M15 para o M3/M1 só para “caçar” um FVG que não existe no seu plano; em vez disso, suba um tempo gráfico para confirmar se não há um POI de HTF intacto logo atrás do nível que você quer operar.</li>
+  <li><strong>Leitura de vela única no HTF (Continuação × Rejeição):</strong> uma vela cheia de H4/D1 fechando com força além de um nível condensa um fluxo unilateral no LTF e favorece <strong>continuação</strong> na próxima vela; já uma vela de HTF com pavio longo que varre liquidez e fecha de volta dentro condensa uma reversão completa no LTF e favorece <strong>expansão contrária</strong>.</li>
+</ul>
 
 <figure>
   <img src="../assets/img/g19_refinamento_ob.png" alt="Esquema comparando micro-OB escondido no topo do POI de M15 (ordem perdida) com refinamento correto esperando o M1 fazer pullback válido, BOS no POI, CHoCH e deixar OB real." width="1440" height="660" loading="lazy" decoding="async">
@@ -266,8 +272,8 @@
 <h3 id="sweep">2.2 Sweep × Rompimento (Run) e Inducement</h3>
 <p>Quando o preço ultrapassa um topo ou fundo relevante, só existem dois desfechos possíveis — e o <strong>fechamento da vela</strong> mais o <strong>deslocamento seguinte</strong> separam os dois:</p>
 <ul>
-  <li><strong>Liquidity Sweep (Varredura / Turtle Soup):</strong> o pavio fura o nível para capturar os stops, mas a vela <strong>fecha de volta dentro da faixa</strong> e é seguida por deslocamento contrário. <em>Nunca opere contra um sweep cegamente sem ver essa reação/deslocamento.</em></li>
-  <li><strong>Rompimento real (Liquidity Run):</strong> a vela fecha com corpo convincente além do nível e as velas seguintes se sustentam lá fora — o fluxo está <em>correndo</em> a liquidez a favor da tendência, não revertendo.</li>
+  <li><strong>Liquidity Sweep (Varredura / Turtle Soup):</strong> o pavio fura o nível para capturar os stops, mas a vela <strong>fecha de volta dentro da faixa</strong> e é seguida por deslocamento contrário. Dois testes rápidos confirmam o sweep: <strong>velocidade (“desconforto”)</strong> — o preço devolve rápido, deixando quem entrou no rompimento imediatamente negativo — e a <strong>inversão do FVG (iFVG)</strong> da perna que furou o nível. <em>Nunca opere contra um sweep cegamente sem ver essa reação/deslocamento.</em></li>
+  <li><strong>Rompimento real (Liquidity Run):</strong> a vela fecha com corpo convincente além do nível e as velas seguintes ficam “confortáveis” lá fora, respeitando qualquer FVG sobreposto ao rompimento — o fluxo está <em>correndo</em> a liquidez a favor da tendência, não revertendo.</li>
 </ul>
 
 <figure>
@@ -289,13 +295,17 @@
   <figcaption><strong>Liquidez atrás do stop.</strong> À direita, o OB inferior (nascido após um iBOS) tem topos iguais (EQH) logo atrás do stop: o mercado varre os stops, ativa o OB real acima da liquidez e entrega +3R.</figcaption>
 </figure>
 
+<div class="box note">
+  <p><strong>Divergência SMT (Smart Money Technique) e Força Relativa:</strong> quando ativos altamente correlacionados (como <strong>NQ × ES × YM</strong> ou <strong>EURUSD × GBPUSD</strong>) chegam juntos a um <strong>POI de HTF</strong> e um deles varre o extremo enquanto o outro falha em rompê-lo (<em>medido sempre nos pavios</em> — fundos para confirmação compradora, topos para vendedora), forma-se uma <strong>SMT</strong>. Use a SMT <strong>apenas como confluência final dentro de um POI já mapeado</strong>, nunca como motivo isolado para inventar viés. <em>Regra prática de seleção:</em> com viés comprador, prefira o índice mais forte (o que <em>não</em> renovou mínima); com viés vendedor, prefira o mais fraco (o que <em>não</em> renovou máxima).</p>
+</div>
+
 <h3 id="irl-erl">2.3 IRL, ERL e Draw on Liquidity (DOL)</h3>
 <p>O mercado se move em ciclo contínuo entre dois tipos de liquidez dentro de qualquer perna (range):</p>
 <ul>
   <li><strong>ERL (External Range Liquidity):</strong> a liquidez <em>externa</em> — os topos e fundos que delimitam o range atual (BSL acima, SSL abaixo).</li>
   <li><strong>IRL (Internal Range Liquidity):</strong> a liquidez <em>interna</em> — os desequilíbrios (principalmente <strong>FVGs</strong>) deixados <em>dentro</em> da perna.</li>
 </ul>
-<p>Essa alternância — <strong>ERL → IRL → ERL → IRL → ERL</strong> — define o <strong>DOL (Draw on Liquidity)</strong>, o imã para onde o preço está caminhando. O preço não precisa fazer uma varredura de reversão para voltar ao IRL: em uma tendência saudável, após romper uma ERL, ele recua naturalmente até o FVG interno (IRL) para reequilibrar o movimento e, sem invertê-lo, expande em direção à próxima ERL. Se houver vários FVGs na mesma perna, o último FVG ainda aberto dentro da estrutura costuma ser o IRL principal.</p>
+<p>Essa alternância — <strong>ERL → IRL → ERL → IRL → ERL</strong> — define o <strong>DOL (Draw on Liquidity)</strong>, o imã para onde o preço está caminhando. O preço não precisa fazer uma varredura de reversão para voltar ao IRL: em uma tendência saudável, após romper uma ERL, ele recua naturalmente até o FVG interno (IRL) para reequilibrar o movimento e, sem invertê-lo, expande em direção à próxima ERL. Se houver vários FVGs na mesma perna, o último FVG ainda aberto dentro da estrutura costuma ser o IRL principal — mas atenção: quando o momentum está forte e o preço já está <strong>muito próximo do DOL</strong>, muitas vezes basta um toque raso no <strong>primeiro FVG</strong> sem retrair até o OTE mais fundo. Além disso, uma vez tocado, o FVG está mitigado: se o preço não expandir imediatamente, o novo swing formado ali passa a ser o próximo alvo de liquidez.</p>
 
 <figure>
   <img src="../assets/img/g10_irl_erl.png" alt="Ciclo contínuo IRL ↔ ERL: o preço rompe ERL 1, reequilibra no FVG interno (IRL 1), rompe ERL 2, reequilibra no IRL 2 e expande até ERL 3." width="1440" height="640" loading="lazy" decoding="async">
@@ -305,7 +315,8 @@
 <!-- ===================================================================== -->
 <h2 id="zonas">3. Zonas e PD Arrays</h2>
 <!-- ===================================================================== -->
-<p class="lesson">PD Array (Premium/Discount Array) é o nome genérico para qualquer zona institucional onde o preço tende a reagir, defender ou inverter. Cada bloco abaixo tem uma assinatura clara — use o menu lateral para consultar qualquer um deles em segundos.</p>
+<p class="lesson">PD Array (Premium/Discount Array) é o nome genérico para qualquer zona institucional onde o preço tende a reagir, defender ou inverter — incluindo <strong>Swing Highs/Lows</strong>, <strong>OBs</strong>, <strong>FVGs</strong> e blocos derivados. Cada bloco abaixo tem uma assinatura clara — use o menu lateral para consultar qualquer um deles em segundos.</p>
+<p><strong>Leitura de regime (Respeito × Desrespeito):</strong> chame de <strong>Premium Arrays</strong> as zonas de oferta/resistência (Swing High, SIBI, OB de baixa) e de <strong>Discount Arrays</strong> as zonas de demanda/suporte (Swing Low, BISI, OB de alta). Em <strong>tendência de alta</strong>, o mercado <em>respeita</em> Discount Arrays e <em>desrespeita</em> (atravessa/inverte) Premium Arrays; em <strong>tendência de baixa</strong>, faz o inverso; em <strong>consolidação (chop)</strong>, respeita os dois lados alternadamente até um deles ceder com deslocamento.</p>
 
 <h3 id="ob-conceito">3.1 Order Block (OB)</h3>
 <div class="concept-meta"><span><strong>Função:</strong> POI institucional (nunca entrada cega)</span><span><strong>Nível interno:</strong> MT (50% do bloco)</span></div>
@@ -340,14 +351,19 @@
   <li><strong>FVG de alta (BISI — <em>Buyside Imbalance, Sellside Inefficiency</em>):</strong> quando a vela 3 fecha, a <strong>mínima da vela 3</strong> fica acima da <strong>máxima da vela 1</strong>. O espaço vazio entre esses dois pavios é o FVG.</li>
   <li><strong>FVG de baixa (SIBI — <em>Sellside Imbalance, Buyside Inefficiency</em>):</strong> a <strong>máxima da vela 3</strong> fica abaixo da <strong>mínima da vela 1</strong>.</li>
 </ul>
-<p>Se os pavios da vela 1 e da vela 3 se encostarem, não existe FVG. Espere sempre o fechamento da vela 3 antes de desenhar a caixa. O meio exato do gap chama-se <strong>CE (Consequent Encroachment)</strong> — é a régua mais importante para medir se a zona está defendendo ou cedendo.</p>
+<p>Se os pavios da vela 1 e da vela 3 se encostarem, não existe FVG. Espere sempre o fechamento da vela 3 antes de desenhar a caixa. O meio exato do gap chama-se <strong>CE (Consequent Encroachment)</strong> — é a régua mais importante para medir se a zona está defendendo ou cedendo. Observe também o comportamento da <strong>vela 3</strong>, que revela a qualidade imediata do FVG:</p>
+<ul>
+  <li><strong>FVG de Reequilíbrio (ideal):</strong> vela 3 calma/pequena que preserva um gap limpo e bem definido para um futuro reteste.</li>
+  <li><strong>FVG de Rejeição (cuidado):</strong> vela 3 contrária forte que já “devora” quase todo o gap no ato — sinal de fraqueza do impulso.</li>
+  <li><strong>Breakaway Gap (fuga):</strong> vela 3 de forte expansão acelerando direto ao DOL — frequentemente <em>não</em> retorna para preencher; evite ficar esperando ordem limitada nele.</li>
+</ul>
 
 <figure>
   <img src="../assets/img/g01_fvg_anatomia.png" alt="Anatomia do FVG de alta (BISI) à esquerda e do FVG de baixa (SIBI) à direita mostrando as velas 1, 2 e 3, o CE (50%) e o reteste limpo de pavio." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Anatomia do FVG (BISI × SIBI).</strong> À esquerda (alta), o gap nasce entre a máxima da vela 1 e a mínima da vela 3. À direita (baixa), entre a mínima da vela 1 e a máxima da vela 3. Em ambos, o CE (50%) serve de régua no reteste.</figcaption>
 </figure>
 
-<p><strong>Como ler a defesa do FVG:</strong> quando o preço volta ao gap, observe os fechamentos em relação ao CE. Um pavio que para antes do CE, toca o CE ou fura o CE mas fecha fora mostra <strong>defesa ativa</strong>. Um corpo fechando além do CE já liga o alerta amarelo; dois fechamentos além do CE — ou um fechamento atravessando toda a borda oposta — mostram que a defesa falhou.</p>
+<p><strong>Como ler a defesa do FVG (preço, tempo e uso único):</strong> quando o preço volta ao gap, observe os fechamentos em relação ao CE. Um pavio que para antes do CE, toca o CE ou fura o CE mas fecha fora mostra <strong>defesa ativa</strong>. Um corpo fechando além do CE já liga o alerta amarelo; dois fechamentos além do CE — ou um fechamento atravessando toda a borda oposta — mostram que a defesa falhou. <em>Fator tempo:</em> uma defesa saudável reage em <strong>1 a 2 velas</strong>; 3 ou 4 velas “acampadas” dentro do FVG mostram perda de momentum e risco de lateralização. E trate todo FVG como zona de <strong>uso único</strong> — após ser mitigado uma vez, não continue reutilizando a mesma caixa.</p>
 
 <figure>
   <img src="../assets/img/g02_defesa.png" alt="Quatro reações em um FVG de alta: defesa antes do CE, no CE, pavio além do CE e invalidação por fechamento abaixo." width="1440" height="760" loading="lazy" decoding="async">
@@ -396,7 +412,7 @@
 
 <h3 id="rb">3.7 Rejection Block (RB)</h3>
 <div class="concept-meta"><span><strong>Assinatura:</strong> Pavios longos no extremo de um swing</span><span><strong>Marcação:</strong> Limite dos corpos até a ponta dos pavios</span></div>
-<p>Às vezes o mercado faz uma varredura agressiva em um topo ou fundo e deixa <strong>um ou vários pavios longos</strong> de rejeição, sem formar um OB clássico bonito. A faixa que vai da <strong>borda externa dos corpos</strong> (maior abertura ou fechamento do topo; menor abertura ou fechamento do fundo) até a <strong>ponta extrema dos pavios</strong> é o <strong>Rejection Block</strong>. No retorno do preço a essa faixa de pavios, costuma haver reação antes mesmo de o mercado atingir o extremo absoluto do pavio.</p>
+<p>Às vezes o mercado faz uma varredura agressiva em um topo ou fundo e deixa <strong>um ou vários pavios longos</strong> de rejeição, sem formar um OB clássico bonito. A faixa que vai da <strong>borda externa dos corpos</strong> (maior abertura ou fechamento do topo; menor abertura ou fechamento do fundo) até a <strong>ponta extrema dos pavios</strong> é o <strong>Rejection Block</strong>. Por que funciona: os <strong>corpos</strong> concentram o volume real e os stops (enquanto pontas extremas de pavios variam inclusive entre corretoras/CFDs) — varrer os corpos dentro dessa faixa já captura liquidez suficiente para disparar a reação sem precisar encostar na ponta absoluta. <em>Regra prática:</em> marque Rejection Blocks apenas em <strong>extremos de swing</strong>, nunca em pavios isolados no meio de uma perna.</p>
 
 <figure>
   <img src="../assets/img/g24_rejection_block.png" alt="Esquema comparativo de Rejection Block de baixa (faixa de pavios superiores) à esquerda e Rejection Block de alta (faixa de pavios inferiores) à direita." width="1440" height="620" loading="lazy" decoding="async">
@@ -416,7 +432,7 @@
 </figure>
 
 <figure>
-  <img src="../assets/img/g25_bpr_fvg_continuacao.png" alt="Comparação em velas entre BPR (sobreposição de FVG de baixa e FVG de alta) à esquerda e FVG de continuação após BOS à direita." width="1440" height="620" loading="lazy" decoding="async">
+  <img src="../assets/img/g25_bpr_fvg_continuacao.png" alt="Comparação em velas entre BPR (sobreposição de FVG de baixa e FVG de alta) à esquerda e FVG de continuação após BOS à direita." width="1440" height="640" loading="lazy" decoding="async">
   <figcaption><strong>BPR × FVG de continuação.</strong> À esquerda: o fechamento acima do FVG de baixa confirma o iFVG (Entrada 1) e a sobreposição com o novo FVG de alta forma o BPR, que oferece a Entrada 2 no reteste. À direita: com o IRL preservado, o BOS cria um novo FVG de continuação cujo 1º reteste defendendo o CE dispara a favor.</figcaption>
 </figure>
 
@@ -449,14 +465,14 @@
 <p class="lesson">Saber identificar um OB ou FVG não basta — metade do jogo é <em>onde</em> a zona está dentro da perna e <em>em que hora do dia</em> o preço chega nela.</p>
 
 <h3 id="range">4.1 Premium, Discount e OTE</h3>
-<p>Trace a retração de Fibonacci da origem ao fim da perna que gerou o último BOS, com o <strong>0 no fim da perna</strong> (onde o preço parou) e o <strong>1 na origem</strong>:</p>
+<p>Trace a retração de Fibonacci da origem ao fim da perna que gerou o último BOS (o <em>dealing range</em> ativo), com o <strong>0 no fim da perna</strong> (onde o preço parou) e o <strong>1 na origem</strong>. Lembre-se de que o conceito é visual: <strong>metade superior do range = caro (Premium)</strong> e <strong>metade inferior = barato (Discount)</strong> — e o dealing range externo do tempo maior sempre tem prioridade sobre micro-pernas internas do LTF:</p>
 <ul>
   <li><strong>Equilibrium (50% / 0,5):</strong> linha divisória do range. Encare o 0,5 como uma <em>região</em>, não um tick exato.</li>
-  <li><strong>Premium (acima de 50%):</strong> preço caro dentro da perna — é onde buscamos <strong>vendas</strong>.</li>
-  <li><strong>Discount (abaixo de 50%):</strong> preço barato dentro da perna — é onde buscamos <strong>compras</strong>.</li>
-  <li><strong>OTE (Optimal Trade Entry):</strong> a faixa entre <strong>62% e 79%</strong> de retração, com o ponto doce (<em>sweet spot</em>) em <strong>70,5%</strong>. Quando um OB, FVG ou Breaker coincide com o OTE dentro do lado certo do range, o risco-retorno melhora muito. Extensões clássicas de alvo ficam em −0,27, −0,62 e −1.</li>
+  <li><strong>Premium (metade superior do range):</strong> preço caro dentro da perna — é onde buscamos <strong>vendas</strong>.</li>
+  <li><strong>Discount (metade inferior do range):</strong> preço barato dentro da perna — é onde buscamos <strong>compras</strong>.</li>
+  <li><strong>OTE (Optimal Trade Entry):</strong> a faixa entre <strong>62% e 79%</strong> de retração, com o ponto doce (<em>sweet spot</em>) em <strong>70,5%</strong>. Quando um OB, FVG ou Breaker coincide com o OTE dentro do lado certo do range, o risco-retorno melhora muito. Extensões de alvo (−0,27, −0,62 e −1 — ou desvios padrão −1, −1,5, −2 e −2,5 projetados a partir do <em>Judas Swing</em> em índices) funcionam apenas como <strong>confluência</strong> quando coincidem com um PD Array ou bolsão de liquidez do HTF.</li>
 </ul>
-<p><em>Atenção:</em> localização seleciona o terreno, mas nunca obriga o mercado a ir até lá. Em tendências muito fortes, o preço frequentemente acelera antes de chegar ao OTE — por isso sempre combinamos localização com reação real.</p>
+<p><em>Regra do Dealing Range (pós-alvo):</em> opere <strong>enquanto o preço viaja dentro do range rumo ao DOL</strong>. No minuto em que o ímã externo do HTF é entregue, pare de perseguir rompimentos — aguarde uma nova retração ou a formação de um novo range. E lembre: em tendências muito fortes, o preço pode acelerar antes do OTE — combine sempre localização com reação real.</p>
 
 <figure>
   <img src="../assets/img/g09_premium_discount.png" alt="Divisão de uma perna de alta e de baixa com a ferramenta Fibonacci OTE (0 a 0,5 em vermelho; 0,5 a 1 com 0,62, 0,705 e 0,79 em verde)." width="1440" height="680" loading="lazy" decoding="async">
@@ -470,7 +486,11 @@
   <li>A saída da zona teve <strong>deslocamento deixando FVG</strong> nas primeiras velas.</li>
   <li>O movimento <strong>quebrou estrutura</strong> (BOS/CHoCH).</li>
 </ol>
-<p>Além disso, prefira POIs situados no lado certo do range (discount para compras, premium para vendas). E lembre: o POI é uma <strong>confluência forte, não uma camisa de força</strong> — às vezes o preço vira alguns pontos antes de tocar a caixa. Se isso acontecer, leia a quebra de estrutura no tempo menor e siga o que o gráfico está mostrando.</p>
+<p>Além disso, prefira POIs situados no lado certo do range (discount para compras, premium para vendas) e aplique dois filtros rápidos de prioridade:</p>
+<ul>
+  <li><strong>1ª Linha × Última Linha de Defesa:</strong> dentro de uma perna com vários PD Arrays, a <strong>1ª Linha de Defesa</strong> (geralmente o primeiro FVG) tem alta probabilidade quando <strong>se sobrepõe a outro PD Array</strong> (OB, BB ou MB) ou quando o DOL está muito próximo; fora disso, prefira aguardar uma zona confluente mais funda acima da <strong>Última Linha de Defesa</strong> (a origem da perna).</li>
+  <li><strong>Desgaste no 1º toque:</strong> POIs institucionais fortes rejeitam com convicção logo no <strong>primeiro teste</strong>. Toques repetidos na mesma caixa vão absorvendo as ordens e aumentando a chance de rompimento. E lembre: o POI é confluência forte, não camisa de força — se o preço virar alguns pontos antes da caixa, siga a quebra de estrutura real no LTF.</li>
+</ul>
 
 <figure>
   <img src="../assets/img/g08_poi_relevante.png" alt="Anatomia de um POI relevante reunindo sweep de liquidez, deslocamento com FVG e quebra de estrutura." width="1440" height="620" loading="lazy" decoding="async">
@@ -478,27 +498,40 @@
 </figure>
 
 <h3 id="sessoes">4.3 Sessões e Killzones</h3>
-<p>O mercado não se move com a mesma qualidade às 12h30 (almoço de Nova York) e às 09h30 (abertura à vista). <strong>Killzones</strong> são as janelas de maior liquidez e deslocamento onde grandes participantes entram para montar posição e buscar liquidez de sessões anteriores:</p>
-<ul>
-  <li><strong>Ásia:</strong> costuma formar o range inicial (acumulação) em índices americanos e pares de dólar, ou direcionar ativos asiáticos.</li>
-  <li><strong>Londres:</strong> frequentemente varre um extremo da Ásia (manipulação) ou abre o primeiro grande movimento direcional do dia.</li>
-  <li><strong>Nova York (Manhã e Tarde):</strong> concentra os principais dados econômicos dos EUA, a abertura das bolsas (09:30 ET) e o maior volume intradiário.</li>
-</ul>
-<p><strong>Regra prática de calendário:</strong> configure o gráfico sempre no <strong>fuso oficial da bolsa do ativo</strong> (ex.: <code>America/New_York</code> para NQ/ES; Brasília para WIN/WDO) para acompanhar mudanças de horário de verão sem distorções. Nunca marque ranges de sessões em que o ativo não negociou, nem crie PDH/PDL em feriados fechados.</p>
+<p>O mercado não se move com a mesma qualidade às 12h30 (almoço de Nova York) e às 09h30 (abertura à vista). No SMC/ICT, <strong>tempo significa volatilidade</strong> em duas escalas: o <strong>calendário econômico</strong> dita a volatilidade do HTF (qual dia da semana expande), enquanto as <strong>Killzones</strong> concentram a liquidez e o deslocamento do LTF onde grandes participantes entram para montar posição:</p>
+
+<table class="zone-times">
+  <tr><th scope="col">Sessão / Killzone</th><th scope="col">Forex / Global (ET)</th><th scope="col">Índices EUA · NQ/ES (ET)</th><th scope="col">Papel típico</th></tr>
+  <tr><th scope="row">Ásia</th><td>20:00–00:00</td><td>20:00–00:00</td><td>Range inicial / acumulação em dólares e índices EUA</td></tr>
+  <tr><th scope="row">Londres</th><td>02:00–05:00</td><td>02:00–05:00</td><td>Varre extremo da Ásia (manipulação) ou abre 1ª expansão</td></tr>
+  <tr><th scope="row">Nova York AM</th><td>07:00–10:00</td><td>08:30–11:00 <em>(Opening Range 09:30–10:30)</em></td><td>Notícias EUA, abertura à vista e maior volume do dia</td></tr>
+  <tr><th scope="row">London Close / NY PM</th><td>10:00–12:00</td><td>13:30–16:00 <em>(Closing Hour 15:00–16:00)</em></td><td>Ajuste de meio de dia (FX) ou 2ª perna / fechamento (Índices)</td></tr>
+</table>
+
+<p><strong>Regra dos “Big Three” (CPI, NFP [sexta] e FOMC):</strong> dias com esses três dados de altíssimo impacto costumam ficar travados antes da divulgação (e a véspera de CPI/FOMC frequentemente consolida) — nunca segure posição atravessando o minuto do anúncio pelo risco de slippage extremo. Os pregões mais limpos da semana acontecem justamente quando o preço chega a um <strong>POI de HTF alinhado à volatilidade de uma notícia agendada</strong>, operando <em>após</em> o dado fechar.</p>
+<p><strong>Regra prática de fuso:</strong> configure o gráfico sempre no <strong>fuso oficial da bolsa do ativo</strong> (<code>America/New_York</code> para Forex/NQ/ES — as Killzones globais ficam sempre ancoradas ao horário local de Nova York, mesmo quando Reino Unido/Europa mudam de horário de verão em semanas diferentes; Brasília para WIN/WDO). Nunca marque ranges de sessões em que o ativo não negociou, nem crie PDH/PDL em feriados fechados.</p>
 
 <h3 id="amd">4.4 AMD (Power of Three)</h3>
 <p>O <strong>AMD</strong> (<em>Accumulation, Manipulation, Distribution</em> — também chamado de <strong>Power of Three / PO3</strong>) é o mapa mental que liga tempo, liquidez e direção em uma única narrativa:</p>
 <ol>
   <li><strong>Acumulação (A):</strong> o preço trabalha de lado em um range estreito, construindo BSL acima e SSL abaixo.</li>
-  <li><strong>Manipulação (M — <em>Judas Swing</em>):</strong> o preço faz um movimento falso para fora de um lado do range, varrendo stops e induzindo traders na direção errada, geralmente perto de uma abertura importante (como 00:00 ou 09:30 ET).</li>
-  <li><strong>Distribuição (D):</strong> o preço retorna rapidamente para dentro do range e expande com força em direção à liquidez do lado oposto.</li>
+  <li><strong>Manipulação (M — <em>Judas Swing</em>):</strong> o preço faz um movimento falso para fora de um lado do range — varrendo liquidez próxima ou cutucando um FVG/POI intacto — para induzir traders na direção errada, geralmente perto de uma abertura importante (00:00 ou 09:30 ET).</li>
+  <li><strong>Distribuição (D):</strong> o preço retorna rapidamente para dentro do range e expande com força em direção à liquidez do lado oposto (a narrativa do HTF decide se a distribuição acontece em Londres ou em Nova York).</li>
 </ol>
-<p>O AMD é fractal: acontece dentro de uma única vela diária (abertura → pavio contra → expansão do corpo → fechamento), ao longo das três sessões do dia (Ásia acumula → Londres manipula → Nova York distribui) e até dentro de uma janela de 90 minutos.</p>
+<p>O AMD é fractal e descreve diretamente a anatomia da vela: na alta temos <strong>OLHC</strong> (<em>Open → Low → High → Close</em>: abre, forma a mínima contra a abertura, expande até a máxima e fecha); na baixa, <strong>OHLC</strong> (<em>Open → High → Low → Close</em>). É por isso que, no Playbook 2 (Cap. 6.3), esperamos o preço reconquistar o <strong>bloco de aberturas</strong> antes de clicar — essa retomada confirma que o Judas Swing já terminou. Quando esse ciclo se encaixa na rotação IRL ↔ ERL de um tempo maior, ele forma o que o ICT chama de <strong>Market Maker Model (MMXM)</strong>: consolidação inicial, queda controlada até um POI de HTF, reversão com quebra/iFVG e retorno rápido limpando a liquidez deixada no caminho.</p>
 
 <figure>
   <img src="../assets/img/g20_rota_killzones_amd.png" alt="Esquema do modelo AMD ao longo das sessões: Ásia acumula, Londres manipula o fundo e Nova York distribui para cima." width="1440" height="620" loading="lazy" decoding="async">
   <figcaption><strong>Modelo clássico AMD intradiário.</strong> Ásia forma o range, Londres varre a mínima (Judas Swing) e retorna para dentro, e Nova York entrega a expansão rumo à liquidez superior.</figcaption>
 </figure>
+
+<h3 id="condicoes">4.5 Condições de Mercado e Viés Diário</h3>
+<p>Antes de procurar gatilho no M1, responda à pergunta mais lucrativa do SMC: <strong>hoje o mercado está em condição de Alta Probabilidade (HP) ou Baixa Probabilidade (LP)?</strong></p>
+<ul>
+  <li><strong>Teste rápido de 1 minuto (HP × LP):</strong> uma condição de <strong>Alta Probabilidade</strong> é unilateral — em menos de um minuto olhando D1/H4/M15, apenas um lado faz sentido lógico. Se você consegue defender tanto compra quanto venda com argumentos parecidos (“viés 50/50”), a condição é de <strong>Baixa Probabilidade</strong>: fique de fora ou reduza drasticamente o risco.</li>
+  <li><strong>Detector de Consolidação / Seek &amp; Destroy (3 sinais):</strong> (1) o mercado varreu <em>ambos</em> os lados (BSL e SSL) ou acabou de entregar um grande DOL do HTF; (2) o preço fica gravitando em torno do <strong>equilíbrio de 50%</strong> do range; (3) PD Arrays de HTF deixam de gerar continuidade (velas cheias de pavio, sem FVGs limpos). <em>Como sair do chop:</em> não tente adivinhar rompimentos — espere um deslocamento real de HTF deixando FVG para fora da congestão (muitas vezes disparado por notícia).</li>
+  <li><strong>Viés diário simples e corredor de contexto:</strong> observe o primeiro toque nos FVGs de HTF (se respeita BISI e atravessa SIBI, o viés segue comprador; se inverte, reavalie) e opere apenas dentro do <strong>corredor</strong> entre um <strong>POI de HTF intacto</strong> e o <strong>primeiro POI/DOL oposto de HTF</strong>. No instante em que esse alvo de HTF for atingido, pare de clicar no LTF e aguarde a formação de um novo contexto.</li>
+</ul>
 
 <!-- ===================================================================== -->
 <h2 id="ob">5. Playbook 1 · Order Block (M15 / M1)</h2>
@@ -523,7 +556,7 @@
 <ol>
   <li><strong>Direção:</strong> marque o último BOS (tendência confirmada) ou o último CHoCH (alerta de virada).</li>
   <li><strong>Range de atuação:</strong> trace o Fibonacci da origem ao fim da perna do último BOS (ou do CHoCH se ainda não houve BOS), com o 0 na ponta final. Se um novo BOS surgir <em>sem</em> que o preço tenha corrigido até a região de 50%, isso é continuação de fluxo — estique o range em vez de encurtar. Só recomece o range quando houver retração saudável de 50% seguida de novo BOS. <em>Exceção prática:</em> se a perna ficar esticada demais para a volatilidade do pregão (ex.: &gt; 1.500 pts no WIN), você pode encurtar o range para a última perna limpa que deixou BOS/POI relevante.</li>
-  <li><strong>POI e liquidez:</strong> marque o OB de M15 ainda não consumido dentro do lado certo (premium para venda, discount para compra) e destaque topos/fundos iguais, PDH/PDL e gaps abertos.</li>
+  <li><strong>POI e liquidez (com filtro H4/D1):</strong> marque o OB de M15 ainda não consumido dentro do lado certo (premium para venda, discount para compra) e destaque topos/fundos iguais, PDH/PDL e gaps abertos. Antes de operar, confira rapidamente o <strong>H4/D1</strong> para garantir que o M15 não está correndo de cara contra um POI oposto maior nem entrando logo após a entrega de um grande DOL diário.</li>
 </ol>
 
 <figure>
@@ -688,7 +721,7 @@
     <div class="checklist box rule"><p><strong>1. Mapa do M15</strong></p>
       <label><input type="checkbox" data-key="pb1-m15-struct">Último CHoCH e último BOS do M15 marcados em velas fechadas.</label>
       <label><input type="checkbox" data-key="pb1-m15-fibo">Fibonacci traçada na perna atual do M15 (1 na origem, 0 no extremo, 50% como região; encurtada se esticada demais, ex.: &gt; 1.500 pts no WIN).</label>
-      <label><input type="checkbox" data-key="pb1-m15-poi">POI de M15 intacto marcado dentro do Premium/Discount (confluência).</label>
+      <label><input type="checkbox" data-key="pb1-m15-poi">POI de M15 intacto marcado no Premium/Discount + checado se não há POI oposto de H4/D1 (ou DOL diário recém-entregue) bloqueando o trade.</label>
       <label><input type="checkbox" data-key="pb1-m15-liq">Liquidez marcada: EQH/EQL, PDH/PDL, máxima/mínima da semana e gaps.</label>
     </div>
     <div class="checklist box rule"><p><strong>2. Gatilho no M1 (escolha o modelo)</strong></p>
@@ -726,20 +759,20 @@
   <tr><th scope="row">Midnight Open</th><td>00:00</td><td>Linha divisória de viés do dia (referência PO3)</td></tr>
   <tr><th scope="row">Londres</th><td>02:00–05:00</td><td>Contexto e liquidez (máxima/mínima de Londres)</td></tr>
   <tr><th scope="row">Notícias EUA (CPI / NFP / PPI)</th><td>08:30</td><td>Ficar zerado no momento da divulgação; marcar abertura 08:30</td></tr>
-  <tr><th scope="row"><strong>NY Manhã (NY AM)</strong></th><td><strong>09:30–11:00</strong></td><td>Janela principal (ouro até 10:30); marcar abertura 09:30 e FPFVG</td></tr>
+  <tr><th scope="row"><strong>NY Manhã (NY AM)</strong></th><td><strong>09:30–11:00</strong></td><td>Janela principal (Killzone 08:30–11:00; Opening Range 09:30–10:30); marcar abertura 09:30 e FPFVG</td></tr>
   <tr><th scope="row">PMI / ISM</th><td>09:45 / 10:00</td><td>Não segurar posição atravessando o minuto da divulgação</td></tr>
-  <tr><th scope="row"><strong>NY Tarde (NY PM)</strong></th><td><strong>13:30–15:30</strong></td><td>Segunda janela (evitar sexta à tarde); marcar abertura 13:30</td></tr>
+  <tr><th scope="row"><strong>NY Tarde (NY PM)</strong></th><td><strong>13:30–15:30</strong></td><td>Segunda janela (Closing Hour 15:00–16:00; evitar sexta PM); marcar abertura 13:30</td></tr>
   <tr><th scope="row">FOMC (juros)</th><td>14:00</td><td>Ficar fora na decisão e coletiva; chop frequente pela manhã</td></tr>
   <tr><th scope="row"><strong>Ásia</strong></th><td><strong>~18:15–21:00</strong></td><td>Janela opcional (abertura de referência 20:00; pular feriados EUA/Tóquio)</td></tr>
 </table>
 
-<p><strong>As 5 aberturas de referência:</strong> <code>00:00</code> · <code>08:30</code> · <code>09:30</code> · <code>13:30</code> · <code>20:00</code>. Nunca opere em feriados americanos ou atravessando divulgações de alto impacto (mesmo com stop na entrada, um gap de notícia pula seu preço).</p>
+<p><strong>As 5 aberturas de referência:</strong> <code>00:00</code> · <code>08:30</code> · <code>09:30</code> · <code>13:30</code> · <code>20:00</code>. Redobre o cuidado nos <strong>Big Three (CPI, NFP e FOMC)</strong> — manhãs pré-anúncio costumam travar em chop e a divulgação gera slippage severo. Nunca opere em feriados americanos ou atravessando dados de alto impacto (mesmo com stop na entrada, um gap de notícia pula seu preço).</p>
 
 <h3 id="fvg-mapa">6.2 Mapa Pré-Abertura e Cenários AMD no NQ</h3>
 <p>Antes das 09:30 ET, monte seu mapa em três minutos:</p>
 <ol>
   <li><strong>Macro (D1 / H4 / M15):</strong> direção principal, Fibonacci da perna atual de M15 (Premium/Discount) e zonas que estão <em>no caminho imediato</em> do preço (FVGs, OBs e Breakers de 15m e H4; Propulsion Blocks e números redondos como secundários).</li>
-  <li><strong>Liquidez (DOL):</strong> marque PDH/PDL, máximas/mínimas das últimas 3 sessões, segunda-feira, Ásia, Londres e pré-mercado (08:00–09:30). À tarde, inclua também a manhã e o almoço. Se o PDH ou PDL já foi entregue, aposente esse alvo e procure o próximo.</li>
+  <li><strong>Liquidez (DOL):</strong> marque PDH/PDL, máximas/mínimas das últimas 3 sessões, segunda-feira, Ásia, Londres e pré-mercado (08:00–09:30). À tarde, inclua também a manhã e o almoço. Se o PDH ou PDL já foi entregue, aposente esse alvo e <strong>não persiga imediatamente o próximo</strong> — dê zoom out e aguarde nova retração ou deslocamento limpo.</li>
   <li><strong>Aberturas e Gaps:</strong> marque 00:00, 08:30 (e 09:30 assim que abrir), NDOG (18:00) e os NWOGs abertos das últimas 5 semanas.</li>
 </ol>
 
@@ -755,9 +788,10 @@
     <tr><th scope="row">5. Sweep / Expansão</th><td>Já entregou o DOL</td><td><strong>Sinal vermelho:</strong> o movimento principal já foi entregue; fique de fora.</td></tr>
   </tbody>
 </table>
+<p><em>Ritmo semanal e alternância de sessões:</em> Londres, NY Manhã e NY Tarde tendem a alternar entre <strong>consolidação e expansão</strong> (se a manhã já entregou uma expansão gigante, espere tarde mais travada). Da mesma forma, se segunda a quarta já entregaram o range semanal inteiro, evite perseguir rompimentos esticados no fim de quinta ou na sexta.</p>
 
 <h3 id="fvg-lado">6.3 Lado Direcional e Troca de Viés</h3>
-<p>Agrupe as aberturas próximas (00:00, 08:30 e 09:30) como um <strong>bloco de aberturas</strong>. A regra é simples e elimina metade dos trades ruins:</p>
+<p>Agrupe as aberturas próximas (00:00, 08:30 e 09:30) como um <strong>bloco de aberturas</strong> — esperar o preço se firmar acima ou abaixo dele é a forma mais objetiva de confirmar que a manipulação (Judas Swing do PO3) já terminou. A regra é simples e elimina metade dos trades ruins:</p>
 <ul>
   <li><strong>Acima do bloco de aberturas:</strong> procure apenas <strong>compras</strong>.</li>
   <li><strong>Abaixo do bloco de aberturas:</strong> procure apenas <strong>vendas</strong>.</li>
@@ -852,7 +886,7 @@
 <ul>
   <li><strong>Nenhuma defesa contrária antes de +1R:</strong> se houver uma abertura não vencida, NWOG aberto, POI de H4 ou FVG/iFVG/OB/Breaker de 15m contrário (dos últimos 3 pregões, ainda sem fechamento de 15m além da borda oposta) sentado <em>antes</em> do seu +1R, <strong>pule o trade</strong>. Você não quer entrar de cara num muro institucional antes mesmo de conseguir proteger a operação no zero.</li>
   <li><strong>Espaço limpo até +2R:</strong> precisa existir liquidez pendente (DOL) em 2R ou além.</li>
-  <li><strong>SMT (Smart Money Technique):</strong> divergência entre ativos correlacionados (ex.: NQ rompe topo e ES não consegue) é um ótimo reforço de leitura, mas sozinha não substitui o gatilho fechado.</li>
+  <li><strong>SMT (Smart Money Technique) e Força Relativa:</strong> divergência nos pavios entre índices correlacionados (ex.: NQ rompe mínima em um POI de HTF e ES não consegue) reforça muito a virada, mas sozinha não substitui o gatilho fechado. Quando houver SMT, dê preferência ao <strong>índice mais forte na compra</strong> e ao <strong>mais fraco na venda</strong>.</li>
 </ul>
 
 <figure>
@@ -876,7 +910,7 @@
 <table>
   <tr><th>Situação</th><th>Como lidar no plano</th></tr>
   <tr><td><strong>Notícias (CPI / NFP / PPI)</strong></td><td>Fique zerado no minuto do dado. Depois que a vela da notícia fecha, marque máxima, mínima, OTE e o FVG deixado por ela — espere o reteste e um gatilho limpo fora da faixa (veja o Caso NQ 6 abaixo).</td></tr>
-  <tr><td><strong>Máxima Histórica (ATH)</strong></td><td>Nunca tente adivinhar topo vendendo na ATH nem compre colado nela. Em tendência limpa, opere apenas pullbacks em POIs abaixo; em consolidação na ATH, fique fora.</td></tr>
+  <tr><td><strong>Máxima Histórica (ATH)</strong></td><td>Nunca tente adivinhar topo vendendo na ATH nem compre colado nela. Em alta limpa sem resistência acima, o preço tende a “derivar” para cima: aguarde recuos no HTF e opere a inversão (iFVG) dos FVGs de baixa do pullback; se travar em consolidação na ATH, fique fora.</td></tr>
   <tr><td><strong>Macros (xx:50–xx:10)</strong></td><td>Janelas de 20 minutos em torno da virada da hora (e MOC 15:45–16:00) onde o fluxo costuma acelerar. Use como referência de ritmo, nunca como direção isolada.</td></tr>
   <tr><td><strong>NY Tarde e Ásia</strong></td><td>Na tarde (13:30–15:30), confira quanto o mercado já andou de manhã e some os stops do dia inteiro (evite sexta PM). Na Ásia (18:15–21:00), foque em POI de 15m/H4 + sweep + iFVG.</td></tr>
 </table>
@@ -894,7 +928,7 @@
   <div class="sem-amarelo">
     <p><strong>Amarelo · Mão reduzida / seletividade máxima</strong></p>
     <ul>
-      <li>AMD cenário 4, M15 lateral, ambos os extremos já varridos, calendário atípico ou divergência entre índices.</li>
+      <li>AMD cenário 4, M15 lateral, ambos os extremos já varridos, calendário atípico ou desalinhamento estrutural entre índices (ou SMT contra o seu viés).</li>
       <li>Na dúvida, fique fora. Se operar, apenas uma tentativa com risco reduzido após sweep em POI de 15m/H4 e engolfo completo a favor do HTF.</li>
     </ul>
   </div>
@@ -1059,8 +1093,8 @@
 <ul>
   <li><strong>Antes (5–10 min):</strong> cheque sono, calma e limite de perda. Confira calendário econômico e feriados. Marque o mapa do método, escreva o cenário principal, o alternativo e a condição de não operar. Ligue a trava da plataforma (<a href="#kit-ck-pre">Checklist D.1</a>).</li>
   <li><strong>Durante:</strong> opere apenas na sua janela. Sem setup limpo, levante da cadeira por 10 minutos. Após um stop, faça uma pausa obrigatória de 5 minutos antes de reler o gráfico. Bateu o limite do dia? Feche a plataforma.</li>
-  <li><strong>Depois (10 min):</strong> salve o print <em>antes</em> e <em>depois</em> da sessão (incluindo entradas válidas que você pulou por hesitação), lance tudo no <a href="#kit-diario">Diário (E.1 e E.2)</a> e dê um veredito honesto: erro de leitura, erro de execução ou perda dentro do plano.</li>
-  <li><strong>Semanal (dia fixo):</strong> revise números por sessão, setup e emoção (<a href="#kit-ck-semana">Checklist D.7</a>). Faça <strong>no máximo um ajuste</strong> por semana — mudar três regras ao mesmo tempo impede saber o que funcionou.</li>
+  <li><strong>Depois (10 min):</strong> salve o print <em>antes</em> e <em>depois</em> da sessão (incluindo entradas válidas que você pulou por hesitação), lance tudo no <a href="#kit-diario">Diário (E.1 e E.2)</a> e dê um veredito honesto — separando claramente <strong>erro de viés</strong> (lado errado), <strong>erro de timing</strong> (direção certa, mas stopado no meio da retração), erro de execução ou perda dentro do plano.</li>
+  <li><strong>Semanal (dia fixo):</strong> revise números por sessão, setup e emoção (<a href="#kit-ck-semana">Checklist D.7</a>) e mapeie quais são as <em>suas</em> condições de baixa probabilidade (LP) ao longo de 100 trades para cortá-las do plano. Faça <strong>no máximo um ajuste</strong> por semana — mudar três regras ao mesmo tempo impede saber o que funcionou.</li>
 </ul>
 <p><strong>SOP (Procedimento Operacional Padrão):</strong> compile plano, checklist do seu playbook e limites num documento curto e fixo. Você lê esse SOP todo dia e só o altera na revisão semanal quando uma amostra relevante justificar.</p>
 
@@ -1084,7 +1118,7 @@
   <li><strong>EOD (End of Day):</strong> o limite sobe acompanhando o saldo de <em>fechamento</em> do dia.</li>
   <li><strong>Intraday Trailing:</strong> o limite sobe em tempo real acompanhando lucro <em>aberto</em> — devolver um trade de +2R ao zero consome parte da sua margem de drawdown.</li>
 </ul>
-<p>Verifique também regras de consistência (limite de % do lucro num único dia), regras de notícias, horários de encerramento e risco somado caso opere contas copiadas. Ao migrar para conta financiada (PA), reduza o risco pela metade até construir uma folga confortável acima do piso.</p>
+<p>Verifique também regras de consistência (limite de % do lucro num único dia), regras de notícias, horários de encerramento e risco somado caso opere contas copiadas. Ao migrar para conta financiada (PA), reduza o risco pela metade até construir uma folga confortável acima do piso. <strong>Cuidado com a armadilha da curva de perdas:</strong> passar uma avaliação numa sequência de sorte faz muitos traders acharem que “nunca vão perder”; quando chega o primeiro drawdown estatisticamente normal já na conta financiada, eles entram em pânico e abandonam o playbook no pior momento — confie na amostra grande (100+ trades), não na última semana.</p>
 
 <!-- ===================================================================== -->
 <h2 id="kit" class="print-kit-keep">8. Kit do Trader</h2>
@@ -1279,7 +1313,7 @@
       <label><input type="checkbox" data-key="caixa-ultimo-choch-e-ultimo-bos-do-m15">Último CHoCH e último BOS marcados em velas fechadas.</label>
       <label><input type="checkbox" data-key="caixa-range-da-perna-do-bos-0-no-fim-0-5-marcado-como">Range traçado (0 no fim, 0,5 como região).</label>
       <label><input type="checkbox" data-key="caixa-o-bos-veio-de-estrutura-saudavel-corrigiu-50-sen">BOS veio de retração de 50%? Se não, range esticado.</label>
-      <label><input type="checkbox" data-key="caixa-poi-ob-do-m15-dentro-do-range-refinado-no-m5-nao">POI de M15 não consumido marcado (confluência).</label>
+      <label><input type="checkbox" data-key="caixa-poi-ob-do-m15-dentro-do-range-refinado-no-m5-nao">POI de M15 intacto marcado + verificado que H4/D1 não bloqueia o alvo.</label>
       <label><input type="checkbox" data-key="caixa-liquidez-marcada-topos-e-fundos-iguais-maximas-e">EQH/EQL, PDH/PDL e gaps marcados.</label>
       <label><input type="checkbox" data-key="caixa-mais-de-1-500-pontos-ate-o-outro-lado-encurte-o">Amplitude conferida com a volatilidade da sessão.</label>
     </div>
@@ -1520,7 +1554,7 @@
   <tr><td>RB (Rejection Block)</td><td>Faixa formada por pavios longos no extremo de um swing (dos corpos até a ponta extrema). <a href="#rb">Cap. 3.7</a></td></tr>
   <tr><td>Reclaimed OB</td><td>Order Block antigo que chegou a ser atravessado e volta a atuar como suporte/resistência depois que o preço retoma a direção original.</td></tr>
   <tr><td>Risk / Sniper Entry</td><td>Entradas a favor do M15 no Playbook OB: Risk usa o OB do CHoCH; Sniper espera CHoCH + BOS e usa o OB do BOS. <a href="#ob-entradas">Cap. 5.3</a></td></tr>
-  <tr><td>SMT</td><td>Divergência entre extremos equivalentes de ativos correlacionados (ex.: NQ × ES).</td></tr>
+  <tr><td>SMT</td><td>Divergência nos pavios entre extremos equivalentes de ativos correlacionados (ex.: NQ × ES) usada como confluência final em POI de HTF. <a href="#sweep">Cap. 2.2</a></td></tr>
   <tr><td>Sweep / 2-Bar SFP</td><td>Varredura de liquidez fechando de volta dentro da faixa em uma vela (sweep puro) ou duas velas consecutivas (2-bar SFP).</td></tr>
   <tr><td>Unicorn</td><td>Sobreposição de um Breaker Block com um FVG formado após sweep + CHoCH (MSS). <a href="#bpr-unicorn">Cap. 3.8</a></td></tr>
   <tr><td>Vacuum Block</td><td>Gap de ausência de liquidez aberto por evento súbito de volatilidade (notícia ou reabertura). <a href="#voids-gaps">Cap. 3.9</a></td></tr>
