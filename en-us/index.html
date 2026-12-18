@@ -171,7 +171,7 @@
   <li><strong>Uptrend:</strong> Higher Highs (<strong>HH</strong>) and Higher Lows (<strong>HL</strong>).</li>
   <li><strong>Downtrend:</strong> Lower Highs (<strong>LH</strong>) and Lower Lows (<strong>LL</strong>).</li>
 </ul>
-<p>A <strong>valid swing</strong> confirms only when the third candle closes: at a swing high, the middle candle’s high exceeds both neighbors; at a swing low, the middle low sits below both neighbors. In stricter structural models (such as Playbook 1 in Ch. 5), we also require at least one opposite-color candle in the pullback and no shared bars between consecutive pivots.</p>
+<p>A <strong>valid swing</strong> confirms only when the third candle closes: at a swing high, the middle candle’s high exceeds both neighbors; at a swing low, the middle low sits below both neighbors. To avoid labeling noise as a structure break (such as a 1-bar BOS), we also require at least one opposite-color candle in the pullback (≥ 3 bars per pivot) and no shared bars between consecutive pivots.</p>
 
 <figure>
   <img src="../assets/img/en-us/f01_estrutura.png" alt="Candlestick comparison between a bullish uptrend (HH/HL with BOS) on the left and a bearish downtrend (LH/LL with BOS) on the right." width="1440" height="620" loading="lazy" decoding="async">
@@ -235,11 +235,11 @@
 </figure>
 
 <p><strong>The classic refinement trap (“OB inside OB”):</strong> many traders mark an M15 OB, drop to M1, and pick a tiny nested micro-OB buried at the far edge of the M15 zone hoping for a sniper fill. Most of the time, price reacts at the near edge of the M15 POI, turns, and leaves their limit order behind.</p>
-<p><strong>The right way to refine</strong> is <em>reaction-based</em>: let price enter the M15 POI, wait for M1 to print a clear CHoCH, and mark the real M1 OB that originated that shift — even if that block sits slightly outside the original M15 box.</p>
+<p><strong>The right way to refine</strong> is <em>reaction-based</em>: let price enter the M15 POI, wait for M1 to print a valid pullback (HL) + BOS + CHoCH, and mark the real M1 OB that originated the shift — even if it sits partially outside the original M15 box. <em>Context rule:</em> every timeframe only makes sense in context of the timeframe above it — an M1 swing high resting right below an M15 FVG/OB is not protected; it is usually just fuel into the higher-timeframe POI.</p>
 
 <figure>
-  <img src="../assets/img/en-us/g19_refinamento_ob.png" alt="Side-by-side schematic comparing a missed nested micro-OB deep inside the M15 POI versus waiting for M1 to print BOS, break the protected HL (CHoCH) + BOS, and trade the real M1 OB." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Reaction-based refinement.</strong> Left: the nested micro-OB deep in the POI never gets tagged. Right: M1 prints a BOS into the POI, then breaks its protected HL (CHoCH) + BOS, revealing the real M1 OB that price cleanly retests — even outside the M15 box.</figcaption>
+  <img src="../assets/img/en-us/g19_refinamento_ob.png" alt="Side-by-side schematic comparing a missed nested micro-OB deep inside the M15 POI versus waiting for M1 to print a valid pullback, BOS into the POI, CHoCH, and trade the real M1 OB." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Reaction-based refinement.</strong> Left: the nested micro-OB buried deep in the POI never gets tagged. Right: M1 forms a valid pullback (HL), pushes into the POI with a BOS, breaks its protected HL (CHoCH), and reveals the real M1 OB for the short retest.</figcaption>
 </figure>
 
 <!-- ===================================================================== -->
@@ -259,20 +259,20 @@
 <p><strong>EQH &amp; EQL (Equal Highs / Equal Lows):</strong> two or more highs/lows lined up at nearly the same price act like a magnet. Retail traders see “double resistance” or “triple support” and stack stops just beyond the line, creating an obvious pool for price to sweep.</p>
 
 <figure>
-  <img src="../assets/img/en-us/g16_strong_weak_liquidez.png" alt="Schematic of a strong high versus a weak high becoming BSL on the left, and a range sweeping SSL toward opposing BSL on the right." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Structural liquidity &amp; range traps.</strong> Left: a high that fails to break the prior low becomes a weak high (BSL) and gets raided. Right: consolidation sweeps SSL with a wick and closes back inside before delivering into opposing BSL.</figcaption>
+  <img src="../assets/img/en-us/g16_strong_weak_liquidez.png" alt="Schematic with valid swings (≥3 bars) showing a protected Strong High that created a real BOS versus a Weak High becoming BSL on the left, and a range sweeping SSL toward opposing BSL on the right." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Structural liquidity &amp; range traps.</strong> Left: using valid swings (≥ 3 bars), the Strong High broke the prior low (real BOS) and stays protected; the Weak High failed to break lower and becomes fuel (BSL). Right: consolidation sweeps SSL with a wick before delivering into opposing BSL.</figcaption>
 </figure>
 
-<h3 id="sweep">2.2 Sweep vs. Breakout &amp; Inducement</h3>
-<p>When price pushes past a major high or low, only two outcomes matter — and the <strong>candle close</strong> separates them:</p>
+<h3 id="sweep">2.2 Sweep vs. Breakout (Run) &amp; Inducement</h3>
+<p>When price pushes past a major high or low, only two outcomes matter — and the <strong>candle close</strong> plus <strong>follow-through displacement</strong> separate them:</p>
 <ul>
-  <li><strong>Liquidity Sweep (Turtle Soup):</strong> the wick pierces the level to grab resting orders, but the candle <strong>closes back inside the range</strong>. That’s a classic rejection signal pointing toward the opposite side.</li>
-  <li><strong>True Breakout:</strong> the candle body closes convincingly beyond the level and subsequent bars hold outside, continuing the move.</li>
+  <li><strong>Liquidity Sweep (Turtle Soup):</strong> the wick pierces the level to grab resting stops, but the candle <strong>closes back inside the range</strong> followed by opposing displacement. <em>Never fade a sweep blindly without seeing that displacement/reaction.</em></li>
+  <li><strong>True Breakout (Liquidity Run):</strong> the candle body closes convincingly beyond the level and subsequent bars hold outside — order flow is <em>running</em> liquidity with the trend, not reversing.</li>
 </ul>
 
 <figure>
-  <img src="../assets/img/en-us/g04_sweep.png" alt="Comparison between a liquidity sweep closing back inside 60 and a breakout closing and holding above 60." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Sweep vs. Breakout.</strong> Both pierce 60. In the sweep (left), price snaps back and closes below at 58. In the breakout (right), price closes at 63.5 and holds above.</figcaption>
+  <img src="../assets/img/en-us/g04_sweep.png" alt="Comparison between a liquidity sweep (wick sweeps BSL, closes below, and displacement confirms reversal) on the left and a true breakout/run (body closes and holds above BSL) on the right." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Sweep vs. Breakout (Run).</strong> Both pierce 60. In the sweep (left), the wick grabs BSL and closes below (①) followed by bearish displacement confirming reversal (②). In the true breakout (right), the body closes firmly above (①) and the retest holds outside signaling a Run (②).</figcaption>
 </figure>
 
 <p><strong>Inducement:</strong> liquidity built <em>right in front of</em> an unmitigated <strong>FVG</strong> or <strong>OB</strong> — an internal swing, a clean trendline, or equal highs/lows sitting just ahead of the real zone. The most common trap plays out like this: price leaves a bullish FVG open below, prints an internal <code>BOS</code> above it, and then breaks the internal low so it looks like a bearish <code>CHoCH</code>. Breakout sellers pile in thinking the trend flipped and early longs get stopped out — when all price really did was sweep internal liquidity into the FVG, defend CE, and rip higher with the true trend.</p>
@@ -285,8 +285,8 @@
 <p><strong>Golden stop rule:</strong> the same logic applies whenever equal highs or lows sit right behind an Order Block — never park your stop just inside untouched liquidity.</p>
 
 <figure>
-  <img src="../assets/img/en-us/f04_liquidez.png" alt="Equal highs resting just above the lower OB, getting swept before price reacts at the upper OB." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Liquidity behind the stop.</strong> Here the lower OB gets stopped out on the sweep of the equal highs; waiting for the sweep or using the upper OB catches the whole drop.</figcaption>
+  <img src="../assets/img/en-us/f04_liquidez.png" alt="EQH and EQL resting liquidity on the left; on the right, a lower OB with equal highs right behind its stop gets stopped out before price taps the real upper OB for +3R." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Liquidity behind the stop.</strong> Right: the lower OB (after an internal BOS) has equal highs (EQH) parked right behind its stop — price sweeps those stops, activates the real upper OB, and delivers +3R.</figcaption>
 </figure>
 
 <h3 id="irl-erl">2.3 IRL, ERL &amp; Draw on Liquidity (DOL)</h3>
@@ -295,11 +295,11 @@
   <li><strong>ERL (External Range Liquidity):</strong> the <em>external</em> extremes — highs above the range (BSL) and lows below it (SSL).</li>
   <li><strong>IRL (Internal Range Liquidity):</strong> the <em>internal</em> inefficiencies — primarily <strong>FVGs</strong> left inside the leg.</li>
 </ul>
-<p>This cycle — <strong>ERL → IRL → ERL</strong> — defines the <strong>DOL (Draw on Liquidity)</strong>, the magnet price is drawn toward. When price sweeps an ERL and pulls back into an internal FVG (IRL) <em>without inverting it</em>, the corrective leg typically ends there and the impulsive leg expands toward the opposing ERL. When multiple FVGs sit in the same leg, the last unmitigated FVG inside current structure usually acts as the primary IRL.</p>
+<p>This cycle — <strong>ERL → IRL → ERL → IRL → ERL</strong> — defines the <strong>DOL (Draw on Liquidity)</strong>, the magnet price is drawn toward. Price does not need a reversal sweep to revisit IRL: in a healthy trend, after clearing an ERL it pulls back naturally into the internal FVG (IRL) to rebalance and, without inverting it, expands toward the next ERL. When multiple FVGs sit in the same leg, the last unmitigated FVG inside current structure usually acts as the primary IRL.</p>
 
 <figure>
-  <img src="../assets/img/en-us/g10_irl_erl.png" alt="Price pulls back into an internal FVG (IRL) and expands to clear the external swing high (ERL)." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>The IRL → ERL cycle.</strong> The pullback into the FVG is the corrective leg; the expansion out of IRL in line with HTF toward the opposing ERL is the leg you want to trade.</figcaption>
+  <img src="../assets/img/en-us/g10_irl_erl.png" alt="Continuous IRL ↔ ERL cycle: price clears ERL 1, rebalances into internal FVG (IRL 1), clears ERL 2, rebalances into IRL 2, and expands into ERL 3." width="1440" height="640" loading="lazy" decoding="async">
+  <figcaption><strong>Continuous IRL ↔ ERL cycle.</strong> In a healthy trend, each ERL break (①, ③) leaves an internal FVG (IRL 1, IRL 2); price pulls back naturally to rebalance IRL (②, ④) and launches the next expansion toward the next ERL (⑤).</figcaption>
 </figure>
 
 <!-- ===================================================================== -->
@@ -308,25 +308,30 @@
 <p class="lesson">PD Array (Premium/Discount Array) is the umbrella term for any institutional pricing zone where price tends to react, defend, or flip. Every block below has its own clear signature — jump straight to any one from the left sidebar.</p>
 
 <h3 id="ob-conceito">3.1 Order Block (OB)</h3>
-<div class="concept-meta"><span><strong>Role:</strong> Institutional origin zone</span><span><strong>Internal level:</strong> MT (50% of body)</span></div>
-<p>An <strong>Order Block</strong> marks the footprint of final absorption right before a sharp displacement. There are two standard ways SMC/ICT traders mark an OB — know both clearly so you never cross wires:</p>
+<div class="concept-meta"><span><strong>Role:</strong> Institutional POI (never a blind entry)</span><span><strong>Internal level:</strong> MT (50% of block)</span></div>
+<p>An <strong>Order Block</strong> marks the footprint of final absorption right before a sharp displacement. There are two complementary ways SMC/ICT traders mark an OB — know both cleanly so you never cross wires:</p>
 
 <ol>
-  <li><strong>Classic ICT criterion (location &amp; body size):</strong> near higher-timeframe support, find the lowest down-close candle with the <strong>largest open-to-close body</strong>. A subsequent candle trading above its high validates the block. Mark only the <strong>body</strong>; its midpoint is the <strong>Mean Threshold (MT)</strong> — valid OBs tend to hold at the edge or MT. Reverse near resistance for bearish OBs.</li>
-  <li><strong>Operational SMC criterion (last opposing candle):</strong> used in Playbook 1 (Ch. 5). Mark the <strong>last candle opposing the impulse</strong> that closes beyond a swing (CHoCH or BOS), including <strong>both body and wicks</strong>.</li>
+  <li><strong>Operational SMC criterion (Playbook 1 · Ch. 5 — depends on leg position):</strong> mark the full candle (<strong>body and wicks</strong>) that launched the structure break using two distinct rules:
+    <ul>
+      <li><strong>Reversal (at the extreme / CHoCH origin):</strong> mark the <strong>last candle holding the extreme, regardless of its color</strong> (even if it already matches the new trend’s color — forcing “always opposite color” at an extreme is a classic mistake).</li>
+      <li><strong>Continuation (mid-leg pullback / BOS):</strong> here the OB <strong>must be the last candle of the opposite color</strong> to the trend before the continuation impulse.</li>
+    </ul>
+  </li>
+  <li><strong>Classic ICT criterion (validation &amp; Mean Threshold):</strong> near higher-timeframe support/POI, find the down-close candle (or <strong>consecutive down-close candles</strong> — together they form <strong>one single OB</strong>) before displacement breaks above the block’s high. Mark the <strong>bodies</strong> (include the wick only when it overlaps an FVG); the body midpoint is the <strong>Mean Threshold (MT · 50%)</strong> — candle bodies holding above MT indicate strong defense, while a body close past MT is an early warning (not automatic invalidation). Reverse near resistance for bearish OBs.</li>
 </ol>
 
 <figure>
-  <img src="../assets/img/en-us/g26_ob_ict.png" alt="Bullish and bearish Order Block anatomy highlighting the candle body, Mean Threshold (MT 50%), validation, and clean retest." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>OB Anatomy &amp; Mean Threshold (MT · 50%).</strong> Left (Bullish OB) and right (Bearish OB): the box marks the final opposing candle body, the blue dashed line marks MT (50%), and subsequent displacement validates the block for retest.</figcaption>
+  <img src="../assets/img/en-us/g26_ob_ict.png" alt="Classic ICT Order Block anatomy: 2 consecutive opposing candles forming 1 single OB (bodies + 50% MT) bullish on the left and bearish on the right, with displacement validation and MT defense." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>OB Anatomy (ICT) &amp; Mean Threshold (MT · 50%).</strong> Consecutive opposing candles form a single OB (bodies). Displacement breaking the block validates it; on retest, bodies respecting MT (50%) signal active defense.</figcaption>
 </figure>
 
 <figure>
-  <img src="../assets/img/en-us/f03_order_block.png" alt="Operational Order Block: last opposing candle before a bullish CHoCH on the left and bearish CHoCH on the right." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Operational OB (Playbook 1).</strong> Full range (including wicks) of the last opposing candle that launched the structure break. Arrows show the retest trigger.</figcaption>
+  <img src="../assets/img/en-us/f03_order_block.png" alt="Operational Order Block (Playbook 1): at a reversal extreme on the left, any-color last candle is valid (even green); for a mid-leg continuation on the right, the last opposite-color candle is required." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Operational OB (Playbook 1): Reversal vs. Continuation.</strong> Left (reversal/CHoCH): the extreme bar is green and still forms the valid OB. Right (mid-leg continuation/BOS): the OB must be the last opposite-color candle.</figcaption>
 </figure>
 
-<p><strong>What separates a high-probability OB from noise?</strong> Three clues together: (1) it formed after sweeping liquidity, (2) price displaced away leaving an FVG, and (3) it broke structure (BOS/CHoCH). An untouched opposing OB also makes an ideal target. <em>Note on mitigation:</em> in Playbook 1 (OB), a block is considered spent only once traversed 100%; in Playbook 2 (FVG) and general ICT reading, the first touch into the zone already counts as mitigation.</p>
+<p><strong>What separates a high-probability OB from noise?</strong> Aligned HTF context plus three clues together: (1) it formed after sweeping liquidity, (2) price displaced away leaving an overlapping FVG, and (3) it broke structure (BOS/CHoCH). Remember: an OB is a <strong>POI</strong>, never a blind entry trigger. <em>Note on mitigation:</em> in Playbook 1 (OB), a block is considered spent only once traversed 100%; in Playbook 2 (FVG) and general ICT reading, the first touch into the zone already counts as mitigation.</p>
 
 <h3 id="fvg-conceito">3.2 Fair Value Gap (FVG)</h3>
 <div class="concept-meta"><span><strong>ICT terms:</strong> BISI (bullish) · SIBI (bearish)</span><span><strong>Internal level:</strong> CE (50% of gap)</span></div>
@@ -370,7 +375,7 @@
 <h3 id="mb">3.5 Mitigation Block (MB)</h3>
 <div class="concept-meta"><span><strong>Signature:</strong> Failed new extreme (B &lt; H) + break of A</span><span><strong>Role:</strong> Retest after momentum failure</span></div>
 <p>The <strong>Mitigation Block</strong> is the Breaker’s twin, <strong>without a sweep of the prior extreme</strong>. In the bearish case, after high <strong>H</strong> and low <strong>A</strong>, buyers try to rally again but stall short of H (<strong>B &lt; H</strong> — a lower high). Price then breaks below <strong>A</strong>. The block at A (the last down-close candle before the failed rally to B) becomes the Mitigation Block: when price revisits A, trapped traders exit at breakeven and the decline tends to continue.</p>
-<p><em>Don’t confuse</em> a <strong>Mitigation Block</strong> (this specific structural pattern) with the verb <em>mitigating</em> (retesting a regular OB or FVG).</p>
+<p><em>Don’t confuse</em> a <strong>Mitigation Block</strong> (this specific structural pattern) with the verb <em>mitigating</em> (retesting a regular OB or FVG). Both BBs and MBs multiply in strength when <strong>overlapping another PD Array</strong> (e.g., BB + FVG = Unicorn, or MB + FVG/OB) — and once price has already retested and expanded away, stop reusing the spent block.</p>
 
 <figure>
   <img src="../assets/img/en-us/g22_breaker_mitigation.png" alt="Candlestick comparison between a Breaker Block (B sweeps H before breaking A) on the left and a Mitigation Block (B falls short of H before breaking A) on the right." width="1440" height="620" loading="lazy" decoding="async">

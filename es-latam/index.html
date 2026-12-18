@@ -171,7 +171,7 @@
   <li><strong>Tendencia alcista:</strong> máximos más altos (<strong>HH</strong>) y mínimos más altos (<strong>HL</strong>).</li>
   <li><strong>Tendencia bajista:</strong> máximos más bajos (<strong>LH</strong>) y mínimos más bajos (<strong>LL</strong>).</li>
 </ul>
-<p>Un <strong>swing válido</strong> se confirma solo cuando cierra la tercera vela: en un máximo, la vela central supera a ambas vecinas; en un mínimo, queda por debajo de ambas. En modelos estructurales estrictos (como el Playbook 1 en el Cap. 5), exigimos además al menos una vela de color opuesto en el retroceso y que dos pivotes consecutivos no compartan vela.</p>
+<p>Un <strong>swing válido</strong> se confirma solo cuando cierra la tercera vela: en un máximo, la vela central supera a ambas vecinas; en un mínimo, queda por debajo de ambas. Para evitar marcar ruido como ruptura de estructura (como un BOS de 1 sola vela), exigimos también al menos una vela de color opuesto en el retroceso (≥ 3 velas por pivote) y que dos pivotes consecutivos no compartan vela.</p>
 
 <figure>
   <img src="../assets/img/es-latam/f01_estrutura.png" alt="Comparación en velas entre tendencia alcista (HH y HL crecientes con BOS) a la izquierda y tendencia bajista (LH y LL decrecientes con BOS) a la derecha." width="1440" height="620" loading="lazy" decoding="async">
@@ -235,11 +235,11 @@
 </figure>
 
 <p><strong>La trampa clásica del refinamiento (“OB dentro de OB”):</strong> muchos traders toman un OB de M15, bajan a M1 y marcan un micro-OB escondido al fondo del POI esperando una entrada milimétrica. La mayoría de las veces el precio reacciona en el borde del POI de M15, gira y se va dejando la orden sin llenar.</p>
-<p><strong>El refinamiento correcto</strong> se basa en la <em>reacción</em>: deja que el precio entre al POI de M15, espera a que M1 confirme el giro (CHoCH) y marca el OB real de M1 que originó ese CHoCH — incluso si queda ligeramente fuera del rectángulo original de M15.</p>
+<p><strong>El refinamiento correcto</strong> se basa en la <em>reacción</em>: deja que el precio entre al POI de M15, espera a que M1 forme un retroceso válido (HL) + BOS + CHoCH y marca el OB real de M1 que originó el giro — incluso si queda parcialmente fuera del rectángulo original de M15. <em>Regla de contexto:</em> cada temporalidad solo tiene sentido dentro de la temporalidad superior — un máximo de M1 justo debajo de un FVG/OB de M15 no está protegido; suele ser solo combustible hacia el POI mayor.</p>
 
 <figure>
-  <img src="../assets/img/es-latam/g19_refinamento_ob.png" alt="Esquema comparando micro-OB al fondo del POI de M15 (orden sin llenar) frente a esperar que M1 haga BOS, rompa el HL protegido (CHoCH) + BOS y deje un OB real." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Refinamiento por reacción.</strong> Izquierda: el micro-OB al fondo del POI nunca es tocado. Derecha: M1 hace BOS al entrar al POI, luego rompe su HL protegido (CHoCH) + BOS y revela el OB real donde el precio retestea — incluso fuera de la caja de M15.</figcaption>
+  <img src="../assets/img/es-latam/g19_refinamento_ob.png" alt="Esquema comparando micro-OB al fondo del POI de M15 (orden sin llenar) frente a esperar que M1 forme retroceso válido, BOS en el POI, CHoCH y revele el OB real." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Refinamiento por reacción.</strong> Izquierda: el micro-OB al fondo del POI nunca es tocado. Derecha: M1 forma un retroceso válido (HL), entra al POI con BOS, rompe su HL protegido (CHoCH) y revela el OB real donde el precio retestea para caer.</figcaption>
 </figure>
 
 <!-- ===================================================================== -->
@@ -259,20 +259,20 @@
 <p><strong>EQH y EQL (Máximos y Mínimos Iguales):</strong> dos o más extremos alineados al mismo precio funcionan como un imán: el retail ve “doble techo” o “triple piso” y apila stops justo detrás de la línea.</p>
 
 <figure>
-  <img src="../assets/img/es-latam/g16_strong_weak_liquidez.png" alt="Esquema de máximo fuerte frente a máximo débil convertido en BSL a la izquierda, y rango barriendo SSL hacia BSL a la derecha." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Liquidez estructural y trampas de rango.</strong> Izquierda: un máximo que no rompe el mínimo previo queda débil (BSL) y termina barrido. Derecha: la consolidación barre primero la SSL con mecha cerrando adentro antes de entregar en la BSL opuesta.</figcaption>
+  <img src="../assets/img/es-latam/g16_strong_weak_liquidez.png" alt="Esquema con swings válidos (≥3 velas) mostrando techo fuerte protegido que generó BOS real frente a techo débil convertido en BSL a la izquierda, y rango barriendo SSL hacia BSL a la derecha." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Liquidez estructural y trampas de rango.</strong> Izquierda: con swings válidos (≥ 3 velas), el techo fuerte rompió el mínimo previo (BOS real) y queda protegido; el techo débil falló y se vuelve blanco (BSL). Derecha: el rango barre primero la SSL antes de entregar en la BSL opuesta.</figcaption>
 </figure>
 
-<h3 id="sweep">2.2 Sweep × Ruptura e Inducement</h3>
-<p>Cuando el precio supera un extremo relevante, el <strong>cierre de la vela</strong> decide qué ocurrió:</p>
+<h3 id="sweep">2.2 Sweep × Ruptura (Run) e Inducement</h3>
+<p>Cuando el precio supera un extremo relevante, el <strong>cierre de la vela</strong> más el <strong>desplazamiento posterior</strong> deciden qué ocurrió:</p>
 <ul>
-  <li><strong>Liquidity Sweep (Barrida / Turtle Soup):</strong> la mecha perfora el nivel para tomar stops, pero el cuerpo <strong>cierra de vuelta dentro del rango</strong>. Señal clásica de rechazo y giro hacia el lado contrario.</li>
-  <li><strong>Ruptura real (Breakout):</strong> el cuerpo cierra con convicción más allá del nivel y las velas siguientes se sostienen fuera.</li>
+  <li><strong>Liquidity Sweep (Barrida / Turtle Soup):</strong> la mecha perfora el nivel para tomar stops, pero el cuerpo <strong>cierra de vuelta dentro del rango</strong> seguido de desplazamiento contrario. <em>Nunca operes contra un sweep a ciegas sin ver esa reacción/desplazamiento.</em></li>
+  <li><strong>Ruptura real (Liquidity Run):</strong> el cuerpo cierra con convicción más allá del nivel y las velas siguientes se sostienen fuera — el flujo está <em>corriendo</em> la liquidez a favor, no revirtiendo.</li>
 </ul>
 
 <figure>
-  <img src="../assets/img/es-latam/g04_sweep.png" alt="Diferencia entre sweep cerrando dentro de 60 y ruptura real cerrando y manteniéndose arriba de 60." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Sweep × Ruptura.</strong> Ambos superan 60. En el sweep (izquierda), la vela cierra debajo en 58. En la ruptura (derecha), cierra en 63,5 y continúa arriba.</figcaption>
+  <img src="../assets/img/es-latam/g04_sweep.png" alt="Diferencia entre sweep (mecha barre BSL, cierra abajo y desplazamiento confirma giro) a la izquierda y ruptura real/run (cuerpo cierra y retesteo sostiene arriba) a la derecha." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Sweep × Ruptura (Run).</strong> Ambos superan 60. En el sweep (izquierda), la mecha barre BSL y cierra abajo (①) seguida de desplazamiento bajista que confirma el giro (②). En la ruptura real (derecha), el cuerpo cierra firme arriba (①) y el retesteo sostiene afuera indicando un Run (②).</figcaption>
 </figure>
 
 <p><strong>Inducement (Inducción):</strong> es la liquidez construida <em>justo delante</em> de un <strong>FVG</strong> o <strong>OB</strong> relevante — un mínimo interno, una línea de tendencia demasiado limpia o techos/pisos iguales antes de la zona real. La trampa más común ocurre así: el precio deja un FVG alcista abierto abajo, hace un <code>BOS</code> interno arriba y luego rompe el mínimo interno simulando un <code>CHoCH</code> bajista. Quien vende la ruptura cree que el mercado giró y los largos tempranos saltan por stop — cuando el precio solo barrió la liquidez interna para tocar el FVG, respetar el CE y dispararse con fuerza al alza.</p>
@@ -285,8 +285,8 @@
 <p><strong>Regla de oro del stop:</strong> el mismo principio aplica cuando hay máximos o mínimos iguales detrás de un Order Block — nunca coloques tu stop delante de liquidez intacta.</p>
 
 <figure>
-  <img src="../assets/img/es-latam/f04_liquidez.png" alt="Máximos iguales justo arriba del OB inferior que son barridos antes de la reacción en el OB superior." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Liquidez detrás del stop.</strong> Aquí el OB inferior salta en la barrida de máximos iguales; esperar el sweep o usar el OB superior captura toda la caída.</figcaption>
+  <img src="../assets/img/es-latam/f04_liquidez.png" alt="EQH y EQL acumulando liquidez a la izquierda; a la derecha, un OB inferior con máximos iguales detrás del stop salta antes de que el precio active el OB real arriba y entregue +3R." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Liquidez detrás del stop.</strong> Derecha: el OB inferior (tras un iBOS) tenía máximos iguales (EQH) justo detrás del stop — el mercado barre esos stops, activa el OB real arriba y entrega +3R.</figcaption>
 </figure>
 
 <h3 id="irl-erl">2.3 IRL, ERL y Draw on Liquidity (DOL)</h3>
@@ -295,11 +295,11 @@
   <li><strong>ERL (External Range Liquidity):</strong> los extremos <em>externos</em> del rango (BSL arriba, SSL abajo).</li>
   <li><strong>IRL (Internal Range Liquidity):</strong> los desequilibrios <em>internos</em> — principalmente los <strong>FVGs</strong> dentro de la pierna.</li>
 </ul>
-<p>Ese ciclo — <strong>ERL → IRL → ERL</strong> — define el <strong>DOL (Draw on Liquidity)</strong>, el imán hacia el cual se dirige el precio. Cuando el precio barre una ERL y retrocede a un FVG interno (IRL) <em>sin invertirlo</em>, la pierna correctiva suele terminar allí y la pierna impulsiva busca la ERL contraria.</p>
+<p>Ese ciclo — <strong>ERL → IRL → ERL → IRL → ERL</strong> — define el <strong>DOL (Draw on Liquidity)</strong>, el imán hacia el cual se dirige el precio. El precio no necesita una barrida de reversión para volver al IRL: en tendencia sana, tras romper una ERL, retrocede naturalmente al FVG interno (IRL) para reequilibrar y, sin invertirlo, expande rumbo a la siguiente ERL.</p>
 
 <figure>
-  <img src="../assets/img/es-latam/g10_irl_erl.png" alt="Ciclo del precio retrocediendo al FVG interno (IRL) y expandiendo hacia el máximo externo (ERL)." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Ciclo IRL → ERL.</strong> El retroceso al FVG es correctivo; la expansión desde el IRL a favor del HTF rumbo a la ERL opuesta es la pierna que buscamos operar.</figcaption>
+  <img src="../assets/img/es-latam/g10_irl_erl.png" alt="Ciclo continuo IRL ↔ ERL: el precio rompe ERL 1, reequilibra en el FVG interno (IRL 1), rompe ERL 2, reequilibra en IRL 2 y expande hasta ERL 3." width="1440" height="640" loading="lazy" decoding="async">
+  <figcaption><strong>Ciclo continuo IRL ↔ ERL.</strong> En tendencia sana, cada ruptura de ERL (①, ③) deja un FVG interno (IRL 1, IRL 2); el precio retrocede naturalmente para reequilibrar el IRL (②, ④) y lanza la siguiente expansión hacia la próxima ERL (⑤).</figcaption>
 </figure>
 
 <!-- ===================================================================== -->
@@ -308,25 +308,30 @@
 <p class="lesson">PD Array (Premium/Discount Array) engloba cualquier zona institucional donde el precio tiende a reaccionar, defender o invertirse. Usa el menú izquierdo para ir directo a cualquier bloque.</p>
 
 <h3 id="ob-conceito">3.1 Order Block (OB)</h3>
-<div class="concept-meta"><span><strong>Rol:</strong> Zona institucional de origen</span><span><strong>Nivel interno:</strong> MT (50% del cuerpo)</span></div>
-<p>Un <strong>Order Block</strong> marca la huella de la última absorción antes de un impulso fuerte. Hay dos criterios estándar para marcarlo — distínguelos desde el principio:</p>
+<div class="concept-meta"><span><strong>Rol:</strong> POI institucional (nunca entrada ciega)</span><span><strong>Nivel interno:</strong> MT (50% del bloque)</span></div>
+<p>Un <strong>Order Block</strong> marca la huella de la última absorción antes de un impulso fuerte. Hay dos criterios complementarios para marcarlo — distínguelos desde el principio:</p>
 
 <ol>
-  <li><strong>Criterio ICT clásico (ubicación y cuerpo):</strong> cerca de un soporte de temporalidad mayor, busca la vela bajista más baja con el <strong>mayor cuerpo</strong> (apertura a cierre). Una vela posterior que cotice por encima de su máximo valida el bloque. Se marca solo el <strong>cuerpo</strong> y su punto medio es el <strong>Mean Threshold (MT)</strong>. Invierte cerca de resistencia para OBs bajistas.</li>
-  <li><strong>Criterio operacional SMC (última vela contraria a la ruptura):</strong> usado en el Playbook 1 (Cap. 5). Marca la <strong>última vela de color opuesto</strong> al impulso que rompe un swing con cierre (CHoCH o BOS), incluyendo <strong>cuerpo y mechas</strong>.</li>
+  <li><strong>Criterio operativo SMC (Playbook 1 · Cap. 5 — depende de la ubicación en el tramo):</strong> marca la vela completa (<strong>cuerpo y mechas</strong>) que originó la ruptura estructural con dos reglas distintas:
+    <ul>
+      <li><strong>En reversión (extremo / origen del CHoCH):</strong> marca la <strong>última vela que sostuvo el extremo, sin importar su color</strong> (incluso si coincide con el color de la nueva tendencia — exigir “siempre color opuesto” en un extremo es un error clásico).</li>
+      <li><strong>En continuación (retroceso en medio del tramo / BOS):</strong> aquí el OB <strong>debe ser obligatoriamente la última vela de color opuesto</strong> a la tendencia antes del impulso de continuación.</li>
+    </ul>
+  </li>
+  <li><strong>Criterio ICT clásico (validación y Mean Threshold):</strong> cerca de un soporte/POI mayor, toma la vela bajista (o <strong>velas bajistas consecutivas</strong> — juntas forman <strong>un solo OB</strong>) antes del desplazamiento que rompe el máximo del bloque. Se marca el <strong>cuerpo</strong> (incluyendo la mecha solo si se superpone a un FVG), y su punto medio es el <strong>Mean Threshold (MT · 50%)</strong>: cierres respetando el MT indican defensa fuerte; un cierre más allá del MT es alerta temprana (no invalidación automática). Invierte en resistencia para OBs bajistas.</li>
 </ol>
 
 <figure>
-  <img src="../assets/img/es-latam/g26_ob_ict.png" alt="Anatomía del Order Block alcista y bajista destacando el cuerpo, el Mean Threshold (MT 50%), la validación y el retesteo." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Anatomía del OB y Mean Threshold (MT · 50%).</strong> Izquierda (OB alcista) y derecha (OB bajista): la caja cubre el cuerpo de la última vela contraria, la línea azul marca el MT (50%) y el desplazamiento posterior valida el bloque.</figcaption>
+  <img src="../assets/img/es-latam/g26_ob_ict.png" alt="Anatomía del Order Block ICT: 2 velas consecutivas de color opuesto formando 1 solo OB (cuerpos + MT 50%) alcista a la izquierda y bajista a la derecha, con validación por desplazamiento y defensa en MT." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Anatomía del OB (ICT) y Mean Threshold (MT · 50%).</strong> Velas consecutivas contrarias forman un solo OB (cuerpos). El desplazamiento rompe el bloque validándolo; al retestear, cuerpos respetando el MT (50%) muestran defensa activa.</figcaption>
 </figure>
 
 <figure>
-  <img src="../assets/img/es-latam/f03_order_block.png" alt="Order Block operacional: última vela contraria antes del CHoCH alcista a la izquierda y bajista a la derecha." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>OB operacional (Playbook 1).</strong> Rango completo (con mechas) de la última vela contraria que lanzó la ruptura de estructura.</figcaption>
+  <img src="../assets/img/es-latam/f03_order_block.png" alt="Order Block operativo (Playbook 1): en reversión (extremo) a la izquierda vale la última vela de cualquier color (incluso verde); en continuación (medio del tramo) a la derecha es obligatoria la última vela de color opuesto." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>OB operativo (Playbook 1): Reversión × Continuación.</strong> Izquierda (reversión/CHoCH): la vela del extremo es verde y sigue siendo el OB válido. Derecha (continuación/BOS en medio del tramo): el OB debe ser obligatoriamente la última vela de color opuesto.</figcaption>
 </figure>
 
-<p><strong>¿Qué hace fuerte a un OB?</strong> Tres pistas juntas: (1) nació tras barrer liquidez, (2) dejó FVG al salir y (3) rompió estructura (BOS/CHoCH). Un OB opuesto sin mitigar también funciona como excelente objetivo. <em>Nota sobre mitigación:</em> en el Playbook OB el bloque se considera consumido solo al atravesarlo al 100%; en el Playbook FVG y lectura ICT general, el primer toque ya cuenta como mitigación.</p>
+<p><strong>¿Qué hace de alta probabilidad a un OB?</strong> Contexto HTF a favor + tres pistas juntas: (1) barrió liquidez, (2) dejó FVG superpuesto al salir y (3) rompió estructura (BOS/CHoCH). Recuerda: un OB es un <strong>POI</strong>, nunca una entrada ciega. <em>Nota sobre mitigación:</em> en el Playbook OB el bloque se considera consumido solo al atravesarlo al 100%; en el Playbook FVG y lectura ICT general, el primer toque ya cuenta como mitigación.</p>
 
 <h3 id="fvg-conceito">3.2 Fair Value Gap (FVG)</h3>
 <div class="concept-meta"><span><strong>Siglas ICT:</strong> BISI (alcista) · SIBI (bajista)</span><span><strong>Nivel interno:</strong> CE (50% del gap)</span></div>
@@ -370,7 +375,7 @@
 <h3 id="mb">3.5 Mitigation Block (MB)</h3>
 <div class="concept-meta"><span><strong>Firma:</strong> Falla en renovar extremo (B &lt; H) + ruptura de A</span><span><strong>Rol:</strong> Retesteo tras pérdida de impulso</span></div>
 <p>El <strong>Mitigation Block</strong> es el gemelo del Breaker <strong>sin barrida del extremo previo</strong>. En el caso bajista, tras <strong>H</strong> y <strong>A</strong>, los compradores intentan subir de nuevo pero frenan antes de H (<strong>B &lt; H</strong>). Luego el precio rompe <strong>A</strong>. El bloque en A (última vela bajista antes del rebote fallido a B) se vuelve Mitigation Block: al regresar a A, los atrapados cierran en cero y la caída suele continuar.</p>
-<p><em>No confundas</em> el <strong>Mitigation Block</strong> (este patrón estructural) con el verbo <em>mitigar</em> (volver a tocar un OB o FVG normal).</p>
+<p><em>No confundas</em> el <strong>Mitigation Block</strong> (este patrón estructural) con el verbo <em>mitigar</em> (volver a tocar un OB o FVG normal). Tanto el BB como el MB multiplican su fuerza al <strong>superponerse con otro PD Array</strong> (ej.: BB + FVG = Unicorn, o MB + FVG/OB) — y, una vez retesteados con expansión a favor, no sigas reutilizando el mismo bloque.</p>
 
 <figure>
   <img src="../assets/img/es-latam/g22_breaker_mitigation.png" alt="Comparación en velas entre Breaker Block (B barre H antes de romper A) a la izquierda y Mitigation Block (B queda debajo de H antes de romper A) a la derecha." width="1440" height="620" loading="lazy" decoding="async">
