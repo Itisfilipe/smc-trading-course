@@ -47,7 +47,7 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Basic), D.4 (Playb
 - [ ] Latest CHoCH & BOS marked on closed candles.
 - [ ] Range drawn (0 at end, 0.5 as a zone).
 - [ ] BOS followed 50% pullback? Otherwise extend range.
-- [ ] Intact POIs in Premium/Discount (current/prior OB, H1/H4, BB, MB, gap — confluence) + H4/D1 verified.
+- [ ] Optional extra confluence (M15 OB, EQH/EQL, PDH/PDL, or gap) + H4/D1 verified.
 - [ ] EQH/EQL, PDH/PDL, and gaps marked.
 - [ ] Range width checked against session volatility.
 

@@ -47,7 +47,7 @@ Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Básico), D.4 
 - [ ] Último CHoCH e último BOS marcados em velas fechadas.
 - [ ] Range traçado (0 no fim, 0,5 como região).
 - [ ] BOS veio de retração de 50%? Se não, range esticado.
-- [ ] POIs intactos no Premium/Discount (OB atual/anterior, H1/H4, BB, MB, gap — confluência) + H4/D1 conferido.
+- [ ] Confluência extra opcional (OB M15, EQH/EQL, PDH/PDL ou gap) + H4/D1 conferido.
 - [ ] EQH/EQL, PDH/PDL e gaps marcados.
 - [ ] Amplitude conferida com a volatilidade da sessão.
 

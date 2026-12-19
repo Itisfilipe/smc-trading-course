@@ -369,12 +369,12 @@
 <ol>
   <li><strong>Dirección:</strong> marca el último BOS (tendencia confirmada) o el último CHoCH (alerta de giro).</li>
   <li><strong>Rango de trabajo:</strong> traza Fibonacci del origen al fin de la pierna del BOS (o del CHoCH si aún no hay BOS), con el 0 al final. Si sale otro BOS <em>sin</em> retroceder antes a ~50%, es continuación de flujo: estira el rango. Solo redibuja tras un retroceso sano al 50% seguido de BOS. <em>Excepción práctica:</em> si la pierna queda muy extendida para la volatilidad de la sesión (ej.: &gt; 1.500 pts en WIN), acorta el rango a la última pierna limpia que dejó BOS y POI claro.</li>
-  <li><strong>Premium/Discount (regla principal) y POIs flexibles (confluencia):</strong> la condición operativa <strong>principal</strong> para Risk y Sniper es <strong>vender en Premium (&gt; 50%) y comprar en Discount (&lt; 50%)</strong> del M15 (tratando el 50% como región). El POI de M15 es <strong>confluencia fuerte, no obligación rígida</strong> — tienes flexibilidad para marcar <strong>OBs intactos anteriores</strong> (incluso de piernas/días previos o H1/H4 cuando falta zona intradía), <strong>Breaker Blocks (BB)</strong>, <strong>Mitigation Blocks (MB)</strong>, <strong>Rejection Blocks</strong>, <strong>gaps</strong> y <strong>desequilibrios</strong> en el lado correcto del rango, además de EQH/EQL y PDH/PDL. Antes de ejecutar, revisa <strong>H4/D1</strong> para confirmar que ningún POI opuesto mayor bloquea ni hubo entrega reciente de un gran DOL diario.</li>
+  <li><strong>Ejecución en OBs de M1 (y POI de M15 solo como confluencia extra):</strong> para mantener el Playbook 1 lo más simple posible, lo que realmente manda son <strong>estructura en M15 + lado Premium/Discount de M15 + Order Blocks de M1</strong> (CHoCH OB / BOS OB). Vender en <strong>Premium (&gt; 50%)</strong> y comprar en <strong>Discount (&lt; 50%)</strong> del M15 ya autoriza buscar entrada en M1 — un OB intacto de M15 (actual o previo), EQH/EQL, PDH/PDL o gap entra solo como <strong>confluencia extra opcional</strong>, nunca como requisito rígido. Revisa brevemente <strong>H4/D1</strong> para no entrar de frente contra una barrera mayor.</li>
 </ol>
 
 <figure>
   <img src="../assets/img/es-latam/f05_mapa_m15.png" alt="Mapa del M15 bajista: BOS M15 fija sesgo vendedor, Fibonacci 1.0 a 0.0 separa Premium (zona de ventas) de Discount (esperar retroceso), el precio toca el OB de venta en Premium señalando bajar a M1 apuntando al mínimo 0.0 (SSL)." width="1440" height="660" loading="lazy" decoding="async">
-  <figcaption><strong>Mapa bajista en M15.</strong> El BOS confirma sesgo bajista; debajo del 50% (Discount) esperas el retroceso. Solo cuando el precio sube a Premium (&gt; 50%) y toca el OB de venta M15 (③) bajas a M1 buscando gatillo hacia el mínimo 0.0 (④).</figcaption>
+  <figcaption><strong>Mapa bajista en M15.</strong> El BOS confirma sesgo bajista; debajo del 50% (Discount) esperas el retroceso. Cuando el precio sube a Premium (&gt; 50%) (③), bajas a M1 buscando entrada en los OBs de M1 hacia el mínimo 0.0 (④); el OB de M15 suma confluencia extra, pero no es obligatorio.</figcaption>
 </figure>
 
 <h3 id="ob-entradas">2.2 Las Tres Entradas: Risk, Sniper y Confirmation</h3>
@@ -570,7 +570,7 @@
     <div class="checklist box rule"><p><strong>1. Mapa de M15</strong></p>
       <label><input type="checkbox" data-key="pb1-m15-struct">Último CHoCH y último BOS de M15 marcados en velas cerradas.</label>
       <label><input type="checkbox" data-key="pb1-m15-fibo">Fibonacci trazada en el tramo actual de M15 (1 al origen, 0 al extremo, 50% como zona; acortada si está muy extendida, ej.: &gt; 1.500 pts en WIN).</label>
-      <label><input type="checkbox" data-key="pb1-m15-poi">POIs intactos en Premium/Discount (OB actual/previo, H1/H4, BB, MB, gap o desequilibrio — confluencia) + verificado que H4/D1 no bloquea el trade.</label>
+      <label><input type="checkbox" data-key="pb1-m15-poi">Confluencia extra (opcional): OB de M15 intacto, EQH/EQL, PDH/PDL o gap marcados + verificado que H4/D1 no bloquea el objetivo.</label>
       <label><input type="checkbox" data-key="pb1-m15-liq">Liquidez marcada: EQH/EQL, PDH/PDL, máx./mín. semanal y gaps abiertos.</label>
     </div>
     <div class="checklist box rule"><p><strong>2. Gatillo en M1 (elige un modelo)</strong></p>
@@ -1215,7 +1215,7 @@
 <table class="plan-compare">
   <tr><th scope="col">Criterio</th><th scope="col">Playbook 1 · Order Block (Básico · Cap. 2)</th><th scope="col">Playbook 2 · Modelo ICT 2022 (Intermedio · Cap. 4)</th><th scope="col">Playbook 3 · FVG / iFVG (Avanzado · Cap. 6)</th></tr>
   <tr><th scope="row">Mercado / Perfil</th><td><strong>B3 IND / WIN (BRT · tick 5 pts)</strong></td><td><strong>Universal / Multi-Mercado</strong> (Índices, FX, Oro, Cripto)</td><td><strong>CME NQ / MNQ (ET · tick 0,25 pt)</strong></td></tr>
-  <tr><th scope="row">Mapa / Contexto</th><td>Pierna BOS M15, Fib 50% (zona) y POIs flexibles (check H4/D1)</td><td>Sesgo + DOL HTF, Killzone (Londres/NY AM) y Sweep en POI</td><td>DOL H4/M15, 5 Aperturas, NWOG, AMD, Semáforo y SMT</td></tr>
+  <tr><th scope="row">Mapa / Contexto</th><td>Estructura M15 + Premium/Discount 50% (OB M15 opcional)</td><td>Sesgo + DOL HTF, Killzone (Londres/NY AM) y Sweep en POI</td><td>DOL H4/M15, 5 Aperturas, NWOG, AMD, Semáforo y SMT</td></tr>
   <tr><th scope="row">Gatillo / Zona</th><td>OB extremo en M1 (vela completa / 50% MT) post-CHoCH/BOS</td><td>MSS / CHoCH con desplazamiento → <strong>FVG (+ BB opcional = Unicorn)</strong> en Discount/Premium</td><td>FPFVG, iFVG, FVG Cont., BPR, Breaker</td></tr>
   <tr><th scope="row">Tipo de Orden</th><td>Límite 2–3 ticks delante del OB</td><td>Límite en borde FVG / BB+FVG (o CE 50%)</td><td>Mercado al cierre M1–M5</td></tr>
   <tr><th scope="row">Stop Loss</th><td>3 ticks más allá del OB y liquidez</td><td>Más allá del extremo del sweep (o del BB/FVG)</td><td>Estrictamente fuera del FVG defendido y extremo barrido</td></tr>
@@ -1476,7 +1476,7 @@
       <label><input type="checkbox" data-key="caixa-ultimo-choch-e-ultimo-bos-do-m15">Último CHoCH y BOS en velas cerradas.</label>
       <label><input type="checkbox" data-key="caixa-range-da-perna-do-bos-0-no-fim-0-5-marcado-como">Rango trazado (0 al final, 0,5 como zona).</label>
       <label><input type="checkbox" data-key="caixa-o-bos-veio-de-estrutura-saudavel-corrigiu-50-sen">¿BOS tras retroceso de 50%? Si no, estirar rango.</label>
-      <label><input type="checkbox" data-key="caixa-poi-ob-do-m15-dentro-do-range-refinado-no-m5-nao">POIs intactos en Premium/Discount (OB actual/previo, H1/H4, BB, MB, gap — confluencia) + H4/D1 verificado.</label>
+      <label><input type="checkbox" data-key="caixa-poi-ob-do-m15-dentro-do-range-refinado-no-m5-nao">Confluencia extra opcional (OB M15, EQH/EQL, PDH/PDL o gap) + H4/D1 verificado.</label>
       <label><input type="checkbox" data-key="caixa-liquidez-marcada-topos-e-fundos-iguais-maximas-e">EQH/EQL, PDH/PDL y gaps marcados.</label>
       <label><input type="checkbox" data-key="caixa-mais-de-1-500-pontos-ate-o-outro-lado-encurte-o">Amplitud revisada frente a volatilidad de la sesión.</label>
     </div>
