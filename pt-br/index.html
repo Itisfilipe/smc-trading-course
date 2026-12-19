@@ -15,7 +15,7 @@
 <a class="skip" href="#reading">Ir para o conteúdo</a>
 
 <header class="topbar">
-  <button type="button" id="btn-menu" class="mob-only" aria-label="Abrir índice" aria-expanded="false" aria-controls="curso-nav">☰</button>
+  <button type="button" id="btn-menu" class="mob-only" aria-label="Abrir índice" aria-expanded="false" aria-controls="curso-nav"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg></button>
   <a class="brand" href="#intro">Manual SMC / ICT</a>
   <div class="topbar-search">
     <input type="search" id="curso-busca" placeholder="Buscar conceito (ex.: BB, iFVG, OTE)..." aria-label="Buscar no manual">
@@ -26,12 +26,15 @@
     </div>
   </div>
   <div class="topbar-actions">
-    <select id="lang-select" class="lang-select" aria-label="Idioma">
-      <option value="../pt-br/index.html" selected>🇧🇷 Português</option>
-      <option value="../en-us/index.html">🇺🇸 English</option>
-      <option value="../es-latam/index.html">🇪🇸 Español</option>
-    </select>
-    <button type="button" id="btn-tema" title="Alternar tema claro/escuro">Modo escuro</button>
+    <span class="lang-wrap">
+      <span class="lang-flag" aria-hidden="true">🇧🇷</span>
+      <select id="lang-select" class="lang-select" aria-label="Idioma">
+        <option value="../pt-br/index.html" selected>🇧🇷 Português</option>
+        <option value="../en-us/index.html">🇺🇸 English</option>
+        <option value="../es-latam/index.html">🇪🇸 Español</option>
+      </select>
+    </span>
+    <button type="button" id="btn-tema" title="Alternar tema claro/escuro" aria-label="Modo escuro"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="btn-label">Modo escuro</span></button>
   </div>
 </header>
 <div class="nav-backdrop" id="nav-backdrop" hidden></div>
