@@ -64,7 +64,7 @@ Para estudio, replay y sesión en vivo. Usa D.3 (Playbook 1 · Order Block) o D.
 
 - [ ] Precio en premium (ventas) o discount (compras) del M15.
 - [ ] CHoCH + BOS en M1 con swings independientes.
-- [ ] Orden en OB intacto del BOS (o base/inside bar).
+- [ ] Orden en OB intacto del BOS (o base de consolidación).
 - [ ] Sin liquidez intacta pegada detrás del stop.
 - [ ] OB del CHoCH reservado para reentrada única si salta.
 
@@ -74,7 +74,7 @@ Para estudio, replay y sesión en vivo. Usa D.3 (Playbook 1 · Order Block) o D.
 - [ ] En el extremo terminal de la pierna M15 (Fib 0.00–0.21, antes de 12:00 BRT).
 - [ ] CHoCH + BOS en M1 contra M15, swings independientes.
 - [ ] Orden en OB del CHoCH en la punta (nunca BOS OB).
-- [ ] Al menos 3:1 hasta el 50% del tramo actual de M15.
+- [ ] Al menos 3:1 hasta el 50% del tramo actual de M15 (objetivo fijo +3R en o antes de 50%).
 - [ ] Confluencia fuerte (POI + sweep + libre detrás del stop).
 
 ### Antes de enviar la orden
@@ -84,9 +84,9 @@ Para estudio, replay y sesión en vivo. Usa D.3 (Playbook 1 · Order Block) o D.
 - [ ] Espacio libre de ≥ 3R antes de la primera barrera.
 - [ ] El precio no tocó el objetivo aún (si llega antes, cancelar).
 - [ ] Breakeven estandarizado en +1,33R (tick de 5 pts en WIN).
-- [ ] Sin vetos de la sección 5.5 y dentro del límite diario.
+- [ ] Sin vetos de la sección 2.4 y dentro del límite diario.
 
-### Vetos obligatorios (Sección 5.5)
+### Vetos obligatorios (Sección 2.4)
 
 - [ ] El borde lejano del OB nunca fue violado antes del CHoCH/BOS.
 - [ ] Sin noticias de alto impacto en la ventana de la orden.

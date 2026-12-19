@@ -467,7 +467,7 @@ body.dark .badge-skip { background: #332712; color: #ffb74d; }
   .topbar-search input[type="search"] { padding: 0 7px; font-size: 14px; }
   .topbar-actions { gap: 4px; }
   .topbar-actions button { padding: 0 7px; font-size: 11.5px; }
-  .lang-select { padding: 0 12px 0 5px; font-size: 11.5px; max-width: 88px; }
+  .lang-select { padding: 0 14px 0 6px; font-size: 11.5px; max-width: 106px; }
 }
 
 body.dark .topbar { background: rgba(22, 26, 33, 0.94); border-color: #2d3440; }

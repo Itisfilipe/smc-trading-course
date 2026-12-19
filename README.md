@@ -1,11 +1,11 @@
 # SMC / ICT Handbook
 
-A self-contained, multilingual Smart Money Concepts (SMC) and ICT reference manual built **incrementally** so you never get overwhelmed: each section introduces **only** the concepts needed for the next playbook before applying them on real market charts. **SMC/ICT** is presented as a universal price-action analysis framework, followed by **three market-calibrated playbooks**: **Playbook 1 for Brazil B3 Ibovespa Futures (`IND` / `WIN`, BRT)**, **Playbook 2 for CME Nasdaq-100 Futures (`NQ` / `MNQ`, ET)**, and **Playbook 3 for Multi-Asset Killzones (`CME Indices & Major FX`, ET)**.
+A self-contained, multilingual Smart Money Concepts (SMC) and ICT field manual structured in two progressive stages — introducing each concept right before applying it on real market charts. **SMC / ICT** is treated as a universal price-action analysis framework, paired with **two market-calibrated execution playbooks**: **Playbook 1 for Brazil B3 Ibovespa Futures (`IND` / `WIN`, BRT)** and **Playbook 2 for CME Nasdaq-100 Futures (`NQ` / `MNQ`, ET)**.
 
 ### Read Online (GitHub Pages)
 
 - **Language Selector:** https://itisfilipe.github.io/smc-trading-course/
-- **Português (Brasil — Original):** https://itisfilipe.github.io/smc-trading-course/pt-br/
+- **Português (Brasil):** https://itisfilipe.github.io/smc-trading-course/pt-br/
 - **English (US):** https://itisfilipe.github.io/smc-trading-course/en-us/
 - **Español (Latinoamérica):** https://itisfilipe.github.io/smc-trading-course/es-latam/
 
@@ -14,15 +14,13 @@ A self-contained, multilingual Smart Money Concepts (SMC) and ICT reference manu
 ## Handbook Structure
 
 - **0 · How to Use This Handbook** — Four-step chart reading flow, Framework vs. Market-Specific Playbooks, and study method.
-- **1 · SMC Foundations** — Swings, BOS & CHoCH, Multi-Timeframe (`M15 → M1` + real `H4 → M15 → M1` NQ walkthrough), Liquidity & DOL, Premium/Discount/OTE & POI, and **Order Blocks (only what matters)** — with concise notes on Continuation OBs, Classic ICT OBs, and collapsible reference notes for other OB variants.
-- **2 · Playbook 1 · Order Block (B3 IND / WIN · BRT)** — Market Calibration Card, M15 map, Risk / Sniper / Confirmation entries (`Fib 0.00–0.21`), `+1.33R` BE & `+3R` management, vetoes, 2-Bar SFP, **10 real multi-panel M15+M1 WIN chart cases** (5 Jun–Nov 2026 cases tick-verified against B3 trade prints), and a copyable checklist.
-- **3 · Imbalance, Time & Context** — FVG & defense quality (`50% CE`), Inversion FVG (`iFVG`), Breaker Block (`BB`), `BPR` & `Unicorn`, session gaps (`NDOG / NWOG`), Killzones & AMD (Power of Three), and HP vs. LP market conditions.
-- **4 · Playbook 2 · FVG / iFVG (CME NQ / MNQ · ET)** — Market Calibration Card, hours & opens (ET), AMD scenarios, directional bias, FPFVG & 2nd-traversal chop lockout, Type 1 & Type 2 triggers, strict stops outside defended FVGs, `+1R` BE & `+2R` management, traffic light, **12 real multi-panel M15+M1 NQ/MNQ chart cases**, and a copyable checklist.
-- **5 · Intermarket & Session Profiles** — Opening Range Gap (`ORG`) & Standard Deviations (`STDV`), Weekly & Intraday Market Profiles, and Intermarket SMT confirmation.
-- **6 · Playbook 3 · HTF Sweep & Reversal (Multi-Asset)** — Market Calibration Card, 3-Playbook comparison table, HTF PD Array Matrix, Unicorn & iFVG execution triggers (`1:3 R:R`), and a copyable checklist.
-- **7 · Risk, Routine & Psychology** — Trading plan, position sizing, daily/weekly routine, replay practice, 20-Trade Challenge, tilt protocol, and prop-firm rules.
-- **8 · Trader's Kit** — Interactive calculator, fillable trading plan, interactive checklists (`D.1–D.7`), trade & daily journals with CSV export, JSON backup, and printable PDF/Markdown downloads.
-- **9 · Appendix & Tools** — Optional TradingView Pine Script v6 indicators, TradingView color guide, and A–Z Glossary.
+- **1 · SMC Foundations** — Swings & Trend, BOS & CHoCH, BSL/SSL & Strong/Weak Extremes, Sweeps/Breakouts & Stop Placement, Premium/Discount/OTE, Order Blocks (operational definition + concise notes on Continuation OBs, Classic ICT OB, and collapsible reference note for other OB variants), and Multi-Timeframe (`M15 → M1`) Refinement.
+- **2 · Playbook 1 · Order Block (B3 IND / WIN · BRT)** — Market Calibration Card, M15 map, Risk / Sniper / Confirmation entries (`Fib 0.00–0.21`), `+1.33R` BE & `+3R` management, filters/vetoes, 2-Bar SFP, **10 real multi-panel M15+M1 WIN chart cases** (5 Jun–Nov 2026 cases tick-verified against B3 trade prints), and a copyable checklist.
+- **3 · Imbalance, Liquidity Cycles & Time** — Fair Value Gap (`FVG`) & defense quality (`50% CE`), Inversion FVG (`iFVG`), `IRL ↔ ERL` cycles, Inducement into FVG & Relevant POI, Breaker Block (`BB`), `BPR` & `Unicorn`, Voids & Session Gaps (`NDOG / NWOG`), Sessions, Killzones & AMD (Power of Three), HP vs. LP conditions, Intermarket SMT (`NQ × ES`), and a complete real **`H4 → M15 → M1` CME NQ walkthrough**.
+- **4 · Playbook 2 · FVG / iFVG (CME NQ / MNQ · ET)** — Market Calibration Card, hours & opens (ET), AMD scenarios, directional bias, FPFVG & 2nd-traversal chop lockout, Type 1 & Type 2 triggers, strict stops outside defended FVGs, `+1R` BE & `+2R` management, traffic light, **12 real multi-panel M15+M1 NQ/MNQ chart cases**, copyable checklist, and a side-by-side Playbook 1 vs. Playbook 2 comparison.
+- **5 · Risk, Routine & Psychology** — Trading plan, position sizing math, daily/weekly routine, 4-week replay drill, 20-Trade Challenge, tilt protocol, and prop-firm drawdown rules.
+- **6 · Trader's Kit** — Interactive position size calculator, fillable trading plan (`A.1–A.3`), session prep (`B.1–B.2`), risk & scaling (`C.1–C.2`), interactive checklists (`D.1–D.7`), trade & daily journals (`E.1–E.2`) with CSV export, JSON backup, and printable Markdown/PDF downloads.
+- **7 · Appendix & Tools** — Optional TradingView Pine Script v6 indicators, TradingView color guide, and A–Z Glossary.
 
 ---
 

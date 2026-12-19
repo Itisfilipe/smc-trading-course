@@ -64,7 +64,7 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block) or D.
 
 - [ ] Price in M15 premium (shorts) or discount (longs).
 - [ ] M1 CHoCH + BOS with independent swings.
-- [ ] Order on intact BOS OB (or base/inside bar).
+- [ ] Order on intact BOS OB (or consolidation base).
 - [ ] No intact liquidity sitting right behind stop.
 - [ ] CHoCH OB reserved for single re-entry if stopped.
 
@@ -84,9 +84,9 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block) or D.
 - [ ] At least 3R clean room before first barrier.
 - [ ] Target not yet reached (if hit before fill, cancel).
 - [ ] Breakeven set at +1.33R (5-pt WIN tick).
-- [ ] No Section 5.5 vetoes and within daily trade limit.
+- [ ] No Section 2.4 vetoes and within daily trade limit.
 
-### Hard Vetoes (Section 5.5)
+### Hard Vetoes (Section 2.4)
 
 - [ ] OB far edge was never violated before the CHoCH/BOS.
 - [ ] No high-impact news in the active order window.
