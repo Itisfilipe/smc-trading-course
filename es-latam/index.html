@@ -465,40 +465,40 @@
 </div>
 
 <h3 id="ob-exemplos">2.5 Casos Reales en Gráfico (B3 WIN · M15 + M1 · BRT)</h3>
-<p>Diez casos reales completos en <strong>Futuros Ibovespa B3 (WIN · BRT)</strong> con doble panel <strong>M15 (contexto) + M1 (ejecución)</strong>, cubriendo el 100% del Playbook 1: Entradas de Riesgo (venta y compra), refinamiento 50% MT en OB grande, Sniper ejecutada, Sniper (−1R) → reentrada en CHoCH OB (+3R · +2R neto), Sniper cancelada, Confirmación contra-M15 (+3R y BE +1,5R), stop válido del plan y veto de ubicación. Los 5 casos de jun–nov 2026 están verificados tick a tick contra operaciones reales de B3.</p>
+<p>Diez casos reales completos en <strong>Futuros Ibovespa B3 (WIN · BRT)</strong> con doble panel <strong>M15 (BOS/CHoCH + Fibonacci 50%) + M1 (ejecución)</strong>, cubriendo el 100% del Playbook 1: Entradas de Riesgo (venta y compra), refinamiento 50% MT en OB grande, Sniper ejecutada, Sniper (−1R) → reentrada en CHoCH OB (+3R · +2R neto), Sniper cancelada, Confirmación contra-M15 (+3R y BE +1,5R), stop válido del plan y veto de ubicación. Los 4 casos de ago–nov 2026 están verificados tick a tick contra operaciones reales de B3.</p>
 
 <div class="case-card">
   <h4>WIN Caso 1 · Entrada de Riesgo — Venta en Premium M15 <span class="badge badge-win">Ganancia (+3R)</span></h4>
-  <p><strong>Lectura completa (WINQ26 · 2026-08-07 (BRT)):</strong> M15 BEAR 176,825 → 175,300 (50% = 176,062 · Fib 0.620). M1 imprime BOS previo (09:53) → CHoCH (10:09); límite en <strong>176,245</strong> (stop 176,450 · riesgo 205 pts): llena a las 10:21, activa BE +1,5R (175,935) y entrega <strong>+3R (175,630)</strong> a las 10:30.</p>
+  <p><strong>Lectura completa (WIN · 2024-01-11 (BRT)):</strong> M15 BEAR con BOS marcado (133,060 → 131,355 · 50% = 132,208 · Fib 0.551 en Premium). M1 imprime CHoCH bajista (11:32) desde el máximo en 132,430; venta límite en OB M1 (132,305–132,430) en <strong>132,295</strong> (stop 132,445 · riesgo 150 pts): llena a las 11:35, activa BE +1,5R (132,070) a las 11:36 y entrega <strong>+3R (131,845)</strong> a las 11:43.</p>
   <figure>
-    <img src="../assets/img/es-latam/win/pb1_01_risk_short.png" alt="WIN Caso 1 · Entrada de Riesgo — Venta en Premium M15 (WINQ26 · 2026-08-07 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>WINQ26 · 2026-08-07 (BRT) · M15 + M1 · Verificado tick a tick · Entrada 176,245 / Stop 176,450 (205 pts) / +3R 175,630.</figcaption>
+    <img src="../assets/img/es-latam/win/pb1_01_risk_short.png" alt="WIN Caso 1 · Entrada de Riesgo — Venta en Premium M15 (WIN · 2024-01-11 (BRT))." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · 2024-01-11 (BRT) · M15 + M1 · Entrada 132,295 / Stop 132,445 (150 pts) / BE +1,5R 132,070 / +3R 131,845.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>WIN Caso 2 · Entrada de Riesgo — Compra en Descuento M15 + POI <span class="badge badge-win">Ganancia (+3R)</span></h4>
-  <p><strong>Lectura completa (WIN · 2025-05-26 (BRT)):</strong> M15 BULL 138,355 → 139,495 (50% = 138,925 · Fib 0.579). M1 imprime BOS previo (09:41) → CHoCH (09:49); límite en <strong>138,835</strong> (stop 138,725 · riesgo 110 pts): llena a las 09:50, activa BE +1,5R (139,000) y entrega <strong>+3R (139,165)</strong> a las 10:01.</p>
+  <h4>WIN Caso 2 · Entrada de Riesgo — Compra en Descuento M15 <span class="badge badge-win">Ganancia (+3R)</span></h4>
+  <p><strong>Lectura completa (WIN · 2024-12-03 (BRT)):</strong> M15 BULL con BOS marcado (125,550 → 126,440 · 50% = 125,995 · Fib 0.646 en Descuento). M1 imprime CHoCH alcista (10:00); compra límite en OB M1 (125,780–125,855) en <strong>125,865</strong> (stop 125,765 · riesgo 100 pts): llena a las 10:02, activa BE +1,5R (126,015) y entrega <strong>+3R (126,165)</strong> a las 10:09.</p>
   <figure>
-    <img src="../assets/img/es-latam/win/pb1_02_risk_long.png" alt="WIN Caso 2 · Entrada de Riesgo — Compra en Descuento M15 + POI (WIN · 2025-05-26 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>WIN · 2025-05-26 (BRT) · M15 + M1 · Entrada 138,835 / Stop 138,725 (110 pts) / +3R 139,165.</figcaption>
+    <img src="../assets/img/es-latam/win/pb1_02_risk_long.png" alt="WIN Caso 2 · Entrada de Riesgo — Compra en Descuento M15 (WIN · 2024-12-03 (BRT))." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · 2024-12-03 (BRT) · M15 + M1 · Entrada 125,865 / Stop 125,765 (100 pts) / BE +1,5R 126,015 / +3R 126,165.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>WIN Caso 3 · OB Grande Refinado al 50% MT (Descuento M15) <span class="badge badge-win">Ganancia (+3R)</span></h4>
-  <p><strong>Lectura completa (WINM26 · 2026-06-11 (BRT)):</strong> M15 BULL 168,690 → 169,800 (50% = 169,245 · Fib 0.689). OB grande (168,915–169,160): entrada en borde (169,170, Fib 0.568) daba solo <strong>2.33R (&lt;3R)</strong>; refinando al <strong>50% MT (169,035, Fib 0.689)</strong> con stop en 168,900 (135 pts), el espacio sube a <strong>5.67R</strong>; fill 10:49, BE +1,5R (169,240) y <strong>+3R (169,440)</strong> a las 10:54.</p>
+  <p><strong>Lectura completa (WIN · 2024-10-10 (BRT)):</strong> M15 BULL con CHoCH + BOS marcados (129,860 → 130,505 · 50% = 130,182 · Fib 0.729). OB grande en M1 (129,945–130,125 · 180 pts): entrada en borde (130,135, riesgo 205 pts) daba solo <strong>1.80R (&lt;3R)</strong> hasta el DOL; refinando al <strong>50% MT (130,035 · Fib 0.729)</strong> con stop en 129,930 (105 pts), el espacio sube a <strong>4.48R</strong>; fill 10:44, BE +1,5R (130,190) y <strong>+3R (130,350)</strong> a las 10:53.</p>
   <figure>
-    <img src="../assets/img/es-latam/win/pb1_03_risk_mt50.png" alt="WIN Caso 3 · OB Grande Refinado al 50% MT (Descuento M15) (WINM26 · 2026-06-11 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>WINM26 · 2026-06-11 (BRT) · M15 + M1 · Verificado tick a tick · Entrada 169,035 / Stop 168,900 (135 pts) / +3R 169,440.</figcaption>
+    <img src="../assets/img/es-latam/win/pb1_03_risk_mt50.png" alt="WIN Caso 3 · OB Grande Refinado al 50% MT (Descuento M15) (WIN · 2024-10-10 (BRT))." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · 2024-10-10 (BRT) · M15 + M1 · Entrada 50% MT 130,035 / Stop 129,930 (105 pts) / +3R 130,350.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>WIN Caso 4 · Entrada Sniper Ejecutada en BOS OB (Descuento M15) <span class="badge badge-win">Ganancia (+3R)</span></h4>
-  <p><strong>Lectura completa (WIN · 2023-08-23 (BRT)):</strong> M15 BULL 118,090 → 118,860 (50% = 118,475 · Fib 0.526). M1 imprime BOS previo (09:47) → CHoCH (09:57) + M1 BOS (10:05); límite en <strong>118,455</strong> (stop 118,335 · riesgo 120 pts): llena a las 10:07, activa BE +1,5R (118,635) y entrega <strong>+3R (118,815)</strong> a las 10:29.</p>
+  <p><strong>Lectura completa (WIN · 2023-08-23 (BRT)):</strong> M15 BULL 118,090 → 118,860 (50% = 118,475 · Fib 0.526). M1 imprime CHoCH (09:57) + M1 BOS (10:05); límite en BOS OB en <strong>118,455</strong> (stop 118,335 · riesgo 120 pts): llena a las 10:07, activa BE +1,5R (118,635) y entrega <strong>+3R (118,815)</strong> a las 10:29.</p>
   <figure>
-    <img src="../assets/img/es-latam/win/pb1_04_sniper_win.png" alt="WIN Caso 4 · Entrada Sniper Ejecutada en BOS OB (Descuento M15) (WIN · 2023-08-23 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <img src="../assets/img/es-latam/win/pb1_04_sniper_win.png" alt="WIN Caso 4 · Entrada Sniper Ejecutada en BOS OB (Descuento M15) (WIN · 2023-08-23 (BRT))." width="1440" height="1180" loading="lazy" decoding="async">
     <figcaption>WIN · 2023-08-23 (BRT) · M15 + M1 · Entrada 118,455 / Stop 118,335 (120 pts) / +3R 118,815.</figcaption>
   </figure>
 </div>
@@ -507,7 +507,7 @@
   <h4>WIN Caso 5 · Sniper (−1R) → Reentrada en CHoCH OB Intacto (+3R) <span class="badge badge-win">Neto (+2R)</span></h4>
   <p><strong>Lectura completa (WIN · 2023-09-18 (BRT)):</strong> M15 BEAR 120,585 → 119,430 (50% = 120,008 · Fib 0.740). <strong>Trade 1 (Sniper · BOS OB):</strong> venta 120,285 / stop 120,370 (85 pts), fill 12:16, stop 12:26 (<strong>−1R</strong>). <strong>Trade 2 (Plan B · CHoCH OB intacto bajo origen M15):</strong> venta 120,460 / stop 120,550 (90 pts, 35 pts bajo el origen M15 120,585), fill 12:31, BE +1,5R (120,325) a las 12:38, <strong>+3R (120,190)</strong> a las 13:07 → <strong>+2R neto</strong>.</p>
   <figure>
-    <img src="../assets/img/es-latam/win/pb1_05_sniper_reentry.png" alt="WIN Caso 5 · Sniper (−1R) → Reentrada en CHoCH OB Intacto (+3R) (WIN · 2023-09-18 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <img src="../assets/img/es-latam/win/pb1_05_sniper_reentry.png" alt="WIN Caso 5 · Sniper (−1R) → Reentrada en CHoCH OB Intacto (+3R) (WIN · 2023-09-18 (BRT))." width="1440" height="1180" loading="lazy" decoding="async">
     <figcaption>WIN · 2023-09-18 (BRT) · M15 + M1 · Trade 1 (Sniper): 120,285 / Stop 120,370 (−1R) → Trade 2 (CHoCH OB): 120,460 / Stop 120,550 (90 pts) / +3R 120,190 (+2R neto).</figcaption>
   </figure>
 </div>
@@ -516,44 +516,44 @@
   <h4>WIN Caso 6 · Entrada Sniper Cancelada (Objetivo Tocado Antes) <span class="badge badge-skip">Cancelada</span></h4>
   <p><strong>Lectura completa (WINZ26 · 2026-11-05 (BRT)):</strong> M15 BULL 168,960 → 170,550 (50% = 169,755 · Fib 0.664). Tras M1 CHoCH (10:04) + BOS (10:12), compra límite en BOS OB 169,495 (stop 169,300 · riesgo 195 pts · objetivo +3R 170,080). El precio llega directo al objetivo a las <strong>10:22</strong> sin llenar → <strong>cancelar de inmediato</strong> (Veto obligatorio de la Sección 2.4).</p>
   <figure>
-    <img src="../assets/img/es-latam/win/pb1_06_sniper_cancel.png" alt="WIN Caso 6 · Entrada Sniper Cancelada (Objetivo Tocado Antes) (WINZ26 · 2026-11-05 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <img src="../assets/img/es-latam/win/pb1_06_sniper_cancel.png" alt="WIN Caso 6 · Entrada Sniper Cancelada (Objetivo Tocado Antes) (WINZ26 · 2026-11-05 (BRT))." width="1440" height="1180" loading="lazy" decoding="async">
     <figcaption>WINZ26 · 2026-11-05 (BRT) · M15 + M1 · Verificado tick a tick · Entrada 169,495 / Stop 169,300 (195 pts) / +3R 170,080.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>WIN Caso 7 · Confirmación Contra-M15 en Extremo Terminal (Fib 0.133) <span class="badge badge-win">Ganancia (+3R)</span></h4>
-  <p><strong>Lectura completa (WIN · 2025-01-28 (BRT)):</strong> M15 BULL 124,110 → 125,655 (50% = 124,882 · Fib 0.133). Extremo terminal M15 (<strong>Fib 0.133 ∈ 0.00–0.21</strong>, antes de 12:00 BRT) con equilibrio 50% (124,882) ofreciendo ≥ 3R. M1 imprime BOS previo (09:37) → CHoCH (09:54) → M1 BOS (10:02); límite en <strong>CHoCH OB extremo</strong> 125,450 (stop 125,595 · 145 pts): llena a las 10:09, activa BE +1,5R (125,230) y alcanza el objetivo fijo <strong>+3R (125,015)</strong> a las 10:20 (dentro del techo 50% M15 en 124,882).</p>
+  <p><strong>Lectura completa (WIN · 2025-01-28 (BRT)):</strong> M15 BULL 124,110 → 125,655 (50% = 124,882 · Fib 0.133). Extremo terminal M15 (<strong>Fib 0.133 ∈ 0.00–0.21</strong>, antes de 12:00 BRT) con equilibrio 50% (124,882) ofreciendo ≥ 3R. M1 imprime CHoCH (09:54) → M1 BOS (10:02); límite en <strong>CHoCH OB extremo</strong> 125,450 (stop 125,595 · 145 pts): llena a las 10:09, activa BE +1,5R (125,230) y alcanza <strong>+3R (125,015)</strong> a las 10:20 (dentro del techo 50% M15 en 124,882).</p>
   <figure>
-    <img src="../assets/img/es-latam/win/pb1_07_confirm_win.png" alt="WIN Caso 7 · Confirmación Contra-M15 en Extremo Terminal (Fib 0.133) (WIN · 2025-01-28 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <img src="../assets/img/es-latam/win/pb1_07_confirm_win.png" alt="WIN Caso 7 · Confirmación Contra-M15 en Extremo Terminal (Fib 0.133) (WIN · 2025-01-28 (BRT))." width="1440" height="1180" loading="lazy" decoding="async">
     <figcaption>WIN · 2025-01-28 (BRT) · M15 + M1 · Entrada 125,450 / Stop 125,595 (145 pts) / +3R 125,015.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>WIN Caso 8 · Confirmación Contra-M15 Protegida en BE (+1,5R) <span class="badge badge-be">Breakeven (0R)</span></h4>
-  <p><strong>Lectura completa (WIN · 2025-08-28 (BRT)):</strong> M15 BULL 141,355 → 142,950 (50% = 142,152 · Fib 0.082). Extremo terminal M15 (<strong>Fib 0.082 ∈ 0.00–0.21</strong>, antes de 12:00 BRT) con equilibrio 50% (142,152) ofreciendo ≥ 3R. M1 imprime BOS previo (09:33) → CHoCH (09:39) → M1 BOS (10:04); límite en <strong>CHoCH OB extremo</strong> 142,820 (stop 142,965 · 145 pts): llena a las 10:15 con stop 3 ticks sobre el extremo M15 (142,965 · riesgo 145 pts), activa <strong>BE +1,5R (142,600)</strong> a las 10:19 y sale en <strong>0R</strong> a las 10:22 antes de que M15 retome.</p>
+  <p><strong>Lectura completa (WINQ26 · 2026-08-05 (BRT)):</strong> M15 BULL 178,020 → 179,815 (50% = 178,918 · Fib 0.078). Extremo terminal M15 con equilibrio 50% ofreciendo 5,03R. M1 imprime CHoCH (10:00) → M1 BOS (10:08); venta límite en <strong>CHoCH OB extremo</strong> (179,630–179,765) en <strong>179,675</strong> (stop 179,825 · 150 pts · objetivo 50% M15 en 178,920): llena a las 10:16, toca exacto <strong>BE +1,5R (179,450)</strong> a las 10:17 y sale en <strong>0R</strong> a las 10:18 antes de que el stop original caiga a las 10:19.</p>
   <figure>
-    <img src="../assets/img/es-latam/win/pb1_08_confirm_be.png" alt="WIN Caso 8 · Confirmación Contra-M15 Protegida en BE (+1,5R) (WIN · 2025-08-28 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>WIN · 2025-08-28 (BRT) · M15 + M1 · Entrada 142,820 / Stop 142,965 (145 pts) / +3R 142,385.</figcaption>
+    <img src="../assets/img/es-latam/win/pb1_08_confirm_be.png" alt="WIN Caso 8 · Confirmación Contra-M15 Protegida en BE (+1,5R) (WINQ26 · 2026-08-05 (BRT))." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>WINQ26 · 2026-08-05 (BRT) · M15 + M1 · Verificado tick a tick · Entrada 179,675 / Stop 179,825 (150 pts) / BE +1,5R 179,450 → 0R.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>WIN Caso 9 · Entrada de Riesgo Válida en Stop del Plan <span class="badge badge-loss">Stop (−1R)</span></h4>
-  <p><strong>Lectura completa (WINQ26 · 2026-08-10 (BRT)):</strong> M15 BULL 172,420 → 173,230 (50% = 172,825 · Fib 0.759). M1 imprime BOS previo (10:30) → CHoCH (10:37); límite en <strong>172,615</strong> (stop 172,415 · riesgo 200 pts): llena a las 10:42 y toca stop limpio de <strong>−1R (172,415)</strong> a las 10:48. Setup 100% en plan — en un modelo 3R, −1R es costo operativo normal.</p>
+  <p><strong>Lectura completa (WINQ26 · 2026-08-10 (BRT)):</strong> M15 BULL 172,420 → 173,230 (50% = 172,825 · Fib 0.759). M1 imprime CHoCH (10:37); límite en <strong>172,615</strong> (stop 172,415 · riesgo 200 pts): llena a las 10:42 y toca stop limpio de <strong>−1R (172,415)</strong> a las 10:48. Setup 100% en plan — en un modelo 3R, −1R es costo operativo normal.</p>
   <figure>
-    <img src="../assets/img/es-latam/win/pb1_09_risk_loss.png" alt="WIN Caso 9 · Entrada de Riesgo Válida en Stop del Plan (WINQ26 · 2026-08-10 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <img src="../assets/img/es-latam/win/pb1_09_risk_loss.png" alt="WIN Caso 9 · Entrada de Riesgo Válida en Stop del Plan (WINQ26 · 2026-08-10 (BRT))." width="1440" height="1180" loading="lazy" decoding="async">
     <figcaption>WINQ26 · 2026-08-10 (BRT) · M15 + M1 · Verificado tick a tick · Entrada 172,615 / Stop 172,415 (200 pts) / +3R 173,215.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>WIN Caso 10 · Veto de Ubicación (Compra en Premium M15 · Fib 0.256) <span class="badge badge-skip">Veto (Omitir)</span></h4>
-  <p><strong>Lectura completa (WINZ26 · 2026-11-11 (BRT)):</strong> M15 BULL 173,170 → 174,750 (50% = 173,960 · Fib 0.256). Pese al CHoCH M1 a las 11:26, la compra hipotética en 174,345 (stop 174,155 · 190 pts) cae en <strong>Premium M15 (Fib 0.256 &lt; 0,50)</strong> — lado incorrecto. <strong>Proceso sobre resultado:</strong> la regla veta compras sobre 50% (y la orden hipotética tocó stop a las 11:31).</p>
+  <h4>WIN Caso 10 · Veto de Ubicación (Compra en Premium M15 · Fib 0.387) <span class="badge badge-skip">Veto (Omitir)</span></h4>
+  <p><strong>Lectura completa (WINZ26 · 2026-11-11 (BRT)):</strong> M15 BULL 172,450 → 174,065 (50% = 173,258). Aun tocando un POI M15 (173,175–173,335) con CHoCH alcista a las 09:47, el OB M1 (173,510–173,585 · límite hipotético 173,440 / stop 173,290) queda en <strong>Premium M15 (Fib 0.387 &lt; 0,50)</strong> — lado incorrecto. <strong>Regla de oro:</strong> el POI es solo confluencia y nunca corrige ubicación.</p>
   <figure>
-    <img src="../assets/img/es-latam/win/pb1_10_veto_skip.png" alt="WIN Caso 10 · Veto de Ubicación (Compra en Premium M15 · Fib 0.256) (WINZ26 · 2026-11-11 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>WINZ26 · 2026-11-11 (BRT) · M15 + M1 · Verificado tick a tick · Entrada 174,345 / Stop 174,155 (190 pts) / +3R 174,915.</figcaption>
+    <img src="../assets/img/es-latam/win/pb1_10_veto_skip.png" alt="WIN Caso 10 · Veto de Ubicación (Compra en Premium M15 · Fib 0.387) (WINZ26 · 2026-11-11 (BRT))." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>WINZ26 · 2026-11-11 (BRT) · M15 + M1 · Verificado tick a tick · Veto de Premium (Fib 0.387 &lt; 0,50).</figcaption>
   </figure>
 </div>
 
@@ -704,7 +704,7 @@
 <p>Ahora sigue todas las piezas de los Capítulos 1 y 3 sobre datos reales de <strong>CME NQ (2023-06-12 · ET)</strong> en alineación institucional <strong>H4 → M15 → M1</strong>: tendencia H4 alcista con DOL (BSL) intacto en 14,687.50 (6.65R arriba, entregado esa misma sesión), FVG M15 sin mitigar solapado con OTE (14,573.75–14,584.50 · Fib 0.70–0.81, con la reacción en 14,583.25 dentro de OTE 62%–79%) y ejecución en M1 activada estrictamente <em>después</em> del CHoCH (10:14 ET):</p>
 
 <figure>
-  <img src="../assets/img/es-latam/g32_mtf_real_nq.png" alt="Recorrido MTF real en CME NQ (2023-06-12 · H4 → M15 → M1): sesgo H4 alcista con DOL (BSL) intacto en 14,687.50, FVG M15 OTE (14,573.75–14,584.50 · Fib 0.70–0.81), CHoCH M1 a las 10:14 y compra límite en 14,596.00 logrando +3R (14,637.25) a las 10:46." width="1440" height="1260" loading="lazy" decoding="async">
+  <img src="../assets/img/es-latam/g32_mtf_real_nq.png" alt="Recorrido MTF real en CME NQ (2023-06-12 · H4 → M15 → M1): sesgo H4 alcista con DOL (BSL) intacto en 14,687.50, FVG M15 OTE (14,573.75–14,584.50 · Fib 0.70–0.81), CHoCH M1 a las 10:14 y compra límite en 14,596.00 logrando +3R (14,637.25) a las 10:46." width="1440" height="1320" loading="lazy" decoding="async">
   <figcaption><strong>Recorrido MTF completo en gráfico real (CME NQ · 2023-06-12 · ET · H4 → M15 → M1).</strong> <strong>H4:</strong> tendencia alcista con DOL (BSL) intacto en 14,687.50 (6.65R arriba, alcanzado a las 13:43 ET). <strong>M15:</strong> pierna alcista (14,554.25 → 14,654.00) con FVG sin mitigar dentro de OTE (14,573.75–14,584.50 · Fib 0.70–0.81). <strong>M1:</strong> el precio toca el FVG M15 a las 10:12, rompe el máximo protegido confirmando <strong>CHoCH a las 10:14</strong> (14,603.25), llena compra límite post-CHoCH en el OB M1 <strong>14,596.00</strong> a las 10:15 (stop 14,582.25 · riesgo 13.75 pts), activa BE +1,5R (14,616.75) a las 10:23 y alcanza <strong>+3R (14,637.25)</strong> a las 10:46.</figcaption>
 </figure>
 
@@ -1065,100 +1065,100 @@
 
 <div class="case-card">
   <h4>NQ Caso 1 · Tipo 1 (iFVG) Compra NY AM <span class="badge badge-win">Ganancia (+2R)</span></h4>
-  <p><strong>Lectura completa (CME NQ/MNQ · 2026-03-13 (ET)):</strong> Contexto M15 limpio sin barreras pre-1R y DOL externo intacto en <strong>PDH (24,834.50 · 3.47R)</strong>. Entrada al cierre de las 09:37 en <strong>24,659.50</strong> con stop técnico estrictamente fuera de la zona defendida en <strong>24,609.00</strong> (riesgo 50.50 pts), BE +1R (24,710.00) y salida total <strong>+2R (24,760.50)</strong> a las 09:44.</p>
+  <p><strong>Lectura completa (CME NQ/MNQ · 2026-03-13 (ET)):</strong> Contexto M15 limpio sin barreras pre-1R y DOL externo intacto en <strong>PDH (24,834.50 · 3.47R)</strong>. Cierre fuerte a las 09:37 invirtiendo el FPFVG bajista sobre las aperturas en <strong>24,659.50</strong>, stop fuera de la zona defendida en <strong>24,609.00</strong> (riesgo 50.50 pts), BE +1R (24,710.00) y salida total <strong>+2R (24,760.50)</strong> a las 09:44.</p>
   <figure>
-    <img src="../assets/img/es-latam/mnq/pb2_01_t1_long.png" alt="NQ Caso 1 · Tipo 1 (iFVG) Compra NY AM (CME NQ/MNQ · 2026-03-13 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <img src="../assets/img/es-latam/mnq/pb2_01_t1_long.png" alt="NQ Caso 1 · Tipo 1 (iFVG) Compra NY AM (CME NQ/MNQ · 2026-03-13 (ET))." width="1440" height="1180" loading="lazy" decoding="async">
     <figcaption>CME NQ/MNQ · 2026-03-13 (ET) · M15 + M1 · Entrada 24,659.50 / Stop 24,609.00 (50.50 pts) / +2R 24,760.50 · DOL PDH (3.47R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>NQ Caso 2 · Tipo 1 (iFVG) Venta NY AM <span class="badge badge-win">Ganancia (+2R)</span></h4>
-  <p><strong>Lectura completa (CME NQ/MNQ · 2026-04-07 (ET)):</strong> Contexto M15 limpio sin barreras pre-1R y DOL externo intacto en <strong>Pre-NY SSL (24,133.00 · 2.37R)</strong>. Entrada al cierre de las 09:39 en <strong>24,210.75</strong> con stop técnico estrictamente fuera de la zona defendida en <strong>24,243.50</strong> (riesgo 32.75 pts), BE +1R (24,178.00) y salida total <strong>+2R (24,145.25)</strong> a las 09:57.</p>
+  <p><strong>Lectura completa (CME NQ/MNQ · 2026-11-20 (ET)):</strong> Sweep del máximo de Londres (26,447.75) seguido de iFVG (09:53) cerrando bajo el FPFVG y la estructura de las 09:58 a las 10:12 en <strong>26,264.50</strong>, stop fuera de la vela gatillo en <strong>26,340.25</strong> (riesgo 75.75 pts) y DOL en Pre-NY SSL 08:35 (<strong>26,000.00 · 3.49R</strong>). El FVG 15m alcista contrario empieza en 1.04R (&gt; 1R, BE protege antes): activa BE +1R (26,188.75) a las 10:16 y logra <strong>+2R (26,113.00)</strong> a las 10:18.</p>
   <figure>
-    <img src="../assets/img/es-latam/mnq/pb2_02_t1_short.png" alt="NQ Caso 2 · Tipo 1 (iFVG) Venta NY AM (CME NQ/MNQ · 2026-04-07 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>CME NQ/MNQ · 2026-04-07 (ET) · M15 + M1 · Entrada 24,210.75 / Stop 24,243.50 (32.75 pts) / +2R 24,145.25 · DOL Pre-NY SSL (2.37R).</figcaption>
+    <img src="../assets/img/es-latam/mnq/pb2_02_t1_short.png" alt="NQ Caso 2 · Tipo 1 (iFVG) Venta NY AM (CME NQ/MNQ · 2026-11-20 (ET))." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2026-11-20 (ET) · M15 + M1 · Entrada 26,264.50 / Stop 26,340.25 (75.75 pts) / +2R 26,113.00 · DOL Pre-NY SSL (3.49R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>NQ Caso 3 · Tipo 2 (Rechazo FPFVG) Compra NY AM <span class="badge badge-win">Ganancia (+2R)</span></h4>
-  <p><strong>Lectura completa (CME NQ/MNQ · 2024-06-25 (ET)):</strong> Contexto M15 limpio sin barreras pre-1R y DOL externo intacto en <strong>PDH (19,995.50 · 7.16R)</strong>. Entrada al cierre de las 09:45 en <strong>19,836.25</strong> con stop técnico estrictamente fuera de la zona defendida en <strong>19,814.00</strong> (riesgo 22.25 pts), BE +1R (19,858.50) y salida total <strong>+2R (19,880.75)</strong> a las 10:05.</p>
+  <p><strong>Lectura completa (CME NQ/MNQ · 2024-06-25 (ET)):</strong> Contexto M15 limpio sin barreras pre-1R y DOL externo intacto en <strong>PDH (19,995.50 · 7.16R)</strong>. Entrada al cierre de las 09:45 en <strong>19,836.25</strong> con stop técnico fuera de la zona defendida en <strong>19,814.00</strong> (riesgo 22.25 pts), BE +1R (19,858.50) y salida total <strong>+2R (19,880.75)</strong> a las 10:05.</p>
   <figure>
-    <img src="../assets/img/es-latam/mnq/pb2_03_t2_long.png" alt="NQ Caso 3 · Tipo 2 (Rechazo FPFVG) Compra NY AM (CME NQ/MNQ · 2024-06-25 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <img src="../assets/img/es-latam/mnq/pb2_03_t2_long.png" alt="NQ Caso 3 · Tipo 2 (Rechazo FPFVG) Compra NY AM (CME NQ/MNQ · 2024-06-25 (ET))." width="1440" height="1180" loading="lazy" decoding="async">
     <figcaption>CME NQ/MNQ · 2024-06-25 (ET) · M15 + M1 · Entrada 19,836.25 / Stop 19,814.00 (22.25 pts) / +2R 19,880.75 · DOL PDH (7.16R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>NQ Caso 4 · Tipo 2 (Rechazo FPFVG) Venta NY AM <span class="badge badge-win">Ganancia (+2R)</span></h4>
-  <p><strong>Lectura completa (CME NQ/MNQ · 2025-01-28 (ET)):</strong> Contexto M15 limpio sin barreras pre-1R y DOL externo intacto en <strong>PDL (21,095.00 · 4.17R)</strong>. Entrada al cierre de las 09:34 en <strong>21,258.75</strong> con stop técnico estrictamente fuera de la zona defendida en <strong>21,298.00</strong> (riesgo 39.25 pts), BE +1R (21,219.50) y salida total <strong>+2R (21,180.25)</strong> a las 09:44.</p>
+  <p><strong>Lectura completa (CME NQ/MNQ · 2026-09-08 (ET)):</strong> FPFVG bajista a las 09:32 (29,606.50–29,634.50). La vela 09:38 toca la zona y cierra alcista (esperar); a las 09:39 el cierre firme bajo el FPFVG y la apertura 08:30 activa venta en <strong>29,568.00</strong>, stop en <strong>29,613.50</strong> (riesgo 45.50 pts), DOL en el mínimo del 04/09 (<strong>29,468.00 · 2.20R</strong>), BE +1R (29,522.50) a las 09:42 y <strong>+2R (29,477.00)</strong> a las 09:44.</p>
   <figure>
-    <img src="../assets/img/es-latam/mnq/pb2_04_t2_short.png" alt="NQ Caso 4 · Tipo 2 (Rechazo FPFVG) Venta NY AM (CME NQ/MNQ · 2025-01-28 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>CME NQ/MNQ · 2025-01-28 (ET) · M15 + M1 · Entrada 21,258.75 / Stop 21,298.00 (39.25 pts) / +2R 21,180.25 · DOL PDL (4.17R).</figcaption>
+    <img src="../assets/img/es-latam/mnq/pb2_04_t2_short.png" alt="NQ Caso 4 · Tipo 2 (Rechazo FPFVG) Venta NY AM (CME NQ/MNQ · 2026-09-08 (ET))." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2026-09-08 (ET) · M15 + M1 · Entrada 29,568.00 / Stop 29,613.50 (45.50 pts) / +2R 29,477.00 · DOL SSL (2.20R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>NQ Caso 5 · FVG de Continuación Post-BOS (Compra NY AM) <span class="badge badge-win">Ganancia (+2R)</span></h4>
-  <p><strong>Lectura completa (CME NQ/MNQ · 2026-10-20 (ET)):</strong> Contexto M15 limpio sin barreras pre-1R y DOL externo intacto en <strong>Pre-NY BSL (29,636.00 · 3.86R)</strong>. Entrada al cierre de las 09:51 en <strong>29,503.75</strong> con stop técnico estrictamente fuera de la zona defendida en <strong>29,469.50</strong> (riesgo 34.25 pts), BE +1R (29,538.00) y salida total <strong>+2R (29,572.25)</strong> a las 09:56.</p>
+  <p><strong>Lectura completa (CME NQ/MNQ · 2026-10-20 (ET)):</strong> Contexto M15 limpio sin barreras pre-1R y DOL externo intacto en <strong>Pre-NY BSL (29,636.00 · 3.86R)</strong>. Entrada al cierre de las 09:51 en <strong>29,503.75</strong> con stop técnico fuera de la zona defendida en <strong>29,469.50</strong> (riesgo 34.25 pts), BE +1R (29,538.00) y salida total <strong>+2R (29,572.25)</strong> a las 09:56.</p>
   <figure>
-    <img src="../assets/img/es-latam/mnq/pb2_05_cont_fvg.png" alt="NQ Caso 5 · FVG de Continuación Post-BOS (Compra NY AM) (CME NQ/MNQ · 2026-10-20 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <img src="../assets/img/es-latam/mnq/pb2_05_cont_fvg.png" alt="NQ Caso 5 · FVG de Continuación Post-BOS (Compra NY AM) (CME NQ/MNQ · 2026-10-20 (ET))." width="1440" height="1180" loading="lazy" decoding="async">
     <figcaption>CME NQ/MNQ · 2026-10-20 (ET) · M15 + M1 · Entrada 29,503.75 / Stop 29,469.50 (34.25 pts) / +2R 29,572.25 · DOL Pre-NY BSL (3.86R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>NQ Caso 6 · Retest de BPR Confirmado (Compra NY AM) <span class="badge badge-win">Ganancia (+2R)</span></h4>
-  <p><strong>Lectura completa (CME NQ/MNQ · 2026-04-17 (ET)):</strong> Contexto M15 limpio sin barreras pre-1R y DOL externo intacto en <strong>Pre-NY BSL (26,817.75 · 3.03R)</strong>. Entrada al cierre de las 09:57 en <strong>26,711.00</strong> con stop técnico estrictamente fuera de la zona defendida en <strong>26,675.75</strong> (riesgo 35.25 pts), BE +1R (26,746.25) y salida total <strong>+2R (26,781.50)</strong> a las 10:33.</p>
+  <p><strong>Lectura completa (CME NQ/MNQ · 2026-07-21 (ET)):</strong> FVG bajista (10:15 · 29,088.75–29,117.00) invertido por el impulso 10:18 que deja un FVG alcista (29,105.25–29,147.00), creando <strong>BPR (29,105.25–29,117.00)</strong>. Retest exacto a las 10:21 seguido de envolvente compradora a las 10:22 en <strong>29,146.00</strong>, stop bajo la defensa en <strong>29,112.25</strong> (riesgo 33.75 pts), DOL en <strong>Pre-NY BSL (29,246.25 · 2.97R)</strong>, BE +1R (29,179.75) a las 10:25 y <strong>+2R (29,213.50)</strong> a las 10:28.</p>
   <figure>
-    <img src="../assets/img/es-latam/mnq/pb2_06_bpr.png" alt="NQ Caso 6 · Retest de BPR Confirmado (Compra NY AM) (CME NQ/MNQ · 2026-04-17 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>CME NQ/MNQ · 2026-04-17 (ET) · M15 + M1 · Entrada 26,711.00 / Stop 26,675.75 (35.25 pts) / +2R 26,781.50 · DOL Pre-NY BSL (3.03R).</figcaption>
+    <img src="../assets/img/es-latam/mnq/pb2_06_bpr.png" alt="NQ Caso 6 · Retest de BPR Confirmado (Compra NY AM) (CME NQ/MNQ · 2026-07-21 (ET))." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2026-07-21 (ET) · M15 + M1 · Entrada 29,146.00 / Stop 29,112.25 (33.75 pts) / +2R 29,213.50 · DOL Pre-NY BSL (2.97R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>NQ Caso 7 · Breaker / Unicorn de Continuación (Venta NY AM) <span class="badge badge-win">Ganancia (+2R)</span></h4>
-  <p><strong>Lectura completa (CME NQ/MNQ · 2024-06-27 (ET)):</strong> Contexto M15 limpio sin barreras pre-1R y DOL externo intacto en <strong>Pre-NY SSL (19,953.00 · 3.06R)</strong>. Entrada al cierre de las 10:48 en <strong>20,041.00</strong> con stop técnico estrictamente fuera de la zona defendida en <strong>20,069.75</strong> (riesgo 28.75 pts), BE +1R (20,012.25) y salida total <strong>+2R (19,983.50)</strong> a las 11:28.</p>
+  <p><strong>Lectura completa (CME NQ/MNQ · 2024-06-27 (ET)):</strong> Contexto M15 limpio sin barreras pre-1R y DOL externo intacto en <strong>Pre-NY SSL (19,953.00 · 3.06R)</strong>. Entrada al cierre de las 10:48 en <strong>20,041.00</strong> con stop técnico fuera de la zona defendida en <strong>20,069.75</strong> (riesgo 28.75 pts), BE +1R (20,012.25) y salida total <strong>+2R (19,983.50)</strong> a las 11:28.</p>
   <figure>
-    <img src="../assets/img/es-latam/mnq/pb2_07_breaker.png" alt="NQ Caso 7 · Breaker / Unicorn de Continuación (Venta NY AM) (CME NQ/MNQ · 2024-06-27 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <img src="../assets/img/es-latam/mnq/pb2_07_breaker.png" alt="NQ Caso 7 · Breaker / Unicorn de Continuación (Venta NY AM) (CME NQ/MNQ · 2024-06-27 (ET))." width="1440" height="1180" loading="lazy" decoding="async">
     <figcaption>CME NQ/MNQ · 2024-06-27 (ET) · M15 + M1 · Entrada 20,041.00 / Stop 20,069.75 (28.75 pts) / +2R 19,983.50 · DOL Pre-NY SSL (3.06R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>NQ Caso 8 · Tipo 1 (Sweep Asia High + iFVG) en Stop del Plan <span class="badge badge-loss">Stop (−1R)</span></h4>
-  <p><strong>Lectura completa (CME NQ/MNQ · 2025-02-26 (ET)):</strong> Sweep limpio de mecha en <strong>Asia High (21,267.00)</strong> seguido de inversión del FPFVG a las 09:42: venta a mercado en <strong>21,212.50</strong>, stop estrictamente fuera del FVG y del sweep en <strong>21,276.00</strong> (63.50 pts), camino libre a +1R y DOL en PDL (20,990.00 · 3.5R). Reversión inmediata y stop técnico de <strong>−1R</strong> a las 09:49 — 100% en plan.</p>
+  <h4>NQ Caso 8 · Tipo 1 (iFVG) Válido en Stop del Plan <span class="badge badge-loss">Stop (−1R)</span></h4>
+  <p><strong>Lectura completa (CME NQ/MNQ · 2026-07-10 (ET)):</strong> Tras fallar sobre el máximo de las 08:13 (29,878.75), la vela 09:40 cierra bajo el FPFVG alcista (29,838.25–29,854.75), las aperturas y el mínimo 09:27 (29,809.75): venta en <strong>29,806.00</strong>, stop fuera de la vela gatillo en <strong>29,868.00</strong> (62.00 pts) y DOL en mínimo RTH previo (<strong>29,614.50 · 3.09R</strong>). Reversión inmediata y stop técnico de <strong>−1R</strong> a las 09:42 — 100% en plan.</p>
   <figure>
-    <img src="../assets/img/es-latam/mnq/pb2_08_t1_loss.png" alt="NQ Caso 8 · Tipo 1 (Sweep Asia High + iFVG) en Stop del Plan (CME NQ/MNQ · 2025-02-26 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>CME NQ/MNQ · 2025-02-26 (ET) · M15 + M1 · Entrada 21,212.50 / Stop 21,276.00 (63.50 pts) / +2R 21,085.50 · DOL PDL (3.5R).</figcaption>
+    <img src="../assets/img/es-latam/mnq/pb2_08_t1_loss.png" alt="NQ Caso 8 · Tipo 1 (iFVG) Válido en Stop del Plan (CME NQ/MNQ · 2026-07-10 (ET))." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2026-07-10 (ET) · M15 + M1 · Entrada 29,806.00 / Stop 29,868.00 (62.00 pts) / +2R 29,682.00 · DOL PDL (3.09R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
   <h4>NQ Caso 9 · Tipo 2 en Sesión NY PM Protegido en BE <span class="badge badge-be">Breakeven (0R)</span></h4>
-  <p><strong>Lectura completa (CME NQ/MNQ · 2025-08-21 (ET)):</strong> Sesión NY PM (13:30 ET): rechazo limpio en FPFVG de la tarde respetando CE 50%, entrada al cierre de las 13:52 en <strong>23,203.25</strong>, stop fuera del borde lejano en <strong>23,184.00</strong> (19.25 pts), camino libre y DOL en Lunch High (23,295.75 · 4.81R). Alcanza <strong>+1R (23,222.50)</strong> a las 14:01 activando BE y sale en <strong>0R</strong> a las 14:06.</p>
+  <p><strong>Lectura completa (CME NQ/MNQ · 2026-11-17 (ET)):</strong> Sesión NY PM (13:30 ET) alineada con mañana bajista: FPFVG bajista de tarde a las 13:35 (27,032.75–27,055.75), vela en contra a las 13:37 (esperar) y rechazo fuerte a las 13:38 en <strong>27,002.50</strong>, stop sobre el extremo defendido en <strong>27,042.50</strong> (40.00 pts) y DOL en Lunch Low 11:52 (<strong>26,793.00 · 5.24R</strong>). Alcanza <strong>+1R (26,962.50)</strong> a las 13:43 activando BE y sale en <strong>0R</strong> a las 14:10.</p>
   <figure>
-    <img src="../assets/img/es-latam/mnq/pb2_09_pm_be.png" alt="NQ Caso 9 · Tipo 2 en Sesión NY PM Protegido en BE (CME NQ/MNQ · 2025-08-21 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>CME NQ/MNQ · 2025-08-21 (ET) · M15 + M1 · Entrada 23,203.25 / Stop 23,184.00 (19.25 pts) / +2R 23,241.75 · DOL Lunch High (4.81R).</figcaption>
+    <img src="../assets/img/es-latam/mnq/pb2_09_pm_be.png" alt="NQ Caso 9 · Tipo 2 en Sesión NY PM Protegido en BE (CME NQ/MNQ · 2026-11-17 (ET))." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2026-11-17 (ET) · M15 + M1 · Entrada 27,002.50 / Stop 27,042.50 (40.00 pts) / BE +1R 26,962.50 → 0R · DOL Lunch Low (5.24R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>NQ Caso 10 · Post-Noticia 08:30 (FVG de Impulso) <span class="badge badge-win">Ganancia (+2R)</span></h4>
-  <p><strong>Lectura completa (CME NQ/MNQ · 2024-07-25 (ET)):</strong> Contexto M15 limpio sin barreras pre-1R y DOL externo intacto en <strong>London High (19,276.00 · 3.54R)</strong>. Entrada al cierre de las 08:35 en <strong>19,161.75</strong> con stop técnico estrictamente fuera de la zona defendida en <strong>19,129.50</strong> (riesgo 32.25 pts), BE +1R (19,194.00) y salida total <strong>+2R (19,226.25)</strong> a las 08:54.</p>
+  <h4>NQ Caso 10 · Post-Noticia 08:30 (FVG del Payroll · NFP) <span class="badge badge-win">Ganancia (+2R)</span></h4>
+  <p><strong>Lectura completa (CME NQ/MNQ · 2025-11-20 (ET)):</strong> Payroll (NFP) a las 08:30 crea un FVG de impulso (25,144.25–25,186.75). El retroceso barre el mínimo 08:36 (25,172.50) y la vela 08:41 cierra fuerte invirtiendo el FVG 08:39 sobre la zona de noticia en <strong>25,198.25</strong>, stop en <strong>25,167.50</strong> (30.75 pts), DOL en máximo del 13/11 (<strong>25,502.00 · 9.88R</strong>), BE +1R (25,229.00) a las 08:48 y <strong>+2R (25,259.75)</strong> a las 08:51.</p>
   <figure>
-    <img src="../assets/img/es-latam/mnq/pb2_10_news.png" alt="NQ Caso 10 · Post-Noticia 08:30 (FVG de Impulso) (CME NQ/MNQ · 2024-07-25 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>CME NQ/MNQ · 2024-07-25 (ET) · M15 + M1 · Entrada 19,161.75 / Stop 19,129.50 (32.25 pts) / +2R 19,226.25 · DOL London High (3.54R).</figcaption>
+    <img src="../assets/img/es-latam/mnq/pb2_10_news.png" alt="NQ Caso 10 · Post-Noticia 08:30 (FVG del Payroll · NFP) (CME NQ/MNQ · 2025-11-20 (ET))." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2025-11-20 (ET) · M15 + M1 · Entrada 25,198.25 / Stop 25,167.50 (30.75 pts) / +2R 25,259.75 · DOL BSL (9.88R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>NQ Caso 11 · Filtro Pre-1R: Barrera 15m a 0,60R <span class="badge badge-skip">Filtrado (Omitir)</span></h4>
-  <p><strong>Lectura completa (CME NQ/MNQ · 2026-09-18 (ET)):</strong> Gatillo hipotético Tipo 1 a las 09:45 en 29,833.75 (stop técnico fuera del FVG en 29,796.00 · riesgo 37.75 pts · DOL London High 29,966.75 = 3.52R), pero un <strong>FVG 15m bajista bloquea a solo 0,60R (&lt; 1R)</strong>. <strong>Proceso sobre resultado:</strong> veto obligatorio (y la orden hipotética tocó stop a las 09:49).</p>
+  <h4>NQ Caso 11 · Filtro Pre-1R: Barrera FVG 15m (&lt; 1R) <span class="badge badge-skip">Filtrado (Omitir)</span></h4>
+  <p><strong>Lectura completa (CME NQ/MNQ · 2026-04-16 (ET)):</strong> Gatillo hipotético de rechazo en FPFVG bajista a las 09:33 en 26,377.00 (stop 26,402.75 · riesgo 25.75 pts · DOL 25,982.25 = 15.33R), pero la venta entra <strong>directamente dentro de un FVG 15m alcista intacto (26,376.75–26,380.50 · 0,00R &lt; 1R)</strong>. <strong>Proceso sobre resultado:</strong> veto obligatorio (y la orden hipotética tocó stop a las 09:38).</p>
   <figure>
-    <img src="../assets/img/es-latam/mnq/pb2_11_veto_barrier.png" alt="NQ Caso 11 · Filtro Pre-1R: Barrera 15m a 0,60R (CME NQ/MNQ · 2026-09-18 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>CME NQ/MNQ · 2026-09-18 (ET) · M15 + M1 · Entrada 29,833.75 / Stop 29,796.00 (37.75 pts) / +2R 29,909.25 · DOL London High (3.52R).</figcaption>
+    <img src="../assets/img/es-latam/mnq/pb2_11_veto_barrier.png" alt="NQ Caso 11 · Filtro Pre-1R: Barrera FVG 15m (CME NQ/MNQ · 2026-04-16 (ET))." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2026-04-16 (ET) · M15 + M1 · Veto Pre-1R (FVG 15m en 26,376.75–26,380.50) · Stop hipotético 09:38.</figcaption>
   </figure>
 </div>
 
@@ -1166,7 +1166,7 @@
   <h4>NQ Caso 12 · Semáforo Rojo: Bloqueo en 2ª Travesía del FPFVG <span class="badge badge-skip">Sin Trade</span></h4>
   <p><strong>Lectura completa (CME NQ/MNQ · 2025-10-30 (ET)):</strong> Aperturas 00:00 (26,377.25), 08:30 (26,162.00) y 09:30 (26,125.25); muros AM X = 26,182.50 / Y = 25,942.25. El FPFVG (26,044.50–26,052.50) sufre <strong>5 travesías completas</strong> (#1 a las 09:48; <strong>#2 a las 10:20 ET = bloqueo chop inmediato</strong>). Cuando el ancla de la sesión se vuelve un pivote serrado, terminar en cero es una victoria.</p>
   <figure>
-    <img src="../assets/img/es-latam/mnq/pb2_12_chop.png" alt="NQ Caso 12 · Semáforo Rojo: Bloqueo en 2ª Travesía del FPFVG (CME NQ/MNQ · 2025-10-30 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <img src="../assets/img/es-latam/mnq/pb2_12_chop.png" alt="NQ Caso 12 · Semáforo Rojo: Bloqueo en 2ª Travesía del FPFVG (CME NQ/MNQ · 2025-10-30 (ET))." width="1440" height="1180" loading="lazy" decoding="async">
     <figcaption>CME NQ/MNQ · 2025-10-30 (ET) · M15 + M1 · X=26,182.50 / Y=25,942.25 · Lockout 10:20 ET.</figcaption>
   </figure>
 </div>
