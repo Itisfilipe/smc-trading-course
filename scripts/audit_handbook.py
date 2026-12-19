@@ -87,6 +87,14 @@ def audit_html() -> list[str]:
                 if m_leak:
                     errs.append(f"[{loc}] Chapter 1 forward-reference leak {leak_pat!r}: {ch1[max(0, m_leak.start()-30):m_leak.end()+30]!r}")
 
+        # Verify zero forward-reference leaks in Stage 2 (Ch. 3-4, before iFVG/BPR/NWOG/AMD/Seek&Destroy are taught in Ch. 5)
+        if '<h2 id="zonas">' in txt and '<h2 id="avancado">' in txt:
+            st2 = txt[txt.index('<h2 id="zonas">'):txt.index('<h2 id="avancado">')]
+            for leak_pat in [r"\bFPFVG\b", r"\bNWOG\b", r"\bNDOG\b", r"\bAMD\b", r"\bJudas\b", r"Seek\s*&amp;\s*Destroy", r"\bBPR\b"]:
+                m_leak = re.search(leak_pat, st2)
+                if m_leak:
+                    errs.append(f"[{loc}] Stage 2 (Ch. 3-4) forward-reference leak {leak_pat!r}: {st2[max(0, m_leak.start()-30):m_leak.end()+30]!r}")
+
         if len(cases) != 22:
             errs.append(f"[{loc}] Expected 22 .case-card blocks (10 WIN + 12 NQ), found {len(cases)}")
 
@@ -99,7 +107,7 @@ def audit_html() -> list[str]:
             r"Cases 1 &amp; 3", r"Casos OB 1", r"see NQ Case 6\b", r"Caso NQ 6\b",
             r"Real NQ Cases \(M1\)", r"Casos reais no NQ \(M1\)", r"Casos reales en NQ \(M1\)",
             r"Section 5\.5", r"Seção 5\.5", r"Sección 5\.5", r"Veto 5\.5",
-            r"Section 5\.7", r"Seção 5\.7", r"Sección 5\.7", r"Section 6\.9", r"Seção 6\.9", r"Sección 6\.9",
+            r"Section 5\.7", r"Seção 5\.7", r"Sección 5\.7",
             r"original lessons|aulas originais|clases originales",
             r"base\s*/\s*inside bar",
             r"\bCBDR\b", r"\bSTDV\b", r"1[.,]33\s*R", r"200/150",

@@ -5,7 +5,7 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SMC / ICT Handbook — Market Structure, Liquidity, PD Arrays &amp; Execution</title>
-<meta name="description" content="Complete, self-contained Smart Money Concepts (SMC) and ICT handbook: market structure, liquidity, Order Blocks, FVG, iFVG, Breaker, AMD, three complete playbooks (WIN, NQ, and the universal ICT 2022 Model) with 23 real historical charts, and an interactive Trader's Kit.">
+<meta name="description" content="Complete, self-contained Smart Money Concepts (SMC) and ICT handbook: market structure, liquidity, Order Blocks, FVG, iFVG, Breaker, AMD, three progressive playbooks (Basic WIN, Intermediate ICT 2022, and Advanced NQ) with 23 real historical charts, and an interactive Trader's Kit.">
 <link rel="alternate" hreflang="pt-BR" href="https://itisfilipe.github.io/smc-trading-course/pt-br/">
 <link rel="alternate" hreflang="en-US" href="https://itisfilipe.github.io/smc-trading-course/en-us/">
 <link rel="alternate" hreflang="es-419" href="https://itisfilipe.github.io/smc-trading-course/es-latam/">
@@ -58,7 +58,7 @@
         <li><a href="#posicionamento">HTF ↔ LTF Market Positioning</a></li>
       </ol>
     </li>
-    <li><a href="#ob">Playbook 1 · Order Block (IND / WIN)</a>
+    <li><a href="#ob">Playbook 1 · Order Block (Basic · WIN)</a>
       <ol>
         <li><a href="#ob-mapa">The M15 Map</a></li>
         <li><a href="#ob-entradas">Risk, Sniper &amp; Confirmation</a></li>
@@ -68,19 +68,32 @@
         <li><a href="#ob-checklist">Playbook 1 Checklist</a></li>
       </ol>
     </li>
-    <li data-open><a href="#zonas">Imbalance, Liquidity Cycles &amp; Time</a>
+    <li data-open><a href="#zonas">Intermediate: FVG, Breakers &amp; Killzones</a>
       <ol>
         <li><a href="#fvg-conceito">Fair Value Gap (FVG) &amp; Defense</a></li>
-        <li><a href="#ifvg">Inversion FVG (iFVG)</a></li>
         <li><a href="#irl-erl">IRL, ERL, Inducement &amp; Relevant POI</a></li>
-        <li><a href="#bb">Breaker Block (BB)</a></li>
-        <li><a href="#bpr-unicorn">BPR &amp; Unicorn</a></li>
-        <li><a href="#voids-gaps">Voids &amp; Session Gaps (NDOG / NWOG)</a></li>
-        <li><a href="#sessoes">Sessions, Killzones &amp; AMD</a></li>
-        <li><a href="#condicoes">Market Conditions, SMT &amp; Walkthrough</a></li>
+        <li><a href="#bb">Breaker Block (BB) &amp; Unicorn</a></li>
+        <li><a href="#sessoes">Sessions &amp; Killzones</a></li>
+        <li><a href="#smt">SMT &amp; Real Top-Down Walkthrough</a></li>
       </ol>
     </li>
-    <li><a href="#fvg">Playbook 2 · FVG / iFVG (NQ / MNQ)</a>
+    <li><a href="#ict2022">Playbook 2 · ICT 2022 Model (Intermediate)</a>
+      <ol>
+        <li><a href="#ict2022-modelo">Anatomy &amp; BB + FVG Confluence</a></li>
+        <li><a href="#ict2022-gestao">Order, 2R–3R Management &amp; Filters</a></li>
+        <li><a href="#ict2022-checklist">Playbook 2 Checklist</a></li>
+      </ol>
+    </li>
+    <li data-open><a href="#avancado">Advanced: Inversion, Gaps &amp; Context</a>
+      <ol>
+        <li><a href="#ifvg">Inversion FVG (iFVG)</a></li>
+        <li><a href="#bpr-unicorn">BPR, Unicorn × iFVG &amp; Continuation</a></li>
+        <li><a href="#voids-gaps">Voids &amp; Session Gaps (NDOG / NWOG)</a></li>
+        <li><a href="#amd">AMD (Power of Three) &amp; MMXM</a></li>
+        <li><a href="#condicoes">HP × Seek &amp; Destroy (LP) Conditions</a></li>
+      </ol>
+    </li>
+    <li><a href="#fvg">Playbook 3 · FVG / iFVG (Advanced · NQ)</a>
       <ol>
         <li><a href="#nq-hours">Hours, Opens &amp; Calendar</a></li>
         <li><a href="#fvg-mapa">Pre-Open Map &amp; AMD on NQ</a></li>
@@ -90,14 +103,7 @@
         <li><a href="#fvg-gestao">Filters, 2R Management &amp; Edge Cases</a></li>
         <li><a href="#semaforo">Context Traffic Light</a></li>
         <li><a href="#fvg-exemplos">Real NQ Cases (12 NQ · M15 + M1)</a></li>
-        <li><a href="#fvg-checklist">Playbook 2 Checklist</a></li>
-      </ol>
-    </li>
-    <li><a href="#ict2022">Playbook 3 · ICT 2022 Model</a>
-      <ol>
-        <li><a href="#ict2022-modelo">Anatomy &amp; Unicorn (BB + FVG)</a></li>
-        <li><a href="#ict2022-gestao">Order, 2R–3R Management &amp; Filters</a></li>
-        <li><a href="#ict2022-checklist">Playbook 3 Checklist</a></li>
+        <li><a href="#fvg-checklist">Playbook 3 Checklist</a></li>
         <li><a href="#modelos-comparativo">Comparing All 3 Playbooks</a></li>
       </ol>
     </li>
@@ -134,7 +140,7 @@
 <main id="reading" tabindex="-1">
 
 <h1>SMC / ICT Handbook</h1>
-<p class="lead">A practical field manual for reading market structure, liquidity, and institutional zones — paired with three complete playbooks (Order Block on WIN, FVG/iFVG on NQ, and the universal ICT 2022 Model) and disciplined risk management.</p>
+<p class="lead">A practical field manual for reading market structure, liquidity, and institutional zones — paired with three progressive playbooks — Basic (Order Block · WIN), Intermediate (ICT 2022 Model · Universal), and Advanced (FVG/iFVG · NQ) and disciplined risk management.</p>
 
 <div class="box note">
   <p><strong>Disclaimer &amp; how to read charts.</strong> This material is strictly educational — not investment advice or a guarantee of performance. Schematics isolate one rule at a time; real market charts show how setups play out live, including planned stops, breakevens, and skips. Click any image to enlarge it.</p>
@@ -154,10 +160,10 @@
   <li><strong>Are location and time aligned?</strong> Are we in premium or discount, and inside an active trading session?</li>
 </ol>
 
-<p>This handbook builds your toolkit incrementally, introducing each concept right before you put it to work: <strong>SMC Foundations → Playbook 1 (Order Block, Ch. 1–2)</strong> and <strong>Imbalance, Liquidity Cycles &amp; Time → Playbook 2 (FVG / iFVG, Ch. 4) and Playbook 3 (the intermediate, universal ICT 2022 Model, Ch. 5)</strong>, followed by <strong>Risk, Routine &amp; Psychology (Ch. 6)</strong> and the interactive <strong>Trader's Kit (Ch. 7)</strong>. Don’t mix playbooks in the same session: master the foundations, pick one model, and drill it in replay.</p>
+<p>This handbook progresses through <strong>three clean stages</strong>, introducing each concept right before the playbook that puts it to work: <strong>Stage 1 · Basic</strong> (SMC Foundations → <strong>Playbook 1 · Order Block</strong>, Ch. 1–2), <strong>Stage 2 · Intermediate</strong> (FVG, Breakers &amp; Killzones → <strong>Playbook 2 · ICT 2022 Model</strong>, Ch. 3–4), and <strong>Stage 3 · Advanced</strong> (Inversion, Gaps &amp; Intraday Context → <strong>Playbook 3 · FVG / iFVG</strong>, Ch. 5–6), followed by <strong>Risk, Routine &amp; Psychology (Ch. 7)</strong> and the interactive <strong>Trader's Kit (Ch. 8)</strong>. Drill one stage at a time and never mix playbooks in the same session.</p>
 
 <div class="box rule">
-  <p><strong>Analysis Framework vs. Market-Specific Playbooks:</strong> <strong>SMC / ICT</strong> is a <em>price-action analysis framework</em> (structure, liquidity, imbalance, and time/price) — not a one-size-fits-all mechanical trigger system. Every market has its own volatility regime, session rhythm, tick geometry, and liquidity behavior, which requires calibrating a <strong>market-specific playbook</strong> on top of those foundations. In this handbook, <strong>Playbook 1 (Ch. 2)</strong> is calibrated for <strong>Brazil B3 Ibovespa Futures (IND / WIN · BRT)</strong>, <strong>Playbook 2 (Ch. 4)</strong> is calibrated for <strong>CME Nasdaq-100 Futures (NQ / MNQ · ET)</strong>, and <strong>Playbook 3 (Ch. 5)</strong> presents the classic <strong>ICT 2022 Model</strong> as a universal, intermediate multi-market bridge (Indices, FX, Gold, Crypto).</p>
+  <p><strong>Analysis Framework vs. Market-Specific Playbooks:</strong> <strong>SMC / ICT</strong> is a <em>price-action analysis framework</em> (structure, liquidity, imbalance, and time/price) — not a one-size-fits-all mechanical trigger system. Every market has its own volatility regime, session rhythm, tick geometry, and liquidity behavior, which requires calibrating a <strong>market-specific playbook</strong> on top of those foundations. In this handbook, <strong>Playbook 1 · Basic (Ch. 2)</strong> is calibrated for <strong>Brazil B3 Ibovespa Futures (IND / WIN · BRT)</strong>, <strong>Playbook 2 · Intermediate (Ch. 4)</strong> presents the classic <strong>ICT 2022 Model</strong> as a universal multi-market model (Indices, FX, Gold, Crypto), and <strong>Playbook 3 · Advanced (Ch. 6)</strong> is calibrated for <strong>CME Nasdaq-100 Futures (NQ / MNQ · ET)</strong>.</p>
 </div>
 
 
@@ -213,7 +219,7 @@
 </figure>
 
 <div class="box note">
-  <p><strong>What about ICT’s MSS and CISD?</strong> You will see both terms often, but they describe the <em>same</em> turning point: <strong>MSS (Market Structure Shift)</strong> is simply a strong CHoCH breaking the most recent short-term swing after a liquidity sweep with forceful displacement; <strong>CISD (Change in State of Delivery)</strong> is an earlier read triggered when price closes past the open of the candle run into liquidity. To keep your chart clean and avoid stacking overlapping acronyms, this handbook uses <strong>CHoCH</strong> in Playbook 1, <strong>Inversion FVGs</strong> in Playbook 2, and <strong>MSS / CHoCH</strong> in Playbook 3 (covered in Ch. 3–5) — they capture that exact shift in control.</p>
+  <p><strong>What about ICT’s MSS and CISD?</strong> You will see both terms often, but they describe the <em>same</em> turning point: <strong>MSS (Market Structure Shift)</strong> is simply a strong CHoCH breaking the most recent short-term swing after a liquidity sweep with forceful displacement; <strong>CISD (Change in State of Delivery)</strong> is an earlier read triggered when price closes past the open of the candle run into liquidity. To keep your chart clean and avoid stacking overlapping acronyms, this handbook uses <strong>CHoCH</strong> in Playbook 1, <strong>MSS / CHoCH</strong> in Playbook 2 (Ch. 4), and <strong>Inversion FVGs</strong> in Playbook 3 (Ch. 6) — they capture that exact shift in control.</p>
 </div>
 
 <h3 id="bsl-ssl">1.3 BSL, SSL &amp; Strong vs. Weak Extremes</h3>
@@ -282,10 +288,10 @@
   <p><strong>Note on Classic ICT OBs:</strong> in classic ICT terminology, an OB is the consecutive run of opposing-color candle <em>bodies</em> before displacement, with <strong>50% Mean Threshold (MT)</strong> measured on those bodies. Useful when reading ICT charts, though Playbook 1 uses the single full-candle rule above for mechanical speed and consistency.</p>
 </div>
 
-<details class="kit" id="ob-variants-note"><summary><strong>Reference Note · Other OB Variants (Not Required for Playbook 1 or 2)</strong></summary>
-  <p>You will encounter several OB spin-offs across SMC/ICT literature. You do <strong>not</strong> need them to execute Playbook 1 or 2 — keep them strictly as background vocabulary:</p>
+<details class="kit" id="ob-variants-note"><summary><strong>Reference Note · Other OB Variants (Not Required for Playbooks 1–3)</strong></summary>
+  <p>You will encounter several OB spin-offs across SMC/ICT literature. You do <strong>not</strong> need them to execute the three Playbooks — keep them strictly as background vocabulary:</p>
   <ul>
-    <li id="mb"><strong>Mitigation Block (MB):</strong> a reversal block where the second extreme falls short of sweeping the first (lower high <code>B &lt; H</code> before breaking intervening pivot <code>A</code>) — contrasted with a Breaker Block in <a href="#bb">Ch. 3.4</a>.</li>
+    <li id="mb"><strong>Mitigation Block (MB):</strong> a reversal block where the second extreme falls short of sweeping the first (lower high <code>B &lt; H</code> before breaking intervening pivot <code>A</code>) — contrasted with a Breaker Block in <a href="#bb">Ch. 3.3</a>.</li>
     <li id="flip-pb"><strong>OB Flip (FP) &amp; Propulsion Block (PB):</strong> an OB Flip is a brief reaction off opposing supply/demand that gets broken through and flips polarity; a Propulsion Block is a fresh opposing candle dipping into a parent OB before accelerating.</li>
     <li id="rb"><strong>Rejection Block (RB):</strong> the wick band from outermost candle bodies to the extreme wick tip at a swing high or low.</li>
   </ul>
@@ -588,9 +594,9 @@
 </div>
 
 <!-- ===================================================================== -->
-<h2 id="zonas">3. Imbalance, Liquidity Cycles &amp; Time</h2>
+<h2 id="zonas">3. Intermediate SMC: FVG, Breakers &amp; Killzones</h2>
 <!-- ===================================================================== -->
-<p class="lesson">With structure, liquidity, and Order Blocks mastered, this chapter adds the second layer: Fair Value Gaps, IRL ↔ ERL delivery cycles, Breaker/Unicorn confluences, trading sessions, and intermarket confirmation.</p>
+<p class="lesson">With structure, liquidity, and Order Blocks mastered, this intermediate layer adds the exact four pieces required for <strong>Playbook 2 (ICT 2022 Model)</strong>: Fair Value Gaps, IRL ↔ ERL cycles, Breaker Blocks, Killzones, and SMT.</p>
 
 <h3 id="fvg-conceito">3.1 Fair Value Gap (FVG)</h3>
 <div class="concept-meta"><span><strong>ICT terms:</strong> BISI (bullish) · SIBI (bearish)</span><span><strong>Internal level:</strong> CE (50% of gap)</span></div>
@@ -615,20 +621,10 @@
 
 <figure>
   <img src="../assets/img/en-us/g02_defesa.png" alt="Four reactions at a bullish FVG: defense before CE, at CE, wick past CE, and invalidation by a close below the zone." width="1440" height="760" loading="lazy" decoding="async">
-  <figcaption><strong>FVG defense quality.</strong> In cases 1–3, candle bodies respect the gap and defense holds. In case 4, the body closes below the entire zone: the FVG fails and turns into an iFVG candidate.</figcaption>
+  <figcaption><strong>FVG defense quality.</strong> In cases 1–3, candle bodies respect the gap and defense holds. In case 4, the body closes below the entire zone: the FVG fails — setting up the inversion covered in Ch. 5.1.</figcaption>
 </figure>
 
-<h3 id="ifvg">3.2 Inversion FVG (iFVG)</h3>
-<div class="concept-meta"><span><strong>Role:</strong> Polarity flip</span><span><strong>Trigger:</strong> Body close beyond the entire gap</span></div>
-<p>When an FVG fails to hold and a candle <strong>closes its body completely past the far edge</strong>, it becomes an <strong>Inversion FVG (iFVG)</strong>. The logic is straightforward: if sellers left a bearish FVG and buyers plow straight through it with a strong close, that zone tends to flip roles — former resistance turns into support (and vice versa).</p>
-<p>In Playbook 2 (Ch. 4), a clean inversion close through an opposing FVG right after a sweep or POI reaction is one of the fastest, most objective triggers in SMC because it tells you immediately who won the battle at that level.</p>
-
-<figure>
-  <img src="../assets/img/en-us/g03_ifvg.png" alt="Bullish iFVG formation on the left (full body close above bearish FVG) and bearish iFVG on the right (full body close below bullish FVG)." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>iFVG formation (bullish vs. bearish).</strong> Stalling near CE (①) does not invert the gap; an iFVG only confirms once a candle closes its full body past the far edge (②), flipping the zone’s role on retest.</figcaption>
-</figure>
-
-<h3 id="irl-erl">3.3 IRL, ERL, Inducement &amp; Relevant POI</h3>
+<h3 id="irl-erl">3.2 IRL, ERL, Inducement &amp; Relevant POI</h3>
 <p>Now that you know how Fair Value Gaps work, you can read the continuous liquidity cycle inside any dealing range:</p>
 <ul>
   <li><strong>ERL (External Range Liquidity):</strong> the <em>external</em> extremes — highs above the range (BSL) and lows below it (SSL).</li>
@@ -667,7 +663,7 @@
   <figcaption>The three pillars of a clean POI: liquidity sweep, displacement leaving an FVG, and a structural break.</figcaption>
 </figure>
 
-<h3 id="bb">3.4 Breaker Block (BB)</h3>
+<h3 id="bb">3.3 Breaker Block (BB) &amp; Unicorn Confluence</h3>
 <div class="concept-meta"><span><strong>Signature:</strong> Sweep of extreme (B &gt; H) + break of pivot A</span><span><strong>Role:</strong> Reversal or continuation POI</span></div>
 <p>A <strong>Breaker Block</strong> is a failed Order Block that flips polarity after a liquidity sweep. To never confuse a Breaker with a Mitigation Block, memorize the <strong>H → A → B → C</strong> sequence:</p>
 <ul>
@@ -680,33 +676,9 @@
   <figcaption><strong>BB vs. MB in candles.</strong> Left (Breaker): B sweeps H (B &gt; H) before breaking A — the block at A flips into firm resistance on retest. Right (Mitigation): B falls short of H (B &lt; H), price breaks A, and the block at A acts as a Mitigation Block on the pullback.</figcaption>
 </figure>
 
-<h3 id="bpr-unicorn">3.5 BPR &amp; Unicorn</h3>
-<p>Two <strong>confluence setups</strong> where two institutional zones overlap at the exact same price:</p>
-<ul>
-  <li><strong>BPR (Balanced Price Range):</strong> the exact overlap between a bearish FVG (SIBI) and a bullish FVG (BISI) formed by consecutive opposing legs. <em>How it differs from an iFVG:</em> on an iFVG you enter on the inversion candle close; on a BPR you wait for the new FVG to confirm (candle 3 closes), then wait for a retest into the overlap and a strong close back outside it.</li>
-  <li><strong>Unicorn:</strong> the overlap between a <strong>Breaker Block (BB)</strong> and an <strong>FVG</strong> left by the displacement that broke structure after a sweep. The highlighted intersection concentrates both signals into one tight entry zone.</li>
-</ul>
+<p><strong>Unicorn Confluence (BB + FVG):</strong> when the displacement leg breaking <strong>A</strong> leaves an <strong>FVG</strong> directly overlapping the <strong>Breaker Block</strong>, it forms the classic <strong>Unicorn</strong> zone — the highest-probability confluence upgrade to the ICT 2022 Model in the next chapter (contrasted directly with iFVG in <a href="#bpr-unicorn">Ch. 5.2</a>).</p>
 
-<figure>
-  <img src="../assets/img/en-us/g28_unicorn_ifvg.png" alt="Candlestick comparison between a Unicorn (Breaker + FVG overlap) on the left and an iFVG (single inverted FVG) on the right." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Unicorn vs. iFVG.</strong> Left: the green highlighted overlap of Breaker and FVG forms the Unicorn. Right: a single prior bearish FVG flips polarity once closed above (iFVG). Both can occur together.</figcaption>
-</figure>
-
-<figure>
-  <img src="../assets/img/en-us/g25_bpr_fvg_continuacao.png" alt="Candlestick comparison between a BPR (overlap of bearish and bullish FVGs) on the left and a Continuation FVG after BOS on the right." width="1440" height="640" loading="lazy" decoding="async">
-  <figcaption><strong>BPR vs. Continuation FVG.</strong> Left: the close above the bearish FVG confirms the iFVG (Entry 1), and the overlap with the fresh bullish FVG forms the BPR, giving Entry 2 on retest. Right: with IRL respected, BOS prints a fresh Continuation FVG whose 1st retest holding CE triggers with trend.</figcaption>
-</figure>
-
-<h3 id="voids-gaps">3.6 Liquidity Void, Vacuum Block &amp; Gaps (NDOG / NWOG)</h3>
-<p>Not every empty stretch on a chart is a normal FVG. Keep these four speed and session-gap concepts straight:</p>
-<ul>
-  <li><strong>Liquidity Void:</strong> a long, one-sided expansion across one or more tall candles — often containing multiple stacked FVGs. Price may rebalance part of it later, but never step in front of an active void trying to guess the turn.</li>
-  <li><strong>Volume Imbalance (VI):</strong> a small gap between one candle’s close and the next candle’s open, usually with overlapping wicks. Acts as a sensitive intraday support/resistance line.</li>
-  <li><strong>Vacuum Block:</strong> a sudden gap caused by a volatility shock (such as Payrolls/CPI or a futures reopen), reflecting a momentary void in the order book.</li>
-  <li><strong>NDOG &amp; NWOG (New Day / New Week Opening Gap):</strong> the gap between one session’s close and the next session’s open. On US index futures (CME), <strong>NDOG</strong> measures 17:00 to 18:00 ET (Mon–Thu) and <strong>NWOG</strong> measures Friday 17:00 to Sunday 18:00 ET. Open NWOGs from the prior five weeks frequently act as strong institutional magnets and barriers.</li>
-</ul>
-
-<h3 id="sessoes">3.7 Sessions, Killzones &amp; AMD (Power of Three)</h3>
+<h3 id="sessoes">3.4 Sessions, Killzones &amp; Economic Calendar</h3>
 <p>Price action at 12:30 ET (New York lunch) does not behave like 09:30 ET (cash open). In SMC/ICT, <strong>time equals volatility</strong> on two scales: the <strong>economic calendar</strong> governs HTF volatility (which days of the week expand), while <strong>Killzones</strong> concentrate LTF liquidity and displacement where institutional volume steps in:</p>
 
 <table class="zone-times">
@@ -720,34 +692,7 @@
 <p><strong>The “Big Three” news rule (CPI, NFP [Friday], and FOMC):</strong> these three top-tier releases routinely freeze price into pre-release chop (even the day before CPI/FOMC often consolidates) and create extreme slippage on release — never hold through the announcement minute. The cleanest sessions of the week occur when price meets an <strong>HTF POI aligned with scheduled news volatility</strong>, trading <em>after</em> the release closes.</p>
 <p><strong>Time-zone rule:</strong> always set your chart to the <strong>exchange’s native time zone</strong> (<code>America/New_York</code> for Forex/NQ/ES — global Killzones always stay anchored to NY local time even when UK/EU daylight saving shifts on different weeks). Never draw ranges for sessions when an instrument wasn’t open, and never invent a PDH/PDL on a closed holiday.</p>
 
-<h4 id="amd">AMD (Power of Three)</h4>
-<p><strong>AMD</strong> (<em>Accumulation, Manipulation, Distribution</em> — also known as <strong>Power of Three / PO3</strong>) ties time, liquidity, and direction into one clear narrative:</p>
-<ol>
-  <li><strong>Accumulation (A):</strong> price consolidates in a tight range, building BSL above and SSL below.</li>
-  <li><strong>Manipulation (M — <em>Judas Swing</em>):</strong> price makes a deceptive push outside one edge of the range — sweeping nearby liquidity or stinging an unmitigated FVG/POI — to trap breakout traders, usually around a key open (00:00 or 09:30 ET).</li>
-  <li><strong>Distribution (D):</strong> price snaps back inside the range and expands decisively toward the opposite liquidity pool (HTF narrative determines whether distribution runs in London or New York).</li>
-</ol>
-<p>AMD is fractal and directly maps candle anatomy: bullish bars follow <strong>OLHC</strong> (<em>Open → Low → High → Close</em>: open, form the low against the open, expand to the high, close); bearish bars follow <strong>OHLC</strong> (<em>Open → High → Low → Close</em>). That’s why Playbook 2 (Section 4.3) waits for price to reclaim the <strong>open cluster</strong> before clicking — reclaiming the opens confirms the Judas Swing is finished. When this cycle nests inside a higher-timeframe IRL ↔ ERL rotation, it forms ICT’s <strong>Market Maker Model (MMXM)</strong>: initial consolidation, controlled drop into an HTF POI, reversal with break/iFVG, and rapid expansion clearing the liquidity built on the way down.</p>
-
-<figure>
-  <img src="../assets/img/en-us/g20_rota_killzones_amd.png" alt="Classic intraday AMD diagram: Asia accumulates a range, London sweeps the low, and New York distributes higher." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Classic intraday AMD.</strong> Asia builds the range, London sweeps the low (Judas Swing) and returns inside, and New York delivers the expansion toward opposing liquidity.</figcaption>
-</figure>
-
-<h3 id="condicoes">3.8 Market Conditions, SMT &amp; Top-Down Walkthrough</h3>
-<p>Before hunting for an M1 trigger, answer the single most profitable question in SMC: <strong>is today a High-Probability (HP) or Low-Probability (LP) environment?</strong></p>
-<ul>
-  <li><strong>The 1-minute test (HP vs. LP):</strong> a <strong>High-Probability</strong> condition is clearly one-sided — in under a minute on D1/H4/M15, only one direction makes logical sense. If you can argue both longs and shorts equally well (“50/50 bias”), you are in a <strong>Low-Probability</strong> environment: sit out or cut risk sharply.</li>
-  <li><strong>3-sign Consolidation / Seek &amp; Destroy detector:</strong> (1) price swept <em>both</em> BSL and SSL or just delivered a major HTF DOL; (2) price keeps gravitating toward the <strong>50% equilibrium</strong> of the range; (3) HTF PD Arrays stop following through (wicky bars, no clean fresh FVGs). <em>How to exit chop:</em> stop guessing breakouts — wait for genuine HTF displacement leaving an FVG outside the range (often catalyzed by scheduled news).</li>
-  <li><strong>Simple daily bias &amp; context corridor:</strong> read first-touch respect vs. disrespect on HTF FVGs (respecting BISI and breaking SIBI keeps bias bullish; inversion prompts a reset) and trade strictly inside the <strong>corridor</strong> from an <strong>unmitigated HTF POI</strong> to the <strong>first opposing HTF POI/DOL</strong>. The moment that HTF target is hit, stop clicking on LTF and wait for new context.</li>
-</ul>
-
-<figure>
-  <img src="../assets/img/en-us/g34_condicoes_hp_lp.png" alt="Side-by-side comparison of a High-Probability one-sided corridor (respecting Discount FVGs from HTF POI to HTF DOL) on the left versus a Low-Probability Seek & Destroy consolidation (sweeping BSL and SSL and gravitating to 50% equilibrium with wicky bars) on the right." width="1440" height="680" loading="lazy" decoding="async">
-  <figcaption><strong>High-Probability (HP) vs. Seek &amp; Destroy (LP).</strong> Left: price leaves an HTF POI respecting sequential Discount FVGs straight to DOL (clearly one-sided). Right: both extremes get swept and price gravitates back to 50% equilibrium — stand aside until real HTF displacement breaks out.</figcaption>
-</figure>
-
-<h4 id="smt">SMT Divergence (Smart Money Technique) &amp; Relative Strength</h4>
+<h3 id="smt">3.5 SMT Divergence &amp; Real Top-Down Walkthrough</h3>
 <p>When tightly correlated markets (such as <strong>NQ × ES × YM</strong> or <strong>EUR/USD × GBP/USD</strong>) reach an <strong>HTF POI</strong> together and one sweeps the extreme while the other fails to (<em>always measured on candle wicks</em> — swing lows for bullish confirmation, swing highs for bearish), you have an <strong>SMT divergence</strong>. Use SMT <strong>strictly as final confluence at an active HTF POI</strong>, never as standalone directional bias. <em>Selection rule:</em> when bullish, favor the strongest index (the one that held above its low); when bearish, favor the weakest (the one that failed to make a new high).</p>
 
 <figure>
@@ -764,18 +709,164 @@
 </figure>
 
 <!-- ===================================================================== -->
+<h2 id="ict2022">4. Playbook 2 · ICT 2022 Model (Intermediate · Universal)</h2>
+<!-- ===================================================================== -->
+<p class="lesson">The <strong>classic intermediate ICT playbook</strong>: clean LTF reversal aligned with HTF direction inside a Killzone, combining <strong>Liquidity Sweep + Displacement MSS/CHoCH + FVG</strong> (ideally overlapping a <strong>Breaker Block = Unicorn</strong>).</p>
 
-<h2 id="fvg">4. Playbook 2 · FVG / iFVG (NQ / MNQ)</h2>
+<div class="box rule">
+  <p><strong>Market Calibration · Playbook 2 (Intermediate / Multi-Market — Indices, FX, Gold, Crypto):</strong> <strong>Role in handbook:</strong> classic intermediate step between Playbook 1 (pure OB on WIN) and Playbook 3 (advanced intraday NQ engine) · <strong>Timeframes:</strong> <code>D1 / H4 / M15</code> (bias, DOL &amp; POI) + <code>M5 / M1</code> (execution) · <strong>Windows:</strong> London Killzone (<code>02:00–05:00 ET</code>) &amp; NY AM Killzone (<code>08:30–11:00 ET</code>) · <strong>Trigger:</strong> Sweep of key external/session liquidity → <strong>MSS / CHoCH</strong> with displacement leaving an <strong>FVG</strong> (highest confluence: <strong>BB + FVG = Unicorn</strong>) in Discount (&lt; 50%) for longs or Premium (&gt; 50%) for shorts · <strong>Execution:</strong> limit order at FVG / BB+FVG edge (or 50% CE if wide) · <strong>Management:</strong> stop beyond sweep extreme (or beyond BB/FVG), BE at <strong>+1R</strong> (or after 1st LTF BOS), target <strong>+2R to +3R</strong> at opposing DOL.</p>
+</div>
+
+<h3 id="ict2022-modelo">4.1 Four-Step Anatomy &amp; BB + FVG (Unicorn) Confluence</h3>
+<p>Right after mastering structure and Order Blocks in Playbook 1, the <strong>ICT 2022 Model</strong> is the cleanest intermediate bridge: one universal reversal pattern in <strong>four clear steps</strong> aligned with the higher timeframe. <em>Key rule:</em> a clean <strong>FVG in Discount/Premium alone already completes the ICT 2022 Model</strong>; when a <strong>Breaker Block (BB)</strong> overlaps that FVG (<strong>Unicorn</strong>), it serves as an optional top-tier confluence upgrade:</p>
+<ol>
+  <li><strong>HTF Bias &amp; DOL (D1 / H4 / M15):</strong> identify which external liquidity pool HTF is drawing toward (<strong>DOL</strong> — e.g., PDH, Asia/London high, or H4/M15 swing high for longs; PDL or key low for shorts). No untouched DOL offering ≥ 2R = no 2022 setup.</li>
+  <li><strong>Liquidity Sweep inside a Killzone (ideally into an HTF POI):</strong> during London or NY AM Killzone, price sweeps obvious opposing liquidity (<strong>SSL</strong> for longs; <strong>BSL</strong> for shorts — session high/low or M15 swing), grabbing retail stops and ideally tapping an HTF POI. <em>High-value bonus:</em> <strong>SMT divergence</strong> across correlated markets (e.g., NQ vs. ES or EUR vs. GBP) at the sweep sharply boosts odds.</li>
+  <li><strong>MSS / CHoCH with Displacement leaving an FVG (+ Breaker Block):</strong> on LTF (M1–M5), price snaps back with energetic full-bodied candles, <strong>closes past the protected swing that preceded the sweep</strong> (<strong>MSS / CHoCH</strong>), and leaves a clean <strong>FVG</strong>. When the opposing candle/swing that just failed forms a <strong>Breaker Block (BB)</strong> overlapping that exact FVG, you get the classic <strong>Unicorn (BB + FVG)</strong> confluence (Ch. 3.3).</li>
+  <li><strong>Retest on the Right Side of the MSS Leg (Discount / Premium):</strong> pull Fibonacci from the sweep extreme to the post-MSS displacement high/low. The entry zone (FVG or BB + FVG) <strong>must sit below 50% (Discount)</strong> for longs or <strong>above 50% (Premium)</strong> for shorts (ideally OTE 62%–79%). Rest your limit order there targeting opposing DOL.</li>
+</ol>
+
+<figure>
+  <img src="../assets/img/en-us/g35_ict_2022_model.png" alt="Complete candlestick schematic of the ICT 2022 Model: 1) SSL sweep into HTF POI inside Killzone; 2) energetic MSS/CHoCH displacement leaving an FVG overlapping a Breaker Block (Unicorn); 3) Discount (<50%) retest filling limit order; 4) technical stop below sweep and target at DOL (+2R to +3R)." width="1440" height="680" loading="lazy" decoding="async">
+  <figcaption><strong>ICT 2022 Model with Unicorn (BB + FVG) Confluence.</strong> ① SSL sweep at HTF POI inside Killzone; ② displacement breaks the intervening swing (MSS/CHoCH) leaving an FVG overlapping the Breaker Block; ③ retest in Discount (&lt; 50%) fills the limit order; ④ delivery into opposing DOL (BSL · ≥ 2R–3R).</figcaption>
+</figure>
+
+<h3 id="ict2022-gestao">4.2 Order, Stop, Target (2R–3R) &amp; Four Mandatory Filters</h3>
+<ul>
+  <li><strong>Limit entry:</strong> place at the <strong>near edge of the FVG</strong> (or the <strong>BB + FVG</strong> overlap edge on a Unicorn). If the displacement FVG is wide, refine inward to <strong>50% CE</strong> to improve reward-to-risk.</li>
+  <li><strong>Technical stop:</strong> the cleanest conservative placement sits a few ticks <strong>beyond the sweep extreme</strong> (full structural invalidation). When the sweep wick is very deep and a crisp <strong>Breaker Block</strong> overlaps the FVG, experienced traders may place the stop beyond the far edge of the BB/FVG — provided no obvious resting liquidity (EQL/EQH) sits immediately behind it.</li>
+  <li><strong>Target &amp; management:</strong> require at least <strong>+2R</strong> (standard <strong>+2R to +3R</strong>), placing your target just ahead of the first major opposing liquidity pool (M15 swing, session extreme, or HTF DOL). Move stop to <strong>breakeven (0R)</strong> at <strong>+1R</strong> or after price closes a first BOS past the MSS leg extreme.</li>
+</ul>
+
+<div class="box warn">
+  <p><strong>The 4 filters separating a real 2022 setup from a trap:</strong></p>
+  <ol>
+    <li><strong>No real sweep, no model:</strong> a random mid-range MSS with no prior liquidity raid or HTF POI tap is usually just inducement.</li>
+    <li><strong>No displacement + FVG, pass:</strong> if the swing break crawls with overlapping wicks and leaves no FVG, institutional urgency is missing.</li>
+    <li><strong>Never buy expensive (or sell cheap) post-MSS:</strong> if the only FVG sits in Premium (&gt; 50% of the MSS leg) on a long, wait for a deeper retracement or skip it.</li>
+    <li><strong>Respect Killzones &amp; calendar:</strong> trade inside London or NY AM Killzones (avoid NY lunch <code>12:00–13:30 ET</code>, Friday PM, and the minutes ahead of CPI/NFP/FOMC).</li>
+  </ol>
+</div>
+
+<div class="box tip">
+  <p><strong>See this logic on real historical data:</strong> the real Top-Down NQ walkthrough in <a href="#smt">Ch. 3.5 (H4 → M15 → M1)</a> demonstrates the exact mechanics live — bullish H4 bias with intact DOL, M15 OTE FVG reaction during NY AM, M1 structural shift (CHoCH/MSS), and clean +3R delivery toward external liquidity.</p>
+</div>
+
+<h3 id="ict2022-checklist">4.3 Playbook 2 Checklist (ICT 2022 Model)</h3>
+<div class="pb-ck-wrap">
+  <div class="pb-ck-head">
+    <h4>Checklist · Playbook 2 (ICT 2022 Model · Intermediate)</h4>
+    <div class="pb-ck-actions">
+      <button type="button" class="pb-ck-btn primary" data-copy-checklist>Copy checklist</button>
+      <button type="button" class="pb-ck-btn" data-clear-checklist>Clear</button>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="checklist box rule"><p><strong>1. HTF Narrative &amp; Killzone</strong></p>
+      <label><input type="checkbox" data-key="pb3-htf-dol">Clear HTF bias (D1/H4/M15) with untouched opposing DOL offering ≥ 2R.</label>
+      <label><input type="checkbox" data-key="pb3-kz">Inside an active Killzone (London 02:00–05:00 or NY AM 08:30–11:00 ET) with no imminent high-impact news.</label>
+      <label><input type="checkbox" data-key="pb3-hp">Clean directional session (daily DOL still untouched; not choppy two-sided whipsaw).</label>
+    </div>
+    <div class="checklist box rule"><p><strong>2. Sweep + Displacement MSS</strong></p>
+      <label><input type="checkbox" data-key="pb3-sweep">Meaningful opposing liquidity swept (session SSL/BSL, PDH/PDL, or M15 swing — ideally at HTF POI or with SMT).</label>
+      <label><input type="checkbox" data-key="pb3-mss">LTF (M1–M5) printed a body-close <strong>MSS / CHoCH</strong> with energetic displacement.</label>
+      <label><input type="checkbox" data-key="pb3-fvg">Displacement left a clean <strong>FVG</strong> (top confluence: overlapping a <strong>Breaker Block = Unicorn</strong>).</label>
+    </div>
+    <div class="checklist box rule"><p><strong>3. Location &amp; Limit Entry</strong></p>
+      <label><input type="checkbox" data-key="pb3-pd">FVG / Unicorn sits in <strong>Discount (&lt; 50%)</strong> of the MSS leg for longs or <strong>Premium (&gt; 50%)</strong> for shorts.</label>
+      <label><input type="checkbox" data-key="pb3-limit">Limit order placed at the near FVG / BB+FVG edge (or 50% CE if the gap is wide).</label>
+      <label><input type="checkbox" data-key="pb3-stop">Technical stop beyond the sweep extreme (or beyond BB/FVG with zero fresh liquidity right behind it).</label>
+    </div>
+    <div class="checklist box warn"><p><strong>4. 2R–3R Management &amp; Vetoes</strong></p>
+      <label><input type="checkbox" data-key="pb3-rr">Target placed ahead of opposing DOL delivering at least <strong>+2R</strong> (standard 2R–3R).</label>
+      <label><input type="checkbox" data-key="pb3-be">Breakeven planned at <strong>+1R</strong> (or after 1st LTF BOS) and position sized to risk budget.</label>
+      <label><input type="checkbox" data-key="pb3-cancel">If price hits the target before filling the limit order, cancel immediately.</label>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================================================================== -->
+<h2 id="avancado">5. Advanced SMC: Inversion, Gaps &amp; Intraday Context</h2>
+<!-- ===================================================================== -->
+<p class="lesson">Now we add the advanced layer powering <strong>Playbook 3 (Intraday FVG / iFVG on NQ)</strong> — the playbook most dependent on intraday context: zone inversion (iFVG), BPR, session gaps (NDOG/NWOG), the AMD cycle, and HP vs. Seek &amp; Destroy regime filtering.</p>
+
+<h3 id="ifvg">5.1 Inversion FVG (iFVG)</h3>
+<div class="concept-meta"><span><strong>Role:</strong> Polarity flip</span><span><strong>Trigger:</strong> Body close beyond the entire gap</span></div>
+<p>When an FVG fails to hold and a candle <strong>closes its body completely past the far edge</strong>, it becomes an <strong>Inversion FVG (iFVG)</strong>. The logic is straightforward: if sellers left a bearish FVG and buyers plow straight through it with a strong close, that zone tends to flip roles — former resistance turns into support (and vice versa).</p>
+<p>In Playbook 3 (Ch. 6), a clean inversion close through an opposing FVG right after a sweep or POI reaction is one of the fastest, most objective triggers in SMC because it tells you immediately who won the battle at that level.</p>
+
+<figure>
+  <img src="../assets/img/en-us/g03_ifvg.png" alt="Bullish iFVG formation on the left (full body close above bearish FVG) and bearish iFVG on the right (full body close below bullish FVG)." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>iFVG formation (bullish vs. bearish).</strong> Stalling near CE (①) does not invert the gap; an iFVG only confirms once a candle closes its full body past the far edge (②), flipping the zone’s role on retest.</figcaption>
+</figure>
+
+<h3 id="bpr-unicorn">5.2 BPR, Unicorn × iFVG &amp; Continuation FVG</h3>
+<p>Two <strong>confluence setups</strong> where two institutional zones overlap at the exact same price:</p>
+<ul>
+  <li><strong>BPR (Balanced Price Range):</strong> the exact overlap between a bearish FVG (SIBI) and a bullish FVG (BISI) formed by consecutive opposing legs. <em>How it differs from an iFVG:</em> on an iFVG you enter on the inversion candle close; on a BPR you wait for the new FVG to confirm (candle 3 closes), then wait for a retest into the overlap and a strong close back outside it.</li>
+  <li><strong>Unicorn:</strong> the overlap between a <strong>Breaker Block (BB)</strong> and an <strong>FVG</strong> left by the displacement that broke structure after a sweep. The highlighted intersection concentrates both signals into one tight entry zone.</li>
+</ul>
+
+<figure>
+  <img src="../assets/img/en-us/g28_unicorn_ifvg.png" alt="Candlestick comparison between a Unicorn (Breaker + FVG overlap) on the left and an iFVG (single inverted FVG) on the right." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Unicorn vs. iFVG.</strong> Left: the green highlighted overlap of Breaker and FVG forms the Unicorn. Right: a single prior bearish FVG flips polarity once closed above (iFVG). Both can occur together.</figcaption>
+</figure>
+
+<figure>
+  <img src="../assets/img/en-us/g25_bpr_fvg_continuacao.png" alt="Candlestick comparison between a BPR (overlap of bearish and bullish FVGs) on the left and a Continuation FVG after BOS on the right." width="1440" height="640" loading="lazy" decoding="async">
+  <figcaption><strong>BPR vs. Continuation FVG.</strong> Left: the close above the bearish FVG confirms the iFVG (Entry 1), and the overlap with the fresh bullish FVG forms the BPR, giving Entry 2 on retest. Right: with IRL respected, BOS prints a fresh Continuation FVG whose 1st retest holding CE triggers with trend.</figcaption>
+</figure>
+
+<h3 id="voids-gaps">5.3 Liquidity Void, Vacuum Block &amp; Gaps (NDOG / NWOG)</h3>
+<p>Not every empty stretch on a chart is a normal FVG. Keep these four speed and session-gap concepts straight:</p>
+<ul>
+  <li><strong>Liquidity Void:</strong> a long, one-sided expansion across one or more tall candles — often containing multiple stacked FVGs. Price may rebalance part of it later, but never step in front of an active void trying to guess the turn.</li>
+  <li><strong>Volume Imbalance (VI):</strong> a small gap between one candle’s close and the next candle’s open, usually with overlapping wicks. Acts as a sensitive intraday support/resistance line.</li>
+  <li><strong>Vacuum Block:</strong> a sudden gap caused by a volatility shock (such as Payrolls/CPI or a futures reopen), reflecting a momentary void in the order book.</li>
+  <li><strong>NDOG &amp; NWOG (New Day / New Week Opening Gap):</strong> the gap between one session’s close and the next session’s open. On US index futures (CME), <strong>NDOG</strong> measures 17:00 to 18:00 ET (Mon–Thu) and <strong>NWOG</strong> measures Friday 17:00 to Sunday 18:00 ET. Open NWOGs from the prior five weeks frequently act as strong institutional magnets and barriers.</li>
+</ul>
+
+<h3 id="amd">5.4 AMD (Power of Three) &amp; Market Maker Model</h3>
+<p><strong>AMD</strong> (<em>Accumulation, Manipulation, Distribution</em> — also known as <strong>Power of Three / PO3</strong>) ties time, liquidity, and direction into one clear narrative:</p>
+<ol>
+  <li><strong>Accumulation (A):</strong> price consolidates in a tight range, building BSL above and SSL below.</li>
+  <li><strong>Manipulation (M — <em>Judas Swing</em>):</strong> price makes a deceptive push outside one edge of the range — sweeping nearby liquidity or stinging an unmitigated FVG/POI — to trap breakout traders, usually around a key open (00:00 or 09:30 ET).</li>
+  <li><strong>Distribution (D):</strong> price snaps back inside the range and expands decisively toward the opposite liquidity pool (HTF narrative determines whether distribution runs in London or New York).</li>
+</ol>
+<p>AMD is fractal and directly maps candle anatomy: bullish bars follow <strong>OLHC</strong> (<em>Open → Low → High → Close</em>: open, form the low against the open, expand to the high, close); bearish bars follow <strong>OHLC</strong> (<em>Open → High → Low → Close</em>). That’s why Playbook 3 (Section 6.3) waits for price to reclaim the <strong>open cluster</strong> before clicking — reclaiming the opens confirms the Judas Swing is finished. When this cycle nests inside a higher-timeframe IRL ↔ ERL rotation, it forms ICT’s <strong>Market Maker Model (MMXM)</strong>: initial consolidation, controlled drop into an HTF POI, reversal with break/iFVG, and rapid expansion clearing the liquidity built on the way down.</p>
+
+<figure>
+  <img src="../assets/img/en-us/g20_rota_killzones_amd.png" alt="Classic intraday AMD diagram: Asia accumulates a range, London sweeps the low, and New York distributes higher." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Classic intraday AMD.</strong> Asia builds the range, London sweeps the low (Judas Swing) and returns inside, and New York delivers the expansion toward opposing liquidity.</figcaption>
+</figure>
+
+<h3 id="condicoes">5.5 Market Conditions: High-Probability (HP) × Seek &amp; Destroy (LP)</h3>
+<p>Before hunting for an M1 trigger, answer the single most profitable question in SMC: <strong>is today a High-Probability (HP) or Low-Probability (LP) environment?</strong></p>
+<ul>
+  <li><strong>The 1-minute test (HP vs. LP):</strong> a <strong>High-Probability</strong> condition is clearly one-sided — in under a minute on D1/H4/M15, only one direction makes logical sense. If you can argue both longs and shorts equally well (“50/50 bias”), you are in a <strong>Low-Probability</strong> environment: sit out or cut risk sharply.</li>
+  <li><strong>3-sign Consolidation / Seek &amp; Destroy detector:</strong> (1) price swept <em>both</em> BSL and SSL or just delivered a major HTF DOL; (2) price keeps gravitating toward the <strong>50% equilibrium</strong> of the range; (3) HTF PD Arrays stop following through (wicky bars, no clean fresh FVGs). <em>How to exit chop:</em> stop guessing breakouts — wait for genuine HTF displacement leaving an FVG outside the range (often catalyzed by scheduled news).</li>
+  <li><strong>Simple daily bias &amp; context corridor:</strong> read first-touch respect vs. disrespect on HTF FVGs (respecting BISI and breaking SIBI keeps bias bullish; inversion prompts a reset) and trade strictly inside the <strong>corridor</strong> from an <strong>unmitigated HTF POI</strong> to the <strong>first opposing HTF POI/DOL</strong>. The moment that HTF target is hit, stop clicking on LTF and wait for new context.</li>
+</ul>
+
+<figure>
+  <img src="../assets/img/en-us/g34_condicoes_hp_lp.png" alt="Side-by-side comparison of a High-Probability one-sided corridor (respecting Discount FVGs from HTF POI to HTF DOL) on the left versus a Low-Probability Seek & Destroy consolidation (sweeping BSL and SSL and gravitating to 50% equilibrium with wicky bars) on the right." width="1440" height="680" loading="lazy" decoding="async">
+  <figcaption><strong>High-Probability (HP) vs. Seek &amp; Destroy (LP).</strong> Left: price leaves an HTF POI respecting sequential Discount FVGs straight to DOL (clearly one-sided). Right: both extremes get swept and price gravitates back to 50% equilibrium — stand aside until real HTF displacement breaks out.</figcaption>
+</figure>
+
+<!-- ===================================================================== -->
+
+<h2 id="fvg">6. Playbook 3 · FVG / iFVG (NQ / MNQ)</h2>
 <!-- ===================================================================== -->
 <p class="lesson">Market execution on the close of a strong candle (M1–M5) that <strong>inverts</strong> an opposing FVG or <strong>rejects</strong> an aligned FVG, managed mechanically at <strong>2R</strong> with breakeven at <strong>+1R</strong>.</p>
 
 <div class="box rule">
-  <p><strong>Market Calibration · Playbook 2 (CME US — NQ / MNQ):</strong> <strong>Instrument:</strong> CME Nasdaq-100 Futures (<code>NQ</code> / <code>MNQ</code>) · <strong>Time Zone:</strong> ET (<code>America/New_York</code>), sessions NY AM <code>09:30–11:00</code>, NY PM <code>13:30–15:30</code>, and Post-News <code>08:30</code> · <strong>Tick Size:</strong> 0.25 pt · <strong>Execution:</strong> market order on trigger candle close (Type 1 iFVG or Type 2 Rejection / Continuation FVG / BPR / Breaker) · <strong>Stop:</strong> strictly <em>outside</em> the defended FVG far edge and swept extreme (+ tick buffer, never inside the FVG) · <strong>Filters:</strong> zero pre-1R barriers (uncleared opens/NWOG/opposing 15m–H4 zones &lt; +1R), untouched external DOL ≥ +2R, chop lockout on 2nd full FPFVG traversal · <strong>Management:</strong> BE (+1–2 ticks) at <strong>+1R</strong> and full exit at <strong>+2R</strong>.</p>
+  <p><strong>Market Calibration · Playbook 3 (CME US — NQ / MNQ):</strong> <strong>Instrument:</strong> CME Nasdaq-100 Futures (<code>NQ</code> / <code>MNQ</code>) · <strong>Time Zone:</strong> ET (<code>America/New_York</code>), sessions NY AM <code>09:30–11:00</code>, NY PM <code>13:30–15:30</code>, and Post-News <code>08:30</code> · <strong>Tick Size:</strong> 0.25 pt · <strong>Execution:</strong> market order on trigger candle close (Type 1 iFVG or Type 2 Rejection / Continuation FVG / BPR / Breaker) · <strong>Stop:</strong> strictly <em>outside</em> the defended FVG far edge and swept extreme (+ tick buffer, never inside the FVG) · <strong>Filters:</strong> zero pre-1R barriers (uncleared opens/NWOG/opposing 15m–H4 zones &lt; +1R), untouched external DOL ≥ +2R, chop lockout on 2nd full FPFVG traversal · <strong>Management:</strong> BE (+1–2 ticks) at <strong>+1R</strong> and full exit at <strong>+2R</strong>.</p>
 </div>
 
 <p>While Playbook 1 waits for price to return to a resting limit at an Order Block, this playbook reads live momentum using <strong>Fair Value Gaps, session opens, and intraday liquidity</strong>. The parameters below are calibrated for Nasdaq-100 futures (<strong>NQ / MNQ</strong>, New York time — ET), though the core triggers (Type 1 and Type 2) adapt to any liquid instrument once you adjust session windows and volatility.</p>
 
-<h3 id="nq-hours">4.1 Hours, Opens &amp; Calendar (ET)</h3>
+<h3 id="nq-hours">6.1 Hours, Opens &amp; Calendar (ET)</h3>
 <p>Set your chart to <code>America/New_York</code> so US daylight saving stays synchronized automatically. Everything in this playbook anchors to these windows and opening prices:</p>
 
 <table class="zone-times">
@@ -792,7 +883,7 @@
 
 <p><strong>The 5 reference opens:</strong> <code>00:00</code> · <code>08:30</code> · <code>09:30</code> · <code>13:30</code> · <code>20:00</code>. Use extra caution on <strong>Big Three days (CPI, NFP, and FOMC)</strong> — pre-release mornings frequently chop and announcements cause severe slippage. Skip US market holidays and never hold through high-impact releases (even a breakeven stop can gap sharply on news).</p>
 
-<h3 id="fvg-mapa">4.2 Pre-Open Map &amp; AMD Scenarios on NQ</h3>
+<h3 id="fvg-mapa">6.2 Pre-Open Map &amp; AMD Scenarios on NQ</h3>
 <p>Before 09:30 ET, build your chart map in three minutes:</p>
 <ol>
   <li><strong>Macro (D1 / H4 / M15):</strong> primary direction, M15 leg Fibonacci (Premium/Discount), and zones sitting <em>directly in price’s path</em> (15m and H4 FVGs, OBs, and Breakers; Propulsion Blocks and round numbers as secondary levels).</li>
@@ -814,7 +905,7 @@
 </table>
 <p><em>Weekly rhythm &amp; session alternation:</em> London, NY AM, and NY PM tend to alternate between <strong>consolidation and expansion</strong> (if AM already delivered a huge expansion, expect a slower PM). Likewise, if Monday–Wednesday already delivered the week’s full range, avoid chasing late extended breakouts on Thursday afternoon or Friday.</p>
 
-<h3 id="fvg-lado">4.3 Directional Side &amp; Bias Shifts</h3>
+<h3 id="fvg-lado">6.3 Directional Side &amp; Bias Shifts</h3>
 <p>Treat clustered opens (00:00, 08:30, and 09:30) as a single <strong>open cluster</strong> — waiting for price to reclaim above or below it is the cleanest way to confirm the PO3 manipulation (Judas Swing) is finished. One simple filter cuts out half of all losing trades:</p>
 <ul>
   <li><strong>Above the open cluster:</strong> look for <strong>longs</strong> only.</li>
@@ -837,14 +928,14 @@
   <p>If price also opens and holds on the opposite side of the open cluster, or sweeps liquidity and violently inverts the FPFVG, accept the bias flip instead of fighting the tape.</p>
 </div>
 
-<h3 id="fvg-fpfvg">4.4 FPFVG (First Presented FVG)</h3>
+<h3 id="fvg-fpfvg">6.4 FPFVG (First Presented FVG)</h3>
 <p>The <strong>First Presented FVG (FPFVG)</strong> is the <strong>first valid M1 FVG</strong> printed starting at the session open — <strong>09:30 ET</strong> (morning) or <strong>13:30 ET</strong> (afternoon). The 09:30 candle itself can be candle 2 (in which case, once 09:31 closes, compare 09:29 and 09:31).</p>
 <ul>
   <li><strong>Size filter on NQ:</strong> minimum <strong>5 points</strong> in NY AM and <strong>4 points</strong> in NY PM, well-proportioned to neighboring bars.</li>
   <li><strong>Quality check:</strong> a clean FPFVG pushes price away from the opens and anchors the session (for with-trend rejection or counter-inversion). If price whips back and forth across the FPFVG multiple times, it has lost directional value — classic chop, close the screen.</li>
 </ul>
 
-<h3 id="fvg-gatilho">4.5 Triggers: Type 1 (Inversion) vs. Type 2 (Rejection)</h3>
+<h3 id="fvg-gatilho">6.5 Triggers: Type 1 (Inversion) vs. Type 2 (Rejection)</h3>
 <p>Every entry in this playbook falls into one of two families, executed <strong>at market on the close of the first strong candle (M1–M5)</strong> that meets all rules. If you miss the close, let it go — never chase.</p>
 
 <div class="grid2">
@@ -892,7 +983,7 @@
   <figcaption><strong>Pullback failure candle by candle (short).</strong> The bullish touch bar (①) doesn’t qualify; the bearish bar with a giant opposing lower wick (②) doesn’t qualify; entry fires on the firm close below the zone rejecting CE (③).</figcaption>
 </figure>
 
-<h4>Quick reference of Playbook 2 variants</h4>
+<h4>Quick reference of Playbook 3 variants</h4>
 <table>
   <tr><th>Setup</th><th>Type</th><th>Entry confirmation</th><th>Technical stop</th></tr>
   <tr><td><strong>iFVG (FPFVG / sweep leg)</strong></td><td>Type 1</td><td>Body closes past entire FVG + opens in the path</td><td>Behind FVG origin wick or trigger candle</td></tr>
@@ -905,7 +996,7 @@
   <tr><td><strong>V-Reversal (Sweep + Full Retracement)</strong></td><td>Type 1</td><td>Full retracement closing past opens, zone, and origin extreme</td><td>Behind defense or swept extreme if it fits</td></tr>
 </table>
 
-<h3 id="fvg-gestao">4.6 Path Filters, 2R Management &amp; Special Cases</h3>
+<h3 id="fvg-gestao">6.6 Path Filters, 2R Management &amp; Special Cases</h3>
 <p>Before clicking, run the <strong>clear-path check</strong> — this single habit prevents most frustrating snapbacks:</p>
 <ul>
   <li><strong>No opposing defense before +1R:</strong> if an uncleared open, open NWOG, H4 POI, or opposing 15m FVG/iFVG/OB/Breaker (from the last 3 sessions, without a 15m close clearing its far edge) sits <em>between your entry and +1R</em>, <strong>skip the trade</strong>. Never fire straight into a higher-timeframe wall before you can even move to breakeven.</li>
@@ -939,7 +1030,7 @@
   <tr><td><strong>NY PM &amp; Asia</strong></td><td>In NY PM (13:30–15:30), check how much range the morning already used and count stops across the whole day (skip Friday PM). In Asia (18:15–21:00), focus on 15m/H4 POI + sweep + iFVG.</td></tr>
 </table>
 
-<h3 id="semaforo">4.7 Context Traffic Light</h3>
+<h3 id="semaforo">6.7 Context Traffic Light</h3>
 <p>Before the open, grade session conditions to calibrate selectivity — no color predicts outcomes, it simply enforces discipline:</p>
 <div class="semaforo">
   <div class="sem-verde">
@@ -966,11 +1057,11 @@
 </div>
 
 <div class="box rule">
-  <p><strong>Official Playbook 2 checklist:</strong> run through the <a href="#fvg-checklist">Playbook 2 Checklist (Section 4.9)</a> right below (with Markdown copy button) or the full version in <a href="#kit-ck-fvg">D.4 of the Trader's Kit</a>.</p>
+  <p><strong>Official Playbook 3 checklist:</strong> run through the <a href="#fvg-checklist">Playbook 3 Checklist (Section 6.9)</a> right below (with Markdown copy button) or the full version in <a href="#kit-ck-fvg">D.5 of the Trader's Kit</a>.</p>
 </div>
 
-<h3 id="fvg-exemplos">4.8 Real NQ / MNQ Cases (CME · M15 + M1 · ET)</h3>
-<p>Twelve complete real <strong>CME Nasdaq-100 Futures (NQ / MNQ · ET)</strong> cases with dual <strong>M15 (context, opens &amp; DOL) + M1 (execution)</strong> panels, covering 100% of Playbook 2: NY AM Type 1 iFVG (long &amp; short), NY AM Type 2 FPFVG Rejection (long &amp; short), Post-BOS Continuation FVG, Confirmed BPR, Continuation Breaker/Unicorn, compliant planned stop (−1R), NY PM Breakeven (0R), Post-News 08:30 (+2R), pre-1R 15m-FVG barrier veto, and red-light chop lockout on the 2nd FPFVG traversal.</p>
+<h3 id="fvg-exemplos">6.8 Real NQ / MNQ Cases (CME · M15 + M1 · ET)</h3>
+<p>Twelve complete real <strong>CME Nasdaq-100 Futures (NQ / MNQ · ET)</strong> cases with dual <strong>M15 (context, opens &amp; DOL) + M1 (execution)</strong> panels, covering 100% of Playbook 3: NY AM Type 1 iFVG (long &amp; short), NY AM Type 2 FPFVG Rejection (long &amp; short), Post-BOS Continuation FVG, Confirmed BPR, Continuation Breaker/Unicorn, compliant planned stop (−1R), NY PM Breakeven (0R), Post-News 08:30 (+2R), pre-1R 15m-FVG barrier veto, and red-light chop lockout on the 2nd FPFVG traversal.</p>
 
 <div class="case-card">
   <h4>NQ Case 1 · NY AM Type 1 (iFVG) Long <span class="badge badge-win">Win (+2R)</span></h4>
@@ -1080,10 +1171,10 @@
   </figure>
 </div>
 
-<h3 id="fvg-checklist">4.9 Playbook 2 Checklist (FVG / iFVG · NQ)</h3>
+<h3 id="fvg-checklist">6.9 Playbook 3 Checklist (FVG / iFVG · NQ)</h3>
 <div class="pb-ck-wrap">
   <div class="pb-ck-head">
-    <h4>Checklist · Playbook 2 (FVG / iFVG · NQ / MNQ)</h4>
+    <h4>Checklist · Playbook 3 (FVG / iFVG · NQ / MNQ)</h4>
     <div class="pb-ck-actions">
       <button type="button" class="pb-ck-btn primary" data-copy-checklist>Copy checklist</button>
       <button type="button" class="pb-ck-btn" data-clear-checklist>Clear</button>
@@ -1117,103 +1208,26 @@
   </div>
 </div>
 
-<!-- ===================================================================== -->
-<h2 id="ict2022">5. Playbook 3 · ICT 2022 Model (Universal · Sweep + MSS + FVG / BB)</h2>
-<!-- ===================================================================== -->
-<p class="lesson">The <strong>classic intermediate ICT playbook</strong>: clean LTF reversal aligned with HTF direction inside a Killzone, combining <strong>Liquidity Sweep + Displacement MSS/CHoCH + FVG</strong> (ideally overlapping a <strong>Breaker Block = Unicorn</strong>).</p>
-
-<div class="box rule">
-  <p><strong>Market Calibration · Playbook 3 (Universal / Multi-Market — Indices, FX, Gold, Crypto):</strong> <strong>Role in handbook:</strong> classic intermediate, multi-market bridge between Playbook 1 (pure OB on WIN) and Playbook 2 (intraday NQ engine) · <strong>Timeframes:</strong> <code>D1 / H4 / M15</code> (bias, DOL &amp; POI) + <code>M5 / M1</code> (execution) · <strong>Windows:</strong> London Killzone (<code>02:00–05:00 ET</code>) &amp; NY AM Killzone (<code>08:30–11:00 ET</code>) · <strong>Trigger:</strong> Sweep of key external/session liquidity → <strong>MSS / CHoCH</strong> with displacement leaving an <strong>FVG</strong> (highest confluence: <strong>BB + FVG = Unicorn</strong>) in Discount (&lt; 50%) for longs or Premium (&gt; 50%) for shorts · <strong>Execution:</strong> limit order at FVG / BB+FVG edge (or 50% CE if wide) · <strong>Management:</strong> stop beyond sweep extreme (or beyond BB/FVG), BE at <strong>+1R</strong> (or after 1st LTF BOS), target <strong>+2R to +3R</strong> at opposing DOL.</p>
-</div>
-
-<h3 id="ict2022-modelo">5.1 Four-Step Anatomy &amp; BB + FVG (Unicorn) Confluence</h3>
-<p>While Playbook 1 focuses purely on structure and Order Blocks on WIN and Playbook 2 adds session opens, FPFVGs, and iFVGs on NQ, the <strong>ICT 2022 Model</strong> distills the universal ICT reversal into <strong>four clean steps</strong> aligned with the higher timeframe:</p>
-<ol>
-  <li><strong>HTF Bias &amp; DOL (D1 / H4 / M15):</strong> identify which external liquidity pool HTF is drawing toward (<strong>DOL</strong> — e.g., PDH, Asia/London high, or H4/M15 swing high for longs; PDL or key low for shorts). No untouched DOL offering ≥ 2R = no 2022 setup.</li>
-  <li><strong>Liquidity Sweep inside a Killzone (ideally into an HTF POI):</strong> during London or NY AM Killzone, price sweeps obvious opposing liquidity (<strong>SSL</strong> for longs; <strong>BSL</strong> for shorts — session high/low or M15 swing), grabbing retail stops and ideally tapping an HTF POI. <em>High-value bonus:</em> <strong>SMT divergence</strong> across correlated markets (e.g., NQ vs. ES or EUR vs. GBP) at the sweep sharply boosts odds.</li>
-  <li><strong>MSS / CHoCH with Displacement leaving an FVG (+ Breaker Block):</strong> on LTF (M1–M5), price snaps back with energetic full-bodied candles, <strong>closes past the protected swing that preceded the sweep</strong> (<strong>MSS / CHoCH</strong>), and leaves a clean <strong>FVG</strong>. When the opposing candle/swing that just failed forms a <strong>Breaker Block (BB)</strong> overlapping that exact FVG, you get the classic <strong>Unicorn (BB + FVG)</strong> confluence (Ch. 3.5).</li>
-  <li><strong>Retest on the Right Side of the MSS Leg (Discount / Premium):</strong> pull Fibonacci from the sweep extreme to the post-MSS displacement high/low. The entry zone (FVG or BB + FVG) <strong>must sit below 50% (Discount)</strong> for longs or <strong>above 50% (Premium)</strong> for shorts (ideally OTE 62%–79%). Rest your limit order there targeting opposing DOL.</li>
-</ol>
-
-<figure>
-  <img src="../assets/img/en-us/g35_ict_2022_model.png" alt="Complete candlestick schematic of the ICT 2022 Model: 1) SSL sweep into HTF POI inside Killzone; 2) energetic MSS/CHoCH displacement leaving an FVG overlapping a Breaker Block (Unicorn); 3) Discount (<50%) retest filling limit order; 4) technical stop below sweep and target at DOL (+2R to +3R)." width="1440" height="680" loading="lazy" decoding="async">
-  <figcaption><strong>ICT 2022 Model with Unicorn (BB + FVG) Confluence.</strong> ① SSL sweep at HTF POI inside Killzone; ② displacement breaks the intervening swing (MSS/CHoCH) leaving an FVG overlapping the Breaker Block; ③ retest in Discount (&lt; 50%) fills the limit order; ④ delivery into opposing DOL (BSL · ≥ 2R–3R).</figcaption>
-</figure>
-
-<h3 id="ict2022-gestao">5.2 Order, Stop, Target (2R–3R) &amp; Four Mandatory Filters</h3>
-<ul>
-  <li><strong>Limit entry:</strong> place at the <strong>near edge of the FVG</strong> (or the <strong>BB + FVG</strong> overlap edge on a Unicorn). If the displacement FVG is wide, refine inward to <strong>50% CE</strong> to improve reward-to-risk.</li>
-  <li><strong>Technical stop:</strong> the cleanest conservative placement sits a few ticks <strong>beyond the sweep extreme</strong> (full structural invalidation). When the sweep wick is very deep and a crisp <strong>Breaker Block</strong> overlaps the FVG, experienced traders may place the stop beyond the far edge of the BB/FVG — provided no obvious resting liquidity (EQL/EQH) sits immediately behind it.</li>
-  <li><strong>Target &amp; management:</strong> require at least <strong>+2R</strong> (standard <strong>+2R to +3R</strong>), placing your target just ahead of the first major opposing liquidity pool (M15 swing, session extreme, or HTF DOL). Move stop to <strong>breakeven (0R)</strong> at <strong>+1R</strong> or after price closes a first BOS past the MSS leg extreme.</li>
-</ul>
-
-<div class="box warn">
-  <p><strong>The 4 filters separating a real 2022 setup from a trap:</strong></p>
-  <ol>
-    <li><strong>No real sweep, no model:</strong> a random mid-range MSS with no prior liquidity raid or HTF POI tap is usually just inducement.</li>
-    <li><strong>No displacement + FVG, pass:</strong> if the swing break crawls with overlapping wicks and leaves no FVG, institutional urgency is missing.</li>
-    <li><strong>Never buy expensive (or sell cheap) post-MSS:</strong> if the only FVG sits in Premium (&gt; 50% of the MSS leg) on a long, wait for a deeper retracement or skip it.</li>
-    <li><strong>Respect Killzones &amp; calendar:</strong> trade inside London or NY AM Killzones (avoid NY lunch <code>12:00–13:30 ET</code>, Friday PM, and the minutes ahead of CPI/NFP/FOMC).</li>
-  </ol>
-</div>
-
-<div class="box tip">
-  <p><strong>See this logic on real historical data:</strong> the real Top-Down NQ walkthrough in <a href="#condicoes">Ch. 3.8 (H4 → M15 → M1)</a> demonstrates the exact mechanics live — bullish H4 bias with intact DOL, M15 OTE FVG reaction during NY AM, M1 structural shift (CHoCH/MSS), and clean +3R delivery toward external liquidity.</p>
-</div>
-
-<h3 id="ict2022-checklist">5.3 Playbook 3 Checklist (ICT 2022 Model)</h3>
-<div class="pb-ck-wrap">
-  <div class="pb-ck-head">
-    <h4>Checklist · Playbook 3 (ICT 2022 Model · Universal)</h4>
-    <div class="pb-ck-actions">
-      <button type="button" class="pb-ck-btn primary" data-copy-checklist>Copy checklist</button>
-      <button type="button" class="pb-ck-btn" data-clear-checklist>Clear</button>
-    </div>
-  </div>
-  <div class="grid2">
-    <div class="checklist box rule"><p><strong>1. HTF Narrative &amp; Killzone</strong></p>
-      <label><input type="checkbox" data-key="pb3-htf-dol">Clear HTF bias (D1/H4/M15) with untouched opposing DOL offering ≥ 2R.</label>
-      <label><input type="checkbox" data-key="pb3-kz">Inside an active Killzone (London 02:00–05:00 or NY AM 08:30–11:00 ET) with no imminent high-impact news.</label>
-      <label><input type="checkbox" data-key="pb3-hp">High-Probability environment (not Seek &amp; Destroy and daily DOL not already delivered).</label>
-    </div>
-    <div class="checklist box rule"><p><strong>2. Sweep + Displacement MSS</strong></p>
-      <label><input type="checkbox" data-key="pb3-sweep">Meaningful opposing liquidity swept (session SSL/BSL, PDH/PDL, or M15 swing — ideally at HTF POI or with SMT).</label>
-      <label><input type="checkbox" data-key="pb3-mss">LTF (M1–M5) printed a body-close <strong>MSS / CHoCH</strong> with energetic displacement.</label>
-      <label><input type="checkbox" data-key="pb3-fvg">Displacement left a clean <strong>FVG</strong> (top confluence: overlapping a <strong>Breaker Block = Unicorn</strong>).</label>
-    </div>
-    <div class="checklist box rule"><p><strong>3. Location &amp; Limit Entry</strong></p>
-      <label><input type="checkbox" data-key="pb3-pd">FVG / Unicorn sits in <strong>Discount (&lt; 50%)</strong> of the MSS leg for longs or <strong>Premium (&gt; 50%)</strong> for shorts.</label>
-      <label><input type="checkbox" data-key="pb3-limit">Limit order placed at the near FVG / BB+FVG edge (or 50% CE if the gap is wide).</label>
-      <label><input type="checkbox" data-key="pb3-stop">Technical stop beyond the sweep extreme (or beyond BB/FVG with zero fresh liquidity right behind it).</label>
-    </div>
-    <div class="checklist box warn"><p><strong>4. 2R–3R Management &amp; Vetoes</strong></p>
-      <label><input type="checkbox" data-key="pb3-rr">Target placed ahead of opposing DOL delivering at least <strong>+2R</strong> (standard 2R–3R).</label>
-      <label><input type="checkbox" data-key="pb3-be">Breakeven planned at <strong>+1R</strong> (or after 1st LTF BOS) and position sized to risk budget.</label>
-      <label><input type="checkbox" data-key="pb3-cancel">If price hits the target before filling the limit order, cancel immediately.</label>
-    </div>
-  </div>
-</div>
 
 <!-- ===================================================================== -->
-<h3 id="modelos-comparativo">5.4 Comparing All 3 Playbooks</h3>
-<p>Commit to <strong>one playbook at a time</strong> during replay and live execution — all three share the same SMC/ICT framework, differing in market calibration, complexity, order type, and management:</p>
+<h3 id="modelos-comparativo">6.10 Comparing All 3 Playbooks (Basic × Intermediate × Advanced)</h3>
+<p>Progress one stage at a time and commit to <strong>one playbook per session</strong> — all three share the same SMC/ICT framework, scaling from pure structure to full intraday context reading:</p>
 <table class="plan-compare">
-  <tr><th scope="col">Criteria</th><th scope="col">Playbook 1 · Order Block (Ch. 2)</th><th scope="col">Playbook 2 · FVG / iFVG (Ch. 4)</th><th scope="col">Playbook 3 · ICT 2022 Model (Ch. 5)</th></tr>
-  <tr><th scope="row">Market / Profile</th><td><strong>Brazil B3 IND / WIN (BRT · 5-pt tick)</strong></td><td><strong>CME NQ / MNQ (ET · 0.25-pt tick)</strong></td><td><strong>Universal / Multi-Market</strong> (Indices, FX, Gold, Crypto)</td></tr>
-  <tr><th scope="row">Context / Map</th><td>M15 BOS leg, 50% Fib (zone) &amp; flexible POIs (H4/D1 check)</td><td>H4/M15 DOL, Opens, NWOG, AMD &amp; SMT</td><td>HTF Bias + DOL, Killzone (London/NY AM) &amp; POI Sweep</td></tr>
-  <tr><th scope="row">Trigger / Zone</th><td>Extreme M1 OB (full candle / 50% MT) post-CHoCH/BOS</td><td>FPFVG, iFVG, Cont. FVG, BPR, Breaker</td><td>Displacement MSS / CHoCH → <strong>FVG (+ BB = Unicorn)</strong> in Discount/Premium</td></tr>
-  <tr><th scope="row">Order Type</th><td>Limit 2–3 ticks ahead of OB edge</td><td>Market on M1–M5 trigger close</td><td>Limit at FVG / BB+FVG edge (or 50% CE)</td></tr>
-  <tr><th scope="row">Stop Loss</th><td>3 ticks beyond OB &amp; adjacent liquidity</td><td>Strictly outside defended FVG &amp; swept extreme</td><td>Beyond sweep extreme (or beyond BB/FVG)</td></tr>
-  <tr><th scope="row">Target &amp; BE</th><td>Fixed <strong>+3R</strong> · BE at <strong>+1.5R</strong></td><td>Fixed <strong>+2R</strong> · BE at <strong>+1R</strong></td><td><strong>+2R to +3R</strong> (DOL) · BE at <strong>+1R</strong> (or 1st BOS)</td></tr>
+  <tr><th scope="col">Criteria</th><th scope="col">Playbook 1 · Order Block (Basic · Ch. 2)</th><th scope="col">Playbook 2 · ICT 2022 Model (Intermediate · Ch. 4)</th><th scope="col">Playbook 3 · FVG / iFVG (Advanced · Ch. 6)</th></tr>
+  <tr><th scope="row">Market / Profile</th><td><strong>Brazil B3 IND / WIN (BRT · 5-pt tick)</strong></td><td><strong>Universal / Multi-Market</strong> (Indices, FX, Gold, Crypto)</td><td><strong>CME NQ / MNQ (ET · 0.25-pt tick)</strong></td></tr>
+  <tr><th scope="row">Context / Map</th><td>M15 BOS leg, 50% Fib (zone) &amp; flexible POIs (H4/D1 check)</td><td>HTF Bias + DOL, Killzone (London/NY AM) &amp; POI Sweep</td><td>H4/M15 DOL, 5 Opens, NWOG, AMD, Traffic Light &amp; SMT</td></tr>
+  <tr><th scope="row">Trigger / Zone</th><td>Extreme M1 OB (full candle / 50% MT) post-CHoCH/BOS</td><td>Displacement MSS / CHoCH → <strong>FVG (+ optional BB = Unicorn)</strong> in Discount/Premium</td><td>FPFVG, iFVG, Cont. FVG, BPR, Breaker</td></tr>
+  <tr><th scope="row">Order Type</th><td>Limit 2–3 ticks ahead of OB edge</td><td>Limit at FVG / BB+FVG edge (or 50% CE)</td><td>Market on M1–M5 trigger close</td></tr>
+  <tr><th scope="row">Stop Loss</th><td>3 ticks beyond OB &amp; adjacent liquidity</td><td>Beyond sweep extreme (or beyond BB/FVG)</td><td>Strictly outside defended FVG &amp; swept extreme</td></tr>
+  <tr><th scope="row">Target &amp; BE</th><td>Fixed <strong>+3R</strong> · BE at <strong>+1.5R</strong></td><td><strong>+2R to +3R</strong> (DOL) · BE at <strong>+1R</strong> (or 1st BOS)</td><td>Fixed <strong>+2R</strong> · BE at <strong>+1R</strong></td></tr>
 </table>
 
-
 <!-- ===================================================================== -->
-<h2 id="processo">6. Risk, Routine &amp; Psychology</h2>
+<h2 id="processo">7. Risk, Routine &amp; Psychology</h2>
 <!-- ===================================================================== -->
 <p class="lesson">Chart reading gives you the map; risk management and discipline keep you in the game long enough for the math to work.</p>
 
-<h3 id="risco">6.1 Trading Plan &amp; Risk Management</h3>
+<h3 id="risco">7.1 Trading Plan &amp; Risk Management</h3>
 <p><strong>Core process rule:</strong> judge every trade strictly by what the chart showed <em>at the moment you clicked</em>. A winning trade outside your plan is a dangerous mistake; a planned stop is just the normal cost of doing business.</p>
 <p>Your stop is always <strong>structural</strong> (where the trade idea dies) — never an arbitrary dollar amount. What you adjust to keep cash risk constant is your <strong>position size</strong>:</p>
 
@@ -1227,11 +1241,11 @@
   <tr><th>Fixed Target (R:R)</th><th>Breakeven Win Rate</th><th>At 40% Win Rate (100 trades)</th><th>At 50% Win Rate (100 trades)</th></tr>
   <tr><td><strong>1:1 (1R)</strong></td><td>50.0%</td><td>−20R</td><td>0R</td></tr>
   <tr><td><strong>2:1 (2R — Playbooks 2 &amp; 3)</strong></td><td>33.3%</td><td>+20R</td><td>+50R</td></tr>
-  <tr><td><strong>3:1 (3R — Playbooks 1 &amp; 3)</strong></td><td>25.0%</td><td>+60R</td><td>+100R</td></tr>
+  <tr><td><strong>3:1 (3R — Playbooks 1 &amp; 2)</strong></td><td>25.0%</td><td>+60R</td><td>+100R</td></tr>
 </table>
 <p>At 2R you only need 1 win out of 3 to break even (before commissions and slippage); at 3R, just 1 out of 4. Set hard <strong>loss limits</strong> per trade, day, week, and month — and enable your <strong>platform auto-lockout</strong> so you never rely on willpower after two consecutive stops.</p>
 
-<h3 id="rotina">6.2 Session Routine &amp; Daily Review</h3>
+<h3 id="rotina">7.2 Session Routine &amp; Daily Review</h3>
 <ul>
   <li><strong>Before (5–10 min):</strong> check sleep, calm, and loss limits. Check the economic calendar and holidays. Map your chart, write down your primary scenario, alternative, and stand-aside trigger. Enable platform lockout (<a href="#kit-ck-pre">Checklist D.1</a>).</li>
   <li><strong>During:</strong> trade only inside your session window. No setup? Step back for 10 minutes. After a stop, take a mandatory 5-minute pause before re-reading the chart. Hit your daily limit? Close the platform.</li>
@@ -1240,7 +1254,7 @@
 </ul>
 <p><strong>SOP (Standard Operating Procedure):</strong> keep your plan, playbook checklist, and limits in one short, fixed document. Read it every morning; edit it only during your weekly review when a meaningful sample supports the change.</p>
 
-<h3 id="treino">6.3 Replay Practice &amp; the 20-Trade Challenge</h3>
+<h3 id="treino">7.3 Replay Practice &amp; the 20-Trade Challenge</h3>
 <p>Before risking live money (or switching playbooks), work through four structured weeks using full historical weeks — including ugly days and no-trade sessions:</p>
 <ol>
   <li><strong>Week 1 · Map only:</strong> mark liquidity, bias, and scenarios before the open and compare with the close — no simulated entries yet.</li>
@@ -1250,7 +1264,7 @@
 </ol>
 <p><strong>The 20-Trade Challenge:</strong> before scaling up size or tweaking rules, log <strong>20 consecutive trades with zero behavioral errors</strong> (no FOMO chasing, no early exits, no moving stops, no hesitating on a valid plan setup). P&amp;L doesn’t matter — planned stops count; a single off-plan winner resets you to circle 1. Track your streak in the <a href="#kit-desafio">Kit tracker</a>.</p>
 
-<h3 id="psicologia">6.4 Psychology, Tilt &amp; Prop Firms</h3>
+<h3 id="psicologia">7.4 Psychology, Tilt &amp; Prop Firms</h3>
 <p><strong>Tilt</strong> is the emotional hijack that replaces chart reading with impulse: wanting to double size, widen a stop, take “just one more,” or win back losses on the next trade. Spot a warning sign? Hands off the mouse, stand up, drink water, breathe slowly for 4 minutes, and read the <a href="#kit-tilt">Tilt Card</a>. A password-protected daily lockout (<em>Ulysses Pact</em>) protects you on the day you fail to catch tilt in time.</p>
 
 <h4>Practical rules for Prop Firms</h4>
@@ -1263,7 +1277,7 @@
 <p>Check consistency rules (max % of profit from a single day), news restrictions, flat-by-close times, and combined exposure across copied accounts. When passing to a funded account (PA), cut risk in half until you build a comfortable cushion above the drawdown floor. <strong>Watch out for the losing-curve trap:</strong> passing an evaluation on a lucky winning streak convinces many traders they’ve “cracked the code”; when a statistically normal drawdown hits on the funded account, they panic and strategy-hop at the exact worst moment — trust a 100+ trade sample, not last week’s P&amp;L.</p>
 
 <!-- ===================================================================== -->
-<h2 id="kit" class="print-kit-keep">7. Trader's Kit</h2>
+<h2 id="kit" class="print-kit-keep">8. Trader's Kit</h2>
 <!-- ===================================================================== -->
 <p class="lesson">Your interactive daily workbench. Everything you fill out below saves locally in your browser — export JSON backups regularly.</p>
 
@@ -1368,18 +1382,18 @@
     <tr><td>Management</td><td>Min 3R target; BE at +1.5R; cancel if target hits before fill; stop after 1 target or 2 losses.</td></tr>
   </table>
 
-  <h3 id="kit-plano-fvg">A.3 Sample Summary · Playbook 2 (FVG/iFVG on MNQ · ET)</h3>
-  <table>
-    <tr><td>Market &amp; window</td><td>MNQ · H4/15m map, 1m–5m trigger · NY AM (09:30–11:00) &amp; NY PM (13:30–15:30, no Friday PM).</td></tr>
-    <tr><td>Sample risk</td><td>$50,000 account · 0.5% ($250) per trade, always respecting remaining drawdown.</td></tr>
-    <tr><td>Management &amp; caps</td><td>Fixed 2R target · BE at +1R · no partials · max 2 trades/day (done after 2 stops or 1 +2R win); lockout at 3 stops / 2 wins.</td></tr>
-  </table>
-
-  <h3 id="kit-plano-ict2022">A.4 Sample Summary · Playbook 3 (ICT 2022 Model · Universal)</h3>
+  <h3 id="kit-plano-ict2022">A.3 Sample Summary · Playbook 2 (ICT 2022 Model · Intermediate)</h3>
   <table>
     <tr><td>Market &amp; window</td><td>Indices, FX, Gold, or Crypto · D1/H4/M15 map, M5/M1 execution · London (02:00–05:00) or NY AM (08:30–11:00 ET) Killzones.</td></tr>
     <tr><td>Entry</td><td>Key liquidity sweep + displacement MSS/CHoCH → limit order at FVG (or BB + FVG = Unicorn) in Discount/Premium of the MSS leg.</td></tr>
     <tr><td>Management &amp; caps</td><td>2R–3R target at opposing DOL · BE at +1R (or post-1st BOS) · cancel if target hits before fill · max 2 trades/day.</td></tr>
+  </table>
+
+  <h3 id="kit-plano-fvg">A.4 Sample Summary · Playbook 3 (FVG/iFVG on MNQ · Advanced · ET)</h3>
+  <table>
+    <tr><td>Market &amp; window</td><td>MNQ · H4/15m map, 1m–5m trigger · NY AM (09:30–11:00) &amp; NY PM (13:30–15:30, no Friday PM).</td></tr>
+    <tr><td>Sample risk</td><td>$50,000 account · 0.5% ($250) per trade, always respecting remaining drawdown.</td></tr>
+    <tr><td>Management &amp; caps</td><td>Fixed 2R target · BE at +1R · no partials · max 2 trades/day (done after 2 stops or 1 +2R win); lockout at 3 stops / 2 wins.</td></tr>
   </table>
 </details>
 
@@ -1407,9 +1421,9 @@
 <details class="kit print-kit-keep" id="kit-gr"><summary><h3>Risk &amp; Scaling Plan (C.1–C.2)</h3></summary>
   <h3 id="kit-gr-arvore">C.1 Daily R Outcomes (max 2 trades/day)</h3>
   <table>
-    <tr><th>Day Scenario</th><th>Playbook 1 (OB · 3R)</th><th>Playbook 2 (FVG/iFVG · 2R)</th><th>Playbook 3 (ICT 2022 · 2R–3R)</th></tr>
-    <tr><td>1st trade hits target</td><td><strong>+3R</strong> (done)</td><td><strong>+2R</strong> (done)</td><td><strong>+2R to +3R</strong> (done)</td></tr>
-    <tr><td>Loss + 2nd trade hits target</td><td><strong>+2R</strong> (−1R + 3R)</td><td><strong>+1R</strong> (−1R + 2R)</td><td><strong>+1R to +2R</strong></td></tr>
+    <tr><th>Day Scenario</th><th>Playbook 1 (OB · 3R)</th><th>Playbook 2 (ICT 2022 · 2R–3R)</th><th>Playbook 3 (FVG/iFVG · 2R)</th></tr>
+    <tr><td>1st trade hits target</td><td><strong>+3R</strong> (done)</td><td><strong>+2R to +3R</strong> (done)</td><td><strong>+2R</strong> (done)</td></tr>
+    <tr><td>Loss + 2nd trade hits target</td><td><strong>+2R</strong> (−1R + 3R)</td><td><strong>+1R to +2R</strong></td><td><strong>+1R</strong> (−1R + 2R)</td></tr>
     <tr><td>Two losses</td><td><strong>−2R</strong> (done)</td><td><strong>−2R</strong> (done)</td><td><strong>−2R</strong> (done)</td></tr>
   </table>
   <h3 id="kit-pdc">C.2 Position Scaling Plan</h3>
@@ -1504,7 +1518,23 @@
     </div>
   </div>
 
-  <h3 id="kit-ck-fvg">D.4 Playbook 2 · FVG / iFVG (NQ / MNQ)</h3>
+  <h3 id="kit-ck-ict2022">D.4 Playbook 2 · ICT 2022 Model (Intermediate · Universal)</h3>
+  <div class="grid2">
+    <div class="checklist box rule"><p><strong>HTF Narrative &amp; Sweep</strong></p>
+      <label><input type="checkbox" data-key="caixa-pb3-dol">Clear HTF bias (D1/H4/M15) and untouched opposing DOL (≥ 2R).</label>
+      <label><input type="checkbox" data-key="caixa-pb3-kz">Inside active Killzone (London 02:00–05:00 or NY AM 08:30–11:00 ET) with no imminent news.</label>
+      <label><input type="checkbox" data-key="caixa-pb3-sweep">Meaningful opposing liquidity swept (SSL/BSL at HTF POI or with SMT).</label>
+      <label><input type="checkbox" data-key="caixa-pb3-mss">LTF (M1–M5) body-close MSS / CHoCH with displacement leaving an FVG.</label>
+    </div>
+    <div class="checklist box rule"><p><strong>Entry, Stop &amp; Management</strong></p>
+      <label><input type="checkbox" data-key="caixa-pb3-pd">FVG (or BB + FVG = Unicorn overlap) sits in Discount (&lt; 50%) for longs or Premium (&gt; 50%) for shorts.</label>
+      <label><input type="checkbox" data-key="caixa-pb3-limit">Limit order at FVG / Unicorn edge (or 50% CE if wide).</label>
+      <label><input type="checkbox" data-key="caixa-pb3-stop">Stop beyond sweep (or beyond BB/FVG with no fresh liquidity behind) + BE at +1R and 2R–3R target.</label>
+      <label><input type="checkbox" data-key="caixa-pb3-cancel">Cancel immediately if price hits target before filling the limit order.</label>
+    </div>
+  </div>
+
+  <h3 id="kit-ck-fvg">D.5 Playbook 3 · FVG / iFVG (Advanced · NQ / MNQ)</h3>
   <div class="grid2">
     <div class="checklist box rule"><p><strong>Pre-Open Map</strong></p>
       <label><input type="checkbox" data-key="caixa-1h-a-perna-em-andamento-e-o-espaco-ate-a-regiao">H4 &amp; 15m: primary bias, DOL (IRL → ERL), and room.</label>
@@ -1538,22 +1568,6 @@
       <label><input type="checkbox" data-key="caixa-o-ultimo-impulso-a-favor-parou-antes-da-liquidez">Did the last push stall short of liquidity?</label>
       <label><input type="checkbox" data-key="caixa-o-topo-ou-fundo-desta-perna-ficou-aquem-do-anter">Did this leg’s extreme fall short of the prior one?</label>
       <label><input type="checkbox" data-key="caixa-um-fvg-a-favor-acabou-de-virar-ifvg-contra">Did a with-bias FVG just flip into an opposing iFVG?</label>
-    </div>
-  </div>
-
-  <h3 id="kit-ck-ict2022">D.5 Playbook 3 · ICT 2022 Model (Universal)</h3>
-  <div class="grid2">
-    <div class="checklist box rule"><p><strong>HTF Narrative &amp; Sweep</strong></p>
-      <label><input type="checkbox" data-key="caixa-pb3-dol">Clear HTF bias (D1/H4/M15) and untouched opposing DOL (≥ 2R).</label>
-      <label><input type="checkbox" data-key="caixa-pb3-kz">Inside active Killzone (London 02:00–05:00 or NY AM 08:30–11:00 ET) with no imminent news.</label>
-      <label><input type="checkbox" data-key="caixa-pb3-sweep">Meaningful opposing liquidity swept (SSL/BSL at HTF POI or with SMT).</label>
-      <label><input type="checkbox" data-key="caixa-pb3-mss">LTF (M1–M5) body-close MSS / CHoCH with displacement leaving an FVG.</label>
-    </div>
-    <div class="checklist box rule"><p><strong>Entry, Stop &amp; Management</strong></p>
-      <label><input type="checkbox" data-key="caixa-pb3-pd">FVG (or BB + FVG = Unicorn overlap) sits in Discount (&lt; 50%) for longs or Premium (&gt; 50%) for shorts.</label>
-      <label><input type="checkbox" data-key="caixa-pb3-limit">Limit order at FVG / Unicorn edge (or 50% CE if wide).</label>
-      <label><input type="checkbox" data-key="caixa-pb3-stop">Stop beyond sweep (or beyond BB/FVG with no fresh liquidity behind) + BE at +1R and 2R–3R target.</label>
-      <label><input type="checkbox" data-key="caixa-pb3-cancel">Cancel immediately if price hits target before filling the limit order.</label>
     </div>
   </div>
 
@@ -1633,7 +1647,7 @@
 </details>
 
 <!-- ===================================================================== -->
-<h2 id="apendice">8. Appendix &amp; Tools</h2>
+<h2 id="apendice">9. Appendix &amp; Tools</h2>
 <!-- ===================================================================== -->
 
 <details class="kit" id="indicators"><summary><h3>Optional TradingView Indicators (.pine)</h3></summary>
@@ -1643,7 +1657,7 @@
     <li><a href="../indicators/smc-openings.pine" download><strong>SMC Openings</strong> ↓ .pine</a> · <a href="https://www.tradingview.com/script/Q26p0qLp-SMC-Openings/">Open on TradingView</a> — opening prices (00:00, 08:30, 09:30, 13:30, weekly) and NDOG/NWOG gaps.</li>
     <li><a href="../indicators/smc-vertical-lines.pine" download><strong>SMC Vertical Lines</strong> ↓ .pine</a> · <a href="https://www.tradingview.com/script/ZLMranJo-SMC-Vertical-Lines/">Open on TradingView</a> — vertical markers for trading windows and scheduled reminders.</li>
   </ul>
-  <p><strong>Quick install:</strong> open any <code>.pine</code> file, copy everything (including <code>//@version=6</code>), paste into a new script in TradingView’s Pine Editor, save, and add to an intraday chart with extended electronic hours enabled in the exchange’s time zone. For the NQ map (Ch. 4), enable <code>NWOG</code> (5 calendar weeks) and <code>NDOG</code> in <em>SMC Openings</em>, and display 3 prior days and 3 prior weeks in <em>SMC Liquidity</em>.</p>
+  <p><strong>Quick install:</strong> open any <code>.pine</code> file, copy everything (including <code>//@version=6</code>), paste into a new script in TradingView’s Pine Editor, save, and add to an intraday chart with extended electronic hours enabled in the exchange’s time zone. For the NQ map (Ch. 6), enable <code>NWOG</code> (5 calendar weeks) and <code>NDOG</code> in <em>SMC Openings</em>, and display 3 prior days and 3 prior weeks in <em>SMC Liquidity</em>.</p>
   <p class="disclaimer">Pine Script v6 · © Filipe Teixeira Amaral · <a href="https://mozilla.org/MPL/2.0/">MPL 2.0</a> · <code>Itisfilipe/<wbr>trading-indicators</code></p>
 </details>
 
@@ -1678,13 +1692,13 @@
 <h3 id="glossary">Glossary A–Z</h3>
 <table>
   <tr><th>Term</th><th>Practical definition</th></tr>
-  <tr><td>AMD / PO3</td><td><em>Accumulation, Manipulation, Distribution</em> (Power of Three): range, deceptive sweep, and directional expansion. <a href="#amd">Ch. 3.7</a></td></tr>
+  <tr><td>AMD / PO3</td><td><em>Accumulation, Manipulation, Distribution</em> (Power of Three): range, deceptive sweep, and directional expansion. <a href="#amd">Ch. 5.4</a></td></tr>
   <tr><td>ATH</td><td><em>All-Time High</em>: an instrument’s record price high.</td></tr>
-  <tr><td>BB (Breaker Block)</td><td>Flipped block after an extreme sweep (B &gt; H in bearish case) and break of intervening pivot A. <a href="#bb">Ch. 3.4</a></td></tr>
+  <tr><td>BB (Breaker Block)</td><td>Flipped block after an extreme sweep (B &gt; H in bearish case) and break of intervening pivot A. <a href="#bb">Ch. 3.3</a></td></tr>
   <tr><td>BE</td><td><em>Breakeven</em>: moving stop loss to entry price (0R gross).</td></tr>
   <tr><td>BISI / SIBI</td><td>ICT acronyms for bullish FVG (<em>Buyside Imbalance, Sellside Inefficiency</em>) and bearish FVG (<em>Sellside Imbalance, Buyside Inefficiency</em>).</td></tr>
   <tr><td>BOS</td><td><em>Break of Structure</em>: break with the prevailing trend confirmed by a candle body close. <a href="#bos-choch">Ch. 1.2</a></td></tr>
-  <tr><td>BPR</td><td><em>Balanced Price Range</em>: overlap of a bearish FVG and bullish FVG from consecutive opposing legs. <a href="#bpr-unicorn">Ch. 3.5</a></td></tr>
+  <tr><td>BPR</td><td><em>Balanced Price Range</em>: overlap of a bearish FVG and bullish FVG from consecutive opposing legs. <a href="#bpr-unicorn">Ch. 5.2</a></td></tr>
   <tr><td>BSL / SSL</td><td><em>Buy-Side</em> and <em>Sell-Side Liquidity</em>: resting stop pools above highs and below lows. <a href="#bsl-ssl">Ch. 1.3</a></td></tr>
   <tr><td>CE</td><td><em>Consequent Encroachment</em>: exact midpoint (50%) of an FVG, gap, or wick.</td></tr>
   <tr><td>CHoCH</td><td><em>Change of Character</em>: first break of the protected swing against the current trend. <a href="#bos-choch">Ch. 1.2</a></td></tr>
@@ -1697,33 +1711,33 @@
   <tr><td>EQH / EQL</td><td><em>Equal Highs / Equal Lows</em>: aligned extremes concentrating resting stops just beyond them.</td></tr>
   <tr><td>Fake BOS</td><td>Wick-only pierce without a body close on that bar or the next; shifts the next BOS reference to the wick tip, while <strong>keeping the CHoCH (protected swing) at its old position</strong>. <a href="#bos-choch">Ch. 1.2</a></td></tr>
   <tr><td>Flip (OB Flip / FP)</td><td>New opposing OB created by a reaction against a zone that subsequently gets broken through. <a href="#flip-pb">Ch. 1.6</a></td></tr>
-  <tr><td>FPFVG</td><td><em>First Presented FVG</em>: first valid M1 FVG printed starting at the session open (09:30 or 13:30 ET on NQ). <a href="#fvg-fpfvg">Ch. 4.4</a></td></tr>
+  <tr><td>FPFVG</td><td><em>First Presented FVG</em>: first valid M1 FVG printed starting at the session open (09:30 or 13:30 ET on NQ). <a href="#fvg-fpfvg">Ch. 6.4</a></td></tr>
   <tr><td>FVG</td><td><em>Fair Value Gap</em>: 3-candle price gap between candle 1’s wick and candle 3’s wick. <a href="#fvg-conceito">Ch. 3.1</a></td></tr>
   <tr><td>HTF / LTF</td><td><em>Higher Time Frame</em> (context) and <em>Lower Time Frame</em> (execution).</td></tr>
-  <tr><td>ICT 2022 Model</td><td>Classic universal reversal/realignment model: Killzone Sweep → displacement MSS/CHoCH → limit entry at FVG (or BB + FVG = Unicorn) in Discount/Premium targeting opposing DOL. <a href="#ict2022">Ch. 5</a></td></tr>
-  <tr><td>iFVG</td><td><em>Inversion FVG</em>: an FVG closed completely through by a candle body, flipping its role to the opposite side. <a href="#ifvg">Ch. 3.2</a></td></tr>
-  <tr><td>Inducement</td><td>Liquidity built right in front of a real POI to lure early entries before the sweep. <a href="#irl-erl">Ch. 3.3</a></td></tr>
-  <tr><td>IRL / ERL</td><td>Internal Range Liquidity (FVGs inside the leg) and External Range Liquidity (extremes of the leg). <a href="#irl-erl">Ch. 3.3</a></td></tr>
+  <tr><td>ICT 2022 Model</td><td>Classic universal reversal/realignment model: Killzone Sweep → displacement MSS/CHoCH → limit entry at FVG (or BB + FVG = Unicorn) in Discount/Premium targeting opposing DOL. <a href="#ict2022">Ch. 4</a></td></tr>
+  <tr><td>iFVG</td><td><em>Inversion FVG</em>: an FVG closed completely through by a candle body, flipping its role to the opposite side. <a href="#ifvg">Ch. 5.1</a></td></tr>
+  <tr><td>Inducement</td><td>Liquidity built right in front of a real POI to lure early entries before the sweep. <a href="#irl-erl">Ch. 3.2</a></td></tr>
+  <tr><td>IRL / ERL</td><td>Internal Range Liquidity (FVGs inside the leg) and External Range Liquidity (extremes of the leg). <a href="#irl-erl">Ch. 3.2</a></td></tr>
   <tr><td>Judas Swing</td><td>Deceptive opening push sweeping one edge before the real expansion (phase M of AMD).</td></tr>
-  <tr><td>Killzone</td><td>Peak-liquidity intraday window (Asia, London, NY AM/PM). <a href="#sessoes">Ch. 3.7</a></td></tr>
-  <tr><td>Liquidity Void</td><td>Extended rapid expansion with little pullback, often containing multiple FVGs. <a href="#voids-gaps">Ch. 3.6</a></td></tr>
+  <tr><td>Killzone</td><td>Peak-liquidity intraday window (Asia, London, NY AM/PM). <a href="#sessoes">Ch. 3.4</a></td></tr>
+  <tr><td>Liquidity Void</td><td>Extended rapid expansion with little pullback, often containing multiple FVGs. <a href="#voids-gaps">Ch. 5.3</a></td></tr>
   <tr><td>MB (Mitigation Block)</td><td>Inversion pattern where the second extreme falls short of the first (B &lt; H) before breaking pivot A. <a href="#mb">Ch. 1.6</a></td></tr>
   <tr><td>MSS</td><td><em>Market Structure Shift</em>: CHoCH following a liquidity sweep with displacement leaving an FVG. <a href="#bos-choch">Ch. 1.2</a></td></tr>
   <tr><td>MT (Mean Threshold)</td><td>50% midpoint of an Order Block — measured on the candle <em>body</em> in classic ICT, or across the full operational OB candle (wicks included) in Playbook 1.</td></tr>
-  <tr><td>NDOG / NWOG</td><td><em>New Day / New Week Opening Gap</em>: gap from session/weekly close to reopen. <a href="#voids-gaps">Ch. 3.6</a></td></tr>
+  <tr><td>NDOG / NWOG</td><td><em>New Day / New Week Opening Gap</em>: gap from session/weekly close to reopen. <a href="#voids-gaps">Ch. 5.3</a></td></tr>
   <tr><td>OB (Order Block)</td><td>Extreme candle launching the CHoCH (any color in Playbook 1), or the last opposite-color candle before a BOS. <a href="#ob-conceito">Ch. 1.6</a></td></tr>
   <tr><td>OTE</td><td><em>Optimal Trade Entry</em>: 62%–79% retracement zone (70.5% sweet spot). <a href="#range">Ch. 1.5</a></td></tr>
   <tr><td>PB (Propulsion Block)</td><td>Fresh opposing candle dipping into a parent OB and acting as an acceleration launchpad. <a href="#flip-pb">Ch. 1.6</a></td></tr>
   <tr><td>PD Array</td><td>Umbrella term for any institutional pricing zone in premium or discount (OB, FVG, BB, MB, RB, NWOG, etc.).</td></tr>
   <tr><td>PDH / PDL</td><td>Prior Trading Day High and Low.</td></tr>
-  <tr><td>POI</td><td><em>Point of Interest</em>: higher-timeframe zone (OB, FVG, or Breaker) where a reaction is expected. <a href="#poi">Ch. 3.3</a></td></tr>
+  <tr><td>POI</td><td><em>Point of Interest</em>: higher-timeframe zone (OB, FVG, or Breaker) where a reaction is expected. <a href="#poi">Ch. 3.2</a></td></tr>
   <tr><td>RB (Rejection Block)</td><td>Band formed by long rejection wicks at a swing extreme (body edges to extreme wick tip). <a href="#rb">Ch. 1.6</a></td></tr>
   <tr><td>Reclaimed OB</td><td>An older Order Block that was previously crossed and gets reused as support/resistance once price reclaims the original direction.</td></tr>
   <tr><td>Risk / Sniper Entry</td><td>With-M15 entries in Playbook 1: Risk uses the CHoCH OB; Sniper waits for CHoCH + BOS and uses the BOS OB. <a href="#ob-entradas">Ch. 2.2</a></td></tr>
-  <tr><td>SMT</td><td>Wick divergence between comparable swings on correlated instruments (e.g., NQ vs. ES) used as final confluence at an HTF POI. <a href="#smt">Ch. 3.8</a></td></tr>
+  <tr><td>SMT</td><td>Wick divergence between comparable swings on correlated instruments (e.g., NQ vs. ES) used as final confluence at an HTF POI. <a href="#smt">Ch. 3.5</a></td></tr>
   <tr><td>SFP / 2-Bar SFP</td><td><em>Swing Failure Pattern</em>: failed breakout sweeping liquidity and closing back inside on 1 bar (pure sweep) or 2 consecutive bars (2-bar SFP). <a href="#ob-filtros">Ch. 2.4</a></td></tr>
-  <tr><td>Unicorn</td><td>Overlap of a Breaker Block and an FVG created after sweep + CHoCH (MSS). <a href="#bpr-unicorn">Ch. 3.5</a></td></tr>
-  <tr><td>Vacuum Block</td><td>Volatility-driven liquidity gap created by a news shock or session reopen. <a href="#voids-gaps">Ch. 3.6</a></td></tr>
+  <tr><td>Unicorn</td><td>Overlap of a Breaker Block and an FVG created after sweep + CHoCH (MSS). <a href="#bpr-unicorn">Ch. 5.2</a></td></tr>
+  <tr><td>Vacuum Block</td><td>Volatility-driven liquidity gap created by a news shock or session reopen. <a href="#voids-gaps">Ch. 5.3</a></td></tr>
   <tr><td>Venom</td><td>Intraday NY setup (10:00–10:30 ET) looking for a sweep of either edge of the 08:00–09:30 range followed by an HTF-aligned FVG/iFVG.</td></tr>
 </table>
 

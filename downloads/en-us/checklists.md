@@ -2,7 +2,7 @@
 
 SMC / ICT Handbook  ·  English  ·  D.1–D.8
 
-For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block), D.4 (Playbook 2 · FVG / iFVG), or D.5 (Playbook 3 · ICT 2022 Model) matching your active model.
+For study, replay, and live execution. Use D.3 (Playbook 1 · Basic), D.4 (Playbook 2 · Intermediate ICT 2022), or D.5 (Playbook 3 · Advanced NQ) matching your active model.
 
 - **Date:** …
 - **Market & session:** …
@@ -94,7 +94,25 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block), D.4 
 
 ---
 
-## D.4 Playbook 2 · FVG / iFVG (CME NQ / MNQ · ET)
+## D.4 Playbook 2 · ICT 2022 Model (Universal)
+
+### HTF Narrative & Sweep
+
+- [ ] Clear HTF bias (D1/H4/M15) and untouched opposing DOL (≥ 2R).
+- [ ] Inside active Killzone (London 02:00–05:00 or NY AM 08:30–11:00 ET) with no imminent news.
+- [ ] Meaningful opposing liquidity swept (SSL/BSL at HTF POI or with SMT).
+- [ ] LTF (M1–M5) body-close MSS / CHoCH with displacement leaving an FVG.
+
+### Entry, Stop & Management
+
+- [ ] FVG (or BB + FVG = Unicorn overlap) sits in Discount (< 50%) for longs or Premium (> 50%) for shorts.
+- [ ] Limit order at FVG / Unicorn edge (or 50% CE if wide).
+- [ ] Stop beyond sweep (or beyond BB/FVG with no fresh liquidity behind) + BE at +1R and 2R–3R target.
+- [ ] Cancel immediately if price hits target before filling the limit order.
+
+---
+
+## D.5 Playbook 3 · FVG / iFVG (CME NQ / MNQ · ET)
 
 ### Pre-Open Map
 
@@ -132,24 +150,6 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block), D.4 
 - [ ] Did the last push stall short of liquidity?
 - [ ] Did this leg’s extreme fall short of the prior one?
 - [ ] Did a with-bias FVG just flip into an opposing iFVG?
-
----
-
-## D.5 Playbook 3 · ICT 2022 Model (Universal)
-
-### HTF Narrative & Sweep
-
-- [ ] Clear HTF bias (D1/H4/M15) and untouched opposing DOL (≥ 2R).
-- [ ] Inside active Killzone (London 02:00–05:00 or NY AM 08:30–11:00 ET) with no imminent news.
-- [ ] Meaningful opposing liquidity swept (SSL/BSL at HTF POI or with SMT).
-- [ ] LTF (M1–M5) body-close MSS / CHoCH with displacement leaving an FVG.
-
-### Entry, Stop & Management
-
-- [ ] FVG (or BB + FVG = Unicorn overlap) sits in Discount (< 50%) for longs or Premium (> 50%) for shorts.
-- [ ] Limit order at FVG / Unicorn edge (or 50% CE if wide).
-- [ ] Stop beyond sweep (or beyond BB/FVG with no fresh liquidity behind) + BE at +1R and 2R–3R target.
-- [ ] Cancel immediately if price hits target before filling the limit order.
 
 ---
 

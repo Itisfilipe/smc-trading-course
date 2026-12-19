@@ -2,7 +2,7 @@
 
 Manual SMC / ICT  ·  Português  ·  D.1–D.8
 
-Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block), D.4 (Playbook 2 · FVG / iFVG) ou D.5 (Playbook 3 · Modelo ICT 2022) conforme o seu modelo operacional.
+Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Básico), D.4 (Playbook 2 · Intermediário ICT 2022) ou D.5 (Playbook 3 · Avançado NQ) conforme o seu modelo operacional.
 
 - **Data:** …
 - **Mercado e sessão:** …
@@ -94,7 +94,25 @@ Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block), 
 
 ---
 
-## D.4 Playbook 2 · FVG / iFVG (CME NQ / MNQ · ET)
+## D.4 Playbook 2 · Modelo ICT 2022 (Universal)
+
+### Narrativa HTF & Sweep
+
+- [ ] Viés HTF (D1/H4/M15) claro e DOL oposto intacto (≥ 2R).
+- [ ] Dentro de Killzone (Londres 02:00–05:00 ou NY AM 08:30–11:00 ET) e sem notícia imediata.
+- [ ] Sweep relevante de liquidez oposta (SSL/BSL em POI HTF ou com SMT).
+- [ ] MSS / CHoCH no LTF (M1–M5) com corpo fechado e deslocamento deixando FVG.
+
+### Entrada, Stop e Gestão
+
+- [ ] FVG (ou sobreposição BB + FVG = Unicorn) no Discount (< 50%) p/ compra ou Premium (> 50%) p/ venda.
+- [ ] Ordem limite na borda do FVG / Unicorn (ou CE 50% se amplo).
+- [ ] Stop além do sweep (ou além do BB/FVG sem liquidez atrás) + BE em +1R e alvo 2R–3R.
+- [ ] Cancelar imediatamente se o preço atingir o alvo antes de preencher a ordem.
+
+---
+
+## D.5 Playbook 3 · FVG / iFVG (CME NQ / MNQ · ET)
 
 ### Mapa pré-abertura
 
@@ -132,24 +150,6 @@ Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block), 
 - [ ] Último impulso travou antes da liquidez?
 - [ ] Extremo desta perna ficou aquém do anterior?
 - [ ] FVG a favor acabou de virar iFVG contra?
-
----
-
-## D.5 Playbook 3 · Modelo ICT 2022 (Universal)
-
-### Narrativa HTF & Sweep
-
-- [ ] Viés HTF (D1/H4/M15) claro e DOL oposto intacto (≥ 2R).
-- [ ] Dentro de Killzone (Londres 02:00–05:00 ou NY AM 08:30–11:00 ET) e sem notícia imediata.
-- [ ] Sweep relevante de liquidez oposta (SSL/BSL em POI HTF ou com SMT).
-- [ ] MSS / CHoCH no LTF (M1–M5) com corpo fechado e deslocamento deixando FVG.
-
-### Entrada, Stop e Gestão
-
-- [ ] FVG (ou sobreposição BB + FVG = Unicorn) no Discount (< 50%) p/ compra ou Premium (> 50%) p/ venda.
-- [ ] Ordem limite na borda do FVG / Unicorn (ou CE 50% se amplo).
-- [ ] Stop além do sweep (ou além do BB/FVG sem liquidez atrás) + BE em +1R e alvo 2R–3R.
-- [ ] Cancelar imediatamente se o preço atingir o alvo antes de preencher a ordem.
 
 ---
 
