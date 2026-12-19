@@ -52,10 +52,10 @@ def audit_html() -> list[str]:
         if len(cases) != 22:
             errs.append(f"[{loc}] Expected 22 .case-card blocks (10 WIN + 12 NQ), found {len(cases)}")
 
-        # Content invariants: 2 Market Calibration Cards + zero obsolete rule/cross-ref phrases
-        cal_hits = len(re.findall(r'(?:Market Calibration|Calibração de Mercado|Calibración de Mercado) · Playbook [12]', txt))
-        if cal_hits != 2:
-            errs.append(f"[{loc}] Expected 2 Market Calibration Cards, found {cal_hits}")
+        # Content invariants: 3 Market Calibration Cards (Playbooks 1, 2, 3) + zero obsolete rule/cross-ref phrases
+        cal_hits = len(re.findall(r'(?:Market Calibration|Calibração de Mercado|Calibración de Mercado) · Playbook [123]', txt))
+        if cal_hits != 3:
+            errs.append(f"[{loc}] Expected 3 Market Calibration Cards, found {cal_hits}")
         for bad_pat in [r"~79%", r"~0[.,]79", r"≤ 0[.,]125", r"<= 0[.,]125", r"Cases 1 &amp; 3", r"Casos OB 1", r"see NQ Case 6\b", r"Caso NQ 6\b", r"Real NQ Cases \(M1\)", r"Casos reais no NQ \(M1\)", r"Casos reales en NQ \(M1\)"]:
             m_bad = re.search(bad_pat, txt)
             if m_bad:

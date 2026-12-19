@@ -42,65 +42,60 @@
   <p class="navtitle">Índice</p>
 
   <ol start="0">
-    <li><a href="#intro">Cómo usar este manual</a></li>
-    <li data-open><a href="#estrutura">Estructura de Mercado</a>
+        <li><a href="#intro">Cómo Usar Este Manual</a></li>
+    <li><a href="#estrutura">1. Fundamentos (Para el Playbook 1)</a>
       <ol>
-        <li><a href="#swings">Swings y Tendencia (HH/HL/LH/LL)</a></li>
-        <li><a href="#bos-choch">BOS y CHoCH</a></li>
+        <li><a href="#swings">Swings, BOS y CHoCH</a></li>
         <li><a href="#mtf">Multi-Timeframe (MTF) y Refinamiento</a></li>
+        <li><a href="#bsl-ssl">Liquidez, Sweeps y DOL</a></li>
+        <li><a href="#range">Premium, Descuento, OTE y POI</a></li>
+        <li><a href="#ob-conceito">Order Blocks (Solo lo que Importa)</a></li>
       </ol>
     </li>
-    <li data-open><a href="#liquidez">Liquidez</a>
+    <li><a href="#ob">2. Playbook 1 · Order Block (IND / WIN)</a>
       <ol>
-        <li><a href="#bsl-ssl">BSL, SSL y Extremos Fuertes/Débiles</a></li>
-        <li><a href="#sweep">Sweep × Ruptura e Inducement</a></li>
-        <li><a href="#irl-erl">IRL, ERL y Draw on Liquidity (DOL)</a></li>
-      </ol>
-    </li>
-    <li data-open><a href="#zonas">Zonas y PD Arrays</a>
-      <ol>
-        <li><a href="#ob-conceito">Order Block (OB)</a></li>
-        <li><a href="#fvg-conceito">Fair Value Gap (FVG)</a></li>
-        <li><a href="#ifvg">Inversion FVG (iFVG)</a></li>
-        <li><a href="#bb">Breaker Block (BB)</a></li>
-        <li><a href="#mb">Mitigation Block (MB)</a></li>
-        <li><a href="#flip-pb">OB Flip (FP) y Propulsion (PB)</a></li>
-        <li><a href="#rb">Rejection Block (RB)</a></li>
-        <li><a href="#bpr-unicorn">BPR y Unicorn</a></li>
-        <li><a href="#voids-gaps">Voids, Vacuum y Gaps (NDOG/NWOG)</a></li>
-      </ol>
-    </li>
-    <li data-open><a href="#contexto">Rango, Tiempo y Contexto</a>
-      <ol>
-        <li><a href="#range">Premium, Discount y OTE</a></li>
-        <li><a href="#poi">POI Relevante</a></li>
-        <li><a href="#sessoes">Sesiones y Killzones</a></li>
-        <li><a href="#amd">AMD (Power of Three)</a></li>
-        <li><a href="#condicoes">Condiciones de Mercado y Sesgo</a></li>
-      </ol>
-    </li>
-    <li><a href="#ob">Playbook 1 · Order Block (IND / WIN)</a>
-      <ol>
-        <li><a href="#modelos-comparativo">OB × FVG/iFVG</a></li>
-        <li><a href="#ob-mapa">El Mapa del M15</a></li>
+        <li><a href="#ob-mapa">Mapa de M15</a></li>
         <li><a href="#ob-entradas">Risk, Sniper y Confirmation</a></li>
         <li><a href="#ob-ordem">Orden, Stop y Objetivo</a></li>
         <li><a href="#ob-filtros">Filtros, Vetos y 2-Bar SFP</a></li>
-        <li><a href="#ob-exemplos">Casos reales (M15 + M1)</a></li>
-        <li><a href="#ob-checklist">Checklist del Playbook OB</a></li>
+        <li><a href="#ob-exemplos">Casos Reales (10 WIN · M15 + M1)</a></li>
+        <li><a href="#ob-checklist">Checklist del Playbook 1</a></li>
       </ol>
     </li>
-    <li><a href="#fvg">Playbook 2 · FVG / iFVG (NQ)</a>
+    <li><a href="#zonas">3. Desequilibrio y Tiempo (Para el Playbook 2)</a>
+      <ol>
+        <li><a href="#fvg-conceito">Fair Value Gap (FVG) y Defensa</a></li>
+        <li><a href="#ifvg">Inversion FVG (iFVG)</a></li>
+        <li><a href="#bb">Breaker Block, BPR y Unicorn</a></li>
+        <li><a href="#voids-gaps">NDOG / NWOG y Gaps</a></li>
+        <li><a href="#sessoes">Sesiones, Killzones y AMD</a></li>
+        <li><a href="#condicoes">Condiciones HP vs. LP</a></li>
+      </ol>
+    </li>
+    <li><a href="#fvg">4. Playbook 2 · FVG / iFVG (NQ / MNQ)</a>
       <ol>
         <li><a href="#nq-hours">Horarios, Aperturas y Calendario</a></li>
         <li><a href="#fvg-mapa">Mapa Pre-Apertura y AMD en NQ</a></li>
-        <li><a href="#fvg-lado">Sesgo Direccional y Cambio de Sesgo</a></li>
-        <li><a href="#fvg-fpfvg">FPFVG (First Presented FVG)</a></li>
-        <li><a href="#fvg-gatilho">Gatillos: Tipo 1 × Tipo 2</a></li>
+        <li><a href="#fvg-lado">Sesgo Direccional y Cambios de Lado</a></li>
+        <li><a href="#fvg-fpfvg">FPFVG y Bloqueo Chop</a></li>
+        <li><a href="#fvg-gatilho">Gatillos: Tipo 1 vs. Tipo 2</a></li>
         <li><a href="#fvg-gestao">Filtros, Gestión 2R y Casos Especiales</a></li>
         <li><a href="#semaforo">Semáforo de Contexto</a></li>
-        <li><a href="#fvg-exemplos">Casos reales en NQ (M15 + M1)</a></li>
-        <li><a href="#fvg-checklist">Checklist del Playbook FVG</a></li>
+        <li><a href="#fvg-exemplos">Casos Reales (12 NQ · M15 + M1)</a></li>
+        <li><a href="#fvg-checklist">Checklist del Playbook 2</a></li>
+      </ol>
+    </li>
+    <li><a href="#intermarket">5. Intermarket y Perfiles (Para el Playbook 3)</a>
+      <ol>
+        <li><a href="#org-stdv">ORG y Desviaciones Estándar</a></li>
+        <li><a href="#profiles">Perfiles Semanales e Intradía</a></li>
+        <li><a href="#intermarket-smt">Confirmación Intermarket</a></li>
+      </ol>
+    </li>
+    <li><a href="#pb3">6. Playbook 3 · Sweep HTF (Multiactivo)</a>
+      <ol>
+        <li><a href="#modelos-comparativo">Comparativo de los 3 Playbooks</a></li>
+        <li><a href="#pb3-regras">Gatillos y Checklist Playbook 3</a></li>
       </ol>
     </li>
     <li><a href="#processo">Riesgo, Rutina y Psicología</a>
@@ -166,7 +161,8 @@
 </div>
 
 <!-- ===================================================================== -->
-<h2 id="estrutura">1. Estructura de Mercado</h2>
+
+<h2 id="estrutura">1. Fundamentos Esenciales (Para el Playbook 1)</h2>
 <!-- ===================================================================== -->
 <p class="lesson">La estructura es la columna vertebral del gráfico. Antes de buscar un OB o un FVG, identifica quién manda y qué swing protege la tendencia.</p>
 
@@ -252,12 +248,7 @@
   <figcaption><strong>Refinamiento por reacción.</strong> Izquierda: el micro-OB al fondo del POI nunca es tocado. Derecha: M1 forma un retroceso válido (HL), entra al POI con BOS, rompe su HL protegido (CHoCH) y revela el OB real donde el precio retestea para caer.</figcaption>
 </figure>
 
-<!-- ===================================================================== -->
-<h2 id="liquidez">2. Liquidez</h2>
-<!-- ===================================================================== -->
-<p class="lesson">Sin liquidez no hay combustible. El precio viaja desde donde descansan órdenes (liquidez) hacia zonas de desequilibrio (OB/FVG) y luego hacia la liquidez opuesta.</p>
-
-<h3 id="bsl-ssl">2.1 BSL, SSL y Extremos Fuertes × Débiles</h3>
+<h3 id="bsl-ssl">1.3a BSL, SSL y Extremos Fuertes × Débiles</h3>
 <p>En el gráfico, la liquidez vive en los niveles obvios donde se acumulan <strong>stops de protección</strong> y <strong>órdenes de ruptura</strong>:</p>
 <ul>
   <li><strong>BSL (Buy-Side Liquidity):</strong> liquidez compradora sobre máximos (stops de cortos + compras por ruptura).</li>
@@ -273,7 +264,7 @@
   <figcaption><strong>Liquidez estructural y trampas de rango.</strong> Izquierda: con swings válidos (≥ 3 velas), el techo fuerte rompió el mínimo previo (BOS real) y queda protegido; el techo débil falló y se vuelve blanco (BSL). Derecha: el rango barre primero la SSL antes de entregar en la BSL opuesta.</figcaption>
 </figure>
 
-<h3 id="sweep">2.2 Sweep × Ruptura (Run) e Inducement</h3>
+<h3 id="sweep">1.3b Sweep × Ruptura (Run) e Inducement</h3>
 <p>Cuando el precio supera un extremo relevante, el <strong>cierre de la vela</strong> más el <strong>desplazamiento posterior</strong> deciden qué ocurrió:</p>
 <ul>
   <li><strong>Liquidity Sweep (Barrida / Turtle Soup):</strong> la mecha perfora el nivel para tomar stops, pero el cuerpo <strong>cierra de vuelta dentro del rango</strong> seguido de desplazamiento contrario. Dos pruebas rápidas lo confirman: <strong>velocidad (“incomodidad”)</strong> — el precio devuelve rápido dejando en pérdida inmediata a los traders de ruptura — y la <strong>inversión del FVG (iFVG)</strong> de la pierna que perforó el nivel. <em>Nunca operes contra un sweep a ciegas sin ver esa reacción/desplazamiento.</em></li>
@@ -308,7 +299,7 @@
   <figcaption><strong>Divergencia SMT y Fuerza Relativa (NQ × ES).</strong> Medida siempre en las mechas y usada solo dentro de un POI de HTF: en la SMT alcista (izquierda), ES sostiene un mínimo más alto y lidera compras; en la bajista (derecha), ES falla en renovar techo y lidera ventas.</figcaption>
 </figure>
 
-<h3 id="irl-erl">2.3 IRL, ERL y Draw on Liquidity (DOL)</h3>
+<h3 id="irl-erl">1.3c IRL, ERL y Draw on Liquidity (DOL)</h3>
 <p>Dentro de cualquier rango, el precio oscila en ciclo continuo entre dos tipos de liquidez:</p>
 <ul>
   <li><strong>ERL (External Range Liquidity):</strong> los extremos <em>externos</em> del rango (BSL arriba, SSL abajo).</li>
@@ -321,159 +312,7 @@
   <figcaption><strong>Ciclo continuo IRL ↔ ERL.</strong> En tendencia sana, cada ruptura de ERL (①, ③) deja un FVG interno (IRL 1, IRL 2); el precio retrocede naturalmente para reequilibrar el IRL (②, ④) y lanza la siguiente expansión hacia la próxima ERL (⑤).</figcaption>
 </figure>
 
-<!-- ===================================================================== -->
-<h2 id="zonas">3. Zonas y PD Arrays</h2>
-<!-- ===================================================================== -->
-<p class="lesson">PD Array (Premium/Discount Array) engloba cualquier zona institucional donde el precio tiende a reaccionar, defender o invertirse — incluyendo <strong>Swing Highs/Lows</strong>, <strong>OBs</strong>, <strong>FVGs</strong> y bloques derivados. Usa el menú izquierdo para ir directo a cualquier bloque.</p>
-<p><strong>Motor de régimen (Respeto × Irrespeto):</strong> piensa en los <strong>Premium Arrays</strong> como zonas de oferta/resistencia (Swing High, SIBI, OB bajista) y en los <strong>Discount Arrays</strong> como zonas de demanda/soporte (Swing Low, BISI, OB alcista). En <strong>tendencia alcista</strong>, el mercado <em>respeta</em> Discount Arrays e <em>irrespeta</em> (atraviesa/invierte) Premium Arrays; en <strong>tendencia bajista</strong> ocurre lo inverso; en <strong>consolidación (chop)</strong> respeta ambos lados alternadamente hasta que uno cede con desplazamiento.</p>
-
-<h3 id="ob-conceito">3.1 Order Block (OB)</h3>
-<div class="concept-meta"><span><strong>Rol:</strong> POI institucional (nunca entrada ciega)</span><span><strong>Nivel interno:</strong> MT (50% del bloque)</span></div>
-<p>Un <strong>Order Block</strong> marca la huella de la última absorción antes de un impulso fuerte. Hay dos criterios complementarios para marcarlo — distínguelos desde el principio:</p>
-
-<ol>
-  <li><strong>Criterio operativo SMC (Playbook 1 · Cap. 5 — depende de la ubicación en el tramo):</strong> marca la vela completa (<strong>cuerpo y mechas</strong>) que originó la ruptura estructural con dos reglas distintas:
-    <ul>
-      <li><strong>En reversión (extremo / origen del CHoCH):</strong> marca la <strong>última vela que sostuvo el extremo, sin importar su color</strong> (incluso si coincide con el color de la nueva tendencia — exigir “siempre color opuesto” en un extremo es un error clásico).</li>
-      <li><strong>En continuación (retroceso en medio del tramo / BOS):</strong> aquí el OB <strong>debe ser obligatoriamente la última vela de color opuesto</strong> a la tendencia antes del impulso de continuación.</li>
-    </ul>
-  </li>
-  <li><strong>Criterio ICT clásico (validación y Mean Threshold):</strong> cerca de un soporte/POI mayor, toma la vela bajista (o <strong>velas bajistas consecutivas</strong> — juntas forman <strong>un solo OB</strong>) antes del desplazamiento que rompe el máximo del bloque. Se marca el <strong>cuerpo</strong> (incluyendo la mecha solo si se superpone a un FVG), y su punto medio es el <strong>Mean Threshold (MT · 50%)</strong>: cierres respetando el MT indican defensa fuerte; un cierre más allá del MT es alerta temprana (no invalidación automática). Invierte en resistencia para OBs bajistas.</li>
-</ol>
-
-<figure>
-  <img src="../assets/img/es-latam/g26_ob_ict.png" alt="Anatomía del Order Block ICT: 2 velas consecutivas de color opuesto formando 1 solo OB (cuerpos + MT 50%) alcista a la izquierda y bajista a la derecha, con validación por desplazamiento y defensa en MT." width="1440" height="660" loading="lazy" decoding="async">
-  <figcaption><strong>Anatomía del OB (ICT) y Mean Threshold (MT · 50%).</strong> Velas consecutivas contrarias forman un solo OB (cuerpos). El desplazamiento rompe el bloque validándolo; al retestear, cuerpos respetando el MT (50%) muestran defensa activa.</figcaption>
-</figure>
-
-<figure>
-  <img src="../assets/img/es-latam/f03_order_block.png" alt="Order Block operativo (Playbook 1): en reversión (extremo) a la izquierda vale la última vela de cualquier color (incluso verde); en continuación (medio del tramo) a la derecha es obligatoria la última vela de color opuesto." width="1440" height="660" loading="lazy" decoding="async">
-  <figcaption><strong>OB operativo (Playbook 1): Reversión × Continuación.</strong> Izquierda (reversión/CHoCH): la vela del extremo es verde y sigue siendo el OB válido. Derecha (continuación/BOS en medio del tramo): el OB debe ser obligatoriamente la última vela de color opuesto.</figcaption>
-</figure>
-
-<p><strong>¿Qué hace de alta probabilidad a un OB?</strong> Contexto HTF a favor + tres pistas juntas: (1) barrió liquidez, (2) dejó FVG superpuesto al salir y (3) rompió estructura (BOS/CHoCH). Recuerda: un OB es un <strong>POI</strong>, nunca una entrada ciega. <em>Nota sobre mitigación:</em> en el Playbook OB el bloque se considera consumido solo al atravesarlo al 100%; en el Playbook FVG y lectura ICT general, el primer toque ya cuenta como mitigación.</p>
-
-<h3 id="fvg-conceito">3.2 Fair Value Gap (FVG)</h3>
-<div class="concept-meta"><span><strong>Siglas ICT:</strong> BISI (alcista) · SIBI (bajista)</span><span><strong>Nivel interno:</strong> CE (50% del gap)</span></div>
-<p>Un <strong>Fair Value Gap</strong> es un desequilibrio de 3 velas dejado por un desplazamiento veloz en un solo sentido:</p>
-<ul>
-  <li><strong>FVG alcista (BISI):</strong> al cerrar la vela 3, el <strong>mínimo de la vela 3</strong> queda por encima del <strong>máximo de la vela 1</strong>.</li>
-  <li><strong>FVG bajista (SIBI):</strong> el <strong>máximo de la vela 3</strong> queda por debajo del <strong>mínimo de la vela 1</strong>.</li>
-</ul>
-<p>Si las mechas de las velas 1 y 3 se tocan, no existe gap. Espera siempre al cierre de la vela 3. El punto medio exacto se llama <strong>CE (Consequent Encroachment)</strong> y mide la salud de la defensa. Lee también la <strong>vela 3</strong> para evaluar su calidad inmediata:</p>
-<ul>
-  <li><strong>FVG de Reequilibrio (ideal):</strong> vela 3 calma/compacta que deja un gap limpio y bien definido para un retesteo futuro.</li>
-  <li><strong>FVG de Rechazo (precaución):</strong> vela 3 contraria fuerte que “devora” casi todo el gap de inmediato — muestra impulso débil.</li>
-  <li><strong>Breakaway Gap (fuga):</strong> vela 3 expansiva acelerando directo al DOL — muchas veces <em>no</em> regresa a llenarse; evita quedarte esperando con orden limitada.</li>
-</ul>
-
-<figure>
-  <img src="../assets/img/es-latam/g01_fvg_anatomia.png" alt="Anatomía del FVG alcista (BISI) a la izquierda y del FVG bajista (SIBI) a la derecha mostrando las velas 1, 2 y 3, el CE (50%) y el retesteo de mecha." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Anatomía del FVG (BISI × SIBI).</strong> Izquierda (alcista): brecha entre el máximo de vela 1 y mínimo de vela 3. Derecha (bajista): entre mínimo de vela 1 y máximo de vela 3. En ambos el CE (50%) mide la defensa.</figcaption>
-</figure>
-
-<p><strong>Lectura de defensa del FVG (precio, tiempo y uso único):</strong> una mecha que frena antes del CE, toca el CE o lo perfora cerrando fuera muestra <strong>defensa activa</strong>. Un cuerpo cerrando más allá del CE es advertencia; dos cierres más allá del CE — o un cierre atravesando todo el borde opuesto — invalidan la defensa. <em>Factor tiempo:</em> una defensa sana resuelve en <strong>1 a 2 velas</strong>; 3 o 4 velas “acampadas” dentro del gap delatan pérdida de momentum y riesgo de chop. Y trata cada FVG como zona de <strong>uso único</strong>: una vez mitigado, deja de reutilizar la misma caja.</p>
-
-<figure>
-  <img src="../assets/img/es-latam/g02_defesa.png" alt="Cuatro reacciones en un FVG alcista: defensa antes del CE, en el CE, mecha más allá del CE e invalidación por cierre debajo." width="1440" height="760" loading="lazy" decoding="async">
-  <figcaption><strong>Calidad de la defensa.</strong> En los casos 1–3 los cuerpos respetan el gap. En el caso 4, el cuerpo cierra debajo de toda la zona: el FVG falla y se vuelve candidato a iFVG.</figcaption>
-</figure>
-
-<h3 id="ifvg">3.3 Inversion FVG (iFVG)</h3>
-<div class="concept-meta"><span><strong>Rol:</strong> Cambio de polaridad</span><span><strong>Gatillo:</strong> Cierre de cuerpo más allá de toda la franja</span></div>
-<p>Cuando un FVG falla y una vela <strong>cierra con su cuerpo completo del otro lado</strong>, se convierte en un <strong>Inversion FVG (iFVG)</strong>. Si los vendedores dejaron un FVG bajista y los compradores lo atraviesan con fuerza, esa zona cambia de rol: lo que era resistencia pasa a actuar como soporte (y viceversa).</p>
-<p>En el Playbook 2 (Cap. 6), un cierre limpio que invierte un FVG contrario justo después de un sweep o reacción en POI es uno de los gatillos más rápidos y objetivos del SMC.</p>
-
-<figure>
-  <img src="../assets/img/es-latam/g03_ifvg.png" alt="Formación de iFVG alcista a la izquierda (cierre sobre FVG bajista) e iFVG bajista a la derecha (cierre bajo FVG alcista)." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Formación de iFVG (alcista × bajista).</strong> Frenar cerca del CE (①) aún no invierte el gap; el iFVG solo se confirma cuando el cuerpo cierra completamente más allá del borde opuesto (②), invirtiendo el rol de la zona.</figcaption>
-</figure>
-
-<h3 id="bb">3.4 Breaker Block (BB)</h3>
-<div class="concept-meta"><span><strong>Firma:</strong> Sweep del extremo (B &gt; H) + ruptura del pivote A</span><span><strong>Rol:</strong> POI de reversión o continuación</span></div>
-<p>Un <strong>Breaker Block</strong> es un Order Block que falló tras una barrida de liquidez y cambió de lado. Memoriza la secuencia <strong>H → A → B → C</strong>:</p>
-<ul>
-  <li><strong>Breaker bajista:</strong> el precio forma un máximo <strong>H</strong>, retrocede a un mínimo <strong>A</strong>, sube a un máximo más alto <strong>B sobre H</strong> (barriendo la BSL de H) y se desploma rompiendo <strong>A</strong> hasta <strong>C</strong>. La vela bajista (o bloque de soporte) en <strong>A</strong> pasa a ser el Breaker Block: cuando el precio regresa a <strong>A</strong> desde abajo, suele actuar como resistencia fuerte.</li>
-  <li><strong>Breaker alcista:</strong> el espejo exacto — mínimo <strong>L</strong>, rebote a <strong>A</strong>, barrida bajo L en <strong>B</strong>, ruptura sobre <strong>A</strong> y retesteo de <strong>A</strong> desde arriba como soporte.</li>
-</ul>
-
-<h3 id="mb">3.5 Mitigation Block (MB)</h3>
-<div class="concept-meta"><span><strong>Firma:</strong> Falla en renovar extremo (B &lt; H) + ruptura de A</span><span><strong>Rol:</strong> Retesteo tras pérdida de impulso</span></div>
-<p>El <strong>Mitigation Block</strong> es el gemelo del Breaker <strong>sin barrida del extremo previo</strong>. En el caso bajista, tras <strong>H</strong> y <strong>A</strong>, los compradores intentan subir de nuevo pero frenan antes de H (<strong>B &lt; H</strong>). Luego el precio rompe <strong>A</strong>. El bloque en A (última vela bajista antes del rebote fallido a B) se vuelve Mitigation Block: al regresar a A, los atrapados cierran en cero y la caída suele continuar.</p>
-<p><em>No confundas</em> el <strong>Mitigation Block</strong> (este patrón estructural) con el verbo <em>mitigar</em> (volver a tocar un OB o FVG normal). Tanto el BB como el MB multiplican su fuerza al <strong>superponerse con otro PD Array</strong> (ej.: BB + FVG = Unicorn, o MB + FVG/OB) — y, una vez retesteados con expansión a favor, no sigas reutilizando el mismo bloque.</p>
-
-<figure>
-  <img src="../assets/img/es-latam/g22_breaker_mitigation.png" alt="Comparación en velas entre Breaker Block (B barre H antes de romper A) a la izquierda y Mitigation Block (B queda debajo de H antes de romper A) a la derecha." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>BB × MB en velas.</strong> Izquierda (Breaker): B barre H (B &gt; H) antes de romper A — el bloque en A gira a resistencia fuerte en el retesteo. Derecha (Mitigation): B no supera H (B &lt; H), el precio rompe A y usa el bloque en A como Mitigation Block al volver.</figcaption>
-</figure>
-
-<h3 id="flip-pb">3.6 OB Flip (FP) y Propulsion Block (PB)</h3>
-<p>Dos bloques que aparecen en medio de flujo direccional fuerte:</p>
-<ul>
-  <li><strong>OB Flip (FP):</strong> el precio toca una zona de oferta, hace una reacción bajista breve que <em>no aguanta</em> y los compradores cierran arriba tanto de la oferta como del máximo que la originó. La última vela bajista creada en esa reacción se convierte en el <strong>OB Flip</strong>: mientras su mínimo se preserve hasta la ruptura, su primer retesteo da una entrada limpia de continuación.</li>
-  <li><strong>Propulsion Block (PB):</strong> en tendencia alcista, una nueva vela bajista desciende a tocar un OB alcista previo (“OB padre”) justo antes de acelerar a nuevos máximos. Esa nueva vela bajista asume el rol de <strong>Propulsion Block</strong> — un escalón intermedio cuyo punto medio del cuerpo (MT) suele defender el siguiente retroceso.</li>
-</ul>
-
-<figure>
-  <img src="../assets/img/es-latam/g23_flip_propulsion.png" alt="Comparación en velas entre OB Flip (oferta rota creando nueva demanda) a la izquierda y Propulsion Block (vela contraria tocando el OB padre) a la derecha." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>OB Flip × Propulsion Block.</strong> Izquierda: la reacción a la oferta crea un nuevo OB alcista; al cerrar por encima de la oferta, el primer retesteo al Flip dispara la continuación. Derecha: la nueva vela bajista toca el OB padre y lanza BOS — su punto medio del cuerpo (MT) defiende el siguiente retroceso.</figcaption>
-</figure>
-
-<h3 id="rb">3.7 Rejection Block (RB)</h3>
-<div class="concept-meta"><span><strong>Firma:</strong> Mechas largas rechazando un extremo de swing</span><span><strong>Marcación:</strong> Borde de cuerpos hasta la punta de mechas</span></div>
-<p>A veces el mercado barre un máximo o mínimo con violencia y deja <strong>una o varias mechas largas de rechazo</strong> sin un OB clásico prolijo. La franja que va desde el <strong>borde exterior de los cuerpos</strong> (mayor apertura/cierre en un techo; menor apertura/cierre en un piso) hasta la <strong>punta extrema de las mechas</strong> es un <strong>Rejection Block</strong>. Por qué funciona: los <strong>cuerpos</strong> concentran el volumen real y los stops, mientras las puntas de mechas son manipulación (que incluso varía entre brokers/CFDs) — barrer los cuerpos dentro de esa franja captura suficiente liquidez para disparar la reacción sin necesitar la punta absoluta. <em>Regla práctica:</em> marca Rejection Blocks solo en <strong>extremos de swing</strong>, nunca en mechas aisladas a mitad de tramo.</p>
-
-<figure>
-  <img src="../assets/img/es-latam/g24_rejection_block.png" alt="Esquema comparativo de Rejection Block bajista (franja de mechas superiores) a la izquierda y alcista (franja de mechas inferiores) a la derecha." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Rejection Block (bajista × alcista).</strong> En ambos casos, la zona abarca desde el borde exterior de los cuerpos hasta la punta extrema de las mechas; el retesteo suele reaccionar antes de alcanzar el extremo absoluto.</figcaption>
-</figure>
-
-<h3 id="bpr-unicorn">3.8 BPR y Unicorn</h3>
-<p>Dos patrones de <strong>confluencia</strong> donde dos zonas se solapan exactamente en el mismo precio:</p>
-<ul>
-  <li><strong>BPR (Balanced Price Range):</strong> superposición exacta entre un FVG bajista (SIBI) y un FVG alcista (BISI) de dos piernas opuestas consecutivas. <em>Diferencia con el iFVG:</em> en el iFVG entras al cierre de la inversión; en el BPR esperas a que el nuevo FVG cierre (vela 3), el precio retestee la intersección y cierre con fuerza fuera de ella.</li>
-  <li><strong>Unicorn:</strong> superposición entre un <strong>Breaker Block (BB)</strong> y un <strong>FVG</strong> dejado por el desplazamiento que rompió estructura tras un sweep.</li>
-</ul>
-
-<figure>
-  <img src="../assets/img/es-latam/g28_unicorn_ifvg.png" alt="Comparación en velas entre Unicorn (intersección Breaker + FVG) a la izquierda e iFVG (inversión de un único FVG) a la derecha." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>Unicorn × iFVG.</strong> Izquierda: la intersección verde donde coinciden Breaker y FVG forma el Unicorn. Derecha: un único FVG bajista invierte su polaridad tras cerrarse arriba (iFVG). Pueden coexistir.</figcaption>
-</figure>
-
-<figure>
-  <img src="../assets/img/es-latam/g25_bpr_fvg_continuacao.png" alt="Comparación en velas entre BPR (cruce de FVG bajista y alcista) a la izquierda y FVG de continuación tras BOS a la derecha." width="1440" height="640" loading="lazy" decoding="async">
-  <figcaption><strong>BPR × FVG de continuación.</strong> Izquierda: el cierre sobre el FVG bajista confirma el iFVG (Entrada 1) y el cruce con el nuevo FVG alcista forma el BPR, dando la Entrada 2 en el retesteo. Derecha: con el IRL respetado, el BOS crea un nuevo FVG de continuación cuyo 1er retesteo respetando el CE dispara a favor.</figcaption>
-</figure>
-
-<h3 id="voids-gaps">3.9 Liquidity Void, Vacuum Block y Gaps (NDOG / NWOG)</h3>
-<p>No todo espacio vacío es un FVG común. Distingue estos cuatro conceptos ligados a velocidad y reaperturas:</p>
-<ul>
-  <li><strong>Liquidity Void:</strong> un tramo direccional largo de una o varias velas extensas casi sin retroceso, con múltiples FVGs apilados. Nunca intentes adivinar techo o piso contra un void activo.</li>
-  <li><strong>Volume Imbalance (VI):</strong> pequeño salto entre el cierre de una vela y la apertura de la siguiente (normalmente con mechas solapadas). Funciona como referencia fina intradía.</li>
-  <li><strong>Vacuum Block:</strong> gap súbito provocado por un choque de volatilidad (como Payroll/CPI o reapertura de futuros).</li>
-  <li><strong>NDOG y NWOG (New Day / New Week Opening Gap):</strong> intervalo entre el cierre de una sesión y la reapertura siguiente. En futuros CME, el <strong>NDOG</strong> mide 17:00–18:00 ET (lun–jue) y el <strong>NWOG</strong> mide viernes 17:00 a domingo 18:00 ET. Los NWOGs abiertos de las últimas cinco semanas suelen actuar como imanes y barreras clave.</li>
-</ul>
-
-<h4>Tabla resumen de PD Arrays</h4>
-<table>
-  <tr><th>PD Array</th><th>Cómo nace</th><th>Cómo marcar</th><th>Uso principal</th></tr>
-  <tr><td><strong>OB (Order Block)</strong></td><td>Última absorción contraria antes del desplazamiento/ruptura</td><td>Cuerpo (ICT) o vela entera (SMC)</td><td>POI primario de entrada</td></tr>
-  <tr><td><strong>FVG</strong></td><td>Desequilibrio de 3 velas (mecha 1 no toca mecha 3)</td><td>Mecha 1 a mecha 3 · CE en 50%</td><td>IRL, retesteo de continuación</td></tr>
-  <tr><td><strong>iFVG</strong></td><td>Cierre de cuerpo atravesando todo un FVG opuesto</td><td>Misma franja del FVG invertido</td><td>Gatillo de giro / cambio de flujo</td></tr>
-  <tr><td><strong>BB (Breaker)</strong></td><td>Sweep (B &gt; H) + ruptura del pivote intermedio A</td><td>Bloque en A</td><td>POI de reversión / continuación</td></tr>
-  <tr><td><strong>MB (Mitigation)</strong></td><td>Falla en nuevo extremo (B &lt; H) + ruptura de A</td><td>Bloque en A</td><td>Retesteo tras pérdida de momento</td></tr>
-  <tr><td><strong>OB Flip (FP)</strong></td><td>Reacción contra zona opuesta que termina rota con cierre</td><td>Nuevo OB creado en la reacción</td><td>Continuación agresiva (Playbook 1)</td></tr>
-  <tr><td><strong>PB (Propulsion)</strong></td><td>Nueva vela contraria que toca un OB padre y acelera</td><td>Cuerpo de la nueva vela (MT en 50%)</td><td>Escalón de aceleración en tendencia</td></tr>
-  <tr><td><strong>RB (Rejection)</strong></td><td>Mechas largas rechazando extremo de swing</td><td>Borde de cuerpos a punta de mechas</td><td>Defensa en extremos con mechas</td></tr>
-  <tr><td><strong>BPR / Unicorn</strong></td><td>Cruce FVG+FVG (BPR) o BB+FVG (Unicorn)</td><td>Intersección exacta</td><td>Confluencia de alta precisión</td></tr>
-</table>
-
-<!-- ===================================================================== -->
-<h2 id="contexto">4. Rango, Tiempo y Contexto</h2>
-<!-- ===================================================================== -->
-<p class="lesson">Detectar un OB o FVG es solo la mitad; la otra mitad es <em>dónde</em> está dentro del rango y <em>a qué hora</em> llega el precio ahí.</p>
-
-<h3 id="range">4.1 Premium, Discount y OTE</h3>
+<h3 id="range">1.4a Premium, Discount y OTE</h3>
 <p>Traza el Fibonacci del origen al final de la pierna del último BOS (el <em>dealing range</em> activo), con el <strong>0 al final de la pierna</strong> y el <strong>1 en el origen</strong>. Recuerda que el concepto es visual: <strong>mitad superior del rango = caro (Premium)</strong> y <strong>mitad inferior = barato (Discount)</strong> — y el dealing range externo del HTF siempre prevalece sobre micro-piernas internas del LTF:</p>
 <ul>
   <li><strong>Equilibrium (50% / 0,5):</strong> línea media del rango (léela como zona, no como un tick exacto).</li>
@@ -488,7 +327,7 @@
   <figcaption><strong>Premium, Discount y OTE.</strong> En una pierna alcista, comprar debajo del 50% (especialmente en 62%–79% OTE) deja el stop corto y el objetivo amplio.</figcaption>
 </figure>
 
-<h3 id="poi">4.2 POI Relevante</h3>
+<h3 id="poi">1.4b POI Relevante</h3>
 <p>Un <strong>POI (Point of Interest)</strong> es la zona de temporalidad mayor (OB, FVG o Breaker de H4 o M15) donde esperas reacción. Un POI de calidad reúne tres ingredientes:</p>
 <ol>
   <li>El precio <strong>barrió liquidez</strong> justo antes de crear la zona.</li>
@@ -506,49 +345,44 @@
   <figcaption>Los tres pilares de un POI limpio: barrida de liquidez, desplazamiento con FVG y ruptura de estructura.</figcaption>
 </figure>
 
-<h3 id="sessoes">4.3 Sesiones y Killzones</h3>
-<p>El mercado a las 12:30 ET (almuerzo de Nueva York) no se comporta como a las 09:30 ET (apertura). En SMC/ICT, <strong>tiempo equivale a volatilidad</strong> en dos escalas: el <strong>calendario económico</strong> dicta la volatilidad del HTF (qué días de la semana expanden), mientras las <strong>Killzones</strong> concentran la liquidez y el desplazamiento en LTF donde entra el volumen institucional:</p>
-
-<table class="zone-times">
-  <tr><th scope="col">Sesión / Killzone</th><th scope="col">Forex / Global (ET)</th><th scope="col">Índices EE. UU. · NQ/ES (ET)</th><th scope="col">Rol típico</th></tr>
-  <tr><th scope="row">Asia</th><td>20:00–00:00</td><td>20:00–00:00</td><td>Rango inicial / acumulación en pares USD e índices EE. UU.</td></tr>
-  <tr><th scope="row">Londres</th><td>02:00–05:00</td><td>02:00–05:00</td><td>Barre un extremo de Asia (manipulación) o abre 1ª expansión</td></tr>
-  <tr><th scope="row">Nueva York AM</th><td>07:00–10:00</td><td>08:30–11:00 <em>(Opening Range 09:30–10:30)</em></td><td>Datos macro EE. UU., apertura bursátil y mayor volumen</td></tr>
-  <tr><th scope="row">London Close / NY PM</th><td>10:00–12:00</td><td>13:30–16:00 <em>(Closing Hour 15:00–16:00)</em></td><td>Ajuste de mediodía (FX) o 2ª pierna / cierre (Índices)</td></tr>
-</table>
-
-<p><strong>Regla de los “Big Three” (CPI, NFP [viernes] y FOMC):</strong> estos tres eventos de altísimo impacto suelen frenar el precio en chop antes del anuncio (incluso la víspera de CPI/FOMC suele consolidar) y provocan slippage extremo en la salida — nunca mantengas posiciones cruzando el minuto del dato. Las jornadas más limpias de la semana ocurren cuando el precio llega a un <strong>POI de HTF alineado a la volatilidad de una noticia programada</strong>, operando <em>después</em> de que cierre la vela del dato.</p>
-<p><strong>Regla de huso horario:</strong> configura siempre el gráfico en la <strong>zona horaria oficial de la bolsa del activo</strong> (<code>America/New_York</code> para Forex/NQ/ES — las Killzones globales permanecen siempre ancladas a la hora local de Nueva York aunque Reino Unido/Europa cambien de horario de verano en semanas distintas). Nunca marques rangos en sesiones cerradas ni inventes PDH/PDL en feriados.</p>
-
-<h3 id="amd">4.4 AMD (Power of Three)</h3>
-<p>El modelo <strong>AMD</strong> (<em>Accumulation, Manipulation, Distribution</em> — <strong>Power of Three / PO3</strong>) une tiempo, liquidez y dirección en una sola historia:</p>
-<ol>
-  <li><strong>Acumulación (A):</strong> el precio lateraliza en un rango estrecho construyendo BSL arriba y SSL abajo.</li>
-  <li><strong>Manipulación (M — <em>Judas Swing</em>):</strong> movimiento engañoso fuera de un borde del rango — barriendo liquidez cercana o tocando un FVG/POI intacto — para atrapar rupturas falsas, usualmente cerca de una apertura clave (00:00 o 09:30 ET).</li>
-  <li><strong>Distribución (D):</strong> retorno rápido al interior y expansión decidida hacia la liquidez opuesta (la narrativa del HTF decide si distribuye Londres o Nueva York).</li>
-</ol>
-<p>El AMD es fractal y explica la anatomía de la vela: al alza sigue <strong>OLHC</strong> (<em>Open → Low → High → Close</em>: abre, forma el mínimo contra la apertura, expande al máximo y cierra); a la baja, <strong>OHLC</strong> (<em>Open → High → Low → Close</em>). Por eso el Playbook 2 (Cap. 6.3) espera a que el precio recupere el <strong>bloque de aperturas</strong> antes de entrar — recuperar las aperturas confirma que el Judas Swing terminó. Al encajar este ciclo en la rotación IRL ↔ ERL de una temporalidad mayor se forma el <strong>Market Maker Model (MMXM)</strong>: consolidación inicial, caída controlada hacia un POI de HTF, reversión con ruptura/iFVG y retorno rápido limpiando la liquidez dejada en el camino.</p>
+<h3 id="ob-conceito">1.5 Order Blocks (Solo lo que Importa)</h3>
+<div class="concept-meta"><span><strong>Rol:</strong> POI de entrada del Playbook 1</span><span><strong>Nivel interno:</strong> 50% MT</span></div>
+<p>Para el <strong>Playbook 1</strong>, solo necesitas <strong>una definición operativa de OB</strong>: marca la <strong>vela completa (máximo a mínimo, con mechas)</strong> en el extremo que originó el <strong>CHoCH</strong> en M1 — sin importar el color. En un OB grande donde entrar en el borde reduce el objetivo por debajo de 3R, refina el límite al <strong>50% del bloque (MT)</strong> manteniendo el stop fuera del extremo.</p>
 
 <figure>
-  <img src="../assets/img/es-latam/g20_rota_killzones_amd.png" alt="Modelo AMD intradía: Asia acumula, Londres barre el mínimo y Nueva York distribuye al alza." width="1440" height="620" loading="lazy" decoding="async">
-  <figcaption><strong>AMD intradía clásico.</strong> Asia forma el rango, Londres barre el mínimo (Judas Swing) y regresa adentro, y Nueva York entrega la expansión hacia la liquidez superior.</figcaption>
+  <img src="../assets/img/es-latam/f03_order_block.png" alt="Order Block operativo (Playbook 1): en el extremo del CHoCH vale cualquier color; en el BOS OB de Sniper vale la última vela contraria." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>OB Operativo (Playbook 1).</strong> Izquierda (extremo CHoCH): marca la vela extrema sin importar su color. Derecha (BOS OB Sniper): última vela contraria antes del BOS en M1.</figcaption>
 </figure>
 
-<h3 id="condicoes">4.5 Condiciones de Mercado y Sesgo Diario</h3>
-<p>Antes de buscar gatillo en M1, responde la pregunta más rentable del SMC: <strong>¿hoy estamos en condición de Alta Probabilidad (HP) o de Baja Probabilidad (LP)?</strong></p>
-<ul>
-  <li><strong>Prueba rápida de 1 minuto (HP × LP):</strong> una condición de <strong>Alta Probabilidad</strong> es claramente unilateral — en menos de un minuto en D1/H4/M15 solo un lado tiene sentido lógico. Si puedes argumentar compras y ventas por igual (“sesgo 50/50”), estás en <strong>Baja Probabilidad</strong>: quédate fuera o reduce drásticamente el riesgo.</li>
-  <li><strong>Detector de Consolidación / Seek &amp; Destroy (3 señales):</strong> (1) el precio barrió <em>ambos</em> lados (BSL y SSL) o acaba de entregar un DOL mayor del HTF; (2) gravita alrededor del <strong>equilibrio del 50%</strong> del rango; (3) los PD Arrays del HTF dejan de dar seguimiento (velas con mucha mecha, sin FVGs limpios). <em>Cómo salir del chop:</em> no adivines rupturas — espera un desplazamiento real de HTF dejando FVG fuera del rango (a menudo detonado por noticias).</li>
-  <li><strong>Sesgo diario simple y corredor de contexto:</strong> lee el respeto vs. irrespeto en el primer toque a los FVGs del HTF (respetar BISI y romper SIBI mantiene sesgo alcista; la inversión obliga a reevaluar) y opera solo dentro del <strong>corredor</strong> desde un <strong>POI de HTF intacto</strong> hasta el <strong>primer POI/DOL opuesto de HTF</strong>. Al tocar ese objetivo mayor, deja de clicar en LTF y espera nuevo contexto.</li>
-</ul>
+<div class="box note">
+  <p><strong>Nota sobre OBs de Continuación (por qué no marcamos cada retroceso):</strong> bajo la regla de la “última vela contraria antes de un BOS”, <em>literalmente cada pullback en tendencia forma un OB de continuación</em>. Marcar retrocesos aleatorios satura el gráfico. En el Playbook 1, el <strong>único</strong> OB de continuación que operamos es el <strong>BOS OB de Sniper</strong> inmediatamente después de un CHoCH fresco en M1 dentro de Descuento/Premium M15.</p>
+  <p><strong>Nota sobre el OB Clásico de ICT:</strong> en la definición clásica de ICT, el OB agrupa los <em>cuerpos</em> contrarios consecutivos antes del desplazamiento, con <strong>Mean Threshold (MT · 50%)</strong> en los cuerpos. Útil como referencia, aunque el Playbook 1 usa la regla mecánica de vela completa anterior.</p>
+</div>
 
-<figure>
-  <img src="../assets/img/es-latam/g34_condicoes_hp_lp.png" alt="Comparación visual entre Alta Probabilidad (corredor unilateral respetando FVGs de Discount desde un POI de HTF hasta el DOL) a la izquierda y Baja Probabilidad Seek & Destroy (barriendo BSL y SSL y gravitando al 50% con velas llenas de mecha) a la derecha." width="1440" height="680" loading="lazy" decoding="async">
-  <figcaption><strong>Alta Probabilidad (HP) × Seek &amp; Destroy (LP).</strong> Izquierda: el precio sale de un POI de HTF respetando FVGs en cadena hacia el DOL (solo un lado tiene sentido). Derecha: barre ambos extremos y gravita al 50% — quédate fuera hasta ver desplazamiento real de HTF.</figcaption>
-</figure>
+<details class="kit" id="ob-variants-note"><summary><strong>Nota de Referencia · Otras Variantes de OB (No Requeridas en Playbooks 1 y 2)</strong></summary>
+  <p>Verás varias variantes de OB en material SMC/ICT. <strong>No</strong> las necesitas para ejecutar los Playbooks 1 o 2 — consérvalas solo como vocabulario:</p>
+  <ul>
+    <li id="mb"><strong>Mitigation Block (MB):</strong> gemelo del Breaker sin sweep del extremo previo (máximo más bajo <code>B &lt; H</code> seguido de ruptura del pivote <code>A</code>).</li>
+    <li id="flip-pb"><strong>OB Flip (FP) y Propulsion Block (PB):</strong> OB Flip es una breve reacción contra oferta/demanda que se rompe y cambia polaridad; Propulsion Block es una vela contraria nueva que toca el OB padre antes de acelerar.</li>
+    <li id="rb"><strong>Rejection Block (RB):</strong> franja de mechas entre los bordes externos de los cuerpos y la punta extrema de la mecha en máximos/mínimos.</li>
+  </ul>
+  <figure>
+    <img src="../assets/img/es-latam/g26_ob_ict.png" alt="Anatomía clásica del Order Block ICT con Mean Threshold 50%." width="1440" height="660" loading="lazy" decoding="async">
+    <figcaption><strong>OB Clásico de ICT (referencia).</strong> Cuerpos contrarios consecutivos con MT 50%.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/es-latam/g23_flip_propulsion.png" alt="Comparativo de referencia entre OB Flip y Propulsion Block." width="1440" height="620" loading="lazy" decoding="async">
+    <figcaption><strong>OB Flip vs. Propulsion Block (referencia).</strong></figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/es-latam/g24_rejection_block.png" alt="Diagrama de referencia del Rejection Block bajista y alcista." width="1440" height="620" loading="lazy" decoding="async">
+    <figcaption><strong>Rejection Block (referencia).</strong></figcaption>
+  </figure>
+</details>
 
 <!-- ===================================================================== -->
-<h2 id="ob">5. Playbook 1 · Order Block (B3 IND / WIN · M15 / M1)</h2>
+
+<h2 id="ob">2. Playbook 1 · Order Block (B3 IND / WIN · M15 / M1)</h2>
 <!-- ===================================================================== -->
 <p class="lesson">Ejecución precisa con <strong>órdenes limitadas</strong> en el borde del Order Block tras confirmación estructural en M1, buscando al menos 3R.</p>
 
@@ -556,21 +390,7 @@
   <p><strong>Calibración de Mercado · Playbook 1 (B3 Brasil — IND / WIN):</strong> <strong>Instrumento:</strong> Futuros del Índice Ibovespa (<code>IND</code> / <code>WIN</code>) · <strong>Huso Horario:</strong> BRT (<code>America/Sao_Paulo</code>), ventana principal <code>09:00–12:00 BRT</code> · <strong>Tick:</strong> 5 puntos (<code>WIN</code>) · <strong>Ejecución:</strong> orden límite 2 ticks delante del OB extremo en M1 (o 50% MT en OBs grandes) · <strong>Stop:</strong> 3 ticks más allá del OB/extremo · <strong>Gestión:</strong> breakeven en <strong>+1,33R</strong> (proporción 200/150 escalada a volatilidad) y objetivo fijo <strong>+3R</strong> · <strong>Acortamiento Fib:</strong> piernas M15 &gt; 1.500 pts. Para otro mercado, recalibra horarios, buffers y umbrales de volatilidad.</p>
 </div>
 
-<h3 id="modelos-comparativo">5.1 Comparativo: Playbook OB × Playbook FVG/iFVG</h3>
-<p>Compara ambos playbooks de este manual lado a lado. <strong>Elige solo uno por vez</strong> para entrenar y operar.</p>
-
-<table class="plan-compare">
-  <tr><th scope="col">Criterio</th><th scope="col">Playbook 1 · Order Block (Cap. 5)</th><th scope="col">Playbook 2 · FVG / iFVG (Cap. 6)</th></tr>
-  <tr><th scope="row">Mercado Objetivo</th><td><strong>Futuros Ibovespa B3 Brasil (IND / WIN · BRT · tick 5 pts)</strong></td><td><strong>Futuros Nasdaq-100 CME (NQ / MNQ · ET · tick 0,25 pt)</strong></td></tr>
-  <tr><th scope="row">Mapa / Contexto</th><td>M15 (sesgo, rango 0–1 y POI), apoyado por H4/D1</td><td>D1, H4 y M15 (DOL, aperturas, NWOG y escenarios AMD)</td></tr>
-  <tr><th scope="row">Zona de entrada</th><td>Última vela contraria a la ruptura (con mechas)</td><td>FVG, iFVG, FPFVG, BPR y Breaker</td></tr>
-  <tr><th scope="row">Tipo de orden</th><td><strong>Orden limitada</strong> en el borde cercano del OB en M1</td><td><strong>Orden a mercado</strong> al cierre de la vela gatillo (M1–M5)</td></tr>
-  <tr><th scope="row">Stop loss</th><td>Más allá del OB y cualquier liquidez pegada</td><td>Estrictamente <em>fuera</em> del borde lejano del FVG defendido y del extremo barrido (+ buffer)</td></tr>
-  <tr><th scope="row">Objetivo y gestión</th><td>Mínimo <strong>3R</strong> (BE definido en R antes de enviar)</td><td>Objetivo fijo <strong>2R</strong> · BE en +1R · sin parciales</td></tr>
-  <tr><th scope="row">Ideal si prefieres…</th><td>Paciencia, alto R:R (3R+) y órdenes limitadas</td><td>Confirmación de impulso al cierre sin perder retrocesos</td></tr>
-</table>
-
-<h3 id="ob-mapa">5.2 El Mapa del M15</h3>
+<h3 id="ob-mapa">2.1 El Mapa del M15</h3>
 <p>Antes de mirar M1, construye el mapa del M15 usando solo <strong>velas cerradas</strong>:</p>
 <ol>
   <li><strong>Dirección:</strong> marca el último BOS (tendencia confirmada) o el último CHoCH (alerta de giro).</li>
@@ -583,7 +403,7 @@
   <figcaption><strong>Mapa bajista en M15.</strong> Arriba de 50% es premium (zona de ventas a favor); el OB de M15 en el techo actúa como POI principal.</figcaption>
 </figure>
 
-<h3 id="ob-entradas">5.3 Las Tres Entradas: Risk, Sniper y Confirmation</h3>
+<h3 id="ob-entradas">2.2 Las Tres Entradas: Risk, Sniper y Confirmation</h3>
 <p>Las tres exigen al menos un <strong>CHoCH de swing en M1</strong> (usamos aquí el filtro conservador con cierre de cuerpo, aunque en las clases originales el CHoCH ya vale con mecha) y swings independientes (≥3 velas, al menos una de color contrario, sin velas compartidas):</p>
 
 <table>
@@ -626,7 +446,7 @@
   <figcaption><strong>Confirmation Entry.</strong> Contra un M15 bajista, M1 gira abajo con CHoCH + BOS. Ignoramos el OB del BOS y esperamos el OB del CHoCH en la punta apuntando al 50% del tramo actual de M15.</figcaption>
 </figure>
 
-<h3 id="ob-ordem">5.4 Orden, Stop, Objetivo y Gestión</h3>
+<h3 id="ob-ordem">2.3 Orden, Stop, Objetivo y Gestión</h3>
 <ul>
   <li><strong>Entrada (reproducible por un trader real):</strong> en bloques normales, coloca la orden limitada <strong>2 a 3 ticks antes del borde del OB</strong> (debajo de un OB bajista o arriba de un OB alcista) para no quedarte fuera por un tick. En un OB <em>muy grande</em> donde el borde encarece demasiado el stop (&lt; 3R), mantén el stop protegido detrás del bloque y mueve la <strong>entrada</strong> al <strong>50% del OB (MT)</strong> para recuperar la relación ≥ 3R. <em>(Nota: en este playbook, el 50% MT puede medirse sobre todo el rango del OB operativo, mechas incluidas, como en los WIN Caso 3.)</em></li>
   <li><strong>Stop técnico:</strong> siempre <strong>unos ticks más allá</strong> del extremo del OB / giro (y detrás de cualquier liquidez pegada), dando margen a spread y volatilidad — nunca metas el stop estructural dentro del bloque.</li>
@@ -644,7 +464,7 @@
   <figcaption><strong>Espacio al objetivo.</strong> Mismo destino, stops distintos: el caso A ofrece 3R (válido); en B el stop más largo baja a 2R (descartado).</figcaption>
 </figure>
 
-<h3 id="ob-filtros">5.5 Filtros, Vetos y 2-Bar SFP</h3>
+<h3 id="ob-filtros">2.4 Filtros, Vetos y 2-Bar SFP</h3>
 <p>Gran parte de la consistencia en el Playbook OB está en saber <strong>cuándo cancelar o no entrar</strong>:</p>
 <ul>
   <li><strong>Ruptura interna ≠ CHoCH de swing:</strong> no te adelantes en una mini ruptura interna.</li>
@@ -670,7 +490,7 @@
   <p><strong>Checklist oficial del Playbook 1:</strong> revisa el <a href="#ob-checklist">Checklist del Playbook 1 (Sección 5.7)</a> abajo (con botón para copiar en Markdown) o la versión completa en <a href="#kit-ck-ob">D.3 del Kit del Trader</a>.</p>
 </div>
 
-<h3 id="ob-exemplos">5.6 Casos Reales en Gráfico (B3 WIN · M15 + M1 · BRT)</h3>
+<h3 id="ob-exemplos">2.5 Casos Reales en Gráfico (B3 WIN · M15 + M1 · BRT)</h3>
 <p>Diez casos reales completos en <strong>Futuros Ibovespa B3 (WIN · BRT)</strong> con doble panel <strong>M15 (contexto) + M1 (ejecución)</strong>, cubriendo el 100% del Playbook 1: Entradas de Riesgo (venta y compra), refinamiento 50% MT en OB grande, Sniper ejecutada, Sniper (−1R) → reentrada en CHoCH OB (+3R · +2R neto), Sniper cancelada, Confirmación contra-M15 (+3R y BE +1,33R), stop válido del plan y veto de ubicación. Los 5 casos de jun–nov 2026 están verificados tick a tick contra operaciones reales de B3.</p>
 
 <div class="case-card">
@@ -763,7 +583,7 @@
   </figure>
 </div>
 
-<h3 id="ob-checklist">5.7 Checklist del Playbook 1 (Order Block)</h3>
+<h3 id="ob-checklist">2.6 Checklist del Playbook 1 (Order Block)</h3>
 <div class="pb-ck-wrap">
   <div class="pb-ck-head">
     <h4>Checklist · Playbook 1 (Order Block · M15 + M1)</h4>
@@ -800,7 +620,129 @@
 </div>
 
 <!-- ===================================================================== -->
-<h2 id="fvg">6. Playbook 2 · FVG / iFVG (NQ / MNQ)</h2>
+<h2 id="zonas">3. Desequilibrio, Tiempo y Contexto (Para el Playbook 2)</h2>
+<!-- ===================================================================== -->
+<p class="lesson">Con el Playbook 1 dominado, agrega solo los seis bloques que usa el Playbook 2: FVG, iFVG, Breaker/BPR/Unicorn, gaps de sesión, Killzones/AMD y condiciones HP vs. LP.</p>
+
+<h3 id="fvg-conceito">3.1 Fair Value Gap (FVG)</h3>
+<div class="concept-meta"><span><strong>Siglas ICT:</strong> BISI (alcista) · SIBI (bajista)</span><span><strong>Nivel interno:</strong> CE (50% del gap)</span></div>
+<p>Un <strong>Fair Value Gap</strong> es un desequilibrio de 3 velas dejado por un desplazamiento veloz en un solo sentido:</p>
+<ul>
+  <li><strong>FVG alcista (BISI):</strong> al cerrar la vela 3, el <strong>mínimo de la vela 3</strong> queda por encima del <strong>máximo de la vela 1</strong>.</li>
+  <li><strong>FVG bajista (SIBI):</strong> el <strong>máximo de la vela 3</strong> queda por debajo del <strong>mínimo de la vela 1</strong>.</li>
+</ul>
+<p>Si las mechas de las velas 1 y 3 se tocan, no existe gap. Espera siempre al cierre de la vela 3. El punto medio exacto se llama <strong>CE (Consequent Encroachment)</strong> y mide la salud de la defensa. Lee también la <strong>vela 3</strong> para evaluar su calidad inmediata:</p>
+<ul>
+  <li><strong>FVG de Reequilibrio (ideal):</strong> vela 3 calma/compacta que deja un gap limpio y bien definido para un retesteo futuro.</li>
+  <li><strong>FVG de Rechazo (precaución):</strong> vela 3 contraria fuerte que “devora” casi todo el gap de inmediato — muestra impulso débil.</li>
+  <li><strong>Breakaway Gap (fuga):</strong> vela 3 expansiva acelerando directo al DOL — muchas veces <em>no</em> regresa a llenarse; evita quedarte esperando con orden limitada.</li>
+</ul>
+
+<figure>
+  <img src="../assets/img/es-latam/g01_fvg_anatomia.png" alt="Anatomía del FVG alcista (BISI) a la izquierda y del FVG bajista (SIBI) a la derecha mostrando las velas 1, 2 y 3, el CE (50%) y el retesteo de mecha." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Anatomía del FVG (BISI × SIBI).</strong> Izquierda (alcista): brecha entre el máximo de vela 1 y mínimo de vela 3. Derecha (bajista): entre mínimo de vela 1 y máximo de vela 3. En ambos el CE (50%) mide la defensa.</figcaption>
+</figure>
+
+<p><strong>Lectura de defensa del FVG (precio, tiempo y uso único):</strong> una mecha que frena antes del CE, toca el CE o lo perfora cerrando fuera muestra <strong>defensa activa</strong>. Un cuerpo cerrando más allá del CE es advertencia; dos cierres más allá del CE — o un cierre atravesando todo el borde opuesto — invalidan la defensa. <em>Factor tiempo:</em> una defensa sana resuelve en <strong>1 a 2 velas</strong>; 3 o 4 velas “acampadas” dentro del gap delatan pérdida de momentum y riesgo de chop. Y trata cada FVG como zona de <strong>uso único</strong>: una vez mitigado, deja de reutilizar la misma caja.</p>
+
+<figure>
+  <img src="../assets/img/es-latam/g02_defesa.png" alt="Cuatro reacciones en un FVG alcista: defensa antes del CE, en el CE, mecha más allá del CE e invalidación por cierre debajo." width="1440" height="760" loading="lazy" decoding="async">
+  <figcaption><strong>Calidad de la defensa.</strong> En los casos 1–3 los cuerpos respetan el gap. En el caso 4, el cuerpo cierra debajo de toda la zona: el FVG falla y se vuelve candidato a iFVG.</figcaption>
+</figure>
+
+<h3 id="ifvg">3.2 Inversion FVG (iFVG)</h3>
+<div class="concept-meta"><span><strong>Rol:</strong> Cambio de polaridad</span><span><strong>Gatillo:</strong> Cierre de cuerpo más allá de toda la franja</span></div>
+<p>Cuando un FVG falla y una vela <strong>cierra con su cuerpo completo del otro lado</strong>, se convierte en un <strong>Inversion FVG (iFVG)</strong>. Si los vendedores dejaron un FVG bajista y los compradores lo atraviesan con fuerza, esa zona cambia de rol: lo que era resistencia pasa a actuar como soporte (y viceversa).</p>
+<p>En el Playbook 2 (Cap. 6), un cierre limpio que invierte un FVG contrario justo después de un sweep o reacción en POI es uno de los gatillos más rápidos y objetivos del SMC.</p>
+
+<figure>
+  <img src="../assets/img/es-latam/g03_ifvg.png" alt="Formación de iFVG alcista a la izquierda (cierre sobre FVG bajista) e iFVG bajista a la derecha (cierre bajo FVG alcista)." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Formación de iFVG (alcista × bajista).</strong> Frenar cerca del CE (①) aún no invierte el gap; el iFVG solo se confirma cuando el cuerpo cierra completamente más allá del borde opuesto (②), invirtiendo el rol de la zona.</figcaption>
+</figure>
+
+<h3 id="bb">3.3 Breaker Block (BB)</h3>
+<div class="concept-meta"><span><strong>Firma:</strong> Sweep del extremo (B &gt; H) + ruptura del pivote A</span><span><strong>Rol:</strong> POI de reversión o continuación</span></div>
+<p>Un <strong>Breaker Block</strong> es un Order Block que falló tras una barrida de liquidez y cambió de lado. Memoriza la secuencia <strong>H → A → B → C</strong>:</p>
+<ul>
+  <li><strong>Breaker bajista:</strong> el precio forma un máximo <strong>H</strong>, retrocede a un mínimo <strong>A</strong>, sube a un máximo más alto <strong>B sobre H</strong> (barriendo la BSL de H) y se desploma rompiendo <strong>A</strong> hasta <strong>C</strong>. La vela bajista (o bloque de soporte) en <strong>A</strong> pasa a ser el Breaker Block: cuando el precio regresa a <strong>A</strong> desde abajo, suele actuar como resistencia fuerte.</li>
+  <li><strong>Breaker alcista:</strong> el espejo exacto — mínimo <strong>L</strong>, rebote a <strong>A</strong>, barrida bajo L en <strong>B</strong>, ruptura sobre <strong>A</strong> y retesteo de <strong>A</strong> desde arriba como soporte.</li>
+</ul>
+
+<figure>
+  <img src="../assets/img/es-latam/g22_breaker_mitigation.png" alt="Comparación en velas entre Breaker Block (B barre H antes de romper A) a la izquierda y Mitigation Block (B queda debajo de H antes de romper A) a la derecha." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>BB × MB en velas.</strong> Izquierda (Breaker): B barre H (B &gt; H) antes de romper A — el bloque en A gira a resistencia fuerte en el retesteo. Derecha (Mitigation): B no supera H (B &lt; H), el precio rompe A y usa el bloque en A como Mitigation Block al volver.</figcaption>
+</figure>
+
+<h3 id="bpr-unicorn">3.4 BPR y Unicorn</h3>
+<p>Dos patrones de <strong>confluencia</strong> donde dos zonas se solapan exactamente en el mismo precio:</p>
+<ul>
+  <li><strong>BPR (Balanced Price Range):</strong> superposición exacta entre un FVG bajista (SIBI) y un FVG alcista (BISI) de dos piernas opuestas consecutivas. <em>Diferencia con el iFVG:</em> en el iFVG entras al cierre de la inversión; en el BPR esperas a que el nuevo FVG cierre (vela 3), el precio retestee la intersección y cierre con fuerza fuera de ella.</li>
+  <li><strong>Unicorn:</strong> superposición entre un <strong>Breaker Block (BB)</strong> y un <strong>FVG</strong> dejado por el desplazamiento que rompió estructura tras un sweep.</li>
+</ul>
+
+<figure>
+  <img src="../assets/img/es-latam/g28_unicorn_ifvg.png" alt="Comparación en velas entre Unicorn (intersección Breaker + FVG) a la izquierda e iFVG (inversión de un único FVG) a la derecha." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>Unicorn × iFVG.</strong> Izquierda: la intersección verde donde coinciden Breaker y FVG forma el Unicorn. Derecha: un único FVG bajista invierte su polaridad tras cerrarse arriba (iFVG). Pueden coexistir.</figcaption>
+</figure>
+
+<figure>
+  <img src="../assets/img/es-latam/g25_bpr_fvg_continuacao.png" alt="Comparación en velas entre BPR (cruce de FVG bajista y alcista) a la izquierda y FVG de continuación tras BOS a la derecha." width="1440" height="640" loading="lazy" decoding="async">
+  <figcaption><strong>BPR × FVG de continuación.</strong> Izquierda: el cierre sobre el FVG bajista confirma el iFVG (Entrada 1) y el cruce con el nuevo FVG alcista forma el BPR, dando la Entrada 2 en el retesteo. Derecha: con el IRL respetado, el BOS crea un nuevo FVG de continuación cuyo 1er retesteo respetando el CE dispara a favor.</figcaption>
+</figure>
+
+<h3 id="voids-gaps">3.5 Liquidity Void, Vacuum Block y Gaps (NDOG / NWOG)</h3>
+<p>No todo espacio vacío es un FVG común. Distingue estos cuatro conceptos ligados a velocidad y reaperturas:</p>
+<ul>
+  <li><strong>Liquidity Void:</strong> un tramo direccional largo de una o varias velas extensas casi sin retroceso, con múltiples FVGs apilados. Nunca intentes adivinar techo o piso contra un void activo.</li>
+  <li><strong>Volume Imbalance (VI):</strong> pequeño salto entre el cierre de una vela y la apertura de la siguiente (normalmente con mechas solapadas). Funciona como referencia fina intradía.</li>
+  <li><strong>Vacuum Block:</strong> gap súbito provocado por un choque de volatilidad (como Payroll/CPI o reapertura de futuros).</li>
+  <li><strong>NDOG y NWOG (New Day / New Week Opening Gap):</strong> intervalo entre el cierre de una sesión y la reapertura siguiente. En futuros CME, el <strong>NDOG</strong> mide 17:00–18:00 ET (lun–jue) y el <strong>NWOG</strong> mide viernes 17:00 a domingo 18:00 ET. Los NWOGs abiertos de las últimas cinco semanas suelen actuar como imanes y barreras clave.</li>
+</ul>
+
+<h3 id="sessoes">3.6 Sesiones y Killzones</h3>
+<p>El mercado a las 12:30 ET (almuerzo de Nueva York) no se comporta como a las 09:30 ET (apertura). En SMC/ICT, <strong>tiempo equivale a volatilidad</strong> en dos escalas: el <strong>calendario económico</strong> dicta la volatilidad del HTF (qué días de la semana expanden), mientras las <strong>Killzones</strong> concentran la liquidez y el desplazamiento en LTF donde entra el volumen institucional:</p>
+
+<table class="zone-times">
+  <tr><th scope="col">Sesión / Killzone</th><th scope="col">Forex / Global (ET)</th><th scope="col">Índices EE. UU. · NQ/ES (ET)</th><th scope="col">Rol típico</th></tr>
+  <tr><th scope="row">Asia</th><td>20:00–00:00</td><td>20:00–00:00</td><td>Rango inicial / acumulación en pares USD e índices EE. UU.</td></tr>
+  <tr><th scope="row">Londres</th><td>02:00–05:00</td><td>02:00–05:00</td><td>Barre un extremo de Asia (manipulación) o abre 1ª expansión</td></tr>
+  <tr><th scope="row">Nueva York AM</th><td>07:00–10:00</td><td>08:30–11:00 <em>(Opening Range 09:30–10:30)</em></td><td>Datos macro EE. UU., apertura bursátil y mayor volumen</td></tr>
+  <tr><th scope="row">London Close / NY PM</th><td>10:00–12:00</td><td>13:30–16:00 <em>(Closing Hour 15:00–16:00)</em></td><td>Ajuste de mediodía (FX) o 2ª pierna / cierre (Índices)</td></tr>
+</table>
+
+<p><strong>Regla de los “Big Three” (CPI, NFP [viernes] y FOMC):</strong> estos tres eventos de altísimo impacto suelen frenar el precio en chop antes del anuncio (incluso la víspera de CPI/FOMC suele consolidar) y provocan slippage extremo en la salida — nunca mantengas posiciones cruzando el minuto del dato. Las jornadas más limpias de la semana ocurren cuando el precio llega a un <strong>POI de HTF alineado a la volatilidad de una noticia programada</strong>, operando <em>después</em> de que cierre la vela del dato.</p>
+<p><strong>Regla de huso horario:</strong> configura siempre el gráfico en la <strong>zona horaria oficial de la bolsa del activo</strong> (<code>America/New_York</code> para Forex/NQ/ES — las Killzones globales permanecen siempre ancladas a la hora local de Nueva York aunque Reino Unido/Europa cambien de horario de verano en semanas distintas). Nunca marques rangos en sesiones cerradas ni inventes PDH/PDL en feriados.</p>
+
+<h3 id="amd">3.7 AMD (Power of Three)</h3>
+<p>El modelo <strong>AMD</strong> (<em>Accumulation, Manipulation, Distribution</em> — <strong>Power of Three / PO3</strong>) une tiempo, liquidez y dirección en una sola historia:</p>
+<ol>
+  <li><strong>Acumulación (A):</strong> el precio lateraliza en un rango estrecho construyendo BSL arriba y SSL abajo.</li>
+  <li><strong>Manipulación (M — <em>Judas Swing</em>):</strong> movimiento engañoso fuera de un borde del rango — barriendo liquidez cercana o tocando un FVG/POI intacto — para atrapar rupturas falsas, usualmente cerca de una apertura clave (00:00 o 09:30 ET).</li>
+  <li><strong>Distribución (D):</strong> retorno rápido al interior y expansión decidida hacia la liquidez opuesta (la narrativa del HTF decide si distribuye Londres o Nueva York).</li>
+</ol>
+<p>El AMD es fractal y explica la anatomía de la vela: al alza sigue <strong>OLHC</strong> (<em>Open → Low → High → Close</em>: abre, forma el mínimo contra la apertura, expande al máximo y cierra); a la baja, <strong>OHLC</strong> (<em>Open → High → Low → Close</em>). Por eso el Playbook 2 (Cap. 6.3) espera a que el precio recupere el <strong>bloque de aperturas</strong> antes de entrar — recuperar las aperturas confirma que el Judas Swing terminó. Al encajar este ciclo en la rotación IRL ↔ ERL de una temporalidad mayor se forma el <strong>Market Maker Model (MMXM)</strong>: consolidación inicial, caída controlada hacia un POI de HTF, reversión con ruptura/iFVG y retorno rápido limpiando la liquidez dejada en el camino.</p>
+
+<figure>
+  <img src="../assets/img/es-latam/g20_rota_killzones_amd.png" alt="Modelo AMD intradía: Asia acumula, Londres barre el mínimo y Nueva York distribuye al alza." width="1440" height="620" loading="lazy" decoding="async">
+  <figcaption><strong>AMD intradía clásico.</strong> Asia forma el rango, Londres barre el mínimo (Judas Swing) y regresa adentro, y Nueva York entrega la expansión hacia la liquidez superior.</figcaption>
+</figure>
+
+<h3 id="condicoes">3.8 Condiciones de Mercado y Sesgo Diario</h3>
+<p>Antes de buscar gatillo en M1, responde la pregunta más rentable del SMC: <strong>¿hoy estamos en condición de Alta Probabilidad (HP) o de Baja Probabilidad (LP)?</strong></p>
+<ul>
+  <li><strong>Prueba rápida de 1 minuto (HP × LP):</strong> una condición de <strong>Alta Probabilidad</strong> es claramente unilateral — en menos de un minuto en D1/H4/M15 solo un lado tiene sentido lógico. Si puedes argumentar compras y ventas por igual (“sesgo 50/50”), estás en <strong>Baja Probabilidad</strong>: quédate fuera o reduce drásticamente el riesgo.</li>
+  <li><strong>Detector de Consolidación / Seek &amp; Destroy (3 señales):</strong> (1) el precio barrió <em>ambos</em> lados (BSL y SSL) o acaba de entregar un DOL mayor del HTF; (2) gravita alrededor del <strong>equilibrio del 50%</strong> del rango; (3) los PD Arrays del HTF dejan de dar seguimiento (velas con mucha mecha, sin FVGs limpios). <em>Cómo salir del chop:</em> no adivines rupturas — espera un desplazamiento real de HTF dejando FVG fuera del rango (a menudo detonado por noticias).</li>
+  <li><strong>Sesgo diario simple y corredor de contexto:</strong> lee el respeto vs. irrespeto en el primer toque a los FVGs del HTF (respetar BISI y romper SIBI mantiene sesgo alcista; la inversión obliga a reevaluar) y opera solo dentro del <strong>corredor</strong> desde un <strong>POI de HTF intacto</strong> hasta el <strong>primer POI/DOL opuesto de HTF</strong>. Al tocar ese objetivo mayor, deja de clicar en LTF y espera nuevo contexto.</li>
+</ul>
+
+<figure>
+  <img src="../assets/img/es-latam/g34_condicoes_hp_lp.png" alt="Comparación visual entre Alta Probabilidad (corredor unilateral respetando FVGs de Discount desde un POI de HTF hasta el DOL) a la izquierda y Baja Probabilidad Seek & Destroy (barriendo BSL y SSL y gravitando al 50% con velas llenas de mecha) a la derecha." width="1440" height="680" loading="lazy" decoding="async">
+  <figcaption><strong>Alta Probabilidad (HP) × Seek &amp; Destroy (LP).</strong> Izquierda: el precio sale de un POI de HTF respetando FVGs en cadena hacia el DOL (solo un lado tiene sentido). Derecha: barre ambos extremos y gravita al 50% — quédate fuera hasta ver desplazamiento real de HTF.</figcaption>
+</figure>
+
+<!-- ===================================================================== -->
+
+<h2 id="fvg">4. Playbook 2 · FVG / iFVG (NQ / MNQ)</h2>
 <!-- ===================================================================== -->
 <p class="lesson">Ejecución a mercado al cierre de una vela fuerte (M1–M5) que <strong>invierte</strong> un FVG opuesto o <strong>rechaza</strong> un FVG a favor, con gestión mecánica de <strong>2R</strong> y breakeven en <strong>+1R</strong>.</p>
 
@@ -810,7 +752,7 @@
 
 <p>Mientras el Playbook 1 espera retrocesos con orden limitada al Order Block, este playbook lee el impulso en vivo con <strong>Fair Value Gaps, aperturas de sesión y liquidez intradía</strong>. Los parámetros siguientes están calibrados para futuros del Nasdaq-100 (<strong>NQ / MNQ</strong>, hora de Nueva York — ET), y la lógica de los gatillos (Tipo 1 y Tipo 2) se adapta a cualquier instrumento líquido ajustando horarios y volatilidad.</p>
 
-<h3 id="nq-hours">6.1 Horarios, Aperturas y Calendario (ET)</h3>
+<h3 id="nq-hours">4.1 Horarios, Aperturas y Calendario (ET)</h3>
 <p>Configura el gráfico en <code>America/New_York</code> para sincronizar automáticamente el horario de verano de EE. UU. Todo este playbook gira en torno a estas ventanas y aperturas:</p>
 
 <table class="zone-times">
@@ -827,7 +769,7 @@
 
 <p><strong>Las 5 aperturas de referencia:</strong> <code>00:00</code> · <code>08:30</code> · <code>09:30</code> · <code>13:30</code> · <code>20:00</code>. Extrema precaución en los <strong>Big Three (CPI, NFP y FOMC)</strong> — las mañanas previas suelen quedar en chop y el dato genera slippage severo. Evita feriados bursátiles de EE. UU. y nunca mantengas órdenes abiertas durante noticias de alto impacto.</p>
 
-<h3 id="fvg-mapa">6.2 Mapa Pre-Apertura y Escenarios AMD en NQ</h3>
+<h3 id="fvg-mapa">4.2 Mapa Pre-Apertura y Escenarios AMD en NQ</h3>
 <p>Antes de las 09:30 ET arma tu mapa en tres minutos:</p>
 <ol>
   <li><strong>Macro (D1 / H4 / M15):</strong> dirección principal, Fibonacci del tramo actual de M15 (Premium/Discount) y zonas que están <em>en el camino inmediato</em> del precio (FVGs, OBs y Breakers de 15m y H4; Propulsion Blocks y números redondos como secundarios).</li>
@@ -849,7 +791,7 @@
 </table>
 <p><em>Ritmo semanal y alternancia de sesiones:</em> Londres, NY AM y NY PM suelen alternar entre <strong>consolidación y expansión</strong> (si la mañana ya dio una expansión enorme, espera una tarde más lenta). Asimismo, si lunes a miércoles ya completaron el rango semanal, evita perseguir rupturas extendidas al final del jueves o el viernes.</p>
 
-<h3 id="fvg-lado">6.3 Sesgo Direccional y Cambio de Sesgo</h3>
+<h3 id="fvg-lado">4.3 Sesgo Direccional y Cambio de Sesgo</h3>
 <p>Agrupa las aperturas cercanas (00:00, 08:30 y 09:30) como un <strong>bloque de aperturas</strong> — esperar a que el precio recupere arriba o abajo de él es la forma más objetiva de confirmar que la manipulación (Judas Swing del PO3) ya terminó. Esta regla simple elimina la mitad de los errores:</p>
 <ul>
   <li><strong>Encima del bloque de aperturas:</strong> busca solo <strong>compras</strong>.</li>
@@ -872,14 +814,14 @@
   <p>Si el precio además abre y se sostiene del lado opuesto del bloque de aperturas, o barre liquidez e invierte con fuerza el FPFVG, acepta el giro en lugar de pelear contra el gráfico.</p>
 </div>
 
-<h3 id="fvg-fpfvg">6.4 FPFVG (First Presented FVG)</h3>
+<h3 id="fvg-fpfvg">4.4 FPFVG (First Presented FVG)</h3>
 <p>El <strong>First Presented FVG (FPFVG)</strong> es el <strong>primer FVG válido en M1</strong> formado desde la apertura de la ventana — <strong>09:30 ET</strong> (mañana) o <strong>13:30 ET</strong> (tarde). La vela de las 09:30 puede ser la vela central (en ese caso, al cerrar 09:31 comparas 09:29 con 09:31).</p>
 <ul>
   <li><strong>Filtro de tamaño en NQ:</strong> mínimo <strong>5 puntos</strong> en la mañana y <strong>4 puntos</strong> en la tarde, proporcionado a las velas vecinas.</li>
   <li><strong>Calidad:</strong> un buen FPFVG aleja el precio de las aperturas y ancla la sesión. Si el precio lo cruza de arriba abajo repetidamente, perdió valor direccional — chop claro, cierra la sesión.</li>
 </ul>
 
-<h3 id="fvg-gatilho">6.5 Gatillos: Tipo 1 (Inversión) × Tipo 2 (Rechazo)</h3>
+<h3 id="fvg-gatilho">4.5 Gatillos: Tipo 1 (Inversión) × Tipo 2 (Rechazo)</h3>
 <p>Todas las entradas pertenecen a dos familias, ejecutadas <strong>a mercado al cierre de la primera vela fuerte (M1–M5)</strong> que cumple los filtros. Si perdiste el cierre, déjalo pasar — nunca persigas.</p>
 
 <div class="grid2">
@@ -940,7 +882,7 @@
   <tr><td><strong>Reversión en V (Sweep + devolución total)</strong></td><td>Tipo 1</td><td>Devolución total cerrando más allá de aperturas, zona y origen</td><td>Detrás de la defensa o extremo barrido si cabe</td></tr>
 </table>
 
-<h3 id="fvg-gestao">6.6 Filtros de Camino, Gestión 2R y Casos Especiales</h3>
+<h3 id="fvg-gestao">4.6 Filtros de Camino, Gestión 2R y Casos Especiales</h3>
 <p>Antes de hacer clic, revisa el <strong>camino libre al objetivo</strong>:</p>
 <ul>
   <li><strong>Ninguna defensa contraria antes de +1R:</strong> si hay una apertura sin vencer, NWOG abierto, POI de H4 o FVG/iFVG/OB/Breaker de 15m opuesto (de las últimas 3 sesiones, sin cierre de 15m más allá) sentado <em>antes</em> de tu +1R, <strong>salta el trade</strong>. Nunca entres chocando contra un muro institucional antes de poder proteger en cero.</li>
@@ -974,7 +916,7 @@
   <tr><td><strong>NY Tarde y Asia</strong></td><td>En NY PM (13:30–15:30), revisa cuánto recorrió la mañana y suma los stops del día (sin viernes PM). En Asia (18:15–21:00), prioriza POI 15m/H4 + sweep + iFVG.</td></tr>
 </table>
 
-<h3 id="semaforo">6.7 Semáforo de Contexto</h3>
+<h3 id="semaforo">4.7 Semáforo de Contexto</h3>
 <p>Antes de la apertura clasifica el entorno para calibrar tu filtro — ningún color predice el futuro, simplemente ordena tu disciplina:</p>
 <div class="semaforo">
   <div class="sem-verde">
@@ -1004,7 +946,7 @@
   <p><strong>Checklist oficial del Playbook 2:</strong> sigue el <a href="#fvg-checklist">Checklist del Playbook 2 (Sección 6.9)</a> abajo (con botón para copiar en Markdown) o la versión completa en <a href="#kit-ck-fvg">D.4 del Kit del Trader</a>.</p>
 </div>
 
-<h3 id="fvg-exemplos">6.8 Casos Reales en NQ / MNQ (CME · M15 + M1 · ET)</h3>
+<h3 id="fvg-exemplos">4.8 Casos Reales en NQ / MNQ (CME · M15 + M1 · ET)</h3>
 <p>Doce casos reales completos en <strong>Futuros Nasdaq-100 CME (NQ / MNQ · ET)</strong> con doble panel <strong>M15 (contexto, aperturas y DOL) + M1 (ejecución)</strong>, cubriendo el 100% del Playbook 2: Tipo 1 iFVG (compra y venta), Tipo 2 Rechazo FPFVG (compra y venta), FVG de Continuación post-BOS, BPR confirmado, Breaker/Unicorn, stop válido en plan (−1R), NY PM Breakeven (0R), Post-Noticia 08:30 (+2R), veto de barrera pre-1R y sesión chop con bloqueo en la 2ª travesía del FPFVG.</p>
 
 <div class="case-card">
@@ -1115,7 +1057,7 @@
   </figure>
 </div>
 
-<h3 id="fvg-checklist">6.9 Checklist del Playbook 2 (FVG / iFVG · NQ)</h3>
+<h3 id="fvg-checklist">4.9 Checklist del Playbook 2 (FVG / iFVG · NQ)</h3>
 <div class="pb-ck-wrap">
   <div class="pb-ck-head">
     <h4>Checklist · Playbook 2 (FVG / iFVG · NQ / MNQ)</h4>
@@ -1148,6 +1090,78 @@
       <label><input type="checkbox" data-key="pb2-stop">Stop técnico estrictamente <em>fuera</em> del borde lejano del FVG defendido y del extremo barrido (+ buffer, nunca dentro del FVG ni sobre una apertura).</label>
       <label><input type="checkbox" data-key="pb2-size">Tamaño de posición calculado por riesgo máximo en $ y espacio libre hacia liquidez ≥ 2R.</label>
       <label><input type="checkbox" data-key="pb2-be">En +1R mover stop a BE (+1–2 ticks); salida estándar en +2R (o +3R solo con DOL cristalino).</label>
+    </div>
+  </div>
+</div>
+
+<!-- ===================================================================== -->
+<h2 id="intermarket">5. Intermarket y Perfiles de Sesión (Agregado para el Playbook 3)</h2>
+<!-- ===================================================================== -->
+<p class="lesson">Con los Playbooks 1 y 2 dominados, solo necesitas tres filtros macro para operar un playbook multiactivo en Killzones: ORG / Desviaciones Estándar, Perfiles Semanales e Intradía, y SMT Intermarket.</p>
+
+<h3 id="org-stdv">5.1 Opening Range Gap (ORG) y Desviaciones Estándar</h3>
+<ul>
+  <li><strong>Opening Range Gap (ORG en índices EE.UU.):</strong> brecha entre el cierre RTH previo (16:15 ET) y la apertura de las 09:30 ET. En NQ: <strong>20–75 pts</strong> suele rellenar al menos 50% tras barrer un extremo nocturno; <strong>75–120 pts</strong> es la zona óptima (espera confirmación a las 10:00 ET); <strong>120+ pts</strong> suele quedar abierto o reaccionar en el 25%.</li>
+  <li><strong>Desviaciones Estándar (STDV):</strong> proyectadas a las 00:00 ET desde CBDR / Rango de Asia. Nunca operes solo por una línea STDV — úsala estrictamente como <strong>confluencia</strong> donde un PD Array de 15m/5m (Breaker o FVG) coincide con el STDV cerca del ADR.</li>
+</ul>
+
+<h3 id="profiles">5.2 Perfiles Semanales e Intradía</h3>
+<ul>
+  <li><strong>Perfiles Semanales:</strong> <em>Clásico Martes/Miércoles</em> (mínimo semanal en mar/mié en semanas alcistas; máximo en bajistas), <em>Reversión de Media Semana</em> y <em>Seek &amp; Destroy</em> (semana lateral — reduce riesgo o quédate fuera). <strong>Lunes, martes y miércoles</strong> ofrecen las expansiones más limpias.</li>
+  <li><strong>Perfiles Intradía:</strong> <em>Protracción Normal de Londres</em> (manipulación en Londres 02:00–05:00 ET, expansión en NY AM) vs. <em>Protracción Retrasada</em> (Londres consolida; el sweep ocurre en NY 08:30–09:30 ET).</li>
+</ul>
+
+<h3 id="intermarket-smt">5.3 Confirmación Intermarket</h3>
+<p>Confirma el sesgo en mercados correlacionados antes de entrar en LTF dentro de un POI de HTF: un <strong>DXY</strong> alcista se alinea con <strong>EUR/USD</strong> y <strong>GBP/USD</strong> rechazando resistencia, mientras índices correlacionados (<strong>NQ / ES / YM</strong>) con <strong>divergencia SMT</strong> en mechas confirman acumulación o distribución institucional.</p>
+
+<!-- ===================================================================== -->
+<h2 id="pb3">6. Playbook 3 · Sweep HTF + Breaker / iFVG (Multiactivo · Killzones)</h2>
+<!-- ===================================================================== -->
+<p class="lesson">Un modelo de Killzone que combina sweep de liquidez en HTF con retest de Breaker+FVG (Unicorn) o iFVG en LTF buscando relación fija de <strong>1:3 R:R</strong>.</p>
+
+<div class="box rule">
+  <p><strong>Calibración de Mercado · Playbook 3 (Multiactivo — Índices CME y FX Principales):</strong> <strong>Ventanas:</strong> Apertura de Londres (<code>02:00–05:00 ET</code>) y NY AM (<code>07:00–10:00 ET</code>), alineadas con Macros de 20 min (<code>xx:50–xx:10</code>) · <strong>Ejecución:</strong> retest en LTF (M5/M1) del solapamiento Breaker+FVG (Unicorn) o iFVG confirmado tras sweep en HTF · <strong>Stop:</strong> estrictamente fuera del extremo barrido / Breaker / iFVG · <strong>Objetivo:</strong> fijo <strong>1:3 R:R</strong> hacia el DOL opuesto en HTF (PDH/PDL, máximo/mínimo de sesión o 50% del ORG).</p>
+</div>
+
+<h3 id="modelos-comparativo">6.1 Comparativo de los Tres Playbooks</h3>
+<p>Enfócate en <strong>un playbook a la vez</strong> durante el replay y en cuenta real:</p>
+<table class="plan-compare">
+  <tr><th scope="col">Criterio</th><th scope="col">Playbook 1 · Order Block (Cap. 2)</th><th scope="col">Playbook 2 · FVG / iFVG (Cap. 4)</th><th scope="col">Playbook 3 · Sweep HTF (Cap. 6)</th></tr>
+  <tr><th scope="row">Mercado Objetivo</th><td><strong>B3 IND / WIN (BRT · tick 5 pts)</strong></td><td><strong>CME NQ / MNQ (ET · tick 0,25 pt)</strong></td><td><strong>Multiactivo: Índices CME y FX (ET)</strong></td></tr>
+  <tr><th scope="row">Mapa / Contexto</th><td>Pierna BOS M15, Fib 50% y POI (check H4/D1)</td><td>DOL H4/M15, Aperturas, NWOG y AMD</td><td>Matriz PD Array D1/H4, ORG, STDV y Perfil Semanal</td></tr>
+  <tr><th scope="row">Zona de Entrada</th><td>OB extremo en M1 (vela completa / 50% MT)</td><td>FPFVG, iFVG, FVG Cont., BPR, Breaker</td><td>Breaker + FVG (Unicorn) o iFVG post-sweep HTF</td></tr>
+  <tr><th scope="row">Tipo de Orden</th><td>Límite 2 ticks delante del OB</td><td>Mercado al cierre M1–M5</td><td>Retest en M5/M1 tras sweep y recuperación</td></tr>
+  <tr><th scope="row">Stop Loss</th><td>3 ticks más allá del OB y liquidez</td><td>Estrictamente fuera del FVG defendido y sweep</td><td>Estrictamente fuera del sweep y Breaker/iFVG</td></tr>
+  <tr><th scope="row">Objetivo y BE</th><td>Fijo <strong>+3R</strong> · BE en <strong>+1,33R</strong></td><td>Fijo <strong>+2R</strong> · BE en <strong>+1R</strong></td><td>Fijo <strong>+3R</strong> hacia el DOL opuesto en HTF</td></tr>
+</table>
+
+<h3 id="pb3-regras">6.2 Rutina Diaria, Gatillos y Checklist</h3>
+<ol>
+  <li><strong>Sesgo HTF (D1 / H4):</strong> identifica la matriz de PD Arrays (Descuento vs. Premium), el Perfil Semanal (prioridad lun–mié) y el DOL opuesto intacto.</li>
+  <li><strong>Sweep en Killzone + SMT Intermarket:</strong> espera a que el precio en Londres o NY AM barra liquidez clave (PDH/PDL, Asia/Londres o POI HTF), idealmente con SMT y confluencia STDV/ORG.</li>
+  <li><strong>Gatillo 1 · Breaker + FVG (Unicorn):</strong> el precio barre liquidez, recupera estructura con desplazamiento dejando un FVG solapado al Breaker Block — entra en el retest con stop estrictamente fuera del sweep/Breaker.</li>
+  <li><strong>Gatillo 2 · Inversion FVG (iFVG):</strong> tras el mismo sweep en HTF, un cuerpo cierra más allá de un FVG opuesto invirtiendo su polaridad — entra en el retest del iFVG con stop estrictamente fuera del borde lejano.</li>
+  <li><strong>Riesgo y Objetivo:</strong> relación fija <strong>1:3 R:R</strong> al DOL opuesto; mantén riesgo base constante (ej.: 0,5%–1%) y respeta el límite diario.</li>
+</ol>
+
+<div class="pb-ck-wrap" id="pb3-checklist">
+  <div class="pb-ck-head">
+    <h4>Checklist · Playbook 3 (Sweep HTF + Breaker / iFVG)</h4>
+    <div class="pb-ck-actions">
+      <button type="button" class="pb-ck-btn primary" data-copy-checklist>Copiar checklist</button>
+      <button type="button" class="pb-ck-btn" data-clear-checklist>Limpiar</button>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="checklist box rule"><p><strong>1. Contexto HTF y Perfil</strong></p>
+      <label><input type="checkbox" data-key="pb3-bias">Sesgo D1/H4, matriz PD Array y DOL opuesto marcados.</label>
+      <label><input type="checkbox" data-key="pb3-profile">Perfil semanal/intradía revisado (fuera de Seek &amp; Destroy).</label>
+      <label><input type="checkbox" data-key="pb3-levels">Niveles clave marcados: PDH/PDL, máx/mín de sesión, ORG y STDV.</label>
+    </div>
+    <div class="checklist box rule"><p><strong>2. Sweep, Gatillo y Riesgo 3R</strong></p>
+      <label><input type="checkbox" data-key="pb3-sweep">Sweep limpio de liquidez HTF en Londres o NY AM (+ SMT).</label>
+      <label><input type="checkbox" data-key="pb3-trig">Retest confirmado de Breaker+FVG (Unicorn) o iFVG en LTF.</label>
+      <label><input type="checkbox" data-key="pb3-risk">Stop estrictamente fuera del sweep/zona; 1:3 R:R limpio al DOL.</label>
     </div>
   </div>
 </div>
