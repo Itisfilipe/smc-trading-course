@@ -1,8 +1,8 @@
 # Checklists Operacionais
 
-Manual SMC / ICT  ·  Português  ·  D.1–D.7
+Manual SMC / ICT  ·  Português  ·  D.1–D.8
 
-Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block) ou D.4 (Playbook 2 · FVG / iFVG) conforme o seu modelo operacional.
+Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block), D.4 (Playbook 2 · FVG / iFVG) ou D.5 (Playbook 3 · Modelo ICT 2022) conforme o seu modelo operacional.
 
 - **Data:** …
 - **Mercado e sessão:** …
@@ -47,7 +47,7 @@ Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block) o
 - [ ] Último CHoCH e último BOS marcados em velas fechadas.
 - [ ] Range traçado (0 no fim, 0,5 como região).
 - [ ] BOS veio de retração de 50%? Se não, range esticado.
-- [ ] POI de M15 intacto marcado + verificado que H4/D1 não bloqueia o alvo.
+- [ ] POIs intactos no Premium/Discount (OB atual/anterior, H1/H4, BB, MB, gap — confluência) + H4/D1 conferido.
 - [ ] EQH/EQL, PDH/PDL e gaps marcados.
 - [ ] Amplitude conferida com a volatilidade da sessão.
 
@@ -135,7 +135,25 @@ Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block) o
 
 ---
 
-## D.5 Trava de 3 segundos antes do clique
+## D.5 Playbook 3 · Modelo ICT 2022 (Universal)
+
+### Narrativa HTF & Sweep
+
+- [ ] Viés HTF (D1/H4/M15) claro e DOL oposto intacto (≥ 2R).
+- [ ] Dentro de Killzone (Londres 02:00–05:00 ou NY AM 08:30–11:00 ET) e sem notícia imediata.
+- [ ] Sweep relevante de liquidez oposta (SSL/BSL em POI HTF ou com SMT).
+- [ ] MSS / CHoCH no LTF (M1–M5) com corpo fechado e deslocamento deixando FVG.
+
+### Entrada, Stop e Gestão
+
+- [ ] FVG (ou sobreposição BB + FVG = Unicorn) no Discount (< 50%) p/ compra ou Premium (> 50%) p/ venda.
+- [ ] Ordem limite na borda do FVG / Unicorn (ou CE 50% se amplo).
+- [ ] Stop além do sweep (ou além do BB/FVG sem liquidez atrás) + BE em +1R e alvo 2R–3R.
+- [ ] Cancelar imediatamente se o preço atingir o alvo antes de preencher a ordem.
+
+---
+
+## D.6 Trava de 3 segundos antes do clique
 
 - [ ] Está no meu plano?
 - [ ] O contexto permite?
@@ -143,7 +161,7 @@ Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block) o
 
 > Resuma em uma frase por que está entrando. Um único "não" = não clica.
 
-## D.6 Pós-pregão
+## D.7 Pós-pregão
 
 - [ ] Prints pré-entrada e pós-pregão salvos (incluindo sinais pulados).
 - [ ] Revisão feita: dia previsto × real e veredito de processo.
@@ -152,7 +170,7 @@ Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block) o
 - [ ] Desafio das 20 operações atualizado.
 - [ ] Limites da próxima sessão conferidos.
 
-## D.7 Revisão semanal (dia fixo)
+## D.8 Revisão semanal (dia fixo)
 
 - [ ] Total de trades, % dentro do plano e resultado líquido em R.
 - [ ] O que executei bem esta semana.

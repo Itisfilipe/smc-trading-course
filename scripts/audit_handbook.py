@@ -90,10 +90,10 @@ def audit_html() -> list[str]:
         if len(cases) != 22:
             errs.append(f"[{loc}] Expected 22 .case-card blocks (10 WIN + 12 NQ), found {len(cases)}")
 
-        # Content invariants: 2 Market Calibration Cards (Playbooks 1 & 2) + zero obsolete phrases/section refs
-        cal_hits = len(re.findall(r'(?:Market Calibration|Calibração de Mercado|Calibración de Mercado) · Playbook [12]', txt))
-        if cal_hits != 2:
-            errs.append(f"[{loc}] Expected 2 Market Calibration Cards (Playbooks 1 & 2), found {cal_hits}")
+        # Content invariants: 3 Market Calibration Cards (Playbooks 1, 2 & 3) + zero obsolete phrases/section refs
+        cal_hits = len(re.findall(r'(?:Market Calibration|Calibração de Mercado|Calibración de Mercado) · Playbook [123]', txt))
+        if cal_hits != 3:
+            errs.append(f"[{loc}] Expected 3 Market Calibration Cards (Playbooks 1, 2 & 3), found {cal_hits}")
         bad_pats = [
             r"~79%", r"~0[.,]79", r"≤ 0[.,]125", r"<= 0[.,]125",
             r"Cases 1 &amp; 3", r"Casos OB 1", r"see NQ Case 6\b", r"Caso NQ 6\b",
@@ -102,7 +102,7 @@ def audit_html() -> list[str]:
             r"Section 5\.7", r"Seção 5\.7", r"Sección 5\.7", r"Section 6\.9", r"Seção 6\.9", r"Sección 6\.9",
             r"original lessons|aulas originais|clases originales",
             r"base\s*/\s*inside bar",
-            r"Playbook 3", r"\bpb3-", r"\bCBDR\b", r"\bSTDV\b",
+            r"\bCBDR\b", r"\bSTDV\b",
         ]
         for bad_pat in bad_pats:
             m_bad = re.search(bad_pat, txt, re.I)

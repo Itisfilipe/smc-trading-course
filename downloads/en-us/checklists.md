@@ -1,8 +1,8 @@
 # Trading Checklists
 
-SMC / ICT Handbook  ·  English  ·  D.1–D.7
+SMC / ICT Handbook  ·  English  ·  D.1–D.8
 
-For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block) or D.4 (Playbook 2 · FVG / iFVG) matching your active model.
+For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block), D.4 (Playbook 2 · FVG / iFVG), or D.5 (Playbook 3 · ICT 2022 Model) matching your active model.
 
 - **Date:** …
 - **Market & session:** …
@@ -47,7 +47,7 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block) or D.
 - [ ] Latest CHoCH & BOS marked on closed candles.
 - [ ] Range drawn (0 at end, 0.5 as a zone).
 - [ ] BOS followed 50% pullback? Otherwise extend range.
-- [ ] Unmitigated M15 POI marked + verified H4/D1 doesn’t block the target.
+- [ ] Intact POIs in Premium/Discount (current/prior OB, H1/H4, BB, MB, gap — confluence) + H4/D1 verified.
 - [ ] EQH/EQL, PDH/PDL, and gaps marked.
 - [ ] Range width checked against session volatility.
 
@@ -135,7 +135,25 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block) or D.
 
 ---
 
-## D.5 3-Second Gate Before Clicking
+## D.5 Playbook 3 · ICT 2022 Model (Universal)
+
+### HTF Narrative & Sweep
+
+- [ ] Clear HTF bias (D1/H4/M15) and untouched opposing DOL (≥ 2R).
+- [ ] Inside active Killzone (London 02:00–05:00 or NY AM 08:30–11:00 ET) with no imminent news.
+- [ ] Meaningful opposing liquidity swept (SSL/BSL at HTF POI or with SMT).
+- [ ] LTF (M1–M5) body-close MSS / CHoCH with displacement leaving an FVG.
+
+### Entry, Stop & Management
+
+- [ ] FVG (or BB + FVG = Unicorn overlap) sits in Discount (< 50%) for longs or Premium (> 50%) for shorts.
+- [ ] Limit order at FVG / Unicorn edge (or 50% CE if wide).
+- [ ] Stop beyond sweep (or beyond BB/FVG with no fresh liquidity behind) + BE at +1R and 2R–3R target.
+- [ ] Cancel immediately if price hits target before filling the limit order.
+
+---
+
+## D.6 3-Second Gate Before Clicking
 
 - [ ] Is it in my plan?
 - [ ] Does context allow it?
@@ -143,7 +161,7 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block) or D.
 
 > State in one sentence why you are entering. One single "no" = hands off.
 
-## D.6 Post-Session
+## D.7 Post-Session
 
 - [ ] Before & after screenshots saved (including skipped valid setups).
 - [ ] Daily review done: expected vs. actual day & process verdict.
@@ -152,7 +170,7 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block) or D.
 - [ ] 20-Trade Challenge updated.
 - [ ] Next session’s limits checked.
 
-## D.7 Weekly Review (fixed day)
+## D.8 Weekly Review (fixed day)
 
 - [ ] Total trades, % within plan, and net R result.
 - [ ] What I executed well this week.
