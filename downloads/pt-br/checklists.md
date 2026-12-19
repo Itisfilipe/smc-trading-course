@@ -40,7 +40,7 @@ Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block) o
 
 ---
 
-## D.3 Playbook 1 · Order Block
+## D.3 Playbook 1 · Order Block (B3 IND / WIN · BRT)
 
 ### Mapa do M15
 
@@ -71,7 +71,7 @@ Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block) o
 ### Confirmation Entry (contra o M15)
 
 - [ ] Dentro da janela e limite de contratendência do plano.
-- [ ] Na extremidade oposta do range do M15 (~0,79).
+- [ ] No extremo terminal da perna M15 (Fib 0.00–0.21, antes das 12:00 BRT).
 - [ ] CHoCH + BOS no M1 contra o M15, swings independentes.
 - [ ] Ordem no OB do CHoCH na ponta (nunca no OB do BOS).
 - [ ] Espaço de pelo menos 3:1 até 50% da perna atual do M15.
@@ -83,18 +83,18 @@ Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block) o
 - [ ] Stop alguns ticks além do bloco e liquidez; mão calculada no orçamento.
 - [ ] Espaço livre de ≥ 3R até a primeira barreira.
 - [ ] Preço ainda não bateu no alvo (se bater antes, cancelar).
-- [ ] Regra de breakeven definida em R.
+- [ ] Breakeven padronizado em +1,33R (tick de 5 pts no WIN).
 - [ ] Sem vetos da seção 5.5 e dentro do limite de trades.
 
 ### Vetos obrigatórios (Seção 5.5)
 
 - [ ] OB nunca teve a borda distante violada antes do CHoCH/BOS.
 - [ ] Sem notícias de alto impacto na janela da ordem.
-- [ ] Sem operar contra o M15 fora do extremo oposto do range (~79%–100%).
+- [ ] Sem operar contra o M15 fora do extremo terminal (Fib 0.00–0.21).
 
 ---
 
-## D.4 Playbook 2 · FVG / iFVG (NQ / MNQ)
+## D.4 Playbook 2 · FVG / iFVG (CME NQ / MNQ · ET)
 
 ### Mapa pré-abertura
 
@@ -122,10 +122,10 @@ Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block) o
 ### Ordem e Gestão
 
 - [ ] A mercado no fechamento da vela gatilho.
-- [ ] Stop atrás da defesa (nunca em cima de uma abertura).
+- [ ] Stop estritamente fora da borda distante do FVG defendido e do extremo varrido (+ buffer, nunca dentro do FVG ou em abertura).
 - [ ] Mão calculada pelo stop dentro do limite e drawdown.
 - [ ] BE programado em +1R e saída integral em +2R.
-- [ ] Dentro da janela, semáforo e limite de trades do dia.
+- [ ] Dentro da janela, semáforo (2ª travessia completa do FPFVG = trava de chop) e limite de trades do dia.
 
 ### Checagem de viés (2 “sim” = não entre)
 

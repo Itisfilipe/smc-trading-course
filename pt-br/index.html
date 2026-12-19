@@ -79,7 +79,7 @@
         <li><a href="#condicoes">Condições de Mercado e Viés</a></li>
       </ol>
     </li>
-    <li><a href="#ob">Playbook 1 · Order Block</a>
+    <li><a href="#ob">Playbook 1 · Order Block (IND / WIN)</a>
       <ol>
         <li><a href="#modelos-comparativo">OB × FVG/iFVG</a></li>
         <li><a href="#ob-mapa">Mapa do M15</a></li>
@@ -99,7 +99,7 @@
         <li><a href="#fvg-gatilho">Gatilhos: Tipo 1 × Tipo 2</a></li>
         <li><a href="#fvg-gestao">Filtros, Gestão 2R e Casos Especiais</a></li>
         <li><a href="#semaforo">Semáforo de Contexto</a></li>
-        <li><a href="#fvg-exemplos">Casos reais no NQ (M1)</a></li>
+        <li><a href="#fvg-exemplos">Casos reais no NQ (M15 + M1)</a></li>
         <li><a href="#fvg-checklist">Checklist do Playbook FVG</a></li>
       </ol>
     </li>
@@ -156,6 +156,10 @@
 </ol>
 
 <p>Os capítulos <strong>1 a 4</strong> formam a base universal — funcionam em índices futuros, forex, cripto ou ações. Os capítulos <strong>5 e 6</strong> traduzem essa leitura em <strong>dois playbooks completos de execução</strong>: um baseado em <em>Order Blocks com ordem limitada</em> (M15/M1) e outro baseado em <em>FVG/iFVG com entrada a mercado no fechamento</em> (aplicado ao NQ/MNQ). Não tente misturar os dois no mesmo dia: estude os fundamentos, escolha um playbook e treine em replay usando o Kit do Trader no menu lateral.</p>
+
+<div class="box rule">
+  <p><strong>Framework de Análise vs. Playbooks Calibrados por Mercado:</strong> <strong>SMC / ICT (Capítulos 1 a 4)</strong> é um <em>framework de leitura de price action</em> (estrutura, liquidez, desequilíbrio e tempo/preço) — não um gatilho mecânico universal. Cada mercado possui volatilidade, grade de horários, tamanho de tick e comportamento de liquidez próprios, exigindo a criação ou calibração de um <strong>playbook específico</strong> sobre essas fundações. Neste manual, o <strong>Playbook 1 (Cap. 5)</strong> foi construído especificamente para o <strong>Índice Futuro da B3 (IND / WIN · Brasil · BRT)</strong>, e o <strong>Playbook 2 (Cap. 6)</strong> foi construído especificamente para o <strong>Nasdaq-100 Futuro da CME (NQ / MNQ · EUA · ET)</strong>.</p>
+</div>
 
 <div class="box tip">
   <p><strong>Dica de estudo:</strong> ao revisar qualquer caso real deste manual, cubra mentalmente as velas à direita da linha de entrada e pergunte-se: <em>“o que eu realmente via naquele minuto, e onde minha leitura estaria errada?”</em>. Operar bem é saber o ponto exato de invalidação antes de clicar.</p>
@@ -229,11 +233,11 @@
   <figcaption><strong>HTF + LTF juntos (esquema).</strong> O M15 responde <em>onde</em> procurar compras e qual é o alvo; o M1 responde <em>quando</em> o recuo terminou e onde colocar um stop curto.</figcaption>
 </figure>
 
-<p><strong>Agora veja exatamente a mesma lógica em dados reais de mercado (NQ · 11/08/2023)</strong> no alinhamento institucional <strong>H4 → M15 → M1</strong>, com Fibonacci ancorada nos extremos reais da perna do M15 para provar o Premium/OTE e cada zona começando na vela de origem e encerrando onde é mitigada:</p>
+<p><strong>Agora acompanhe exatamente a mesma cascata em dados reais do NQ Futuro (CME · 2023-06-12 · ET)</strong> no alinhamento institucional <strong>H4 → M15 → M1</strong>, com tendência H4 de alta e DOL (BSL) intacto em 14,687.50 (6.65R acima, entregue na própria sessão), FVG M15 não mitigado sobreposto à zona OTE (14,573.75–14,584.50 · Fib 0.70–0.81, com a reação em 14,583.25 dentro do OTE 62%–79%) e entrada em M1 executada estritamente <em>após</em> o CHoCH (10:14 ET):</p>
 
 <figure>
-  <img src="../assets/img/g32_mtf_real_nq.png" alt="Análise Multi-Timeframe real no NQ em 11/08/2023 (H4 → M15 → M1): H4 confirma BOS de baixa (09/08) e SSL em 15.136; M15 ancora Fibonacci na perna real do BOS (15.196,25 → 15.052) com FVG 15m intacto no OTE (08:15–08:45); M1 executa no OB do CHoCH (10:33) entregando +3R às 10:54." width="1440" height="1520" loading="lazy" decoding="async">
-  <figcaption><strong>Análise MTF completa em gráfico real (NQ · 11/08/2023 · ET · H4 → M15 → M1).</strong> O H4 confirma o BOS vendedor (09/08) e o imã de liquidez (H4 SSL em 15.136); o M15 ancora a Fibonacci nos extremos reais da perna do BOS (05:30 15.196,25 → 09:45 15.052) e destaca o FVG 15m intacto (08:15–08:45 · 15.126,75–15.165,75) alinhado ao OTE (0,52–0,79); dentro dele, o M1 faz BOS prévio (10:20), quebra o HL protegido confirmando CHoCH (10:33) e aciona a venda limite 2 ticks abaixo do OB M1 (15.156 às 10:40, stop em 15.176,25), batendo BE às 10:48 e <strong>+3R (15.095,25)</strong> às 10:54.</figcaption>
+  <img src="../assets/img/g32_mtf_real_nq.png" alt="Alinhamento MTF real no CME NQ (2023-06-12 · H4 → M15 → M1): viés H4 altista com DOL (BSL) intacto em 14,687.50, FVG M15 OTE (14,573.75–14,584.50 · Fib 0.70–0.81), CHoCH M1 às 10:14 e compra limite em 14,596.00 entregando +3R (14,637.25) às 10:46." width="1440" height="1260" loading="lazy" decoding="async">
+  <figcaption><strong>Leitura MTF completa em gráfico real (CME NQ · 2023-06-12 · ET · H4 → M15 → M1).</strong> <strong>H4:</strong> tendência altista com DOL (BSL) intacto em 14,687.50 (6.65R acima, entregue às 13:43 ET). <strong>M15:</strong> perna de alta (14,554.25 → 14,654.00) deixando FVG não mitigado na zona OTE (14,573.75–14,584.50 · Fib 0.70–0.81). <strong>M1:</strong> preço toca o FVG M15 às 10:12, rompe o topo protegido confirmando <strong>CHoCH às 10:14</strong> (14,603.25), preenche compra limite pós-CHoCH no OB M1 em <strong>14,596.00</strong> às 10:15 (stop 14,582.25 · risco 13.75 pts), arma BE +1,33R (14,614.25) às 10:23 e entrega <strong>+3R (14,637.25)</strong> às 10:46.</figcaption>
 </figure>
 
 <p><strong>O erro clássico do refinamento (“OB dentro de OB”):</strong> muita gente pega um OB de M15, desce para o M1 e marca um micro-OB lá no fundo do POI esperando que o preço chegue milimetricamente nele. Na maioria das vezes, o preço apenas toca a borda do POI de M15, vira e vai embora deixando sua ordem para trás.</p>
@@ -544,19 +548,24 @@
 </figure>
 
 <!-- ===================================================================== -->
-<h2 id="ob">5. Playbook 1 · Order Block (M15 / M1)</h2>
+<h2 id="ob">5. Playbook 1 · Order Block (B3 IND / WIN · M15 / M1)</h2>
 <!-- ===================================================================== -->
 <p class="lesson">Execução precisa com <strong>ordem limitada</strong> na borda do Order Block após virada confirmada no M1, buscando alvos mínimos de 3R.</p>
+
+<div class="box rule">
+  <p><strong>Calibração de Mercado · Playbook 1 (B3 Brasil — IND / WIN):</strong> <strong>Ativo:</strong> Futuros de Índice Ibovespa (<code>IND</code> / <code>WIN</code>) · <strong>Fuso:</strong> BRT (<code>America/Sao_Paulo</code>), janela nobre <code>09:00–12:00 BRT</code> · <strong>Tick:</strong> 5 pontos (<code>WIN</code>) · <strong>Execução:</strong> ordem limite 2 ticks à frente do OB extremo em M1 (ou 50% MT em OBs grandes) · <strong>Stop:</strong> 3 ticks além do OB/extremo · <strong>Gestão:</strong> breakeven em <strong>+1,33R</strong> (proporção 200/150 escalada à volatilidade) e alvo fixo <strong>+3R</strong> · <strong>Encurtamento Fib:</strong> pernas M15 &gt; 1.500 pts. Para operar em outro mercado, recalibre horários, buffers e limiares de volatilidade.</p>
+</div>
 
 <h3 id="modelos-comparativo">5.1 Comparativo: Playbook OB × Playbook FVG/iFVG</h3>
 <p>Antes de mergulhar nas regras de execução, veja lado a lado como os dois playbooks deste manual operam. <strong>Escolha apenas um</strong> para praticar e operar por vez.</p>
 
 <table class="plan-compare">
   <tr><th scope="col">Critério</th><th scope="col">Playbook 1 · Order Block (Cap. 5)</th><th scope="col">Playbook 2 · FVG / iFVG (Cap. 6)</th></tr>
+  <tr><th scope="row">Mercado-Alvo</th><td><strong>Índice Futuro B3 Brasil (IND / WIN · BRT · tick 5 pts)</strong></td><td><strong>Nasdaq-100 Futuro CME (NQ / MNQ · ET · tick 0,25 pt)</strong></td></tr>
   <tr><th scope="row">Mapa / Contexto</th><td>M15 (direção, range 0–1 e POI), apoiado por H4/D1</td><td>D1, H4 e M15 (DOL, aberturas, NWOG e cenários AMD)</td></tr>
   <tr><th scope="row">Definição de OB/Zona</th><td>Última vela contrária ao rompimento (com pavios)</td><td>FVG, iFVG, FPFVG, BPR e Breaker</td></tr>
   <tr><th scope="row">Tipo de ordem</th><td><strong>Ordem limitada</strong> na borda próxima do OB no M1</td><td><strong>Ordem a mercado</strong> no fechamento da vela gatilho (M1–M5)</td></tr>
-  <tr><th scope="row">Stop loss</th><td>Além do OB e de qualquer liquidez colada nele</td><td>Atrás da defesa (extremo varrido ou vela gatilho)</td></tr>
+  <tr><th scope="row">Stop loss</th><td>Além do OB e de qualquer liquidez colada nele</td><td>Estritamente <em>fora</em> da borda distante do FVG defendido e do extremo varrido (+ buffer)</td></tr>
   <tr><th scope="row">Alvo e gestão</th><td>Mínimo <strong>3R</strong> (BE definido em R antes da ordem)</td><td>Alvo fixo <strong>2R</strong> · BE em +1R · sem parciais</td></tr>
   <tr><th scope="row">Ideal para quem prefere…</th><td>Paciência, risco-retorno alto (3R+) e ordens apregoadas</td><td>Entrar com confirmação de momento, sem ficar de fora do pullback</td></tr>
 </table>
@@ -611,15 +620,15 @@
 </figure>
 
 <h4>3) Confirmation Entry (contra o M15)</h4>
-<p>Operar contra o M15 só vale a pena quando o preço esticou demais até o <strong>extremo oposto do range (~79%–100%)</strong> e há espaço de sobra até os <strong>50% da perna atual do M15</strong>. Exija <strong>CHoCH + BOS no M1</strong> contra o M15, confluência mais forte (POI ou sweep claro) e apregoe <strong>exclusivamente no OB do CHoCH na extremidade</strong> — nunca no OB do BOS. O alvo é os <strong>50% da perna atual do M15</strong>, e ele precisa pagar pelo menos <strong>3:1</strong>.</p>
+<p>Operar contra o M15 só vale a pena quando o preço esticou demais até o <strong>extremo terminal da perna M15 (Fib 0.00–0.21, antes das 12:00 BRT)</strong> deixando ao menos <strong>3R de espaço até 50% da perna M15 atual</strong>. Exija <strong>CHoCH + BOS no M1</strong> contra o M15, confluência mais forte (POI ou sweep claro) e apregoe <strong>exclusivamente no OB do CHoCH na extremidade</strong> — nunca no OB do BOS. Posicione o alvo fixo de <strong>+3R</strong> no teto de <strong>50% da perna atual do M15</strong> ou antes dele.</p>
 <figure>
-  <img src="../assets/img/f08_confirmation.png" alt="Esquema de Confirmation Entry comprando contra o M15 no extremo após CHoCH + BOS, mirando 50% da perna atual do M15." width="1440" height="660" loading="lazy" decoding="async">
-  <figcaption><strong>Confirmation Entry.</strong> Contra um M15 de baixa, o preço vira no fundo com CHoCH + BOS. Ignoramos o OB do BOS e aguardamos o retorno ao OB do CHoCH na ponta, mirando 50% da perna atual do M15.</figcaption>
+  <img src="../assets/img/f08_confirmation.png" alt="Esquema de Confirmation Entry comprando contra o M15 no extremo após CHoCH + BOS, com alvo fixo +3R no teto de 50% da perna atual do M15 ou antes dele." width="1440" height="660" loading="lazy" decoding="async">
+  <figcaption><strong>Confirmation Entry.</strong> Contra um M15 de baixa, o preço vira no fundo com CHoCH + BOS. Ignoramos o OB do BOS e aguardamos o retorno ao OB do CHoCH na ponta, com alvo fixo +3R no teto de 50% da perna atual do M15 ou antes dele.</figcaption>
 </figure>
 
 <h3 id="ob-ordem">5.4 Ordem, Stop, Alvo e Gestão</h3>
 <ul>
-  <li><strong>Entrada (reproduzível a olho nu):</strong> em blocos normais, apregoe <strong>2 a 3 ticks antes da borda do OB</strong> (logo abaixo de um OB vendedor ou logo acima de um OB comprador) para não ficar de fora por um tick. Quando o OB é <em>muito grande</em> e entrar na borda deixa o stop caro demais (abaixo de 3R), mantenha o stop protegido atrás do bloco e mova a <strong>entrada</strong> para os <strong>50% do OB (MT)</strong> — aceitando perder toques rasos em troca de preservar a assimetria ≥ 3R. <em>(Nota: neste playbook, o 50% MT pode ser medido sobre toda a faixa do OB operacional, incluindo pavios, como nos Casos OB 1 e 3.)</em></li>
+  <li><strong>Entrada (reproduzível a olho nu):</strong> em blocos normais, apregoe <strong>2 a 3 ticks antes da borda do OB</strong> (logo abaixo de um OB vendedor ou logo acima de um OB comprador) para não ficar de fora por um tick. Quando o OB é <em>muito grande</em> e entrar na borda deixa o stop caro demais (abaixo de 3R), mantenha o stop protegido atrás do bloco e mova a <strong>entrada</strong> para os <strong>50% do OB (MT)</strong> — aceitando perder toques rasos em troca de preservar a assimetria ≥ 3R. <em>(Nota: neste playbook, o 50% MT pode ser medido sobre toda a faixa do OB operacional, incluindo pavios, como nos WIN Caso 3.)</em></li>
   <li><strong>Stop técnico:</strong> sempre <strong>alguns ticks além</strong> do extremo do OB / topo ou fundo da reversão (e atrás de qualquer liquidez colada), dando folga para spread e ruído — nunca aperte o stop para dentro do bloco.</li>
   <li><strong>Alvo mínimo 3R:</strong> meça a distância da entrada até a primeira barreira real (liquidez oposta, OB intacto ou 50% da perna atual do M15 na Confirmation). Divida essa distância pelo tamanho do stop. Se não houver <strong>pelo menos 3R livres</strong>, descarte a operação — <em>jamais</em> encurte o stop artificialmente só para fazer a conta fechar.</li>
   <li><strong>Tamanho de mão:</strong> ajuste a quantidade de contratos pelo tamanho do stop na <a href="#kit-calc">Calculadora de Position Size</a> para manter seu risco em dinheiro sempre constante. Defina a regra de breakeven (ex.: mover ao zero em +1,33R, +1,5R ou +200 pts no WIN) antes de enviar a ordem.</li>
@@ -661,60 +670,96 @@
   <p><strong>Checklist oficial do Playbook OB:</strong> antes de enviar qualquer ordem, rode o <a href="#ob-checklist">Checklist do Playbook 1 (Seção 5.7)</a> logo abaixo (com botão de copiar em Markdown) ou a versão de revisão completa em <a href="#kit-ck-ob">D.3 no Kit do Trader</a>.</p>
 </div>
 
-<h3 id="ob-exemplos">5.6 Casos Reais (M15 + M1)</h3>
-<p>Abaixo estão seis leituras reais de M15 + M1 (mini-índice WIN, horário de Brasília, execução verificada tick a tick) cobrindo o espectro completo do pregão ao vivo: dois alvos cheios de +3R no Premium, uma proteção no zero, um stop limpo dentro do plano, uma ordem cancelada por disciplina e uma Confirmation contra o M15.</p>
+<h3 id="ob-exemplos">5.6 Casos Reais em Gráfico (B3 WIN · M15 + M1 · BRT)</h3>
+<p>Dez casos reais completos no <strong>Mini-Índice B3 (WIN · BRT)</strong> com painel duplo <strong>M15 (contexto) + M1 (execução)</strong>, cobrindo 100% do Playbook 1: Entradas de Risco (venda e compra), refinamento 50% MT em OB grande, Sniper executada, Sniper (−1R) → Reentrada no CHoCH OB (+3R · +2R líq.), Sniper cancelada, Confirmação contra-M15 (+3R e BE +1,33R), stop válido dentro do plano e veto de localização. Os 5 casos de jun–nov/2026 foram auditados tick a tick contra negócios reais da B3.</p>
 
 <div class="case-card">
-  <h4>Caso OB 1 · Risk Entry de venda em OB grande refinado nos 50% (MT) <span class="badge badge-win">Gain (+3R)</span></h4>
-  <p><strong>Leitura:</strong> perna limpa de baixa no M15 (172.015 → 170.855, 50% em 171.435) com retração no Premium/OTE. No M1, o <strong>BOS prévio</strong> (10:06) valida o HL protegido das 10:01; às 10:16, o fechamento abaixo dele confirma o <strong>CHoCH</strong>. Como o OB do M1 das 10:11 é grande (285 pts: 171.660–171.945), refinamos a venda limite para os <strong>50% do OB (171.800)</strong> com stop 3 ticks acima da máxima (171.960, risco de apenas 160 pts). Preenche às 10:26, ativa BE (+200 pts) às 10:29 e crava <strong>+3R (+480 pts)</strong> às 10:31 — cinco minutos depois.</p>
+  <h4>WIN Caso 1 · Entrada de Risco — Venda em Prêmio M15 <span class="badge badge-win">Gain (+3R)</span></h4>
+  <p><strong>Leitura completa (WINQ26 · 2026-08-07 (BRT)):</strong> M15 BEAR 176,825 → 175,300 (50% = 176,062 · Fib 0.620). M1 imprime BOS prévio (09:53) → CHoCH (10:09); limite em <strong>176,245</strong> (stop 176,450 · risco 205 pts): fill 10:21, arma BE +1,33R (175,970) e entrega <strong>+3R (175,630)</strong> às 10:30.</p>
   <figure>
-    <img src="../assets/img/win/risk_2026-06-19_1016.png" alt="Caso real WIN 19/06: M15 em baixa no Premium/OTE, BOS prévio + CHoCH no M1 e entrada refinada nos 50% do OB entregando +3R (+480 pts) às 10:31." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>WIN · M15 (contexto) e M1 (execução) · 19/06/2026 · Verificado tick a tick. Exemplo real do refinamento nos 50% de um OB grande, cortando o stop quase pela metade.</figcaption>
+    <img src="../assets/img/win/pb1_01_risk_short.png" alt="WIN Caso 1 · Entrada de Risco — Venda em Prêmio M15 (WINQ26 · 2026-08-07 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WINQ26 · 2026-08-07 (BRT) · M15 + M1 · Tick-verified · Entry 176,245 / Stop 176,450 (205 pts) / +3R 175,630.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>Caso OB 2 · Risk Entry de compra com estrutura ampla (+3R em 4 min) <span class="badge badge-win">Gain (+3R)</span></h4>
-  <p><strong>Leitura:</strong> perna limpa de alta no M15 (167.355 → 168.870, 50% em 168.113) retraindo até a região de equilíbrio. No M1, a queda vem em swings amplos e claros: <strong>BOS vendedor</strong> às 10:53 valida o topo protegido das 10:49; às 11:03, o fechamento forte acima dele confirma o <strong>CHoCH</strong>. Compra limite posicionada <strong>2 ticks acima do OB</strong> das 10:57 (168.250), com stop 3 ticks abaixo da mínima (168.110, risco de 140 pts). Executa às 11:06 passando apenas 25 pts contra, aciona BE (+200 pts) às 11:08 e explode em <strong>+3R (+420 pts)</strong> às 11:10.</p>
+  <h4>WIN Caso 2 · Entrada de Risco — Compra em Desconto M15 + POI <span class="badge badge-win">Gain (+3R)</span></h4>
+  <p><strong>Leitura completa (WIN · 2025-05-26 (BRT)):</strong> M15 BULL 138,355 → 139,495 (50% = 138,925 · Fib 0.579). M1 imprime BOS prévio (09:41) → CHoCH (09:49); limite em <strong>138,835</strong> (stop 138,725 · risco 110 pts): fill 09:50, arma BE +1,33R (138,980) e entrega <strong>+3R (139,165)</strong> às 10:01.</p>
   <figure>
-    <img src="../assets/img/win/risk_2026-11-06_1103.png" alt="Caso real WIN 06/11: perna de alta no M15 até 50%, swings amplos no M1 com BOS + CHoCH e compra 2 ticks acima do OB entregando +3R (+420 pts) em 4 minutos." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>WIN · M15 e M1 · 06/11/2026 · Verificado tick a tick. Estrutura limpa no M1 e entrada natural 2 ticks acima do OB com calor mínimo.</figcaption>
+    <img src="../assets/img/win/pb1_02_risk_long.png" alt="WIN Caso 2 · Entrada de Risco — Compra em Desconto M15 + POI (WIN · 2025-05-26 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · 2025-05-26 (BRT) · M15 + M1 · Entry 138,835 / Stop 138,725 (110 pts) / +3R 139,165.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>Caso OB 3 · Risk Entry de compra no Discount (OB grande nos 50%) <span class="badge badge-be">Breakeven (0R)</span></h4>
-  <p><strong>Leitura:</strong> M15 em estrutura de alta (168.390 → 170.105) com preço no Discount reagindo ao POI de M15. No M1, após o <strong>BOS vendedor</strong> (10:42) e novo fundo (168.915), a vela das 10:52 fecha acima do topo protegido confirmando o <strong>CHoCH</strong>. Como o OB das 10:49 tem 245 pts, a compra limite vai nos <strong>50% do OB (169.125)</strong> com stop 3 ticks abaixo do fundo (168.900). Preenche às 11:00, anda +305 pts ativando BE (+200 pts) às 11:06 e protege no zero às 11:10 antes da reversão.</p>
+  <h4>WIN Caso 3 · OB Grande Refinado no 50% MT (Desconto M15) <span class="badge badge-win">Gain (+3R)</span></h4>
+  <p><strong>Leitura completa (WINM26 · 2026-06-11 (BRT)):</strong> M15 BULL 168,690 → 169,800 (50% = 169,245 · Fib 0.689). OB grande (168,915–169,160): entrada na borda (169,170, Fib 0.568) dava apenas <strong>2.33R (&lt;3R)</strong>; refinando para <strong>50% MT (169,035, Fib 0.689)</strong> com stop mantido em 168,900 (135 pts), o espaço sobe para <strong>5.67R</strong>; fill 10:49, BE +1,33R (169,215) e <strong>+3R (169,440)</strong> às 10:54.</p>
   <figure>
-    <img src="../assets/img/win/risk_2026-06-11_1052.png" alt="Caso real WIN 11/06: M15 no Discount com POI, BOS prévio + CHoCH no M1 e compra nos 50% do OB protegida no breakeven." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>WIN · M15 (contexto) e M1 (execução) · 11/06/2026 · Verificado tick a tick. Execução disciplinada e proteção no zero antes de o mercado virar.</figcaption>
+    <img src="../assets/img/win/pb1_03_risk_mt50.png" alt="WIN Caso 3 · OB Grande Refinado no 50% MT (Desconto M15) (WINM26 · 2026-06-11 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WINM26 · 2026-06-11 (BRT) · M15 + M1 · Tick-verified · Entry 169,035 / Stop 168,900 (135 pts) / +3R 169,440.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>Caso OB 4 · Risk Entry com stop dentro do plano <span class="badge badge-loss">Stop (−1R)</span></h4>
-  <p><strong>Leitura:</strong> contexto limpo — perna encurtada de alta no M15 (177.140 → 179.220), POI no Discount/OTE e, no M1, <strong>BOS vendedor</strong> (10:00) seguido de <strong>CHoCH</strong> comprador forte às 10:01. Compra limite <strong>2 ticks acima do OB</strong> das 10:00 (178.290) com stop 3 ticks abaixo da mínima (178.085, risco de 205 pts). Preenche às 10:10 e é stopada em 178.085 às 10:12. Mesmo quando todos os critérios alinham, o −1R faz parte da estatística de um modelo 3R.</p>
+  <h4>WIN Caso 4 · Entrada Sniper Executada no BOS OB (Desconto M15) <span class="badge badge-win">Gain (+3R)</span></h4>
+  <p><strong>Leitura completa (WIN · 2023-08-23 (BRT)):</strong> M15 BULL 118,090 → 118,860 (50% = 118,475 · Fib 0.526). M1 imprime BOS prévio (09:47) → CHoCH (09:57) + M1 BOS (10:05); limite em <strong>118,455</strong> (stop 118,335 · risco 120 pts): fill 10:07, arma BE +1,33R (118,615) e entrega <strong>+3R (118,815)</strong> às 10:29.</p>
   <figure>
-    <img src="../assets/img/win/risk_2026-07-14_1001.png" alt="Caso real WIN 14/07: Risk Entry de compra 2 ticks acima do OB no Discount do M15 stopada em −1R às 10:12." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>WIN · M15 e M1 · 14/07/2026 · Verificado tick a tick. Trade tecnicamente válido com stop curto respeitado antes da queda maior.</figcaption>
+    <img src="../assets/img/win/pb1_04_sniper_win.png" alt="WIN Caso 4 · Entrada Sniper Executada no BOS OB (Desconto M15) (WIN · 2023-08-23 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · 2023-08-23 (BRT) · M15 + M1 · Entry 118,455 / Stop 118,335 (120 pts) / +3R 118,815.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>Caso OB 5 · Sniper Entry cancelada (alvo antes da execução) <span class="badge badge-skip">Cancelada</span></h4>
-  <p><strong>Leitura:</strong> M15 de alta (175.105 → 176.790) reagindo perto dos 50% da perna. No M1, temos <strong>BOS prévio</strong> (10:21), <strong>CHoCH</strong> (10:43) e <strong>BOS</strong> comprador às 11:00 — setup clássico de Sniper Entry com compra limite <strong>2 ticks acima do OB do BOS</strong> (176.110) e stop 3 ticks abaixo (175.990, risco de 120 pts). Só que o mercado não volta e bate o alvo de <strong>+3R (176.470)</strong> às 11:05: pela regra de ouro, a ordem é cancelada imediatamente.</p>
+  <h4>WIN Caso 5 · Sniper (−1R) → Reentrada no CHoCH OB Intacto (+3R) <span class="badge badge-win">Net (+2R)</span></h4>
+  <p><strong>Leitura completa (WIN · 2023-09-18 (BRT)):</strong> M15 BEAR 120,585 → 119,430 (50% = 120,008 · Fib 0.740). <strong>Trade 1 (Sniper · BOS OB):</strong> venda 120,285 / stop 120,370 (85 pts), fill 12:16, stop 12:26 (<strong>−1R</strong>). <strong>Trade 2 (Plano B · CHoCH OB intacto abaixo da origem M15):</strong> venda 120,460 / stop 120,550 (90 pts, 35 pts abaixo da origem M15 120,585), fill 12:31, BE +1,33R (120,340) às 12:38, <strong>+3R (120,190)</strong> às 13:07 → <strong>+2R líquido</strong>.</p>
   <figure>
-    <img src="../assets/img/win/sniper_2026-07-03_1100.png" alt="Caso real WIN 03/07: Sniper Entry de compra cancelada às 11:05 porque o preço atingiu +3R (176.470) antes de voltar ao OB." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>WIN · M15 e M1 · 03/07/2026 · Verificado tick a tick. Cancelar quando o alvo chega antes evita entrar atrasado no fim do movimento.</figcaption>
+    <img src="../assets/img/win/pb1_05_sniper_reentry.png" alt="WIN Caso 5 · Sniper (−1R) → Reentrada no CHoCH OB Intacto (+3R) (WIN · 2023-09-18 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · 2023-09-18 (BRT) · M15 + M1 · Entry 120,285 / Stop 120,370 (85 pts) / +3R 120,030.</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>Caso OB 6 · Confirmation Entry contra o M15 no extremo <span class="badge badge-be">Breakeven (0R)</span></h4>
-  <p><strong>Leitura:</strong> M15 de alta esticado no topo da perna (178.020 → 179.815). No M1, repare no <strong>BOS altista às 09:54</strong> no topo — é ele que valida o fundo das 09:32 como o ponto exato do <strong>CHoCH</strong> (10:00), seguido pelo <strong>BOS</strong> vendedor às 10:08. Contra o M15, ignoramos o OB do BOS e apregoamos <strong>2 ticks abaixo do OB do CHoCH</strong> (179.620), com stop 3 ticks acima da máxima (179.830, risco de 210 pts) mirando os <strong>50% da perna atual do M15</strong> (178.920 · 3,3R). Preenche às 10:14, cai +215 pts às 10:15 ativando BE e protege no zero às 10:16 antes de o M15 retomar a alta.</p>
+  <h4>WIN Caso 6 · Entrada Sniper Cancelada (Alvo Atingido Antes) <span class="badge badge-skip">Cancelada</span></h4>
+  <p><strong>Leitura completa (WINZ26 · 2026-11-05 (BRT)):</strong> M15 BULL 168,960 → 170,550 (50% = 169,755 · Fib 0.664). Após M1 CHoCH (10:04) + BOS (10:12), compra limite no BOS OB em 169,495 (stop 169,300 · risco 195 pts · alvo +3R 170,080). O preço dispara direto ao alvo às <strong>10:22</strong> sem preencher a ordem → <strong>cancelar imediatamente</strong> (Veto 5.5).</p>
   <figure>
-    <img src="../assets/img/win/confirmation_2026-08-05_1008.png" alt="Caso real WIN 05/08: BOS prévio no topo explica o CHoCH; Confirmation Entry 2 ticks abaixo do OB mirando 50% da perna do M15, protegida no BE." width="1400" height="1180" loading="lazy" decoding="async">
-    <figcaption>WIN · M15 e M1 · 05/08/2026 · Verificado tick a tick. Note o BOS altista no topo explicando o CHoCH, os 3,3R até 50% da perna do M15 e o BE salvando a operação.</figcaption>
+    <img src="../assets/img/win/pb1_06_sniper_cancel.png" alt="WIN Caso 6 · Entrada Sniper Cancelada (Alvo Atingido Antes) (WINZ26 · 2026-11-05 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WINZ26 · 2026-11-05 (BRT) · M15 + M1 · Tick-verified · Entry 169,495 / Stop 169,300 (195 pts) / +3R 170,080.</figcaption>
+  </figure>
+</div>
+
+<div class="case-card">
+  <h4>WIN Caso 7 · Confirmação Contra-M15 no Extremo Terminal (Fib 0.133) <span class="badge badge-win">Gain (+3R)</span></h4>
+  <p><strong>Leitura completa (WIN · 2025-01-28 (BRT)):</strong> M15 BULL 124,110 → 125,655 (50% = 124,882 · Fib 0.133). Extremo terminal M15 (<strong>Fib 0.133 ∈ 0.00–0.21</strong>, antes das 12:00 BRT) com equilíbrio 50% (124,882) oferecendo ≥ 3R. M1 imprime BOS prévio (09:37) → CHoCH (09:54) → M1 BOS (10:02); limite no <strong>CHoCH OB extremo</strong> em 125,450 (stop 125,595 · 145 pts): fill 10:09, arma BE +1,33R (125,255) e crava o alvo fixo <strong>+3R (125,015)</strong> às 10:20 (dentro do teto 50% M15 em 124,882).</p>
+  <figure>
+    <img src="../assets/img/win/pb1_07_confirm_win.png" alt="WIN Caso 7 · Confirmação Contra-M15 no Extremo Terminal (Fib 0.133) (WIN · 2025-01-28 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · 2025-01-28 (BRT) · M15 + M1 · Entry 125,450 / Stop 125,595 (145 pts) / +3R 125,015.</figcaption>
+  </figure>
+</div>
+
+<div class="case-card">
+  <h4>WIN Caso 8 · Confirmação Contra-M15 Protegida no BE (+1,33R) <span class="badge badge-be">Breakeven (0R)</span></h4>
+  <p><strong>Leitura completa (WIN · 2025-08-28 (BRT)):</strong> M15 BULL 141,355 → 142,950 (50% = 142,152 · Fib 0.082). Extremo terminal M15 (<strong>Fib 0.082 ∈ 0.00–0.21</strong>, antes das 12:00 BRT) com equilíbrio 50% (142,152) oferecendo ≥ 3R. M1 imprime BOS prévio (09:33) → CHoCH (09:39) → M1 BOS (10:04); limite no <strong>CHoCH OB extremo</strong> em 142,820 (stop 142,965 · 145 pts): fill 10:15 com stop 3 ticks acima do extremo M15 (142,965 · risco 145 pts), aciona <strong>BE +1,33R (142,625)</strong> às 10:17 e sai no <strong>0R</strong> às 10:22 antes da retomada M15.</p>
+  <figure>
+    <img src="../assets/img/win/pb1_08_confirm_be.png" alt="WIN Caso 8 · Confirmação Contra-M15 Protegida no BE (+1,33R) (WIN · 2025-08-28 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WIN · 2025-08-28 (BRT) · M15 + M1 · Entry 142,820 / Stop 142,965 (145 pts) / +3R 142,385.</figcaption>
+  </figure>
+</div>
+
+<div class="case-card">
+  <h4>WIN Caso 9 · Entrada de Risco Válida Estopada no Plano <span class="badge badge-loss">Stop (−1R)</span></h4>
+  <p><strong>Leitura completa (WINQ26 · 2026-08-10 (BRT)):</strong> M15 BULL 172,420 → 173,230 (50% = 172,825 · Fib 0.759). M1 imprime BOS prévio (10:30) → CHoCH (10:37); limite em <strong>172,615</strong> (stop 172,415 · risco 200 pts): fill 10:42 e stop limpo de <strong>−1R (172,415)</strong> às 10:48. Setup 100% no plano — em um modelo 3R, −1R é custo operacional normal.</p>
+  <figure>
+    <img src="../assets/img/win/pb1_09_risk_loss.png" alt="WIN Caso 9 · Entrada de Risco Válida Estopada no Plano (WINQ26 · 2026-08-10 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WINQ26 · 2026-08-10 (BRT) · M15 + M1 · Tick-verified · Entry 172,615 / Stop 172,415 (200 pts) / +3R 173,215.</figcaption>
+  </figure>
+</div>
+
+<div class="case-card">
+  <h4>WIN Caso 10 · Veto de Localização (Compra em Prêmio M15 · Fib 0.256) <span class="badge badge-skip">Veto (Skip)</span></h4>
+  <p><strong>Leitura completa (WINZ26 · 2026-11-11 (BRT)):</strong> M15 BULL 173,170 → 174,750 (50% = 173,960 · Fib 0.256). Apesar do CHoCH M1 às 11:26, a compra hipotética em 174,345 (stop 174,155 · 190 pts) ocorre em <strong>Prêmio M15 (Fib 0.256 &lt; 0,50)</strong> — lado errado da perna. <strong>Processo acima do resultado:</strong> a regra veta compras acima de 50% (e o trade hipotético levou stop rápido às 11:31).</p>
+  <figure>
+    <img src="../assets/img/win/pb1_10_veto_skip.png" alt="WIN Caso 10 · Veto de Localização (Compra em Prêmio M15 · Fib 0.256) (WINZ26 · 2026-11-11 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>WINZ26 · 2026-11-11 (BRT) · M15 + M1 · Tick-verified · Entry 174,345 / Stop 174,155 (190 pts) / +3R 174,915.</figcaption>
   </figure>
 </div>
 
@@ -738,7 +783,7 @@
       <label><input type="checkbox" data-key="pb1-loc">Preço no Premium (venda) ou Discount (compra) do M15.</label>
       <label><input type="checkbox" data-key="pb1-risk"><strong>Risk (a favor):</strong> CHoCH de swing no M1 com fechamento + OB intacto que originou o CHoCH.</label>
       <label><input type="checkbox" data-key="pb1-sniper"><strong>Sniper (a favor):</strong> CHoCH + BOS no M1 (swings independentes) + OB intacto do BOS (OB do CHoCH fica p/ reentrada única).</label>
-      <label><input type="checkbox" data-key="pb1-conf"><strong>Confirmation (contra M15):</strong> extremo oposto (~79%), CHoCH + BOS no M1, ordem no OB do CHoCH na ponta com ≥ 3R até 50% da perna atual do M15.</label>
+      <label><input type="checkbox" data-key="pb1-conf"><strong>Confirmation (contra M15):</strong> extremo terminal da perna M15 (Fib 0.00–0.21, antes das 12:00 BRT), CHoCH + BOS no M1, ordem no OB do CHoCH na ponta com ≥ 3R até 50% da perna atual do M15.</label>
     </div>
     <div class="checklist box rule"><p><strong>3. Ordem, Stop e Alvo</strong></p>
       <label><input type="checkbox" data-key="pb1-entry">Entrada limitada 2–3 ticks antes da borda do OB (ou nos 50% MT se o OB for grande demais).</label>
@@ -758,6 +803,10 @@
 <h2 id="fvg">6. Playbook 2 · FVG / iFVG (NQ / MNQ)</h2>
 <!-- ===================================================================== -->
 <p class="lesson">Execução a mercado no fechamento de uma vela forte (M1 a M5) que <strong>inverte</strong> um FVG oposto ou <strong>rejeita</strong> um FVG a favor do fluxo, com gestão fixa de <strong>2R</strong> e breakeven em <strong>+1R</strong>.</p>
+
+<div class="box rule">
+  <p><strong>Calibração de Mercado · Playbook 2 (CME EUA — NQ / MNQ):</strong> <strong>Ativo:</strong> Futuros de Nasdaq-100 (<code>NQ</code> / <code>MNQ</code>) · <strong>Fuso:</strong> ET (<code>America/New_York</code>), sessões NY AM <code>09:30–11:00</code>, NY PM <code>13:30–15:30</code> e Pós-Notícia <code>08:30</code> · <strong>Tick:</strong> 0,25 pt · <strong>Execução:</strong> ordem a mercado no fechamento da vela de gatilho (Tipo 1 iFVG ou Tipo 2 Rejeição / FVG Continuação / BPR / Breaker) · <strong>Stop:</strong> estritamente <em>fora</em> da borda distante do FVG defendido e do extremo varrido (+ buffer de ticks, nunca dentro do FVG) · <strong>Filtros:</strong> zero barreiras pré-1R (aberturas/NWOG/FVGs 15m–H4 opostos &lt; +1R), DOL externo intacto ≥ +2R, trava de chop na 2ª travessia completa do FPFVG · <strong>Gestão:</strong> BE (+1–2 ticks) em <strong>+1R</strong> e saída total em <strong>+2R</strong>.</p>
+</div>
 
 <p>Enquanto o Playbook 1 espera o preço voltar até um Order Block com ordem limitada, este playbook lê o momento em tempo real usando <strong>Fair Value Gaps, aberturas de sessão e liquidez intradiária</strong>. Ele está calibrado abaixo para futuros de Nasdaq-100 (<strong>NQ / MNQ</strong>, horário de Nova York — ET), mas a lógica dos gatilhos (Tipo 1 e Tipo 2) se adapta a qualquer ativo líquido ajustando horários e volatilidade.</p>
 
@@ -906,7 +955,7 @@
 
 <h4>Gestão padrão 2R (simples e mecânica)</h4>
 <ul>
-  <li><strong>Stop técnico:</strong> prioridade em ordem: (1) além do extremo varrido/defendido se couber no risco e deixar 2R antes da liquidez; (2) além da vela gatilho / pavio do FVG; (3) abertura do corpo apenas em vela desproporcionalmente gigante. <em>Nunca</em> coloque stop exatamente em cima de uma abertura.</li>
+  <li><strong>Stop técnico:</strong> estritamente <em>fora</em> da borda distante do FVG/BPR/Breaker defendido e de qualquer extremo varrido (+ buffer de ticks; se o stop estrutural não couber no orçamento ou deixar &lt; 2R até o DOL, pule o trade). <em>Nunca</em> coloque stop dentro do FVG defendido ou em cima de uma abertura.</li>
   <li><strong>Alvo e Breakeven:</strong> ao tocar <strong>+1R</strong>, mova o stop para a entrada (+1–2 ticks a favor para cobrir taxas). Sem parciais e sem sair no dedo — saída integral em <strong>+2R</strong> (podendo estender a <strong>+3R</strong> apenas quando a liquidez-alvo estiver muito limpa, travando +1R ao passar de +2R).</li>
   <li><strong>Limite do dia (exemplo de plano):</strong> máximo de <strong>2 trades no dia</strong> (somando manhã e tarde) — encerra após 2 stops ou 1 gain cheio de +2R. Trava de plataforma em 3 stops ou 2 gains.</li>
 </ul>
@@ -919,7 +968,7 @@
 <h4>Casos especiais do dia a dia no NQ</h4>
 <table>
   <tr><th>Situação</th><th>Como lidar no plano</th></tr>
-  <tr><td><strong>Notícias (CPI / NFP / PPI)</strong></td><td>Fique zerado no minuto do dado. Depois que a vela da notícia fecha, marque máxima, mínima, OTE e o FVG deixado por ela — espere o reteste e um gatilho limpo fora da faixa (veja o Caso NQ 6 abaixo).</td></tr>
+  <tr><td><strong>Notícias (CPI / NFP / PPI)</strong></td><td>Fique zerado no minuto do dado. Depois que a vela da notícia fecha, marque máxima, mínima, OTE e o FVG deixado por ela — espere o reteste e um gatilho limpo fora da faixa (veja o NQ Caso 10 abaixo).</td></tr>
   <tr><td><strong>Máxima Histórica (ATH)</strong></td><td>Nunca tente adivinhar topo vendendo na ATH nem compre colado nela. Em alta limpa sem resistência acima, o preço tende a “derivar” para cima: aguarde recuos no HTF e opere a inversão (iFVG) dos FVGs de baixa do pullback; se travar em consolidação na ATH, fique fora.</td></tr>
   <tr><td><strong>Macros (xx:50–xx:10)</strong></td><td>Janelas de 20 minutos em torno da virada da hora (e MOC 15:45–16:00) onde o fluxo costuma acelerar. Use como referência de ritmo, nunca como direção isolada.</td></tr>
   <tr><td><strong>NY Tarde e Ásia</strong></td><td>Na tarde (13:30–15:30), confira quanto o mercado já andou de manhã e some os stops do dia inteiro (evite sexta PM). Na Ásia (18:15–21:00), foque em POI de 15m/H4 + sweep + iFVG.</td></tr>
@@ -945,7 +994,7 @@
   <div class="sem-vermelho">
     <p><strong>Vermelho · Não clique</strong></p>
     <ul>
-      <li>Fadiga, tilt, limite diário atingido, AMD cenário 5 (DOL já entregue), preço travado dentro de POI de H4, FPFVG cruzado repetidamente ou chop na ATH.</li>
+      <li>Fadiga, tilt, limite diário atingido, AMD cenário 5 (DOL já entregue), preço travado dentro de POI de H4, <strong>2ª travessia completa de corpo pelo FPFVG (trava de chop da sessão)</strong> ou chop na ATH.</li>
       <li>Também fora em segunda AM sem direção, sexta PM, feriados EUA e no minuto de notícias.</li>
     </ul>
   </div>
@@ -955,87 +1004,114 @@
   <p><strong>Checklist oficial do Playbook FVG/iFVG:</strong> use o <a href="#fvg-checklist">Checklist do Playbook 2 (Seção 6.9)</a> logo abaixo (com botão de copiar em Markdown) ou a versão completa em <a href="#kit-ck-fvg">D.4 no Kit do Trader</a>.</p>
 </div>
 
-<h3 id="fvg-exemplos">6.8 Casos Reais no NQ (M1)</h3>
-<p>Em vez de dezenas de relatos sem gráfico, selecionamos <strong>nove casos reais anotados</strong> do NQ/MNQ (M1, horário de Nova York) cobrindo cada família de gatilho: ganhos em +2R, stop limpo dentro do plano, proteções no zero, operação pós-Payroll, dois filtros que salvaram de stops e um dia clássico de ficar de fora.</p>
+<h3 id="fvg-exemplos">6.8 Casos Reais no NQ / MNQ (CME · M15 + M1 · ET)</h3>
+<p>Doze casos reais completos no <strong>CME Nasdaq-100 Futuro (NQ / MNQ · ET)</strong> com painel duplo <strong>M15 (contexto, aberturas e DOL) + M1 (execução)</strong>, cobrindo 100% do Playbook 2: Tipo 1 iFVG (compra e venda), Tipo 2 Rejeição FPFVG (compra e venda), FVG de Continuação pós-BOS, BPR confirmado, Breaker/Unicorn, stop válido no plano (−1R), NY PM Breakeven (0R), Pós-Notícia 08:30 (+2R), veto de barreira pré-1R e dia de chop com trava na 2ª travessia do FPFVG.</p>
 
 <div class="case-card">
-  <h4>Caso NQ 1 · Tipo 1 (iFVG) após sweep de Londres + POI 15m <span class="badge badge-win">Gain (+2R)</span></h4>
-  <p><strong>Leitura:</strong> às 10:00 o NQ varre o topo de Londres (26.447,75) e toca um FVG de 15m vendedor acima. Às 10:12, uma vela forte fecha abaixo do FVG principal de 09:54 e do FPFVG: <strong>venda a mercado (26.264,50)</strong> com stop folgado acima do iFVG (26.345, risco de 80,50 pts). Note o caminho livre: o FVG de 15m comprador só começa <em>além</em> de +1R (BE armado antes de tocá-lo). Alvo +2R entregue às 10:19.</p>
+  <h4>NQ Caso 1 · Tipo 1 (iFVG) Compra NY AM <span class="badge badge-win">Gain (+2R)</span></h4>
+  <p><strong>Leitura completa (CME NQ/MNQ · 2026-03-13 (ET)):</strong> Contexto M15 limpo com zero barreiras pré-1R e DOL externo intacto em <strong>PDH (24,834.50 · 3.47R)</strong>. Gatilho no fechamento das 09:37 em <strong>24,659.50</strong> com stop técnico estritamente fora da zona defendida em <strong>24,609.00</strong> (risco 50.50 pts), BE +1R (24,710.00) e saída total em <strong>+2R (24,760.50)</strong> às 09:44.</p>
   <figure>
-    <img src="../assets/img/mnq/ifvg_2026-11-20.png" alt="Caso real NQ 20/11/2026: sweep do topo de Londres, toque no FVG 15m e venda por iFVG entregando +2R." width="1400" height="820" loading="lazy" decoding="async">
-    <figcaption>NQ M1 · 20/11/2026 (ET) · Risco de 80,50 pts (stop folgado) · Saída integral em +2R às 10:19.</figcaption>
+    <img src="../assets/img/mnq/pb2_01_t1_long.png" alt="NQ Caso 1 · Tipo 1 (iFVG) Compra NY AM (CME NQ/MNQ · 2026-03-13 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2026-03-13 (ET) · M15 + M1 · Entry 24,659.50 / Stop 24,609.00 (50.50 pts) / +2R 24,760.50 · DOL PDH (3.47R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>Caso NQ 2 · Tipo 1 (iFVG) com stop dentro do plano <span class="badge badge-loss">Stop (−1R)</span></h4>
-  <p><strong>Leitura:</strong> após varrer a liquidez compradora pré-NY (BSL) e devolver, a vela das 09:40 fecha com corpo cheio abaixo do FPFVG de alta e das aberturas (08:30/09:30). Entrada vendida em 29.806,00, stop acima da vela gatilho (62 pts). O mercado reverte imediatamente e stopa às 09:42. Trade 100% dentro das regras — aceite o −1R sem tentar recuperar no minuto seguinte.</p>
+  <h4>NQ Caso 2 · Tipo 1 (iFVG) Venda NY AM <span class="badge badge-win">Gain (+2R)</span></h4>
+  <p><strong>Leitura completa (CME NQ/MNQ · 2026-04-07 (ET)):</strong> Contexto M15 limpo com zero barreiras pré-1R e DOL externo intacto em <strong>Pre-NY SSL (24,133.00 · 2.37R)</strong>. Gatilho no fechamento das 09:39 em <strong>24,210.75</strong> com stop técnico estritamente fora da zona defendida em <strong>24,243.50</strong> (risco 32.75 pts), BE +1R (24,178.00) e saída total em <strong>+2R (24,145.25)</strong> às 09:57.</p>
   <figure>
-    <img src="../assets/img/mnq/ifvg_2026-07-10.png" alt="Caso real NQ 10/07/2026: venda por iFVG no FPFVG que stopa em dois minutos." width="1400" height="820" loading="lazy" decoding="async">
-    <figcaption>NQ M1 · 10/07/2026 (ET) · Risco de 62,00 pts · Stop técnico às 09:42.</figcaption>
+    <img src="../assets/img/mnq/pb2_02_t1_short.png" alt="NQ Caso 2 · Tipo 1 (iFVG) Venda NY AM (CME NQ/MNQ · 2026-04-07 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2026-04-07 (ET) · M15 + M1 · Entry 24,210.75 / Stop 24,243.50 (32.75 pts) / +2R 24,145.25 · DOL Pre-NY SSL (2.37R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>Caso NQ 3 · Tipo 2 (Rejeição do FPFVG após 3 velas de recuo) <span class="badge badge-win">Gain (+2R)</span></h4>
-  <p><strong>Leitura:</strong> queda firme a partir das 09:30 deixando um FPFVG de baixa. Entre 09:36 e 09:38 o preço recua até a caixa e fecha verde na vela de toque (09:38) — <strong>não vende na vela contra</strong>. Às 09:39, uma vela cheia fecha abaixo do FPFVG e da abertura das 08:30: venda em 29.568,00 com stop acima da vela gatilho (45,50 pts) e liquidez livre na mínima anterior (PDL · 2,20R). Alvo +2R em cinco minutos.</p>
+  <h4>NQ Caso 3 · Tipo 2 (Rejeição FPFVG) Compra NY AM <span class="badge badge-win">Gain (+2R)</span></h4>
+  <p><strong>Leitura completa (CME NQ/MNQ · 2024-06-25 (ET)):</strong> Contexto M15 limpo com zero barreiras pré-1R e DOL externo intacto em <strong>PDH (19,995.50 · 7.16R)</strong>. Gatilho no fechamento das 09:45 em <strong>19,836.25</strong> com stop técnico estritamente fora da zona defendida em <strong>19,814.00</strong> (risco 22.25 pts), BE +1R (19,858.50) e saída total em <strong>+2R (19,880.75)</strong> às 10:05.</p>
   <figure>
-    <img src="../assets/img/mnq/rej_2026-09-08.png" alt="Caso real NQ 08/09/2026: rejeição limpa do FPFVG de baixa entregando +2R às 09:44." width="1400" height="820" loading="lazy" decoding="async">
-    <figcaption>NQ M1 · 08/09/2026 (ET) · Risco de 45,50 pts · Saída em +2R às 09:44.</figcaption>
+    <img src="../assets/img/mnq/pb2_03_t2_long.png" alt="NQ Caso 3 · Tipo 2 (Rejeição FPFVG) Compra NY AM (CME NQ/MNQ · 2024-06-25 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2024-06-25 (ET) · M15 + M1 · Entry 19,836.25 / Stop 19,814.00 (22.25 pts) / +2R 19,880.75 · DOL PDH (7.16R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>Caso NQ 4 · Tipo 2 na sessão da tarde (NY PM) <span class="badge badge-be">Breakeven (0R)</span></h4>
-  <p><strong>Leitura:</strong> manhã fortemente vendedora. À tarde (13:30 ET), o fluxo continua para baixo e às 13:35 surge o FPFVG da tarde. A vela das 13:37 toca o gap sem atingir o CE e fecha verde (espera); às 13:38 fecha forte para baixo: venda em 27.002,50 com stop acima do extremo defendido (40 pts). O trade anda até +1R (protege no zero), trava na consolidação da 14h e sai no 0 a 0 às 14:10.</p>
+  <h4>NQ Caso 4 · Tipo 2 (Rejeição FPFVG) Venda NY AM <span class="badge badge-win">Gain (+2R)</span></h4>
+  <p><strong>Leitura completa (CME NQ/MNQ · 2025-01-28 (ET)):</strong> Contexto M15 limpo com zero barreiras pré-1R e DOL externo intacto em <strong>PDL (21,095.00 · 4.17R)</strong>. Gatilho no fechamento das 09:34 em <strong>21,258.75</strong> com stop técnico estritamente fora da zona defendida em <strong>21,298.00</strong> (risco 39.25 pts), BE +1R (21,219.50) e saída total em <strong>+2R (21,180.25)</strong> às 09:44.</p>
   <figure>
-    <img src="../assets/img/mnq/rej_2026-11-17_pm.png" alt="Caso real NQ 17/11/2026 tarde: rejeição do FPFVG de 13:30 protegida no breakeven." width="1400" height="820" loading="lazy" decoding="async">
-    <figcaption>NQ M1 · 17/11/2026 PM (ET) · Risco de 40,00 pts · Proteção em +1R e saída no zero às 14:10.</figcaption>
+    <img src="../assets/img/mnq/pb2_04_t2_short.png" alt="NQ Caso 4 · Tipo 2 (Rejeição FPFVG) Venda NY AM (CME NQ/MNQ · 2025-01-28 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2025-01-28 (ET) · M15 + M1 · Entry 21,258.75 / Stop 21,298.00 (39.25 pts) / +2R 21,180.25 · DOL PDL (4.17R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>Caso NQ 5 · Reversão em V (Sweep em FVG 15m) <span class="badge badge-be">Breakeven (0R)</span></h4>
-  <p><strong>Leitura:</strong> às 09:32 o preço varre a liquidez vendedora pré-NY (SSL) dentro de um FVG de 15m de alta e fecha de volta acima. Às 09:34, uma vela compradora devolve toda a perna de queda fechando acima das aberturas (08:30/09:30) e deixando o próprio FPFVG de alta: compra em 29.778,75 com stop abaixo da mínima varrida (107 pts). Atinge +1R (protege no zero) e sai no breakeven às 10:15 antes da queda forte.</p>
+  <h4>NQ Caso 5 · FVG de Continuação Pós-BOS (Compra NY AM) <span class="badge badge-win">Gain (+2R)</span></h4>
+  <p><strong>Leitura completa (CME NQ/MNQ · 2026-10-20 (ET)):</strong> Contexto M15 limpo com zero barreiras pré-1R e DOL externo intacto em <strong>Pre-NY BSL (29,636.00 · 3.86R)</strong>. Gatilho no fechamento das 09:51 em <strong>29,503.75</strong> com stop técnico estritamente fora da zona defendida em <strong>29,469.50</strong> (risco 34.25 pts), BE +1R (29,538.00) e saída total em <strong>+2R (29,572.25)</strong> às 09:56.</p>
   <figure>
-    <img src="../assets/img/mnq/v_2026-07-09.png" alt="Caso real NQ 09/07/2026: Reversão em V após sweep em FVG 15m, protegida no breakeven." width="1400" height="820" loading="lazy" decoding="async">
-    <figcaption>NQ M1 · 09/07/2026 (ET) · Risco de 107,00 pts · Exemplo clássico de como o BE em +1R protege o capital quando o mercado devolve.</figcaption>
+    <img src="../assets/img/mnq/pb2_05_cont_fvg.png" alt="NQ Caso 5 · FVG de Continuação Pós-BOS (Compra NY AM) (CME NQ/MNQ · 2026-10-20 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2026-10-20 (ET) · M15 + M1 · Entry 29,503.75 / Stop 29,469.50 (34.25 pts) / +2R 29,572.25 · DOL Pre-NY BSL (3.86R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>Caso NQ 6 · Pós-Notícia (FVG do Payroll 08:30) <span class="badge badge-win">Gain (+2R)</span></h4>
-  <p><strong>Leitura:</strong> dia de Non-Farm Payrolls às 08:30 ET — ficamos completamente fora no estouro da notícia. Depois que a vela das 08:30 fecha, marcamos o FVG de alta deixado por ela. O preço recua para dentro do FVG da notícia, varre a <strong>liquidez interna do pullback (SSL / inducement)</strong> respeitando os 50% (CE) do FVG da notícia e às 08:41 fecha forte acima do pequeno iFVG e da midnight open: compra em 25.198,25 (stop de 30,75 pts) entregando +2R às 08:51.</p>
+  <h4>NQ Caso 6 · Reteste de BPR Confirmado (Compra NY AM) <span class="badge badge-win">Gain (+2R)</span></h4>
+  <p><strong>Leitura completa (CME NQ/MNQ · 2026-04-17 (ET)):</strong> Contexto M15 limpo com zero barreiras pré-1R e DOL externo intacto em <strong>Pre-NY BSL (26,817.75 · 3.03R)</strong>. Gatilho no fechamento das 09:57 em <strong>26,711.00</strong> com stop técnico estritamente fora da zona defendida em <strong>26,675.75</strong> (risco 35.25 pts), BE +1R (26,746.25) e saída total em <strong>+2R (26,781.50)</strong> às 10:33.</p>
   <figure>
-    <img src="../assets/img/mnq/not_2025-11-20.png" alt="Caso real NQ 20/11/2025: operação limpa pós-Payroll usando o FVG da notícia das 08:30 e sweep de SSL interna (inducement)." width="1400" height="820" loading="lazy" decoding="async">
-    <figcaption>NQ M1 · 20/11/2025 (ET) · Risco de 30,75 pts · Como operar o desequilíbrio pós-notícia com risco controlado.</figcaption>
+    <img src="../assets/img/mnq/pb2_06_bpr.png" alt="NQ Caso 6 · Reteste de BPR Confirmado (Compra NY AM) (CME NQ/MNQ · 2026-04-17 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2026-04-17 (ET) · M15 + M1 · Entry 26,711.00 / Stop 26,675.75 (35.25 pts) / +2R 26,781.50 · DOL Pre-NY BSL (3.03R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>Caso NQ 7 · Filtro salvando do stop: vela fraca + aberturas antes de 1R <span class="badge badge-skip">Filtrado (Pular)</span></h4>
-  <p><strong>Por que pular:</strong> após varrer a SSL pré-NY dentro de um FVG de 15m, a vela das 09:35 fecha acima do FPFVG — mas olhe dois vetos simultâneos: (1) a inversão é fraca (corpo pequeno de 6,5 pts passando apenas <strong>0,75 pt</strong> além da borda superior do FPFVG, sem convicção de rompimento) e (2) tanto a abertura das 09:30 (0,42R) quanto a das 08:30 (0,63R) estão na frente <strong>antes de +1R</strong>. Quem respeitou o filtro ficou fora e escapou do stop às 09:41.</p>
+  <h4>NQ Caso 7 · Breaker / Unicorn de Continuação (Venda NY AM) <span class="badge badge-win">Gain (+2R)</span></h4>
+  <p><strong>Leitura completa (CME NQ/MNQ · 2024-06-27 (ET)):</strong> Contexto M15 limpo com zero barreiras pré-1R e DOL externo intacto em <strong>Pre-NY SSL (19,953.00 · 3.06R)</strong>. Gatilho no fechamento das 10:48 em <strong>20,041.00</strong> com stop técnico estritamente fora da zona defendida em <strong>20,069.75</strong> (risco 28.75 pts), BE +1R (20,012.25) e saída total em <strong>+2R (19,983.50)</strong> às 11:28.</p>
   <figure>
-    <img src="../assets/img/mnq/forafiltro_2025-10-21.png" alt="Caso real NQ 21/10/2025: iFVG fraco com duas aberturas antes de +1R que teria levado stop." width="1400" height="820" loading="lazy" decoding="async">
-    <figcaption>NQ M1 · 21/10/2025 (ET) · Dois filtros convergentes (qualidade da vela + barreira antes de 1R) vetam o trade.</figcaption>
+    <img src="../assets/img/mnq/pb2_07_breaker.png" alt="NQ Caso 7 · Breaker / Unicorn de Continuação (Venda NY AM) (CME NQ/MNQ · 2024-06-27 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2024-06-27 (ET) · M15 + M1 · Entry 20,041.00 / Stop 20,069.75 (28.75 pts) / +2R 19,983.50 · DOL Pre-NY SSL (3.06R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>Caso NQ 8 · Filtro de caminho: entrada dentro de FVG 15m oposto <span class="badge badge-skip">Filtrado (Pular)</span></h4>
-  <p><strong>Por que pular:</strong> no M1 isolado, a rejeição do FPFVG às 09:33 parece linda. Mas olhando o mapa de 15m, a venda acontece <strong>exatamente em cima de um FVG de 15m comprador intacto</strong> (e há outro logo abaixo em 0,47R). Vender direto contra duas defesas de 15m antes de +1R é pedir para levar repique na cara — e foi exatamente o que stopou às 09:38.</p>
+  <h4>NQ Caso 8 · Tipo 1 (Sweep Asia High + iFVG) Estopado no Plano <span class="badge badge-loss">Stop (−1R)</span></h4>
+  <p><strong>Leitura completa (CME NQ/MNQ · 2025-02-26 (ET)):</strong> Sweep genuíno de pavio em <strong>Asia High (21,267.00)</strong> seguido de inversão limpa do FPFVG às 09:42: venda a mercado em <strong>21,212.50</strong>, stop estritamente fora do FVG e do sweep em <strong>21,276.00</strong> (63.50 pts), caminho livre até +1R e DOL externo em PDL (20,990.00 · 3.5R). Reversão imediata e stop técnico de <strong>−1R</strong> às 09:49 — execução 100% correta, zero revenge trade.</p>
   <figure>
-    <img src="../assets/img/mnq/forafiltro_2026-04-16.png" alt="Caso real NQ 16/04/2026: rejeição de baixa no M1 caindo direto em cima de dois FVGs de 15m de alta antes de 1R." width="1400" height="820" loading="lazy" decoding="async">
-    <figcaption>NQ M1 · 16/04/2026 (ET) · Sempre cheque o mapa de 15m antes de clicar no M1.</figcaption>
+    <img src="../assets/img/mnq/pb2_08_t1_loss.png" alt="NQ Caso 8 · Tipo 1 (Sweep Asia High + iFVG) Estopado no Plano (CME NQ/MNQ · 2025-02-26 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2025-02-26 (ET) · M15 + M1 · Entry 21,212.50 / Stop 21,276.00 (63.50 pts) / +2R 21,085.50 · DOL PDL (3.5R).</figcaption>
   </figure>
 </div>
 
 <div class="case-card">
-  <h4>Caso NQ 9 · Dia sem trade: preço cruzando o FPFVG sem direção <span class="badge badge-skip">Sem trade</span></h4>
-  <p><strong>Por que ficar de fora:</strong> após cair forte até 09:40 e devolver tudo até 10:00, o preço entra em moedor de carne e <strong>cruza o FPFVG nove vezes seguidas</strong> entre 10:17 e 11:00. Quando a âncora do dia vira eixo de lateralização, não existe lado — fechar a plataforma no zero a zero é uma vitória de processo.</p>
+  <h4>NQ Caso 9 · Tipo 2 na Sessão NY PM Protegido no BE <span class="badge badge-be">Breakeven (0R)</span></h4>
+  <p><strong>Leitura completa (CME NQ/MNQ · 2025-08-21 (ET)):</strong> Sessão NY PM (13:30 ET): rejeição limpa no FPFVG da tarde segurando CE 50%, entrada no fechamento às 13:52 em <strong>23,203.25</strong>, stop fora da borda distante em <strong>23,184.00</strong> (19.25 pts), caminho livre e DOL externo em Lunch High (23,295.75 · 4.81R). Atinge <strong>+1R (23,222.50)</strong> às 14:01 armando BE e sai protegido no <strong>0R</strong> às 14:06.</p>
   <figure>
-    <img src="../assets/img/mnq/semtrade_2025-10-30.png" alt="Caso real NQ 30/10/2025: preço cruzando o FPFVG repetidamente sem lado direcional." width="1400" height="820" loading="lazy" decoding="async">
-    <figcaption>NQ M1 · 30/10/2025 (ET) · Nove cruzamentos no FPFVG = sinal vermelho clássico.</figcaption>
+    <img src="../assets/img/mnq/pb2_09_pm_be.png" alt="NQ Caso 9 · Tipo 2 na Sessão NY PM Protegido no BE (CME NQ/MNQ · 2025-08-21 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2025-08-21 (ET) · M15 + M1 · Entry 23,203.25 / Stop 23,184.00 (19.25 pts) / +2R 23,241.75 · DOL Lunch High (4.81R).</figcaption>
+  </figure>
+</div>
+
+<div class="case-card">
+  <h4>NQ Caso 10 · Pós-Notícia 08:30 (FVG de Impulso) <span class="badge badge-win">Gain (+2R)</span></h4>
+  <p><strong>Leitura completa (CME NQ/MNQ · 2024-07-25 (ET)):</strong> Contexto M15 limpo com zero barreiras pré-1R e DOL externo intacto em <strong>London High (19,276.00 · 3.54R)</strong>. Gatilho no fechamento das 08:35 em <strong>19,161.75</strong> com stop técnico estritamente fora da zona defendida em <strong>19,129.50</strong> (risco 32.25 pts), BE +1R (19,194.00) e saída total em <strong>+2R (19,226.25)</strong> às 08:54.</p>
+  <figure>
+    <img src="../assets/img/mnq/pb2_10_news.png" alt="NQ Caso 10 · Pós-Notícia 08:30 (FVG de Impulso) (CME NQ/MNQ · 2024-07-25 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2024-07-25 (ET) · M15 + M1 · Entry 19,161.75 / Stop 19,129.50 (32.25 pts) / +2R 19,226.25 · DOL London High (3.54R).</figcaption>
+  </figure>
+</div>
+
+<div class="case-card">
+  <h4>NQ Caso 11 · Filtro Pré-1R: Barreira 15m a 0,60R <span class="badge badge-skip">Filtrado (Skip)</span></h4>
+  <p><strong>Leitura completa (CME NQ/MNQ · 2026-09-18 (ET)):</strong> Gatilho hipotético Tipo 1 às 09:45 em 29,833.75 (stop técnico estritamente fora do FVG em 29,796.00 · risco 37.75 pts · DOL London High 29,966.75 = 3.52R), porém um <strong>FVG 15m baixista intacto bloqueia o caminho a apenas 0,60R (&lt; 1R)</strong>. <strong>Processo acima do resultado:</strong> veto obrigatório (e o trade hipotético levou stop às 09:49).</p>
+  <figure>
+    <img src="../assets/img/mnq/pb2_11_veto_barrier.png" alt="NQ Caso 11 · Filtro Pré-1R: Barreira 15m a 0,60R (CME NQ/MNQ · 2026-09-18 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2026-09-18 (ET) · M15 + M1 · Entry 29,833.75 / Stop 29,796.00 (37.75 pts) / +2R 29,909.25 · DOL London High (3.52R).</figcaption>
+  </figure>
+</div>
+
+<div class="case-card">
+  <h4>NQ Caso 12 · Semáforo Vermelho: Trava na 2ª Travessia do FPFVG <span class="badge badge-skip">Sem Trade</span></h4>
+  <p><strong>Leitura completa (CME NQ/MNQ · 2025-10-30 (ET)):</strong> Aberturas 00:00 (26,377.25), 08:30 (26,162.00) e 09:30 (26,125.25); paredes AM X = 26,182.50 / Y = 25,942.25. O FPFVG (26,044.50–26,052.50) sofre <strong>5 travessias completas</strong> (1ª às 09:48; <strong>2ª às 10:20 = trava de chop imediata</strong>). Quando a âncora da sessão vira pivô serrilhado, fechar a manhã zerado é vitória.</p>
+  <figure>
+    <img src="../assets/img/mnq/pb2_12_chop.png" alt="NQ Caso 12 · Semáforo Vermelho: Trava na 2ª Travessia do FPFVG (CME NQ/MNQ · 2025-10-30 (ET))." width="1400" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2025-10-30 (ET) · M15 + M1 · X=26,182.50 / Y=25,942.25 · Lockout 10:20 ET.</figcaption>
   </figure>
 </div>
 
@@ -1057,7 +1133,7 @@
     </div>
     <div class="checklist box rule"><p><strong>2. Contexto e Região</strong></p>
       <label><input type="checkbox" data-key="pb2-side">Preço do lado certo do bloco de aberturas e alinhado ao fluxo de 15m (ou nas pontas se lateral).</label>
-      <label><input type="checkbox" data-key="pb2-fpfvg">FPFVG bem proporcionado (sem micro-FVGs &lt; 5 pts e sem ser cruzado repetidamente).</label>
+      <label><input type="checkbox" data-key="pb2-fpfvg">FPFVG bem proporcionado (evite micro-FVGs &lt; 5 pts; 2ª travessia completa do FPFVG = trava de chop da sessão).</label>
       <label><input type="checkbox" data-key="pb2-react">Reação clara a um sweep de liquidez ou POI de 15m/H4 (ou continuação pós-BOS).</label>
       <label><input type="checkbox" data-key="pb2-clean">FVG singular / limpo (se houver FVGs empilhados, esperar limpar o bloco inteiro).</label>
     </div>
@@ -1069,7 +1145,7 @@
     </div>
     <div class="checklist box warn"><p><strong>4. Ordem, Stop e Gestão 2R</strong></p>
       <label><input type="checkbox" data-key="pb2-order">Entrada a mercado no fechamento da vela de gatilho (nunca na vela de toque que fechou contra).</label>
-      <label><input type="checkbox" data-key="pb2-stop">Stop técnico com folga (ticks além do extremo varrido ou da vela/iFVG — nunca em cima de abertura).</label>
+      <label><input type="checkbox" data-key="pb2-stop">Stop técnico estritamente <em>fora</em> da borda distante do FVG defendido e do extremo varrido (+ buffer, nunca dentro do FVG ou em abertura).</label>
       <label><input type="checkbox" data-key="pb2-size">Tamanho da posição calculado pelo risco máximo em $ e espaço limpo até liquidez ≥ 2R.</label>
       <label><input type="checkbox" data-key="pb2-be">Em +1R mover stop para BE (+1–2 ticks); saída padrão em +2R (ou +3R só se DOL for cristalino).</label>
     </div>
@@ -1344,7 +1420,7 @@
     </div>
     <div class="checklist box warn"><p><strong>Confirmation Entry (contra o M15)</strong></p>
       <label><input type="checkbox" data-key="caixa-confirmation-antes-meio-dia">Dentro da janela e limite de contratendência do plano.</label>
-      <label><input type="checkbox" data-key="caixa-extremidade-do-range-m15">Na extremidade oposta do range do M15 (~0,79).</label>
+      <label><input type="checkbox" data-key="caixa-extremidade-do-range-m15">No extremo terminal da perna M15 (Fib 0.00–0.21, antes das 12:00 BRT).</label>
       <label><input type="checkbox" data-key="caixa-choch-e-depois-bos-no-m1-contra-o-m15-com-swings">CHoCH + BOS no M1 contra o M15, swings independentes.</label>
       <label><input type="checkbox" data-key="caixa-ordem-no-ob-do-choch-na-extremidade-da-perna-nun">Ordem no OB do CHoCH na ponta (nunca no OB do BOS).</label>
       <label><input type="checkbox" data-key="caixa-o-0-5-do-range-do-m15-da-pelo-menos-3-1-ate-a-en">Espaço de pelo menos 3:1 até 50% da perna atual do M15.</label>
@@ -1355,13 +1431,13 @@
       <label><input type="checkbox" data-key="caixa-stop-de-150-ou-menor-se-o-ob-permite-alem-do-ob">Stop alguns ticks além do bloco e liquidez; mão calculada no orçamento.</label>
       <label><input type="checkbox" data-key="caixa-alvo-de-no-minimo-3-1-e-300-pontos-nos-obs-e-na">Espaço livre de ≥ 3R até a primeira barreira.</label>
       <label><input type="checkbox" data-key="caixa-o-preco-ainda-nao-chegou-ao-alvo-se-chegar-antes">Preço ainda não bateu no alvo (se bater antes, cancelar).</label>
-      <label><input type="checkbox" data-key="caixa-breakeven-programado-em-200">Regra de breakeven definida em R.</label>
+      <label><input type="checkbox" data-key="caixa-breakeven-programado-em-200">Breakeven padronizado em +1,33R (tick de 5 pts no WIN).</label>
       <label><input type="checkbox" data-key="caixa-dentro-do-horario-e-do-limite-de-trades-do-dia">Sem vetos da seção 5.5 e dentro do limite de trades.</label>
     </div>
     <div class="checklist box warn"><p><strong>Vetos obrigatórios (Seção 5.5)</strong></p>
       <label><input type="checkbox" data-key="caixa-antecipacao-favor-m15">OB nunca teve a borda distante violada antes do CHoCH/BOS.</label>
       <label><input type="checkbox" data-key="caixa-antecipacao-validada">Sem notícias de alto impacto na janela da ordem.</label>
-      <label><input type="checkbox" data-key="caixa-antecipacao-stop-extremidade">Sem operar contra o M15 fora do extremo oposto do range (~79%–100%).</label>
+      <label><input type="checkbox" data-key="caixa-antecipacao-stop-extremidade">Sem operar contra o M15 fora do extremo terminal (Fib 0.00–0.21).</label>
     </div>
   </div>
 
@@ -1390,10 +1466,10 @@
     </div>
     <div class="checklist box rule"><p><strong>Ordem e Gestão</strong></p>
       <label><input type="checkbox" data-key="caixa-a-mercado-no-fechamento-da-vela-de-gatilho">A mercado no fechamento da vela gatilho.</label>
-      <label><input type="checkbox" data-key="caixa-stop-no-minimo-alem-da-vela-de-entrada-alem-do-e">Stop atrás da defesa (nunca em cima de uma abertura).</label>
+      <label><input type="checkbox" data-key="caixa-stop-no-minimo-alem-da-vela-de-entrada-alem-do-e">Stop estritamente fora da borda distante do FVG defendido e do extremo varrido (+ buffer, nunca dentro do FVG ou em abertura).</label>
       <label><input type="checkbox" data-key="caixa-mao-calculada-pelo-stop-dentro-do-teto-zero-cont">Mão calculada pelo stop dentro do limite e drawdown.</label>
       <label><input type="checkbox" data-key="caixa-alvo-em-2r-e-breakeven-em-1r-programados">BE programado em +1R e saída integral em +2R.</label>
-      <label><input type="checkbox" data-key="caixa-dentro-da-janela-e-do-limite-de-trades-do-dia">Dentro da janela, semáforo e limite de trades do dia.</label>
+      <label><input type="checkbox" data-key="caixa-dentro-da-janela-e-do-limite-de-trades-do-dia">Dentro da janela, semáforo (2ª travessia completa do FPFVG = trava de chop) e limite de trades do dia.</label>
     </div>
     <div class="checklist box warn"><p><strong>Checagem de viés (2 “sim” = não entre)</strong></p>
       <label><input type="checkbox" data-key="caixa-o-ultimo-impulso-a-favor-parou-antes-da-liquidez">Último impulso travou antes da liquidez?</label>
@@ -1535,7 +1611,7 @@
   <tr><td>CHoCH</td><td><em>Change of Character</em>: primeira quebra do swing protegido contra a tendência vigente. <a href="#bos-choch">Cap. 1.2</a></td></tr>
   <tr><td>Chop</td><td>Lateralização suja com cruzamentos repetidos de aberturas e FVGs — sinal para não operar.</td></tr>
   <tr><td>CISD</td><td><em>Change in State of Delivery</em>: fechamento além da abertura da primeira vela da sequência contínua que foi ao sweep/POI. <a href="#bos-choch">Cap. 1.2</a></td></tr>
-  <tr><td>Confirmation Entry</td><td>Entrada contra o M15 no Playbook OB: exige CHoCH + BOS no extremo do range e ordem no OB do CHoCH mirando 50% da perna atual do M15. <a href="#ob-entradas">Cap. 5.3</a></td></tr>
+  <tr><td>Confirmation Entry</td><td>Entrada contra o M15 no Playbook OB: exige CHoCH + BOS no extremo do range e ordem no OB do CHoCH com alvo fixo +3R no teto de 50% da perna atual do M15 ou antes dele. <a href="#ob-entradas">Cap. 5.3</a></td></tr>
   <tr><td>DOL</td><td><em>Draw on Liquidity</em>: o principal bolsão de liquidez para onde o preço está sendo atraído.</td></tr>
   <tr><td>Displacement</td><td>Deslocamento forte de velas cheias que quebra estrutura e deixa FVG.</td></tr>
   <tr><td>EQ (Equilibrium)</td><td>Meio (50%) de uma perna, separando Premium (acima) de Discount (abaixo). <a href="#range">Cap. 4.1</a></td></tr>

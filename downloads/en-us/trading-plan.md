@@ -2,7 +2,7 @@
 
 SMC / ICT   ·   EN-US   ·   A.1
 
-For study and simulation. Adapt times and limits to your market.
+For study and simulation. SMC/ICT is an analysis framework — calibrate times, tick buffers, and limits to your market (Playbook 1: B3 IND/WIN BRT; Playbook 2: CME NQ/MNQ ET).
 
 - **Date**  …
 - **Time zone**  …

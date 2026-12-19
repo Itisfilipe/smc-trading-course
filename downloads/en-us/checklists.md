@@ -40,7 +40,7 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block) or D.
 
 ---
 
-## D.3 Playbook 1 · Order Block
+## D.3 Playbook 1 · Order Block (B3 IND / WIN · BRT)
 
 ### M15 Map
 
@@ -71,10 +71,10 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block) or D.
 ### Confirmation Entry (counter-M15)
 
 - [ ] Within countertrend window and loss cap.
-- [ ] At opposite extreme of M15 range (~0.79).
+- [ ] At terminal extreme of M15 leg (Fib 0.00–0.21, before 12:00 BRT).
 - [ ] M1 CHoCH + BOS counter-M15, independent swings.
 - [ ] Order at extreme CHoCH OB (never BOS OB).
-- [ ] At least 3:1 room back to 50% of the current M15 leg.
+- [ ] At least 3:1 room back to 50% of the current M15 leg (fixed +3R target at or before 50%).
 - [ ] Strong confluence (POI + sweep + clear behind stop).
 
 ### Before Submitting Order
@@ -83,18 +83,18 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block) or D.
 - [ ] Stop buffered a few ticks beyond block & liquidity; size fits risk budget.
 - [ ] At least 3R clean room before first barrier.
 - [ ] Target not yet reached (if hit before fill, cancel).
-- [ ] Breakeven rule set in R.
+- [ ] Breakeven set at +1.33R (5-pt WIN tick).
 - [ ] No Section 5.5 vetoes and within daily trade limit.
 
 ### Hard Vetoes (Section 5.5)
 
 - [ ] OB far edge was never violated before the CHoCH/BOS.
 - [ ] No high-impact news in the active order window.
-- [ ] No fading M15 outside the opposite range extreme (~79%–100%).
+- [ ] No fading M15 outside the terminal extreme (Fib 0.00–0.21).
 
 ---
 
-## D.4 Playbook 2 · FVG / iFVG (NQ / MNQ)
+## D.4 Playbook 2 · FVG / iFVG (CME NQ / MNQ · ET)
 
 ### Pre-Open Map
 
@@ -122,10 +122,10 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block) or D.
 ### Order & Management
 
 - [ ] Market order on trigger candle close.
-- [ ] Stop behind defense (never directly on an open).
+- [ ] Stop strictly outside defended FVG far edge & swept extreme + buffer (never inside FVG or on an open).
 - [ ] Size calculated from stop within risk & drawdown.
 - [ ] BE planned at +1R and full exit at +2R.
-- [ ] Within window, traffic light, and daily trade limit.
+- [ ] Within window, traffic light (2nd full FPFVG traversal = chop lockout), and daily trade limit.
 
 ### Bias Check (2 “yes” = do not enter)
 

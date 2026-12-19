@@ -40,7 +40,7 @@ Para estudio, replay y sesión en vivo. Usa D.3 (Playbook 1 · Order Block) o D.
 
 ---
 
-## D.3 Playbook 1 · Order Block
+## D.3 Playbook 1 · Order Block (B3 IND / WIN · BRT)
 
 ### Mapa del M15
 
@@ -71,7 +71,7 @@ Para estudio, replay y sesión en vivo. Usa D.3 (Playbook 1 · Order Block) o D.
 ### Confirmation Entry (contra el M15)
 
 - [ ] Dentro de ventana y límite contratendencia del plan.
-- [ ] En el extremo opuesto del rango M15 (~0,79).
+- [ ] En el extremo terminal de la pierna M15 (Fib 0.00–0.21, antes de 12:00 BRT).
 - [ ] CHoCH + BOS en M1 contra M15, swings independientes.
 - [ ] Orden en OB del CHoCH en la punta (nunca BOS OB).
 - [ ] Al menos 3:1 hasta el 50% del tramo actual de M15.
@@ -83,18 +83,18 @@ Para estudio, replay y sesión en vivo. Usa D.3 (Playbook 1 · Order Block) o D.
 - [ ] Stop unos ticks más allá del bloque y liquidez; tamaño al presupuesto.
 - [ ] Espacio libre de ≥ 3R antes de la primera barrera.
 - [ ] El precio no tocó el objetivo aún (si llega antes, cancelar).
-- [ ] Regla de breakeven definida en R.
+- [ ] Breakeven estandarizado en +1,33R (tick de 5 pts en WIN).
 - [ ] Sin vetos de la sección 5.5 y dentro del límite diario.
 
 ### Vetos obligatorios (Sección 5.5)
 
 - [ ] El borde lejano del OB nunca fue violado antes del CHoCH/BOS.
 - [ ] Sin noticias de alto impacto en la ventana de la orden.
-- [ ] Sin operar contra M15 fuera del extremo opuesto del rango (~79%–100%).
+- [ ] Sin operar contra M15 fuera del extremo terminal (Fib 0.00–0.21).
 
 ---
 
-## D.4 Playbook 2 · FVG / iFVG (NQ / MNQ)
+## D.4 Playbook 2 · FVG / iFVG (CME NQ / MNQ · ET)
 
 ### Mapa pre-apertura
 
@@ -122,10 +122,10 @@ Para estudio, replay y sesión en vivo. Usa D.3 (Playbook 1 · Order Block) o D.
 ### Orden y Gestión
 
 - [ ] A mercado al cierre de la vela gatillo.
-- [ ] Stop detrás de la defensa (nunca sobre una apertura).
+- [ ] Stop estrictamente fuera del borde lejano del FVG defendido y del extremo barrido (+ buffer, nunca dentro del FVG ni sobre una apertura).
 - [ ] Tamaño calculado según stop dentro del riesgo y drawdown.
 - [ ] BE planeado en +1R y salida integral en +2R.
-- [ ] Dentro de ventana, semáforo y límite diario.
+- [ ] Dentro de ventana, semáforo (2ª travesía completa del FPFVG = bloqueo chop) y límite diario.
 
 ### Chequeo de sesgo (2 “sí” = no entres)
 
