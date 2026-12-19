@@ -17,16 +17,22 @@ import matplotlib.patheffects as pe
 import numpy as np
 
 BG_FIG = "#fffdee"
-BG_AX = "#fffef8"
-INK = "#18181b"
-MUTED = "#52525b"
-GRID = "#e7e2cc"
-BULL = "#27794f"
-BEAR = "#c53030"
-NAVY = "#1e40af"
-AMBER = "#b45309"
-PURPLE = "#6d28d9"
-TEAL = "#0f766e"
+BG_AX = "#fffdee"
+INK = "#11131a"
+MUTED = "#525866"
+GRID = "#ece7d5"
+BULL_BODY = "#37f09c"
+BEAR_BODY = "#1a1c26"
+WICK_COL = "#000000"
+BULL = "#0f7a49"
+BEAR = "#f23645"
+CYAN = "#00bcd4"
+NAVY = "#00838f"
+OB_FILL = "#000000"
+OB_EDGE = "#808080"
+AMBER = "#ff9800"
+PURPLE = "#673ab7"
+TEAL = "#00838f"
 HALO = [pe.withStroke(linewidth=3.0, foreground=BG_AX)]
 
 SUBDIRS = {"pt-br": "", "en-us": "en-us", "es-latam": "es-latam"}
@@ -53,16 +59,16 @@ def draw_ohlc(ax, ohlc: np.ndarray, width: float = 0.60) -> None:
     xs = np.arange(len(ohlc))
     o, h, l, c = ohlc[:, 0], ohlc[:, 1], ohlc[:, 2], ohlc[:, 3]
     up = c >= o
-    ax.vlines(xs, l, h, color="#2b2b2b", linewidth=1.0, zorder=2)
+    ax.vlines(xs, l, h, color=WICK_COL, linewidth=1.05, zorder=2)
     mins = np.minimum(o, c)
     hs = np.maximum(np.abs(c - o), (h.max() - l.min()) * 0.008)
-    ax.bar(xs[up], hs[up], bottom=mins[up], width=width, color=BULL, edgecolor="#1c5c3a", linewidth=0.6, zorder=3)
-    ax.bar(xs[~up], hs[~up], bottom=mins[~up], width=width, color=BEAR, edgecolor="#921d1d", linewidth=0.6, zorder=3)
+    ax.bar(xs[up], hs[up], bottom=mins[up], width=width, color=BULL_BODY, edgecolor=WICK_COL, linewidth=0.75, zorder=3)
+    ax.bar(xs[~up], hs[~up], bottom=mins[~up], width=width, color=BEAR_BODY, edgecolor=WICK_COL, linewidth=0.75, zorder=3)
 
 
 def setup_ax(ax, title: str, n: int, pad_right: float = 5.5) -> None:
     ax.set_facecolor(BG_AX)
-    ax.grid(True, color=GRID, linewidth=0.6, alpha=0.8)
+    ax.grid(True, axis="y", color=GRID, linewidth=0.6, alpha=0.8)
     ax.set_axisbelow(True)
     for sp in ("top", "left", "right"):
         ax.spines[sp].set_visible(False)

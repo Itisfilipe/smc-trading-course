@@ -27,18 +27,28 @@ import matplotlib.patheffects as pe
 import numpy as np
 import pandas as pd
 
-# Handbook visual palette
+# Handbook visual palette (exact match to TradingView Color Guide #kit-tradingview)
 BG_FIG = "#fffdee"
-BG_AX = "#fffef8"
-INK = "#18181b"
-MUTED = "#52525b"
-GRID = "#e7e2cc"
-BULL = "#27794f"
-BEAR = "#c53030"
-NAVY = "#1e40af"
-AMBER = "#b45309"
-PURPLE = "#6d28d9"
-TEAL = "#0f766e"
+BG_AX = "#fffdee"
+INK = "#11131a"
+MUTED = "#525866"
+GRID = "#ece7d5"
+BULL_BODY = "#37f09c"
+BEAR_BODY = "#1a1c26"
+WICK_COL = "#000000"
+PROFIT = "#0f7a49"
+LOSS = "#d62839"
+BULL = "#0f7a49"
+BEAR = "#f23645"
+CYAN = "#00bcd4"
+CYAN_DARK = "#00838f"
+NAVY = "#00838f"
+OB_FILL = "#000000"
+OB_EDGE = "#808080"
+AMBER = "#ff9800"
+AMBER_DARK = "#c66900"
+PURPLE = "#673ab7"
+TEAL = "#00838f"
 HALO = [pe.withStroke(linewidth=3.0, foreground=BG_AX)]
 
 AGG = {"Open": "first", "High": "max", "Low": "min", "Close": "last"}
@@ -281,18 +291,18 @@ def draw_candles(ax, df: pd.DataFrame, width: float = 0.62) -> None:
     n = len(df)
     xs = np.arange(n)
     up = c >= o
-    # Wicks
-    ax.vlines(xs, l, h, color="#2b2b2b", linewidth=0.9, zorder=2)
-    # Bodies
+    # Wicks (pure black per Color Guide)
+    ax.vlines(xs, l, h, color=WICK_COL, linewidth=0.95, zorder=2)
+    # Bodies (#37f09c bullish mint green, #1a1c26 bearish charcoal, #000000 border)
     mins = np.minimum(o, c)
-    heights = np.maximum(np.abs(c - o), (h.max() - l.min()) * 0.0012)
-    ax.bar(xs[up], heights[up], bottom=mins[up], width=width, color=BULL, edgecolor="#1c5c3a", linewidth=0.55, zorder=3)
-    ax.bar(xs[~up], heights[~up], bottom=mins[~up], width=width, color=BEAR, edgecolor="#921d1d", linewidth=0.55, zorder=3)
+    heights = np.maximum(np.abs(c - o), (h.max() - l.min()) * 0.0014)
+    ax.bar(xs[up], heights[up], bottom=mins[up], width=width, color=BULL_BODY, edgecolor=WICK_COL, linewidth=0.65, zorder=3)
+    ax.bar(xs[~up], heights[~up], bottom=mins[~up], width=width, color=BEAR_BODY, edgecolor=WICK_COL, linewidth=0.65, zorder=3)
 
 
 def style_ax(ax, df: pd.DataFrame, title: str, date_fmt: str = "%H:%M") -> None:
     ax.set_facecolor(BG_AX)
-    ax.grid(True, color=GRID, linestyle="-", linewidth=0.6, alpha=0.85, zorder=0)
+    ax.grid(True, axis="y", color=GRID, linestyle="-", linewidth=0.6, alpha=0.85, zorder=0)
     ax.set_axisbelow(True)
     ax.spines["top"].set_visible(False)
     ax.spines["left"].set_visible(False)
@@ -387,45 +397,45 @@ def render_g32(df_nq: pd.DataFrame, rec: dict, out_dir: Path, ledger: dict) -> N
         fig.patch.set_facecolor(BG_FIG)
         fig.suptitle(f"{L['g32_title']}  ·  {day}", fontsize=13, fontweight="bold", color=INK, y=0.985)
 
-        # Panel 1: H4
+        # Panel 1: H4 (Purple #673ab7 for H4 / Macro DOL per Color Guide)
         draw_candles(ax4, h4)
         style_ax(ax4, h4, L["h4"], "%m-%d %H:%M")
         x_dol = idx_near(h4, rec["dol_ts"])
         dol_tag = "BSL" if is_long else "SSL"
-        ax4.hlines(rec["dol_lvl"], x_dol, len(h4) + 1.5, color=NAVY, linestyle="-.", linewidth=1.4, zorder=4)
-        ax4.text(len(h4) + 0.2, rec["dol_lvl"], f"H4 {L['dol']} ({dol_tag}) {rec['dol_lvl']:,.2f}", fontsize=8.5, color=NAVY, fontweight="bold", va="center", path_effects=HALO, zorder=6)
+        ax4.hlines(rec["dol_lvl"], x_dol, len(h4) + 1.5, color=PURPLE, linestyle="--", linewidth=1.4, zorder=4)
+        ax4.text(len(h4) + 0.2, rec["dol_lvl"], f"H4 {L['dol']} ({dol_tag}) {rec['dol_lvl']:,.2f}", fontsize=8.5, color=PURPLE, fontweight="bold", va="center", path_effects=HALO, zorder=6)
         x_now4 = idx_near(h4, rec["filled_ts"])
-        ax4.axvline(x_now4, color=AMBER, linestyle=":", linewidth=1.1, alpha=0.8)
+        ax4.axvline(x_now4, color=AMBER_DARK, linestyle=":", linewidth=1.1, alpha=0.8)
 
-        # Panel 2: M15
+        # Panel 2: M15 (Aqua/Cyan #00bcd4 for M15 FVG per Color Guide)
         draw_candles(ax15, m15)
         f_fib = rec.get("fvg15_fib")
         fib_note = f" · Fib {f_fib[0]:.2f}–{f_fib[1]:.2f}" if f_fib else ""
         style_ax(ax15, m15, f"{L['m15_ctx']} · OTE FVG ({rec['fvg15_bot']:,.2f}–{rec['fvg15_top']:,.2f}{fib_note})", "%m-%d %H:%M")
         x_f15 = idx_near(m15, rec["fvg15_ts"])
-        ax15.add_patch(patches.Rectangle((x_f15, rec["fvg15_bot"]), len(m15) - x_f15 + 1.2, rec["fvg15_top"] - rec["fvg15_bot"], facecolor=NAVY, alpha=0.16, edgecolor=NAVY, linewidth=1.0, zorder=1))
-        ax15.text(x_f15 + 0.5, rec["fvg15_top"] + 3, f"M15 OTE FVG ({rec['fvg15_bot']:,.2f}–{rec['fvg15_top']:,.2f})", fontsize=8.5, color=NAVY, fontweight="bold", path_effects=HALO, zorder=6)
+        ax15.add_patch(patches.Rectangle((x_f15, rec["fvg15_bot"]), len(m15) - x_f15 + 1.2, rec["fvg15_top"] - rec["fvg15_bot"], facecolor=CYAN, alpha=0.14, edgecolor=CYAN, linewidth=1.0, zorder=1))
+        ax15.text(x_f15 + 0.5, rec["fvg15_top"] + 3, f"M15 OTE FVG ({rec['fvg15_bot']:,.2f}–{rec['fvg15_top']:,.2f})", fontsize=8.5, color=CYAN_DARK, fontweight="bold", path_effects=HALO, zorder=6)
         rng = rec["m15_hi"] - rec["m15_lo"]
         if is_long:
             ote_lo, ote_hi = rec["m15_hi"] - 0.786 * rng, rec["m15_hi"] - 0.618 * rng
         else:
             ote_lo, ote_hi = rec["m15_lo"] + 0.618 * rng, rec["m15_lo"] + 0.786 * rng
         ax15.axhspan(ote_lo, ote_hi, color=AMBER, alpha=0.09, zorder=0)
-        ax15.text(1, ote_hi + 2, L["ote"], fontsize=8.0, color=AMBER, fontweight="bold", path_effects=HALO, zorder=5)
+        ax15.text(1, ote_hi + 2, L["ote"], fontsize=8.0, color=AMBER_DARK, fontweight="bold", path_effects=HALO, zorder=5)
 
         # Panel 3: M1
         draw_candles(ax1, m1)
         style_ax(ax1, m1, f"{L['m1_exec']} · Risk {rec['risk']:.2f} pts · BE +1.33R ({rec['be_px']:,.2f}) · +3R ({rec['tp_px']:,.2f})", "%H:%M")
-        ax1.axhspan(rec["fvg15_bot"], rec["fvg15_top"], color=NAVY, alpha=0.09, zorder=0)
+        ax1.axhspan(rec["fvg15_bot"], rec["fvg15_top"], color=CYAN, alpha=0.11, zorder=0)
         x_sw = idx_near(m1, rec["choch_sw_ts"])
         x_ch = idx_near(m1, rec["choch_ts"])
-        ch_col = BULL if is_long else BEAR
+        ch_col = PROFIT if is_long else LOSS
         ax1.hlines(rec["choch_lvl"], x_sw, x_ch + 2, color=ch_col, linewidth=1.3, linestyle="--", zorder=4)
         ax1.text(x_ch + 0.4, rec["choch_lvl"] + (2 if is_long else -3), f"M1 {L['choch']} ({rec['choch_ts'][11:16]})", fontsize=8.5, color=ch_col, fontweight="bold", path_effects=HALO, zorder=6)
         x_f1 = idx_near(m1, rec["fvg1_ts"])
         x_fill = idx_near(m1, rec["filled_ts"])
         x_tp = idx_near(m1, rec["tp_ts"])
-        ax1.add_patch(patches.Rectangle((x_f1 - 0.4, rec["fvg1_bot"]), max(5, x_fill - x_f1 + 3), rec["fvg1_top"] - rec["fvg1_bot"], facecolor=PURPLE, alpha=0.18, edgecolor=PURPLE, linewidth=0.9, zorder=1))
+        ax1.add_patch(patches.Rectangle((x_f1 - 0.4, rec["fvg1_bot"]), max(5, x_fill - x_f1 + 3), rec["fvg1_top"] - rec["fvg1_bot"], facecolor=OB_FILL, alpha=0.10, edgecolor=OB_EDGE, linewidth=0.9, zorder=1))
         add_trade_box(ax1, x_fill, max(x_tp + 2, x_fill + 6), rec["entry"], rec["stop"], rec["tp_px"], rec["be_px"], L)
         ax1.scatter([x_fill], [rec["entry"]], color=INK, s=42, zorder=7)
         ax1.scatter([x_tp], [rec["tp_px"]], color=BULL, s=50, marker="D", zorder=7)
@@ -538,19 +548,19 @@ def render_pb1_case(df_win: pd.DataFrame, case_id: str, rec: dict, out_dir: Path
                 ax1.scatter([x_b2], [b2_px], color=TEAL, s=30, zorder=6)
                 ax1.text(x_b2 + 0.3, b2_px, f" M1 {L['bos']} ({rec['bos2'][11:16]})", fontsize=7.9, color=TEAL, fontweight="bold", va="bottom" if is_long else "top", path_effects=HALO, zorder=6)
 
-        # Mark OB box
+        # Mark OB box (Gray/Black per Color Guide: #000000 10% fill, #808080 border)
         ob_tuple = rec.get("choch_ob") or rec.get("ob")
         ob_ts, ob_lo, ob_hi = ob_tuple
         x_ob = idx_near(m1, ob_ts)
-        ax1.add_patch(patches.Rectangle((x_ob - 0.4, ob_lo), max(6, len(m1) - x_ob), ob_hi - ob_lo, facecolor=NAVY, alpha=0.12, edgecolor=NAVY, linewidth=0.9, zorder=1))
-        ax1.text(x_ob, ob_hi if is_long else ob_lo, f" {L['choch_ob'] if 'bos_ob' in rec else L['ob']} ({ob_lo:,.0f}–{ob_hi:,.0f})", fontsize=8.0, color=NAVY, fontweight="bold", va="bottom" if is_long else "top", path_effects=HALO, zorder=6)
+        ax1.add_patch(patches.Rectangle((x_ob - 0.4, ob_lo), max(6, len(m1) - x_ob), ob_hi - ob_lo, facecolor=OB_FILL, alpha=0.10, edgecolor=OB_EDGE, linewidth=0.95, zorder=1))
+        ax1.text(x_ob, ob_hi if is_long else ob_lo, f" {L['choch_ob'] if 'bos_ob' in rec else L['ob']} ({ob_lo:,.0f}–{ob_hi:,.0f})", fontsize=8.0, color=INK, fontweight="bold", va="bottom" if is_long else "top", path_effects=HALO, zorder=6)
 
         # If Sniper, also mark BOS OB
         if "bos_ob" in rec:
             b_ts, b_lo, b_hi = rec["bos_ob"]
             x_bo = idx_near(m1, b_ts)
-            ax1.add_patch(patches.Rectangle((x_bo - 0.4, b_lo), max(5, len(m1) - x_bo - 2), b_hi - b_lo, facecolor=TEAL, alpha=0.14, edgecolor=TEAL, linewidth=0.9, zorder=1))
-            ax1.text(x_bo, b_hi if is_long else b_lo, f" {L['bos_ob']} ({b_lo:,.0f}–{b_hi:,.0f})", fontsize=8.0, color=TEAL, fontweight="bold", va="bottom" if is_long else "top", path_effects=HALO, zorder=6)
+            ax1.add_patch(patches.Rectangle((x_bo - 0.4, b_lo), max(5, len(m1) - x_bo - 2), b_hi - b_lo, facecolor=OB_FILL, alpha=0.10, edgecolor=OB_EDGE, linewidth=0.95, zorder=1))
+            ax1.text(x_bo, b_hi if is_long else b_lo, f" {L['bos_ob']} ({b_lo:,.0f}–{b_hi:,.0f})", fontsize=8.0, color=MUTED, fontweight="bold", va="bottom" if is_long else "top", path_effects=HALO, zorder=6)
 
         # Trade box(es)
         if rec["type"] == "sniper_reentry":
@@ -690,46 +700,46 @@ def render_pb2_case(df_nq: pd.DataFrame, case_id: str, rec: dict, out_dir: Path,
                     ax1.axhline(opx, color=AMBER if oname == "00:00" else MUTED, linestyle=":", linewidth=0.95, alpha=0.85)
                     ax1.text(0.5, opx, f" {oname} ({opx:,.2f})", fontsize=7.6, color=AMBER if oname == "00:00" else MUTED, va="bottom", path_effects=HALO, zorder=5)
 
-            # Draw specific zone (FPFVG / Cont FVG / BPR / Breaker / News FVG)
+            # Draw specific zone (FPFVG #f23645 / Cont FVG #00bcd4 / BPR #673ab7 / Breaker #ff9800 / News FVG #00bcd4)
             if "fpfvg" in rec:
                 fp = rec["fpfvg"]
                 xfp = idx_near(m1, fp["c2"])
-                col_f = BULL if fp["dir"] == "bull" else BEAR
-                ax1.add_patch(patches.Rectangle((xfp, fp["lo"]), max(6, len(m1) - xfp), fp["hi"] - fp["lo"], facecolor=col_f, alpha=0.14, edgecolor=col_f, linewidth=0.9, zorder=1))
-                ax1.text(xfp + 0.3, fp["hi"] + 1.5, f"{L['fpfvg']} ({fp['lo']:,.2f}–{fp['hi']:,.2f})", fontsize=8.0, color=col_f, fontweight="bold", path_effects=HALO, zorder=6)
+                ax1.add_patch(patches.Rectangle((xfp, fp["lo"]), max(6, len(m1) - xfp), fp["hi"] - fp["lo"], facecolor=BEAR, alpha=0.12, edgecolor=BEAR, linewidth=0.95, zorder=1))
+                ax1.hlines((fp["lo"] + fp["hi"]) / 2.0, xfp, max(xfp + 6, len(m1)), color=BEAR, linewidth=0.7, linestyle=":", zorder=2)
+                ax1.text(xfp + 0.3, fp["hi"] + 1.5, f"{L['fpfvg']} ({fp['lo']:,.2f}–{fp['hi']:,.2f})", fontsize=8.0, color=BEAR, fontweight="bold", path_effects=HALO, zorder=6)
             if "cont_fvg" in rec:
                 cf = rec["cont_fvg"]
                 xcf = idx_near(m1, cf["c2"])
-                ax1.add_patch(patches.Rectangle((xcf, cf["lo"]), max(6, len(m1) - xcf), cf["hi"] - cf["lo"], facecolor=NAVY, alpha=0.15, edgecolor=NAVY, linewidth=0.9, zorder=1))
-                ax1.text(xcf + 0.3, cf["hi"] + 1.5, f"{L['cont_fvg']} ({cf['lo']:,.2f}–{cf['hi']:,.2f})", fontsize=8.0, color=NAVY, fontweight="bold", path_effects=HALO, zorder=6)
-                ax1.axhline(rec["bos_lvl"], color=BULL if is_long else BEAR, linestyle="--", linewidth=1.0)
-                ax1.text(max(1, xcf - 6), rec["bos_lvl"], f" {L['bos']} ({rec['bos_lvl']:,.2f})", fontsize=8.0, color=BULL if is_long else BEAR, fontweight="bold", va="bottom", path_effects=HALO, zorder=6)
+                ax1.add_patch(patches.Rectangle((xcf, cf["lo"]), max(6, len(m1) - xcf), cf["hi"] - cf["lo"], facecolor=CYAN, alpha=0.14, edgecolor=CYAN, linewidth=0.95, zorder=1))
+                ax1.text(xcf + 0.3, cf["hi"] + 1.5, f"{L['cont_fvg']} ({cf['lo']:,.2f}–{cf['hi']:,.2f})", fontsize=8.0, color=CYAN_DARK, fontweight="bold", path_effects=HALO, zorder=6)
+                ax1.axhline(rec["bos_lvl"], color=PROFIT if is_long else LOSS, linestyle="--", linewidth=1.0)
+                ax1.text(max(1, xcf - 6), rec["bos_lvl"], f" {L['bos']} ({rec['bos_lvl']:,.2f})", fontsize=8.0, color=PROFIT if is_long else LOSS, fontweight="bold", va="bottom", path_effects=HALO, zorder=6)
             if "bpr" in rec:
                 bpr = rec["bpr"]
                 f1, f2 = rec["fvg1"], rec["fvg2"]
                 x1f, x2f = idx_near(m1, f1["c2"]), idx_near(m1, f2["c2"])
-                ax1.add_patch(patches.Rectangle((x1f, f1["lo"]), max(6, len(m1) - x1f), f1["hi"] - f1["lo"], facecolor=BEAR if f1["dir"] == "bear" else BULL, alpha=0.08, edgecolor=BEAR if f1["dir"] == "bear" else BULL, linestyle="--", linewidth=0.7, zorder=1))
-                ax1.add_patch(patches.Rectangle((x2f, f2["lo"]), max(6, len(m1) - x2f), f2["hi"] - f2["lo"], facecolor=BULL if f2["dir"] == "bull" else BEAR, alpha=0.08, edgecolor=BULL if f2["dir"] == "bull" else BEAR, linestyle="--", linewidth=0.7, zorder=1))
-                ax1.add_patch(patches.Rectangle((x1f, bpr["lo"]), max(6, len(m1) - x1f), bpr["hi"] - bpr["lo"], facecolor=PURPLE, alpha=0.22, edgecolor=PURPLE, linewidth=1.2, zorder=2))
+                ax1.add_patch(patches.Rectangle((x1f, f1["lo"]), max(6, len(m1) - x1f), f1["hi"] - f1["lo"], facecolor=CYAN, alpha=0.10, edgecolor=CYAN, linestyle="--", linewidth=0.75, zorder=1))
+                ax1.add_patch(patches.Rectangle((x2f, f2["lo"]), max(6, len(m1) - x2f), f2["hi"] - f2["lo"], facecolor=CYAN, alpha=0.10, edgecolor=CYAN, linestyle="--", linewidth=0.75, zorder=1))
+                ax1.add_patch(patches.Rectangle((x1f, bpr["lo"]), max(6, len(m1) - x1f), bpr["hi"] - bpr["lo"], facecolor=PURPLE, alpha=0.18, edgecolor=PURPLE, linewidth=1.2, zorder=2))
                 ax1.text(x1f + 0.3, bpr["hi"] + 1.5, f"{L['bpr']} ({bpr['lo']:,.2f}–{bpr['hi']:,.2f})", fontsize=8.2, color=PURPLE, fontweight="bold", path_effects=HALO, zorder=6)
             if "bb" in rec:
                 bb = rec["bb"]
                 xbb = idx_near(m1, bb["ts"])
-                ax1.add_patch(patches.Rectangle((xbb, bb["lo"]), max(6, len(m1) - xbb), bb["hi"] - bb["lo"], facecolor=TEAL, alpha=0.18, edgecolor=TEAL, linewidth=1.0, zorder=1))
+                ax1.add_patch(patches.Rectangle((xbb, bb["lo"]), max(6, len(m1) - xbb), bb["hi"] - bb["lo"], facecolor=AMBER, alpha=0.16, edgecolor=AMBER, linewidth=1.0, zorder=1))
                 if "fvg" in rec:
                     uf = rec["fvg"]
                     xuf = idx_near(m1, uf["c2"])
-                    ax1.add_patch(patches.Rectangle((xuf, uf["lo"]), max(6, len(m1) - xuf), uf["hi"] - uf["lo"], facecolor=PURPLE, alpha=0.13, edgecolor=PURPLE, linestyle="--", linewidth=0.8, zorder=1))
+                    ax1.add_patch(patches.Rectangle((xuf, uf["lo"]), max(6, len(m1) - xuf), uf["hi"] - uf["lo"], facecolor=CYAN, alpha=0.14, edgecolor=CYAN, linestyle="--", linewidth=0.85, zorder=1))
                 if "sweep" in rec:
                     xsb = idx_near(m1, rec["sweep"]["b_ts"])
-                    ax1.scatter([xsb], [rec["sweep"]["b_px"]], color=AMBER, s=42, zorder=7)
-                    ax1.text(xsb, rec["sweep"]["b_px"], f" {L['sweep']}", fontsize=7.8, color=AMBER, fontweight="bold", va="bottom" if not is_long else "top", path_effects=HALO, zorder=7)
-                ax1.text(xbb + 0.3, bb["hi"] + 1.5, f"{L['breaker']} ({bb['lo']:,.2f}–{bb['hi']:,.2f})", fontsize=8.2, color=TEAL, fontweight="bold", path_effects=HALO, zorder=6)
+                    ax1.scatter([xsb], [rec["sweep"]["b_px"]], color=PURPLE, s=42, zorder=7)
+                    ax1.text(xsb, rec["sweep"]["b_px"], f" {L['sweep']}", fontsize=7.8, color=PURPLE, fontweight="bold", va="bottom" if not is_long else "top", path_effects=HALO, zorder=7)
+                ax1.text(xbb + 0.3, bb["hi"] + 1.5, f"{L['breaker']} ({bb['lo']:,.2f}–{bb['hi']:,.2f})", fontsize=8.2, color=AMBER_DARK, fontweight="bold", path_effects=HALO, zorder=6)
             if "news_fvg" in rec:
                 nf = rec["news_fvg"]
                 xnf = idx_near(m1, nf["c2"])
-                ax1.add_patch(patches.Rectangle((xnf, nf["lo"]), max(6, len(m1) - xnf), nf["hi"] - nf["lo"], facecolor=NAVY, alpha=0.15, edgecolor=NAVY, linewidth=1.0, zorder=1))
-                ax1.text(xnf + 0.3, nf["hi"] + 1.5, f"{L['news_fvg']} ({nf['lo']:,.2f}–{nf['hi']:,.2f})", fontsize=8.2, color=NAVY, fontweight="bold", path_effects=HALO, zorder=6)
+                ax1.add_patch(patches.Rectangle((xnf, nf["lo"]), max(6, len(m1) - xnf), nf["hi"] - nf["lo"], facecolor=CYAN, alpha=0.14, edgecolor=CYAN, linewidth=1.0, zorder=1))
+                ax1.text(xnf + 0.3, nf["hi"] + 1.5, f"{L['news_fvg']} ({nf['lo']:,.2f}–{nf['hi']:,.2f})", fontsize=8.2, color=CYAN_DARK, fontweight="bold", path_effects=HALO, zorder=6)
             if "swept" in rec:
                 sname, spx, _ = rec["swept"]
                 ax1.axhline(spx, color=PURPLE, linestyle="-.", linewidth=1.1)
