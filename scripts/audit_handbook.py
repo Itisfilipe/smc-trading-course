@@ -102,7 +102,7 @@ def audit_html() -> list[str]:
             r"Section 5\.7", r"Seção 5\.7", r"Sección 5\.7", r"Section 6\.9", r"Seção 6\.9", r"Sección 6\.9",
             r"original lessons|aulas originais|clases originales",
             r"base\s*/\s*inside bar",
-            r"\bCBDR\b", r"\bSTDV\b",
+            r"\bCBDR\b", r"\bSTDV\b", r"1[.,]33\s*R", r"200/150",
         ]
         for bad_pat in bad_pats:
             m_bad = re.search(bad_pat, txt, re.I)

@@ -105,7 +105,7 @@ LOCALES = {
             "pb1_05_sniper_reentry": "WIN Caso 5 · Sniper (−1R) → Reentrada no CHoCH OB Intacto (+3R · +2R Líq.)",
             "pb1_06_sniper_cancel": "WIN Caso 6 · Entrada Sniper Cancelada (Alvo Atingido Antes do Fill)",
             "pb1_07_confirm_win": "WIN Caso 7 · Confirmação Contra-M15 no Extremo (Fib 0.133) · +3R",
-            "pb1_08_confirm_be": "WIN Caso 8 · Confirmação Contra-M15 Protegida no BE (+1,33R → 0R)",
+            "pb1_08_confirm_be": "WIN Caso 8 · Confirmação Contra-M15 Protegida no BE (+1,5R → 0R)",
             "pb1_09_risk_loss": "WIN Caso 9 · Entrada de Risco Válida Estopada no Plano (−1R)",
             "pb1_10_veto_skip": "WIN Caso 10 · Veto de Localização (Compra em Prêmio M15 · Fib 0.256)",
         },
@@ -173,7 +173,7 @@ LOCALES = {
             "pb1_05_sniper_reentry": "WIN Case 5 · Sniper (−1R) → Reserve CHoCH OB Re-Entry (+3R · +2R Net)",
             "pb1_06_sniper_cancel": "WIN Case 6 · Sniper Entry Canceled (Target Hit Before Fill)",
             "pb1_07_confirm_win": "WIN Case 7 · Counter-M15 Confirmation at Extreme (Fib 0.133) · +3R",
-            "pb1_08_confirm_be": "WIN Case 8 · Counter-M15 Confirmation Saved at BE (+1.33R → 0R)",
+            "pb1_08_confirm_be": "WIN Case 8 · Counter-M15 Confirmation Saved at BE (+1.5R → 0R)",
             "pb1_09_risk_loss": "WIN Case 9 · Compliant Risk Entry Stopped Within Plan (−1R)",
             "pb1_10_veto_skip": "WIN Case 10 · Location Hard Veto (Long in M15 Premium · Fib 0.256)",
         },
@@ -241,7 +241,7 @@ LOCALES = {
             "pb1_05_sniper_reentry": "WIN Caso 5 · Sniper (−1R) → Reentrada en CHoCH OB Intacto (+3R · +2R Neto)",
             "pb1_06_sniper_cancel": "WIN Caso 6 · Entrada Sniper Cancelada (Objetivo Tocado Antes del Fill)",
             "pb1_07_confirm_win": "WIN Caso 7 · Confirmación Contra-M15 en el Extremo (Fib 0.133) · +3R",
-            "pb1_08_confirm_be": "WIN Caso 8 · Confirmación Contra-M15 Protegida en BE (+1,33R → 0R)",
+            "pb1_08_confirm_be": "WIN Caso 8 · Confirmación Contra-M15 Protegida en BE (+1,5R → 0R)",
             "pb1_09_risk_loss": "WIN Caso 9 · Entrada de Riesgo Válida en Stop del Plan (−1R)",
             "pb1_10_veto_skip": "WIN Caso 10 · Veto de Ubicación (Compra en Premium M15 · Fib 0.256)",
         },
@@ -425,7 +425,7 @@ def render_g32(df_nq: pd.DataFrame, rec: dict, out_dir: Path, ledger: dict) -> N
 
         # Panel 3: M1
         draw_candles(ax1, m1)
-        style_ax(ax1, m1, f"{L['m1_exec']} · Risk {rec['risk']:.2f} pts · BE +1.33R ({rec['be_px']:,.2f}) · +3R ({rec['tp_px']:,.2f})", "%H:%M")
+        style_ax(ax1, m1, f"{L['m1_exec']} · Risk {rec['risk']:.2f} pts · BE +1.5R ({rec['be_px']:,.2f}) · +3R ({rec['tp_px']:,.2f})", "%H:%M")
         ax1.axhspan(rec["fvg15_bot"], rec["fvg15_top"], color=CYAN, alpha=0.11, zorder=0)
         x_sw = idx_near(m1, rec["choch_sw_ts"])
         x_ch = idx_near(m1, rec["choch_ts"])
@@ -477,7 +477,7 @@ def render_pb1_case(df_win: pd.DataFrame, case_id: str, rec: dict, out_dir: Path
     setup_start = min(rec["prior_bos"], rec["prot"], (rec.get("choch_ob") or rec.get("ob"))[0])
     m1, x_frac = slice_study_window(today, anchor_ts, pre_bars=34, post_bars=22, setup_start_ts=setup_start, exit_ts=t_exit_str)
 
-    be_px = round((rec["entry"] + 1.33 * rec["risk"] if is_long else rec["entry"] - 1.33 * rec["risk"]) / 5.0) * 5.0
+    be_px = round((rec["entry"] + 1.5 * rec["risk"] if is_long else rec["entry"] - 1.5 * rec["risk"]) / 5.0) * 5.0
 
     ledger[case_id] = {
         "file": f"win/{case_id}.png", "day": day, "contract": rec["contract"], "dir": rec["dir"],
@@ -520,7 +520,7 @@ def render_pb1_case(df_win: pd.DataFrame, case_id: str, rec: dict, out_dir: Path
 
         # Panel 2: M1 Execution
         draw_candles(ax1, m1)
-        sub_m1 = f"{L['m1_exec']} · Risk {rec['risk']:.0f} pts · BE +1.33R ({be_px:,.0f}) · Target +3R ({rec['target']:,.0f})"
+        sub_m1 = f"{L['m1_exec']} · Risk {rec['risk']:.0f} pts · BE +1.5R ({be_px:,.0f}) · Target +3R ({rec['target']:,.0f})"
         if rec["type"] == "risk_mt50":
             sub_m1 = f"{L['m1_exec']} · Edge R:R {rec['edge_rr']}R (<3R) → 50% MT R:R {rec['mt_rr']}R (Risk {rec['risk']:.0f} pts)"
         elif rec["type"] == "veto_loc":

@@ -83,7 +83,7 @@ For study, replay, and live execution. Use D.3 (Playbook 1 · Order Block), D.4 
 - [ ] Stop buffered a few ticks beyond block & liquidity; size fits risk budget.
 - [ ] At least 3R clean room before first barrier.
 - [ ] Target not yet reached (if hit before fill, cancel).
-- [ ] Breakeven set at +1.33R (5-pt WIN tick).
+- [ ] Breakeven set at +1.5R.
 - [ ] No Section 2.4 vetoes and within daily trade limit.
 
 ### Hard Vetoes (Section 2.4)

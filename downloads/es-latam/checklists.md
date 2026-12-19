@@ -83,7 +83,7 @@ Para estudio, replay y sesión en vivo. Usa D.3 (Playbook 1 · Order Block), D.4
 - [ ] Stop unos ticks más allá del bloque y liquidez; tamaño al presupuesto.
 - [ ] Espacio libre de ≥ 3R antes de la primera barrera.
 - [ ] El precio no tocó el objetivo aún (si llega antes, cancelar).
-- [ ] Breakeven estandarizado en +1,33R (tick de 5 pts en WIN).
+- [ ] Breakeven estandarizado en +1,5R.
 - [ ] Sin vetos de la sección 2.4 y dentro del límite diario.
 
 ### Vetos obligatorios (Sección 2.4)

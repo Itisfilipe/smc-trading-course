@@ -83,7 +83,7 @@ Para estudo, replay e pregão ao vivo. Escolha D.3 (Playbook 1 · Order Block), 
 - [ ] Stop alguns ticks além do bloco e liquidez; mão calculada no orçamento.
 - [ ] Espaço livre de ≥ 3R até a primeira barreira.
 - [ ] Preço ainda não bateu no alvo (se bater antes, cancelar).
-- [ ] Breakeven padronizado em +1,33R (tick de 5 pts no WIN).
+- [ ] Breakeven padronizado em +1,5R.
 - [ ] Sem vetos da seção 2.4 e dentro do limite de trades.
 
 ### Vetos obrigatórios (Seção 2.4)

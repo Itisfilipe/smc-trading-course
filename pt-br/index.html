@@ -355,7 +355,7 @@
 <p class="lesson">Execução precisa com <strong>ordem limitada</strong> na borda do Order Block após virada confirmada no M1, buscando alvos mínimos de 3R.</p>
 
 <div class="box rule">
-  <p><strong>Calibração de Mercado · Playbook 1 (B3 Brasil — IND / WIN):</strong> <strong>Ativo:</strong> Futuros de Índice Ibovespa (<code>IND</code> / <code>WIN</code>) · <strong>Fuso:</strong> BRT (<code>America/Sao_Paulo</code>), janela nobre <code>09:00–12:00 BRT</code> · <strong>Tick:</strong> 5 pontos (<code>WIN</code>) · <strong>Execução:</strong> ordem limite 2 ticks à frente do OB extremo em M1 (ou 50% MT em OBs grandes) · <strong>Stop:</strong> 3 ticks além do OB/extremo · <strong>Gestão:</strong> breakeven em <strong>+1,33R</strong> (proporção 200/150 escalada à volatilidade) e alvo fixo <strong>+3R</strong> · <strong>Encurtamento Fib:</strong> pernas M15 &gt; 1.500 pts. Para operar em outro mercado, recalibre horários, buffers e limiares de volatilidade.</p>
+  <p><strong>Calibração de Mercado · Playbook 1 (B3 Brasil — IND / WIN):</strong> <strong>Ativo:</strong> Futuros de Índice Ibovespa (<code>IND</code> / <code>WIN</code>) · <strong>Fuso:</strong> BRT (<code>America/Sao_Paulo</code>), janela nobre <code>09:00–12:00 BRT</code> · <strong>Tick:</strong> 5 pontos (<code>WIN</code>) · <strong>Execução:</strong> ordem limite 2 ticks à frente do OB extremo em M1 (ou 50% MT em OBs grandes) · <strong>Stop:</strong> 3 ticks além do OB/extremo · <strong>Gestão:</strong> breakeven em <strong>+1,5R</strong> e alvo fixo <strong>+3R</strong> · <strong>Encurtamento Fib:</strong> pernas M15 &gt; 1.500 pts. Para operar em outro mercado, recalibre horários, buffers e limiares de volatilidade.</p>
 </div>
 
 <h3 id="ob-mapa">2.1 O Mapa do M15</h3>
@@ -419,7 +419,7 @@
   <li><strong>Entrada (reproduzível a olho nu):</strong> em blocos normais, apregoe <strong>2 a 3 ticks antes da borda do OB</strong> (logo abaixo de um OB vendedor ou logo acima de um OB comprador) para não ficar de fora por um tick. Quando o OB é <em>muito grande</em> e entrar na borda deixa o stop caro demais (abaixo de 3R), mantenha o stop protegido atrás do bloco e mova a <strong>entrada</strong> para os <strong>50% do OB (MT)</strong> — aceitando perder toques rasos em troca de preservar a assimetria ≥ 3R. <em>(Como visto no Cap. 1.6, o ICT clássico mede o MT no corpo — ilustrado no esquema abaixo — enquanto o Playbook 1 permite medir 50% sobre toda a vela operacional do OB, com pavios, como no WIN Caso 3.)</em></li>
   <li><strong>Stop técnico:</strong> sempre <strong>alguns ticks além</strong> do extremo do OB / topo ou fundo da reversão (e atrás de qualquer liquidez colada), dando folga para spread e ruído — nunca aperte o stop para dentro do bloco.</li>
   <li><strong>Alvo mínimo 3R:</strong> meça a distância da entrada até a primeira barreira real (liquidez oposta, OB intacto ou 50% da perna atual do M15 na Confirmation). Divida essa distância pelo tamanho do stop. Se não houver <strong>pelo menos 3R livres</strong>, descarte a operação — <em>jamais</em> encurte o stop artificialmente só para fazer a conta fechar.</li>
-  <li><strong>Tamanho de mão:</strong> ajuste a quantidade de contratos pelo tamanho do stop na <a href="#kit-calc">Calculadora de Position Size</a> para manter seu risco em dinheiro sempre constante. Defina o gatilho de breakeven (padronizado em <strong>+1,33R</strong> — proporção 200/150 escalada à volatilidade, arredondada ao tick de 5 pts no WIN) antes de enviar a ordem.</li>
+  <li><strong>Tamanho de mão:</strong> ajuste a quantidade de contratos pelo tamanho do stop na <a href="#kit-calc">Calculadora de Position Size</a> para manter seu risco em dinheiro sempre constante. Defina o gatilho de breakeven (padronizado em <strong>+1,5R</strong>) antes de enviar a ordem.</li>
 </ul>
 
 <figure>
@@ -459,11 +459,11 @@
 </div>
 
 <h3 id="ob-exemplos">2.5 Casos Reais em Gráfico (B3 WIN · M15 + M1 · BRT)</h3>
-<p>Dez casos reais completos no <strong>Mini-Índice B3 (WIN · BRT)</strong> com painel duplo <strong>M15 (contexto) + M1 (execução)</strong>, cobrindo 100% do Playbook 1: Entradas de Risco (venda e compra), refinamento 50% MT em OB grande, Sniper executada, Sniper (−1R) → Reentrada no CHoCH OB (+3R · +2R líq.), Sniper cancelada, Confirmação contra-M15 (+3R e BE +1,33R), stop válido dentro do plano e veto de localização. Os 5 casos de jun–nov/2026 foram auditados tick a tick contra negócios reais da B3.</p>
+<p>Dez casos reais completos no <strong>Mini-Índice B3 (WIN · BRT)</strong> com painel duplo <strong>M15 (contexto) + M1 (execução)</strong>, cobrindo 100% do Playbook 1: Entradas de Risco (venda e compra), refinamento 50% MT em OB grande, Sniper executada, Sniper (−1R) → Reentrada no CHoCH OB (+3R · +2R líq.), Sniper cancelada, Confirmação contra-M15 (+3R e BE +1,5R), stop válido dentro do plano e veto de localização. Os 5 casos de jun–nov/2026 foram auditados tick a tick contra negócios reais da B3.</p>
 
 <div class="case-card">
   <h4>WIN Caso 1 · Entrada de Risco — Venda em Prêmio M15 <span class="badge badge-win">Gain (+3R)</span></h4>
-  <p><strong>Leitura completa (WINQ26 · 2026-08-07 (BRT)):</strong> M15 BEAR 176,825 → 175,300 (50% = 176,062 · Fib 0.620). M1 imprime BOS prévio (09:53) → CHoCH (10:09); limite em <strong>176,245</strong> (stop 176,450 · risco 205 pts): fill 10:21, arma BE +1,33R (175,970) e entrega <strong>+3R (175,630)</strong> às 10:30.</p>
+  <p><strong>Leitura completa (WINQ26 · 2026-08-07 (BRT)):</strong> M15 BEAR 176,825 → 175,300 (50% = 176,062 · Fib 0.620). M1 imprime BOS prévio (09:53) → CHoCH (10:09); limite em <strong>176,245</strong> (stop 176,450 · risco 205 pts): fill 10:21, arma BE +1,5R (175,935) e entrega <strong>+3R (175,630)</strong> às 10:30.</p>
   <figure>
     <img src="../assets/img/win/pb1_01_risk_short.png" alt="WIN Caso 1 · Entrada de Risco — Venda em Prêmio M15 (WINQ26 · 2026-08-07 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
     <figcaption>WINQ26 · 2026-08-07 (BRT) · M15 + M1 · Verificado tick a tick · Entrada 176,245 / Stop 176,450 (205 pts) / +3R 175,630.</figcaption>
@@ -472,7 +472,7 @@
 
 <div class="case-card">
   <h4>WIN Caso 2 · Entrada de Risco — Compra em Desconto M15 + POI <span class="badge badge-win">Gain (+3R)</span></h4>
-  <p><strong>Leitura completa (WIN · 2025-05-26 (BRT)):</strong> M15 BULL 138,355 → 139,495 (50% = 138,925 · Fib 0.579). M1 imprime BOS prévio (09:41) → CHoCH (09:49); limite em <strong>138,835</strong> (stop 138,725 · risco 110 pts): fill 09:50, arma BE +1,33R (138,980) e entrega <strong>+3R (139,165)</strong> às 10:01.</p>
+  <p><strong>Leitura completa (WIN · 2025-05-26 (BRT)):</strong> M15 BULL 138,355 → 139,495 (50% = 138,925 · Fib 0.579). M1 imprime BOS prévio (09:41) → CHoCH (09:49); limite em <strong>138,835</strong> (stop 138,725 · risco 110 pts): fill 09:50, arma BE +1,5R (139,000) e entrega <strong>+3R (139,165)</strong> às 10:01.</p>
   <figure>
     <img src="../assets/img/win/pb1_02_risk_long.png" alt="WIN Caso 2 · Entrada de Risco — Compra em Desconto M15 + POI (WIN · 2025-05-26 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
     <figcaption>WIN · 2025-05-26 (BRT) · M15 + M1 · Entrada 138,835 / Stop 138,725 (110 pts) / +3R 139,165.</figcaption>
@@ -481,7 +481,7 @@
 
 <div class="case-card">
   <h4>WIN Caso 3 · OB Grande Refinado no 50% MT (Desconto M15) <span class="badge badge-win">Gain (+3R)</span></h4>
-  <p><strong>Leitura completa (WINM26 · 2026-06-11 (BRT)):</strong> M15 BULL 168,690 → 169,800 (50% = 169,245 · Fib 0.689). OB grande (168,915–169,160): entrada na borda (169,170, Fib 0.568) dava apenas <strong>2.33R (&lt;3R)</strong>; refinando para <strong>50% MT (169,035, Fib 0.689)</strong> com stop mantido em 168,900 (135 pts), o espaço sobe para <strong>5.67R</strong>; fill 10:49, BE +1,33R (169,215) e <strong>+3R (169,440)</strong> às 10:54.</p>
+  <p><strong>Leitura completa (WINM26 · 2026-06-11 (BRT)):</strong> M15 BULL 168,690 → 169,800 (50% = 169,245 · Fib 0.689). OB grande (168,915–169,160): entrada na borda (169,170, Fib 0.568) dava apenas <strong>2.33R (&lt;3R)</strong>; refinando para <strong>50% MT (169,035, Fib 0.689)</strong> com stop mantido em 168,900 (135 pts), o espaço sobe para <strong>5.67R</strong>; fill 10:49, BE +1,5R (169,240) e <strong>+3R (169,440)</strong> às 10:54.</p>
   <figure>
     <img src="../assets/img/win/pb1_03_risk_mt50.png" alt="WIN Caso 3 · OB Grande Refinado no 50% MT (Desconto M15) (WINM26 · 2026-06-11 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
     <figcaption>WINM26 · 2026-06-11 (BRT) · M15 + M1 · Verificado tick a tick · Entrada 169,035 / Stop 168,900 (135 pts) / +3R 169,440.</figcaption>
@@ -490,7 +490,7 @@
 
 <div class="case-card">
   <h4>WIN Caso 4 · Entrada Sniper Executada no BOS OB (Desconto M15) <span class="badge badge-win">Gain (+3R)</span></h4>
-  <p><strong>Leitura completa (WIN · 2023-08-23 (BRT)):</strong> M15 BULL 118,090 → 118,860 (50% = 118,475 · Fib 0.526). M1 imprime BOS prévio (09:47) → CHoCH (09:57) + M1 BOS (10:05); limite em <strong>118,455</strong> (stop 118,335 · risco 120 pts): fill 10:07, arma BE +1,33R (118,615) e entrega <strong>+3R (118,815)</strong> às 10:29.</p>
+  <p><strong>Leitura completa (WIN · 2023-08-23 (BRT)):</strong> M15 BULL 118,090 → 118,860 (50% = 118,475 · Fib 0.526). M1 imprime BOS prévio (09:47) → CHoCH (09:57) + M1 BOS (10:05); limite em <strong>118,455</strong> (stop 118,335 · risco 120 pts): fill 10:07, arma BE +1,5R (118,635) e entrega <strong>+3R (118,815)</strong> às 10:29.</p>
   <figure>
     <img src="../assets/img/win/pb1_04_sniper_win.png" alt="WIN Caso 4 · Entrada Sniper Executada no BOS OB (Desconto M15) (WIN · 2023-08-23 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
     <figcaption>WIN · 2023-08-23 (BRT) · M15 + M1 · Entrada 118,455 / Stop 118,335 (120 pts) / +3R 118,815.</figcaption>
@@ -499,7 +499,7 @@
 
 <div class="case-card">
   <h4>WIN Caso 5 · Sniper (−1R) → Reentrada no CHoCH OB Intacto (+3R) <span class="badge badge-win">Net (+2R)</span></h4>
-  <p><strong>Leitura completa (WIN · 2023-09-18 (BRT)):</strong> M15 BEAR 120,585 → 119,430 (50% = 120,008 · Fib 0.740). <strong>Trade 1 (Sniper · BOS OB):</strong> venda 120,285 / stop 120,370 (85 pts), fill 12:16, stop 12:26 (<strong>−1R</strong>). <strong>Trade 2 (Plano B · CHoCH OB intacto abaixo da origem M15):</strong> venda 120,460 / stop 120,550 (90 pts, 35 pts abaixo da origem M15 120,585), fill 12:31, BE +1,33R (120,340) às 12:38, <strong>+3R (120,190)</strong> às 13:07 → <strong>+2R líquido</strong>.</p>
+  <p><strong>Leitura completa (WIN · 2023-09-18 (BRT)):</strong> M15 BEAR 120,585 → 119,430 (50% = 120,008 · Fib 0.740). <strong>Trade 1 (Sniper · BOS OB):</strong> venda 120,285 / stop 120,370 (85 pts), fill 12:16, stop 12:26 (<strong>−1R</strong>). <strong>Trade 2 (Plano B · CHoCH OB intacto abaixo da origem M15):</strong> venda 120,460 / stop 120,550 (90 pts, 35 pts abaixo da origem M15 120,585), fill 12:31, BE +1,5R (120,325) às 12:38, <strong>+3R (120,190)</strong> às 13:07 → <strong>+2R líquido</strong>.</p>
   <figure>
     <img src="../assets/img/win/pb1_05_sniper_reentry.png" alt="WIN Caso 5 · Sniper (−1R) → Reentrada no CHoCH OB Intacto (+3R) (WIN · 2023-09-18 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
     <figcaption>WIN · 2023-09-18 (BRT) · M15 + M1 · Trade 1 (Sniper): 120,285 / Stop 120,370 (−1R) → Trade 2 (CHoCH OB): 120,460 / Stop 120,550 (90 pts) / +3R 120,190 (+2R líquido).</figcaption>
@@ -517,7 +517,7 @@
 
 <div class="case-card">
   <h4>WIN Caso 7 · Confirmação Contra-M15 no Extremo Terminal (Fib 0.133) <span class="badge badge-win">Gain (+3R)</span></h4>
-  <p><strong>Leitura completa (WIN · 2025-01-28 (BRT)):</strong> M15 BULL 124,110 → 125,655 (50% = 124,882 · Fib 0.133). Extremo terminal M15 (<strong>Fib 0.133 ∈ 0.00–0.21</strong>, antes das 12:00 BRT) com equilíbrio 50% (124,882) oferecendo ≥ 3R. M1 imprime BOS prévio (09:37) → CHoCH (09:54) → M1 BOS (10:02); limite no <strong>CHoCH OB extremo</strong> em 125,450 (stop 125,595 · 145 pts): fill 10:09, arma BE +1,33R (125,255) e crava o alvo fixo <strong>+3R (125,015)</strong> às 10:20 (dentro do teto 50% M15 em 124,882).</p>
+  <p><strong>Leitura completa (WIN · 2025-01-28 (BRT)):</strong> M15 BULL 124,110 → 125,655 (50% = 124,882 · Fib 0.133). Extremo terminal M15 (<strong>Fib 0.133 ∈ 0.00–0.21</strong>, antes das 12:00 BRT) com equilíbrio 50% (124,882) oferecendo ≥ 3R. M1 imprime BOS prévio (09:37) → CHoCH (09:54) → M1 BOS (10:02); limite no <strong>CHoCH OB extremo</strong> em 125,450 (stop 125,595 · 145 pts): fill 10:09, arma BE +1,5R (125,230) e crava o alvo fixo <strong>+3R (125,015)</strong> às 10:20 (dentro do teto 50% M15 em 124,882).</p>
   <figure>
     <img src="../assets/img/win/pb1_07_confirm_win.png" alt="WIN Caso 7 · Confirmação Contra-M15 no Extremo Terminal (Fib 0.133) (WIN · 2025-01-28 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
     <figcaption>WIN · 2025-01-28 (BRT) · M15 + M1 · Entrada 125,450 / Stop 125,595 (145 pts) / +3R 125,015.</figcaption>
@@ -525,10 +525,10 @@
 </div>
 
 <div class="case-card">
-  <h4>WIN Caso 8 · Confirmação Contra-M15 Protegida no BE (+1,33R) <span class="badge badge-be">Breakeven (0R)</span></h4>
-  <p><strong>Leitura completa (WIN · 2025-08-28 (BRT)):</strong> M15 BULL 141,355 → 142,950 (50% = 142,152 · Fib 0.082). Extremo terminal M15 (<strong>Fib 0.082 ∈ 0.00–0.21</strong>, antes das 12:00 BRT) com equilíbrio 50% (142,152) oferecendo ≥ 3R. M1 imprime BOS prévio (09:33) → CHoCH (09:39) → M1 BOS (10:04); limite no <strong>CHoCH OB extremo</strong> em 142,820 (stop 142,965 · 145 pts): fill 10:15 com stop 3 ticks acima do extremo M15 (142,965 · risco 145 pts), aciona <strong>BE +1,33R (142,625)</strong> às 10:17 e sai no <strong>0R</strong> às 10:22 antes da retomada M15.</p>
+  <h4>WIN Caso 8 · Confirmação Contra-M15 Protegida no BE (+1,5R) <span class="badge badge-be">Breakeven (0R)</span></h4>
+  <p><strong>Leitura completa (WIN · 2025-08-28 (BRT)):</strong> M15 BULL 141,355 → 142,950 (50% = 142,152 · Fib 0.082). Extremo terminal M15 (<strong>Fib 0.082 ∈ 0.00–0.21</strong>, antes das 12:00 BRT) com equilíbrio 50% (142,152) oferecendo ≥ 3R. M1 imprime BOS prévio (09:33) → CHoCH (09:39) → M1 BOS (10:04); limite no <strong>CHoCH OB extremo</strong> em 142,820 (stop 142,965 · 145 pts): fill 10:15 com stop 3 ticks acima do extremo M15 (142,965 · risco 145 pts), aciona <strong>BE +1,5R (142,600)</strong> às 10:19 e sai no <strong>0R</strong> às 10:22 antes da retomada M15.</p>
   <figure>
-    <img src="../assets/img/win/pb1_08_confirm_be.png" alt="WIN Caso 8 · Confirmação Contra-M15 Protegida no BE (+1,33R) (WIN · 2025-08-28 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
+    <img src="../assets/img/win/pb1_08_confirm_be.png" alt="WIN Caso 8 · Confirmação Contra-M15 Protegida no BE (+1,5R) (WIN · 2025-08-28 (BRT))." width="1400" height="1180" loading="lazy" decoding="async">
     <figcaption>WIN · 2025-08-28 (BRT) · M15 + M1 · Entrada 142,820 / Stop 142,965 (145 pts) / +3R 142,385.</figcaption>
   </figure>
 </div>
@@ -577,7 +577,7 @@
       <label><input type="checkbox" data-key="pb1-entry">Entrada limitada 2–3 ticks antes da borda do OB (ou nos 50% MT se o OB for grande demais).</label>
       <label><input type="checkbox" data-key="pb1-stop">Stop estrutural alguns ticks além do extremo/OB — sem liquidez intacta colada atrás do stop.</label>
       <label><input type="checkbox" data-key="pb1-rr">Espaço livre ≥ 3R até a primeira barreira (ou 50% da perna atual do M15 na Confirmation) e alvo ainda não atingido.</label>
-      <label><input type="checkbox" data-key="pb1-be">Breakeven programado em <strong>+1,33R</strong> antes de enviar a ordem; dentro do limite de risco e horário do plano.</label>
+      <label><input type="checkbox" data-key="pb1-be">Breakeven programado em <strong>+1,5R</strong> antes de enviar a ordem; dentro do limite de risco e horário do plano.</label>
     </div>
     <div class="checklist box warn"><p><strong>4. Vetos obrigatórios</strong></p>
       <label><input type="checkbox" data-key="pb1-v1">OB nunca teve a borda distante violada antes da quebra.</label>
@@ -760,7 +760,7 @@
 
 <figure>
   <img src="../assets/img/g32_mtf_real_nq.png" alt="Alinhamento MTF real no CME NQ (2023-06-12 · H4 → M15 → M1): viés H4 altista com DOL (BSL) intacto em 14,687.50, FVG M15 OTE (14,573.75–14,584.50 · Fib 0.70–0.81), CHoCH M1 às 10:14 e compra limite em 14,596.00 entregando +3R (14,637.25) às 10:46." width="1440" height="1260" loading="lazy" decoding="async">
-  <figcaption><strong>Leitura MTF completa em gráfico real (CME NQ · 2023-06-12 · ET · H4 → M15 → M1).</strong> <strong>H4:</strong> tendência altista com DOL (BSL) intacto em 14,687.50 (6.65R acima, entregue às 13:43 ET). <strong>M15:</strong> perna de alta (14,554.25 → 14,654.00) deixando FVG não mitigado na zona OTE (14,573.75–14,584.50 · Fib 0.70–0.81). <strong>M1:</strong> preço toca o FVG M15 às 10:12, rompe o topo protegido confirmando <strong>CHoCH às 10:14</strong> (14,603.25), preenche compra limite pós-CHoCH no OB M1 em <strong>14,596.00</strong> às 10:15 (stop 14,582.25 · risco 13.75 pts), arma BE +1,33R (14,614.25) às 10:23 e entrega <strong>+3R (14,637.25)</strong> às 10:46.</figcaption>
+  <figcaption><strong>Leitura MTF completa em gráfico real (CME NQ · 2023-06-12 · ET · H4 → M15 → M1).</strong> <strong>H4:</strong> tendência altista com DOL (BSL) intacto em 14,687.50 (6.65R acima, entregue às 13:43 ET). <strong>M15:</strong> perna de alta (14,554.25 → 14,654.00) deixando FVG não mitigado na zona OTE (14,573.75–14,584.50 · Fib 0.70–0.81). <strong>M1:</strong> preço toca o FVG M15 às 10:12, rompe o topo protegido confirmando <strong>CHoCH às 10:14</strong> (14,603.25), preenche compra limite pós-CHoCH no OB M1 em <strong>14,596.00</strong> às 10:15 (stop 14,582.25 · risco 13.75 pts), arma BE +1,5R (14,616.75) às 10:23 e entrega <strong>+3R (14,637.25)</strong> às 10:46.</figcaption>
 </figure>
 
 <!-- ===================================================================== -->
@@ -1204,7 +1204,7 @@
   <tr><th scope="row">Gatilho / Zona</th><td>OB extremo em M1 (vela inteira / 50% MT) pós-CHoCH/BOS</td><td>FPFVG, iFVG, FVG Cont., BPR, Breaker</td><td>MSS / CHoCH com deslocamento → <strong>FVG (+ BB = Unicorn)</strong> no Discount/Premium</td></tr>
   <tr><th scope="row">Tipo de Ordem</th><td>Limite 2–3 ticks à frente do OB</td><td>Mercado no fechamento M1–M5</td><td>Limite na borda do FVG / BB+FVG (ou CE 50%)</td></tr>
   <tr><th scope="row">Stop Loss</th><td>3 ticks além do OB e liquidez próxima</td><td>Estritamente fora do FVG defendido e extremo varrido</td><td>Além do extremo do sweep (ou além do BB/FVG)</td></tr>
-  <tr><th scope="row">Alvo e BE</th><td>Fixo <strong>+3R</strong> · BE em <strong>+1,33R</strong></td><td>Fixo <strong>+2R</strong> · BE em <strong>+1R</strong></td><td><strong>+2R a +3R</strong> (DOL) · BE em <strong>+1R</strong> (ou 1º BOS)</td></tr>
+  <tr><th scope="row">Alvo e BE</th><td>Fixo <strong>+3R</strong> · BE em <strong>+1,5R</strong></td><td>Fixo <strong>+2R</strong> · BE em <strong>+1R</strong></td><td><strong>+2R a +3R</strong> (DOL) · BE em <strong>+1R</strong> (ou 1º BOS)</td></tr>
 </table>
 
 
@@ -1365,7 +1365,7 @@
   <table>
     <tr><td>Sessão</td><td>Primeiras duas horas do pregão regular, após fechar o primeiro M15.</td></tr>
     <tr><td>Entrada</td><td>M15 alinhado + zona certa (premium/discount) + CHoCH (Risk) ou CHoCH+BOS (Sniper) no M1, ordem limitada na borda do OB.</td></tr>
-    <tr><td>Gestão</td><td>Alvo mínimo 3R; BE em +1,33R; cancelar se o alvo chegar antes da execução; encerrar após 1 alvo ou 2 stops.</td></tr>
+    <tr><td>Gestão</td><td>Alvo mínimo 3R; BE em +1,5R; cancelar se o alvo chegar antes da execução; encerrar após 1 alvo ou 2 stops.</td></tr>
   </table>
 
   <h3 id="kit-plano-fvg">A.3 Exemplo resumido · Playbook 2 (FVG/iFVG no MNQ · ET)</h3>
@@ -1494,7 +1494,7 @@
       <label><input type="checkbox" data-key="caixa-stop-de-150-ou-menor-se-o-ob-permite-alem-do-ob">Stop alguns ticks além do bloco e liquidez; mão calculada no orçamento.</label>
       <label><input type="checkbox" data-key="caixa-alvo-de-no-minimo-3-1-e-300-pontos-nos-obs-e-na">Espaço livre de ≥ 3R até a primeira barreira.</label>
       <label><input type="checkbox" data-key="caixa-o-preco-ainda-nao-chegou-ao-alvo-se-chegar-antes">Preço ainda não bateu no alvo (se bater antes, cancelar).</label>
-      <label><input type="checkbox" data-key="caixa-breakeven-programado-em-200">Breakeven padronizado em +1,33R (tick de 5 pts no WIN).</label>
+      <label><input type="checkbox" data-key="caixa-breakeven-programado-em-200">Breakeven padronizado em +1,5R.</label>
       <label><input type="checkbox" data-key="caixa-dentro-do-horario-e-do-limite-de-trades-do-dia">Sem vetos da seção 2.4 e dentro do limite de trades.</label>
     </div>
     <div class="checklist box warn"><p><strong>Vetos obrigatórios (Seção 2.4)</strong></p>
