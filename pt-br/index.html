@@ -166,7 +166,7 @@
   <summary>Exemplo visual · Os 5 Passos e o Ciclo Liquidez ↔ Valor Justo <span class="fold-tag">1 gráfico</span></summary>
   <figure>
     <img src="../assets/img/g37_framework_5_passos.png" alt="Os 5 passos de decisão (Viés+DOL, Narrativa POI, Context Area, Gatilho LTF, Stop e BE) à esquerda; ciclo Liquidez vs Valor Justo comparando Order Flow Leg com Liquidity Leg à direita." width="1440" height="660" loading="lazy" decoding="async">
-    <figcaption><strong>Os 5 passos na prática.</strong> À esquerda, a ordem de leitura (① Viés/DOL → ② Narrativa → ③ Context Area → ④ Gatilho → ⑤ Stop e BE). À direita, <em>Order Flow Leg</em> (deixa desequilíbrio e protege a origem) × <em>Liquidity Leg</em> (sem desequilíbrio — tende a varrer o fundo antes de continuar).</figcaption>
+    <figcaption><strong>Os 5 passos na prática.</strong> À esquerda, a ordem de leitura (① Viés/DOL → ② Narrativa → ③ Context Area → ④ Gatilho → ⑤ Stop e BE). À direita, de onde vem o combustível de uma continuação: uma perna com desequilíbrio no meio protege a origem; uma perna sem desequilíbrio tende a varrer o fundo antes de continuar (detalhado na <a href="#irl-erl">Seção 3.2</a>).</figcaption>
   </figure>
 </details>
 
@@ -622,7 +622,12 @@
 <h3 id="irl-erl">3.2 IRL ↔ ERL, Order Flow Legs e POI Relevante</h3>
 <p>O preço alterna o tempo todo entre <strong>ERL</strong> (liquidez externa: topos e fundos do range) e <strong>IRL</strong> (valor justo interno: FVGs dentro da perna) em um ciclo contínuo <strong>ERL → IRL → ERL</strong>:</p>
 <ul>
-  <li><strong>Order Flow Leg × Liquidity Leg:</strong> uma perna que deixa <strong>FVG</strong> (<em>Order Flow Leg</em>) cria uma zona de valor justo no meio do caminho — por isso o preço tende a rejeitar ali sem precisar voltar além da origem (o que define seu <strong>stop</strong>). Quando aparece um <em>novo</em> FVG a favor além da sua entrada, o preço perde o motivo para voltar e você já tem base para mover a <strong>breakeven</strong>. Já uma perna sobreposta <em>sem FVG</em> (<em>Liquidity Leg</em>) não tem zona de equilíbrio no meio e tende a varrer o swing extremo antes de continuar.</li>
+  <li><strong>Order Flow Leg × Liquidity Leg (de onde vem o combustível da próxima perna):</strong> para continuar uma tendência depois de um recuo, o preço só tem duas fontes de combustível — um <strong>desequilíbrio (FVG)</strong> ou <strong>liquidez (um topo/fundo)</strong>.
+    <ul>
+      <li><strong>Order Flow Leg (com FVG):</strong> o impulso deixou um FVG no meio da perna, então o preço tem uma zona de valor justo para tocar e acelerar <em>sem precisar voltar até o fundo</em> — o que torna a origem <strong>protegida</strong> (bom lugar para o seu <strong>stop</strong>). Assim que um <em>novo</em> FVG a favor nasce além da sua entrada, o preço perde o motivo para voltar e você tem base estrutural para mover a <strong>breakeven</strong>.</li>
+      <li><strong>Liquidity Leg (sem FVG):</strong> a perna subiu devagar, com velas sobrepostas e <em>nenhum</em> desequilíbrio no meio. Como o único ponto de combustível que restou nessa perna é o próprio fundo do swing, o preço tende a descer para <strong>varrer esse fundo (SSL)</strong> antes de retomar a alta — ou seja, um stop curto ali fica exposto, e a própria varredura vira o gatilho.</li>
+    </ul>
+  </li>
   <li><strong>Inducement (falso “CHoCH” antes do FVG):</strong> quando o preço rompe um fundo interno logo acima de um FVG intacto, muitas vezes está só limpando stops antes de defender o CE e seguir na tendência original.</li>
   <li><strong id="poi">POI Relevante (3 ingredientes) e 1ª vs. Última Linha:</strong> ① varreu liquidez; ② saiu com deslocamento deixando FVG; ③ quebrou estrutura. <strong>Cuidado com o 1º FVG da perna (1ª Linha de Defesa):</strong> sozinho, ele costuma ser varrido como inducement; só confie nele quando sobrepõe OB/Breaker ou o alvo (DOL) está muito próximo — fora disso, espere zonas mais fundas acima da origem (<strong>Última Linha de Defesa</strong>). Bons POIs reagem no <strong>1º toque</strong>.</li>
 </ul>

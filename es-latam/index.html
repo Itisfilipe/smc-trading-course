@@ -166,7 +166,7 @@
   <summary>Ejemplo visual · Los 5 Pasos y el Ciclo Liquidez ↔ Valor Justo <span class="fold-tag">1 gráfico</span></summary>
   <figure>
     <img src="../assets/img/es-latam/g37_framework_5_passos.png" alt="Los 5 pasos de decisión (Sesgo+DOL, Narrativa POI, Context Area, Gatillo LTF, Stop y BE) a la izquierda; ciclo Liquidez vs Valor Justo comparando Order Flow Leg con Liquidity Leg a la derecha." width="1440" height="660" loading="lazy" decoding="async">
-    <figcaption><strong>Los 5 pasos en la práctica.</strong> A la izquierda, el orden de lectura (① Sesgo/DOL → ② Narrativa → ③ Context Area → ④ Gatillo → ⑤ Stop y BE). A la derecha, <em>Order Flow Leg</em> (deja desequilibrio y protege el origen) × <em>Liquidity Leg</em> (sin desequilibrio — tiende a barrer el mínimo antes de continuar).</figcaption>
+    <figcaption><strong>Los 5 pasos en la práctica.</strong> A la izquierda, el orden de lectura (① Sesgo/DOL → ② Narrativa → ③ Context Area → ④ Gatillo → ⑤ Stop y BE). A la derecha, de dónde sale el combustible para continuar: una pierna con desequilibrio en el medio protege el origen; una pierna sin desequilibrio tiende a barrer el mínimo antes de seguir (explicado en la <a href="#irl-erl">Sección 3.2</a>).</figcaption>
   </figure>
 </details>
 
@@ -622,7 +622,12 @@
 <h3 id="irl-erl">3.2 IRL ↔ ERL, Order Flow Legs y POI Relevante</h3>
 <p>El precio alterna todo el tiempo entre <strong>ERL</strong> (liquidez externa: máximos y mínimos del rango) e <strong>IRL</strong> (valor justo interno: FVGs dentro de la pierna) en un ciclo continuo <strong>ERL → IRL → ERL</strong>:</p>
 <ul>
-  <li><strong>Order Flow Leg × Liquidity Leg:</strong> una pierna que deja <strong>FVG</strong> (<em>Order Flow Leg</em>) crea una zona de valor justo a mitad de camino — por eso el precio suele rechazar ahí sin necesidad de volver más allá del origen (lo que define tu <strong>stop</strong>). Cuando aparece un <em>nuevo</em> FVG a favor más allá de tu entrada, el precio pierde el motivo para regresar y ya tienes base para mover a <strong>breakeven</strong>. En cambio, una pierna superpuesta <em>sin FVG</em> (<em>Liquidity Leg</em>) no tiene zona de equilibrio en el medio y tiende a barrer el swing extremo antes de seguir.</li>
+  <li><strong>Order Flow Leg × Liquidity Leg (de dónde sale el combustible de la siguiente pierna):</strong> cuando el precio retrocede en una tendencia, solo tiene dos fuentes posibles de combustible para continuar — un <strong>desequilibrio (FVG)</strong> o <strong>liquidez (un máximo/mínimo)</strong>.
+    <ul>
+      <li><strong>Order Flow Leg (con FVG):</strong> el impulso dejó un FVG a mitad de la pierna, así que el precio tiene una zona de valor justo donde rebotar <em>sin necesidad de volver hasta el mínimo</em> — eso vuelve al origen <strong>protegido</strong> (buen lugar para tu <strong>stop</strong>). Cuando se forma un <em>nuevo</em> FVG a favor más allá de tu entrada, el precio pierde el motivo para volver y tienes base estructural para mover a <strong>breakeven</strong>.</li>
+      <li><strong>Liquidity Leg (sin FVG):</strong> la pierna subió despacio, con velas superpuestas y <em>sin ningún</em> desequilibrio en el medio. Como el único combustible disponible en esa pierna es el propio mínimo del swing, el precio tiende a bajar para <strong>barrer ese mínimo (SSL)</strong> antes de retomar la subida — es decir, un stop pegado debajo queda expuesto, y la propia barrida pasa a ser la señal.</li>
+    </ul>
+  </li>
   <li><strong>Inducement (falso “CHoCH” antes del FVG):</strong> cuando el precio rompe un mínimo interno justo arriba de un FVG intacto, muchas veces solo está limpiando stops antes de defender el CE y seguir la tendencia original.</li>
   <li><strong id="poi">POI Relevante (3 ingredientes) y 1ª vs. Última Línea:</strong> ① barrió liquidez; ② salió con desplazamiento dejando FVG; ③ rompió estructura. <strong>Cuidado con el 1er FVG de la pierna (1ª Línea de Defensa):</strong> solo, suele ser barrido como inducement; confía en él únicamente cuando se superpone a un OB/Breaker o el objetivo (DOL) está muy cerca — fuera de eso, espera zonas más profundas arriba del origen (<strong>Última Línea de Defensa</strong>). Los buenos POIs reaccionan en el <strong>1er toque</strong>.</li>
 </ul>

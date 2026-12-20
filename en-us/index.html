@@ -166,7 +166,7 @@
   <summary>Visual example · The 5 Steps &amp; Liquidity ↔ Fair Value Cycle <span class="fold-tag">1 chart</span></summary>
   <figure>
     <img src="../assets/img/en-us/g37_framework_5_passos.png" alt="5-step SMC/ICT decision order (Bias+DOL, Narrative POI, Context Area, LTF Trigger, Stop and BE) on the left; Liquidity vs Fair Value cycle comparing an Order Flow Leg with a Liquidity Leg on the right." width="1440" height="660" loading="lazy" decoding="async">
-    <figcaption><strong>The 5 steps in practice.</strong> Left: the order of reads (① Bias/DOL → ② Narrative → ③ Context Area → ④ Trigger → ⑤ Stop &amp; BE). Right: <em>Order Flow Leg</em> (leaves an imbalance and protects its origin) × <em>Liquidity Leg</em> (no imbalance — tends to sweep the low before continuing).</figcaption>
+    <figcaption><strong>The 5 steps in practice.</strong> Left: the order of reads (① Bias/DOL → ② Narrative → ③ Context Area → ④ Trigger → ⑤ Stop &amp; BE). Right: where continuation gets its fuel — a leg that leaves an imbalance mid-way protects its origin, while an overlapping leg with no imbalance tends to sweep the low before continuing (covered in <a href="#irl-erl">Section 3.2</a>).</figcaption>
   </figure>
 </details>
 
@@ -622,7 +622,12 @@
 <h3 id="irl-erl">3.2 IRL ↔ ERL, Order Flow Legs &amp; Relevant POI</h3>
 <p>Price constantly alternates between <strong>ERL</strong> (external liquidity: range highs and lows) and <strong>IRL</strong> (internal fair value: FVGs inside the leg) in a continuous <strong>ERL → IRL → ERL</strong> cycle:</p>
 <ul>
-  <li><strong>Order Flow Leg × Liquidity Leg:</strong> a leg that leaves an <strong>FVG</strong> (<em>Order Flow Leg</em>) creates a fair value zone mid-leg — so price tends to reject there without needing to return past the origin (which defines your <strong>stop</strong>). Once a <em>new</em> FVG prints in your favor beyond your entry, price has no reason to come back and you have a solid reason to move to <strong>breakeven</strong>. An overlapping leg with <em>no FVG</em> (<em>Liquidity Leg</em>) has no midpoint to bounce off and tends to sweep the extreme swing before continuing.</li>
+  <li><strong>Order Flow Leg × Liquidity Leg (where the fuel for the next leg comes from):</strong> when price pulls back during a trend, it only has two possible sources of fuel to launch the next push — an <strong>imbalance (FVG)</strong> or <strong>liquidity (a swing high/low)</strong>.
+    <ul>
+      <li><strong>Order Flow Leg (leaves an FVG):</strong> the fast impulse left an unfilled FVG mid-leg, giving price a fair-value zone to tap and bounce off <em>without needing to drop back to the swing low</em> — which makes the origin <strong>protected</strong> (a reliable spot for your <strong>stop</strong>). Once a <em>new</em> FVG prints in your favor past your entry, price has no reason to return and you have a structural trigger to move to <strong>breakeven</strong>.</li>
+      <li><strong>Liquidity Leg (no FVG):</strong> the leg crept up with overlapping candles and left <em>zero</em> imbalance in the middle. Because the only PD Array left in that leg to fuel continuation is the swing low itself, price is much more likely to drop and <strong>sweep that low (SSL)</strong> before resuming higher — meaning a tight stop right under that swing is exposed, and the sweep itself becomes the setup.</li>
+    </ul>
+  </li>
   <li><strong>Inducement (fake “CHoCH” before the FVG):</strong> when price breaks an internal low right above an intact FVG, it’s often just clearing stops before defending CE and continuing with the main trend.</li>
   <li><strong id="poi">Relevant POI (3 ingredients) &amp; 1st vs. Last Line:</strong> ① swept liquidity; ② displaced away leaving an FVG; ③ broke structure. <strong>Watch out for the leg’s 1st FVG (1st Line of Defense):</strong> on its own, it is often swept as inducement; only trust it when it overlaps an OB/Breaker or sits right next to the target (DOL) — otherwise, wait for deeper zones closer to the origin (<strong>Last Line of Defense</strong>). Good POIs react on the <strong>1st touch</strong>.</li>
 </ul>
