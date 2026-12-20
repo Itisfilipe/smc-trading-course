@@ -46,7 +46,11 @@
   <p class="navtitle">Índice</p>
 
     <ol start="0">
-    <li><a href="#intro">Cómo funciona SMC</a></li>
+    <li><a href="#intro">Cómo funciona SMC</a>
+      <ol>
+        <li><a href="#contexto-pratico">Mapeo de los 3 Pasos + Ejercicio</a></li>
+      </ol>
+    </li>
     <li data-open><a href="#estrutura">Fundamentos de SMC</a>
       <ol>
         <li><a href="#swings">Swings y Tendencia (HH, HL, LH, LL)</a></li>
@@ -82,6 +86,7 @@
       <ol>
         <li><a href="#ict2022-modelo">Anatomía y Confluencia BB + FVG</a></li>
         <li><a href="#ict2022-gestao">Orden, Gestión 2R–3R y Filtros</a></li>
+        <li><a href="#ict2022-exemplos">Casos Reales (2 NQ · M15 + M1)</a></li>
         <li><a href="#ict2022-checklist">Checklist del Playbook 2</a></li>
       </ol>
     </li>
@@ -173,6 +178,48 @@
 <div class="box rule">
   <p><strong>Sesgo correcto, fase equivocada — el error más común:</strong> puedes acertar la dirección del día y aun así llevarte tres stops si cliqueas durante la pierna de <em>reequilibrio</em> creyendo que ya es la expansión. Antes de hacer clic, pregúntate <em>“¿en qué fase del ciclo estamos y qué invalidaría esta lectura ahora mismo?”</em> (flujo fuerte en contra en la temporalidad menor, barrera de HTF en el camino o liquidez intacta detrás del stop). Los tres playbooks del manual son solo ejemplos prácticos de esta lógica; entiende la base y usa la <a href="#criar-playbook">Sección 6.11</a> para armar el tuyo.</p>
 </div>
+
+<h3 id="contexto-pratico">0.1 Mapeando Sesgo, Narrativa y Área de Contexto (Antes de Mirar Gatillos)</h3>
+<p>Los tres primeros pasos deciden casi toda tu ventaja — pero la mayoría salta directo a M1. Antes de la apertura, dibuja <strong>como máximo dos escenarios condicionales (uno en cada dirección)</strong> separados por una <strong>línea objetiva de invalidación</strong> (nunca “dos sesgos activos a la vez”, ni cuatro flechas para justificar cualquier clic):</p>
+<ul>
+  <li><strong>Escenario A (Principal — tu sesgo HTF):</strong> ① <strong>Objetivo (DOL)</strong> intacto → ② <strong>Narrativa</strong> (qué POI o barrida debería impulsar al precio) → ③ <strong>Área de Contexto</strong> (el espacio entre el POI y el DOL). Es el único lado que planeas operar.</li>
+  <li><strong>Escenario B (Alternativo — lado opuesto, condicional):</strong> queda <em>bloqueado</em> detrás de una invalidación clara (ej.: <em>“el Escenario A muere y el Escenario B solo se abre si la temporalidad mayor cierra más allá del POI o del swing protegido”</em>). Eso elimina la visión de túnel sin caer en giros emocionales.</li>
+  <li><strong>Zona de no hacer nada:</strong> precio atrapado en medio del rango, sin POI tocado o con el DOL ya entregado. Anota los tres campos cada mañana en el <a href="#kit-plano-modelo">Plan de Trading (A.1 · Sección 4)</a>.</li>
+</ul>
+
+<details class="example-fold">
+  <summary>Ejemplos reales paso a paso · Antes de la Apertura (Mapa 3 Pasos + Escenario B) × Después (Entrega) <span class="fold-tag">2 gráficos reales</span></summary>
+  <figure>
+    <img src="../assets/img/es-latam/g40_contexto_real_nq.png" alt="Recorrido real en CME NQ (2023-06-12 M15) comparando el mapa antes de la apertura a las 09:30 ET (DOL en 14,687.50, POI Discount 14,573.75–14,584.50, Área de Contexto verde e invalidación/Escenario B bajo 14,573.75) con la entrega real hasta 14,687.50 a las 13:43 ET." width="1680" height="740" loading="lazy" decoding="async">
+    <figcaption><strong>Ejemplo Real 1 · Compra (CME NQ · 2023-06-12 · M15).</strong> Izquierda (<code>09:30 ET</code>, antes del movimiento): ① DOL en <code>14,687.50</code>, ② Narrativa en el POI de Discount (<code>14,573.75–14,584.50</code>), ③ Área de Contexto verde entre ambos e Invalidación del Escenario B bajo <code>14,573.75</code>. Derecha: el precio toca el POI a las 10:15, respeta la invalidación y cruza el Área de Contexto entregando el DOL a las 13:43.</figcaption>
+  </figure>
+  <figure>
+    <img src="../assets/img/es-latam/g41_contexto_real_win.png" alt="Recorrido real en B3 WIN (2024-01-11 M15) comparando el mapa antes del retest a las 10:45 BRT (DOL en 131,355, Narrativa de retest en Premium sobre 132,208, Área de Contexto bajista e invalidación/Escenario B sobre 133,060) con el rechazo real en 132,430 y barrida del DOL a las 12:00 BRT." width="1680" height="740" loading="lazy" decoding="async">
+    <figcaption><strong>Ejemplo Real 2 · Venta (B3 WIN · 2024-01-11 · M15).</strong> Izquierda (<code>10:45 BRT</code>): ① DOL en <code>131,355</code>, ② Narrativa esperando retest en Premium (<code>&gt; 132,208</code>), ③ Área de Contexto bajista al mínimo e Invalidación del Escenario B sobre el LH protegido (<code>133,060</code>). Derecha: rechaza en Premium (<code>132,430</code>) y recorre el Área de Contexto barriendo el DOL a las 12:00.</figcaption>
+  </figure>
+</details>
+
+<details class="pb-ck-wrap">
+  <summary>Ejercicio Práctico y Checklist · Entrenamiento de los 3 Pasos (Sin Entradas · 10 Días en Replay)</summary>
+  <div class="pb-ck-body">
+    <div class="pb-ck-head">
+      <h4>Checklist Pre-Gatillo · Sesgo, Narrativa, Área de Contexto e Invalidación</h4>
+      <div class="pb-ck-actions">
+        <button type="button" class="pb-ck-btn primary" data-copy-checklist>Copiar checklist</button>
+        <button type="button" class="pb-ck-btn" data-clear-checklist>Limpiar</button>
+      </div>
+    </div>
+    <p><strong>Cómo entrenar (5 min/día en 10 sesiones de replay — prohibido tomar entradas):</strong> oculta las velas tras la apertura en HTF (H4/M15), marca los 5 puntos abajo en el gráfico y luego avanza el replay evaluando <em>solo el mapa</em> (¿reaccionó en tu Narrativa y cruzó el Área de Contexto hacia el DOL — o activó tu invalidación con claridad?).</p>
+    <div class="checklist box rule">
+      <label><input type="checkbox" data-key="ctx-dol"><strong>1. Sesgo + Objetivo (DOL):</strong> marqué una única zona de liquidez intacta (máximo/mínimo clave). Si no hay objetivo claro, anoté “sin trade”.</label>
+      <label><input type="checkbox" data-key="ctx-narr"><strong>2. Narrativa (POI / Sweep):</strong> identifiqué desde qué zona exacta (OB, desequilibrio o barrida) debe salir el impulso al DOL.</label>
+      <label><input type="checkbox" data-key="ctx-area"><strong>3. Área de Contexto (POI → DOL):</strong> tracé el espacio entre POI y objetivo y verifiqué camino libre (sin barrera mayor de HTF en medio).</label>
+      <label><input type="checkbox" data-key="ctx-inv"><strong>4. Escenario B + Invalidación:</strong> marqué la línea exacta que mata el Escenario A y abre el único escenario alternativo opuesto.</label>
+      <label><input type="checkbox" data-key="ctx-notrade"><strong>5. Condición de No Operar:</strong> anoté cuándo me quedo fuera (medio del rango, chop o DOL ya entregado antes de abrir).</label>
+      <label><input type="checkbox" data-key="ctx-grade"><strong>6. Revisión post-sesión:</strong> tras avanzar el replay, califiqué solo el mapa (¿acerté el contexto, fallé la fase o la invalidación activó el Escenario B?).</label>
+    </div>
+  </div>
+</details>
 
 <!-- ===================================================================== -->
 <h2 id="estrutura">1. Fundamentos de SMC</h2>
@@ -697,7 +744,7 @@
 <p class="lesson">Giro de la temporalidad menor a favor de la mayor dentro de una Killzone: <strong>sweep de liquidez + ruptura con desplazamiento + FVG</strong> (o superpuesto a un Breaker).</p>
 
 <div class="box rule">
-  <p><strong>Calibración de Mercado · Playbook 2 (Multi-Mercado — Índices, Forex, Oro, Cripto):</strong> Contexto en <code>D1 / H4 / M15</code> y ejecución en <code>M5 / M1</code> en las Killzones de Londres (<code>02:00–05:00 ET</code>) y NY AM (<code>07:00–10:00</code> FX / <code>08:30–11:00 ET</code> Índices). Espera Sweep → <strong>MSS / CHoCH</strong> con FVG (o <strong>BB + FVG = Unicorn</strong>) en la mitad favorable de la pierna (Discount en compra / Premium en venta — retroceso Fib &gt; 50%), entra con orden límite en el borde (o CE 50%), stop más allá del sweep (o BB/FVG), BE en <strong>+1R</strong> (o tras 1er BOS LTF) y objetivo de <strong>+2R a +3R</strong> en el DOL.</p>
+  <p><strong>Calibración de Mercado · Playbook 2 (Multi-Mercado — Índices, Forex, Oro, Cripto):</strong> Contexto en <code>D1 / H4 / M15</code> y ejecución en <code>M5 / M1</code> en las Killzones de Londres (<code>02:00–05:00 ET</code>), NY AM (<code>07:00–10:00</code> FX / <code>08:30–11:00 ET</code> Índices) y NY PM (<code>13:30–15:30 ET</code> Índices). Espera Sweep → <strong>MSS / CHoCH</strong> con FVG (o <strong>BB + FVG = Unicorn</strong>) en la mitad favorable de la pierna (Discount en compra / Premium en venta — retroceso Fib &gt; 50%), entra con orden límite en el borde (o CE 50%), stop más allá del sweep (o BB/FVG), BE en <strong>+1R</strong> (o tras 1er BOS LTF) y objetivo de <strong>+2R a +3R</strong> en el DOL.</p>
 </div>
 
 <h3 id="ict2022-modelo">4.1 Anatomía en 4 Pasos y Confluencia Unicorn</h3>
@@ -723,7 +770,28 @@
   <li><strong>4 Vetos (las trampas del Modelo 2022):</strong> (1) <strong>¿sweep de qué?</strong> barrer un mínimo interno cualquiera en medio del rango sin tocar un POI de HTF ni liquidez de sesión es inducement, no Modelo 2022; (2) ruptura lenta sin FVG = falta de urgencia; (3) <strong>MSS tardío:</strong> si el desplazamiento ya recorrió casi todo el camino al DOL (o solo dejó FVG en Premium en una compra), el trade ya pasó — no persigas con &lt; 2R restantes; (4) evita almuerzo de NY (<code>12:00–13:30 ET</code>), viernes por la tarde y noticias.</li>
 </ul>
 
-<h3 id="ict2022-checklist">4.3 Checklist del Playbook 2 (Modelo ICT 2022)</h3>
+<h3 id="ict2022-exemplos">4.3 Casos Reales en Gráfico (Modelo ICT 2022 · M15 + M1)</h3>
+<p>Dos casos reales en doble panel M15 + M1 mostrando el Modelo ICT 2022 completo (Sweep en Killzone → MSS con desplazamiento + FVG/Breaker → orden límite en Discount/Premium → entrega al DOL). Haz clic para desplegar:</p>
+
+<details class="case-card">
+  <summary>ICT 2022 Caso 1 · Compra Unicorn (Sweep + MSS + BB/FVG) — NY AM <span class="badge badge-win">Ganancia (+2R)</span></summary>
+  <p><strong>CME NQ/MNQ · 2026-07-21 (ET):</strong> Sesgo alcista apuntando a <strong>Pre-NY BSL (29,246.25 · 2.41R)</strong>. Sweep de SSL (apertura 00:00) a las <strong>10:10</strong> en 29,064.25 → desplazamiento de +50 pts a las <strong>10:18</strong> marcando MSS sobre 29,137.25 y dejando <strong>Unicorn (BB 29,117.00–29,137.25 + FVG 29,105.25–29,147.00)</strong>. Límite en Discount (Fib 0.528) en <strong>29,117.00</strong> (stop más allá del sweep en 29,063.25 · 53.75 pts): fill 10:21, BE +1R (29,170.75) a las 10:25, <strong>+2R (29,224.50)</strong> a las 10:31.</p>
+  <figure>
+    <img src="../assets/img/es-latam/mnq/ict22_01_bull_nq.png" alt="ICT 2022 Caso 1 · Compra Unicorn (CME NQ/MNQ · 2026-07-21 ET): Sweep SSL a las 10:10, MSS + Unicorn BB/FVG a las 10:18, entrada límite en Discount en 29,117.00 y +2R en 29,224.50 a las 10:31." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2026-07-21 (ET) · M15 + M1 · Límite 29,117.00 / Stop 29,063.25 (53.75 pts) / BE +1R 29,170.75 / +2R 29,224.50.</figcaption>
+  </figure>
+</details>
+
+<details class="case-card">
+  <summary>ICT 2022 Caso 2 · Venta MSS + FVG/Breaker en Premium — NY PM <span class="badge badge-win">Ganancia (+2R)</span></summary>
+  <p><strong>CME NQ/MNQ · 2026-11-17 (ET):</strong> Flujo bajista apuntando a <strong>Lunch Low (26,793.00 · 5.61R)</strong>. Sweep de BSL en apertura NY PM a las <strong>13:30</strong> (27,083.00) → desplazamiento de −52.5 pts a las <strong>13:35</strong> marcando MSS bajo 27,050.00 y dejando <strong>FVG (27,032.75–27,055.75)</strong> superpuesto al Breaker (27,050.00–27,078.00). Límite en Premium (Fib 0.511) en <strong>27,040.00</strong> (stop más allá del sweep en 27,084.00 · 44.00 pts): fill 13:37, BE +1R (26,996.00) a las 13:39, <strong>+2R (26,952.00)</strong> a las 13:47.</p>
+  <figure>
+    <img src="../assets/img/es-latam/mnq/ict22_02_bear_nq.png" alt="ICT 2022 Caso 2 · Venta MSS + FVG/Breaker (CME NQ/MNQ · 2026-11-17 ET): Sweep BSL a las 13:30, MSS + FVG/BB a las 13:35, entrada límite en Premium en 27,040.00 y +2R en 26,952.00 a las 13:47." width="1440" height="1180" loading="lazy" decoding="async">
+    <figcaption>CME NQ/MNQ · 2026-11-17 (ET) · M15 + M1 · Límite 27,040.00 / Stop 27,084.00 (44.00 pts) / BE +1R 26,996.00 / +2R 26,952.00.</figcaption>
+  </figure>
+</details>
+
+<h3 id="ict2022-checklist">4.4 Checklist del Playbook 2 (Modelo ICT 2022)</h3>
 <details class="pb-ck-wrap">
   <summary>Checklist Interactivo · Playbook 2 (Modelo ICT 2022 · Intermedio)</summary>
   <div class="pb-ck-body">
@@ -737,7 +805,7 @@
     <div class="grid2">
       <div class="checklist box rule"><p><strong>1. Narrativa HTF y Killzone</strong></p>
         <label><input type="checkbox" data-key="pb3-htf-dol">Sesgo HTF (D1/H4/M15) claro con DOL opuesto intacto ofreciendo ≥ 2R.</label>
-        <label><input type="checkbox" data-key="pb3-kz">Dentro de una Killzone activa (Londres 02:00–05:00 o NY AM 07:00–10:00 FX / 08:30–11:00 Índices ET) y sin noticia de alto impacto inminente.</label>
+        <label><input type="checkbox" data-key="pb3-kz">Dentro de una Killzone activa (Londres 02:00–05:00, NY AM 07:00–10:00 FX / 08:30–11:00 Índices o NY PM 13:30–15:30 ET) y sin noticia de alto impacto inminente.</label>
         <label><input type="checkbox" data-key="pb3-hp">Sesión direccional limpia (DOL diario aún intacto; sin lateralización sucia barriendo ambos lados).</label>
       </div>
       <div class="checklist box rule"><p><strong>2. Sweep + MSS con Desplazamiento</strong></p>
@@ -802,6 +870,14 @@
   <li><strong>Vacuum Block:</strong> gap real sin negociación (ni solapamiento de mechas) entre velas consecutivas, abierto por choque súbito de liquidez (Payroll/CPI o reapertura).</li>
   <li><strong>NDOG / NWOG:</strong> gap de apertura diario (<code>17:00–18:00 ET</code>) y semanal (viernes <code>17:00</code> → domingo <code>18:00 ET</code>). Los últimos 5 NWOGs actúan tanto de imanes como de <strong>muros</strong> — entrar de frente a un NWOG abierto antes de +1R suele frenar el trade en seco.</li>
 </ul>
+
+<details class="example-fold">
+  <summary>Ejemplo visual · Liquidity Void, Volume Imbalance × Vacuum Block y NWOG <span class="fold-tag">1 gráfico</span></summary>
+  <figure>
+    <img src="../assets/img/es-latam/g42_voids_vi_vacuum_nwog.png" alt="Tres paneles diferenciando Liquidity Void con FVGs apilados a la izquierda, Volume Imbalance (gap de cuerpos con mechas solapadas) frente a Vacuum Block (gap real vacío sin mechas) al centro, y NWOG semanal actuando como muro pre-1R a la derecha." width="1800" height="680" loading="lazy" decoding="async">
+    <figcaption><strong>Void × VI × Vacuum Block × NWOG.</strong> Izquierda: estirón con FVGs apilados (no operes en contra). Centro: el VI mantiene mechas solapadas; el Vacuum Block es vacío total sin negocio. Derecha: un NWOG abierto bloquea entradas de frente antes de +1R.</figcaption>
+  </figure>
+</details>
 
 <h3 id="amd">5.4 AMD (Power of Three) y Market Maker Model</h3>
 <p><strong>AMD / PO3</strong> conecta horario, liquidez y forma de la vela: <strong>Acumulación</strong> (rango formando BSL/SSL) → <strong>Manipulación / Judas Swing</strong> (falsa ruptura más allá de la apertura de las <code>00:00 ET</code> — típicamente en Londres, <code>02:00–05:00 ET</code> — o en la apertura de NY, <code>08:30–09:30 ET</code>) → <strong>Distribución</strong> (expansión al lado opuesto). En velas: <strong>OLHC</strong> al alza y <strong>OHLC</strong> a la baja. <strong>Dos trampas:</strong> (1) no intentes adivinar la punta exacta del Judas Swing — esperar a que el precio recupere la apertura confirma que la manipulación terminó; (2) el AMD falla cuando el rango del día <em>ya se gastó</em> (si Londres ya expandió y entregó PDH/PDL, NY tiende a lateralizar o revertir). Encajado en el ciclo IRL ↔ ERL de una temporalidad mayor, dibuja el <strong>Market Maker Model (MMXM)</strong>: consolidación → caída al POI de Discount en el MMBM (o subida al POI de Premium en el MMSM) → reversión (CHoCH/iFVG) → vuelta limpiando la liquidez que quedó en el camino.</p>
@@ -1141,6 +1217,18 @@
   <li><strong>Stop, BE y objetivo:</strong> stop más allá del origen donde muere la lectura, breakeven cuando una nueva pierna/FVG confirme a favor (o en un R fijo probado) y objetivo antes del DOL.</li>
 </ol>
 
+<details class="kit" id="custom-playbook-sheet"><summary><h3>Borrador Interactivo · Mi Playbook en 5 Reglas (guardado en navegador)</h3></summary>
+  <p>Haz clic en cada celda para definir tu propio modelo antes de probar 100 trades en replay (se guarda automáticamente junto al respaldo JSON del Kit):</p>
+  <table class="fill">
+    <tr><th>Regla</th><th>Definición de Tu Playbook</th></tr>
+    <tr><td>1. Activo, ADN y ventana (2–3h)</td><td data-key="custom-pb-market" data-hint="ej.: Oro (XAU) · respeta Sweeps + FVG · Londres 02:00–05:00 ET"></td></tr>
+    <tr><td>2. HTF, Sesgo y Objetivo (DOL)</td><td data-key="custom-pb-bias" data-hint="ej.: D1/H4 dirección + liquidez de sesión (PDH/PDL, Asia H/L)"></td></tr>
+    <tr><td>3. Zona, Narrativa e Invalidación</td><td data-key="custom-pb-zone" data-hint="ej.: Discount/Premium de M15 + POI intacto; cierre más allá = aborta"></td></tr>
+    <tr><td>4. Gatillo único y 3 vetos</td><td data-key="custom-pb-trigger" data-hint="ej.: M1 MSS + límite FVG; vetos: barrera < 1R, chop, CPI/FOMC"></td></tr>
+    <tr><td>5. Stop, BE y Objetivo</td><td data-key="custom-pb-mgmt" data-hint="ej.: stop tras el sweep, BE en +1R, salida fija +2,5R antes del DOL"></td></tr>
+  </table>
+</details>
+
 <!-- ===================================================================== -->
 <h2 id="processo">7. Riesgo, Rutina y Psicología</h2>
 <!-- ===================================================================== -->
@@ -1168,7 +1256,7 @@
 </ul>
 
 <h3 id="treino">7.3 Replay y Reto de las 20 Operaciones</h3>
-<p>Antes de subir el tamaño: en las <strong>Semanas 1–2</strong>, arma el mapa antes de la apertura y practica vela a vela anotando tu decisión antes de avanzar; en las <strong>Semanas 3–4</strong>, entrena quedarte fuera en días malos y junta 100+ trades en simulador. Completa el <strong>Reto de las 20 Operaciones</strong> (<a href="#kit-desafio">rastreador</a>): 20 trades seguidos 100% en plan — un solo trade fuera del plan, aunque salga ganador, vuelve al 1.</p>
+<p>Antes de subir el tamaño: en la <strong>Semana 1</strong>, haz el <a href="#contexto-pratico">Ejercicio de los 3 Pasos (Cap. 0.1)</a> sin tomar entradas (solo Sesgo/DOL, Narrativa, Área de Contexto e Invalidación); en la <strong>Semana 2</strong>, añade el gatillo de tu playbook vela a vela anotando tu decisión antes de avanzar; en las <strong>Semanas 3–4</strong>, entrena quedarte fuera en días malos y junta 100+ trades en simulador. Completa el <strong>Reto de las 20 Operaciones</strong> (<a href="#kit-desafio">rastreador</a>): 20 trades seguidos 100% en plan — un solo trade fuera del plan, aunque salga ganador, vuelve al 1.</p>
 
 <h3 id="psicologia">7.4 Psicología, Tilt y Cuentas Fondeadas</h3>
 <p><strong>Dónde está la liquidez de verdad:</strong> el mercado no está cazando tus 3 contratos — gran parte de la liquidez viene de <strong>errores emocionales</strong> (intentar recuperar un stop, operar por aburrimiento, alejar el stop, salirte del plan). Tu ventaja real es simple: <strong>lograr seguir el plan más tiempo que quien está del otro lado de la orden</strong>. ¿Sentiste prisa o rabia (<strong>Tilt</strong>)? Suelta el mouse y sigue la <a href="#kit-tilt">Tarjeta de Tilt</a>.</p>
@@ -1282,7 +1370,7 @@
 
   <h3 id="kit-plano-ict2022">A.3 Ejemplo resumido · Playbook 2 (Modelo ICT 2022 · Intermedio)</h3>
   <table>
-    <tr><td>Mercado y ventana</td><td>Índices, Forex, Oro o Cripto · Mapa D1/H4/M15, ejecución M5/M1 · Killzones Londres (02:00–05:00) o NY AM (07:00–10:00 FX / 08:30–11:00 Índices ET).</td></tr>
+    <tr><td>Mercado y ventana</td><td>Índices, Forex, Oro o Cripto · Mapa D1/H4/M15, ejecución M5/M1 · Killzones Londres (02:00–05:00), NY AM (07:00–10:00 FX / 08:30–11:00 Índices ET) o NY PM (13:30–15:30 Índices ET).</td></tr>
     <tr><td>Entrada</td><td>Sweep relevante + MSS/CHoCH con desplazamiento → orden límite en FVG (o BB + FVG = Unicorn) en Discount/Premium de la pierna MSS.</td></tr>
     <tr><td>Gestión y límites</td><td>Objetivo 2R–3R en DOL opuesto · BE en +1R (o post-1er BOS) · cancelar si llega al objetivo antes del fill · máx. 2 trades/día.</td></tr>
   </table>
@@ -1420,7 +1508,7 @@
   <div class="grid2">
     <div class="checklist box rule"><p><strong>Narrativa HTF y Sweep</strong></p>
       <label><input type="checkbox" data-key="caixa-pb3-dol">Sesgo HTF (D1/H4/M15) claro y DOL opuesto intacto (≥ 2R).</label>
-      <label><input type="checkbox" data-key="caixa-pb3-kz">Dentro de Killzone activa (Londres 02:00–05:00 o NY AM 07:00–10:00 FX / 08:30–11:00 Índices ET) y sin noticia inminente.</label>
+      <label><input type="checkbox" data-key="caixa-pb3-kz">Dentro de Killzone activa (Londres 02:00–05:00, NY AM 07:00–10:00 FX / 08:30–11:00 Índices o NY PM 13:30–15:30 Índices ET) y sin noticia inminente.</label>
       <label><input type="checkbox" data-key="caixa-pb3-sweep">Barrida relevante de liquidez opuesta (SSL/BSL en POI HTF o con SMT).</label>
       <label><input type="checkbox" data-key="caixa-pb3-mss">MSS / CHoCH en LTF (M1–M5) con cierre de cuerpo y desplazamiento dejando FVG.</label>
     </div>

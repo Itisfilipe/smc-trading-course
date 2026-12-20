@@ -95,8 +95,8 @@ def audit_html() -> list[str]:
                 if m_leak:
                     errs.append(f"[{loc}] Stage 2 (Ch. 3-4) forward-reference leak {leak_pat!r}: {st2[max(0, m_leak.start()-30):m_leak.end()+30]!r}")
 
-        if len(cases) != 22:
-            errs.append(f"[{loc}] Expected 22 .case-card blocks (10 WIN + 12 NQ), found {len(cases)}")
+        if len(cases) != 24:
+            errs.append(f"[{loc}] Expected 24 .case-card blocks (10 WIN + 2 ICT 2022 + 12 NQ), found {len(cases)}")
 
         # Content invariants: 3 Market Calibration Cards (Playbooks 1, 2 & 3) + zero obsolete phrases/section refs
         cal_hits = len(re.findall(r'(?:Market Calibration|Calibração de Mercado|Calibración de Mercado) · Playbook [123]', txt))

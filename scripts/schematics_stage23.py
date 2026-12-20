@@ -1278,6 +1278,201 @@ def build_g38(loc: str) -> str:
     return doc.to_svg()
 
 
+# ============================================================================
+# 11. g42_voids_vi_vacuum_nwog (1800x680) — Liquidity Void, VI vs Vacuum Block, NWOG
+# ============================================================================
+G42_TEXT = {
+    "pt-br": {
+        "title": "Liquidity Void, Volume Imbalance × Vacuum Block e NWOG",
+        "sub": "Diferença visual entre estirão com FVGs empilhados (Void), gap de corpos com pavios (VI), gap vazio sem negociação (Vacuum) e muro semanal (NWOG)",
+        "p1": "1. Liquidity Void (FVGs Empilhados)",
+        "p2": "2. Volume Imbalance (VI) × Vacuum Block",
+        "p3": "3. NWOG (Gap Semanal) como Muro / Ímã",
+        "void_lbl": "Liquidity Void (fluxo unilateral)",
+        "void_warn": "Não adivinhe topo contra um Void",
+        "vi_hdr": "Volume Imbalance (VI)",
+        "vi_sub": "Gap entre corpos · pavios se sobrepõem",
+        "vac_hdr": "Vacuum Block",
+        "vac_sub": "Gap real vazio · sem sobreposição de pavios",
+        "fri": "Sex 17:00",
+        "sun": "Dom 18:00",
+        "nwog": "NWOG aberto (CE 50%)",
+        "wall": "Muro pré-1R → bloqueia entrada de frente",
+        "f1": "Estirão veloz com vários FVGs empilhados: opere a favor no reequilíbrio, não contra.",
+        "f2": "VI tem pavios sobrepostos (só corpos separados); Vacuum Block é vácuo total sem negócio.",
+        "f3": "Os 5 últimos NWOGs atraem o preço, mas funcionam como muros se estiverem antes de +1R.",
+    },
+    "en-us": {
+        "title": "Liquidity Void, Volume Imbalance vs. Vacuum Block & NWOG",
+        "sub": "Visual distinction between a rapid stacked-FVG run (Void), body gap with overlapping wicks (VI), literal air-pocket gap (Vacuum), and weekly gap (NWOG)",
+        "p1": "1. Liquidity Void (Stacked FVGs)",
+        "p2": "2. Volume Imbalance (VI) vs. Vacuum Block",
+        "p3": "3. NWOG (Weekly Gap) as Wall & Magnet",
+        "void_lbl": "Liquidity Void (one-sided run)",
+        "void_warn": "Never call a top against a Void",
+        "vi_hdr": "Volume Imbalance (VI)",
+        "vi_sub": "Body-to-body gap · wicks overlap",
+        "vac_hdr": "Vacuum Block",
+        "vac_sub": "True air pocket · zero wick overlap",
+        "fri": "Fri 17:00",
+        "sun": "Sun 18:00",
+        "nwog": "Open NWOG (50% CE)",
+        "wall": "Pre-1R wall → blocks head-on entries",
+        "f1": "Fast one-sided run leaving stacked FVGs: trade rebalances with it, never fade it.",
+        "f2": "VI has overlapping wicks (only bodies gapped); a Vacuum Block is an empty air pocket.",
+        "f3": "The last 5 NWOGs act as magnets — and brick walls whenever they sit ahead of +1R.",
+    },
+    "es-latam": {
+        "title": "Liquidity Void, Volume Imbalance × Vacuum Block y NWOG",
+        "sub": "Diferencia visual entre estirón con FVGs apilados (Void), gap de cuerpos con mechas (VI), gap vacío sin negocio (Vacuum) y muro semanal (NWOG)",
+        "p1": "1. Liquidity Void (FVGs Apilados)",
+        "p2": "2. Volume Imbalance (VI) × Vacuum Block",
+        "p3": "3. NWOG (Gap Semanal) como Muro / Imán",
+        "void_lbl": "Liquidity Void (flujo unilateral)",
+        "void_warn": "No adivines techo contra un Void",
+        "vi_hdr": "Volume Imbalance (VI)",
+        "vi_sub": "Gap entre cuerpos · mechas solapadas",
+        "vac_hdr": "Vacuum Block",
+        "vac_sub": "Gap real vacío · cero solapamiento",
+        "fri": "Vie 17:00",
+        "sun": "Dom 18:00",
+        "nwog": "NWOG abierto (CE 50%)",
+        "wall": "Muro pre-1R → frena entradas de frente",
+        "f1": "Estirón veloz con varios FVGs apilados: opera a favor en el reequilibrio, no en contra.",
+        "f2": "El VI tiene mechas solapadas (solo cuerpos separados); el Vacuum Block es vacío total.",
+        "f3": "Los 5 últimos NWOGs atraen el precio, pero actúan como muros si están antes de +1R.",
+    },
+}
+
+
+def build_g42(loc: str) -> str:
+    t = G42_TEXT[loc]
+    doc = SVGDoc(1800, 680, t["title"], t["sub"])
+    doc.panel_header(36, 98, t["p1"])
+    doc.panel_header(629, 98, t["p2"])
+    doc.panel_header(1222, 98, t["p3"])
+
+    # ---- Panel 1: Liquidity Void (fast one-sided displacement leaving stacked FVGs) ----
+    b1 = SeriesBuilder(22.0)
+    b1.bar(25.0, hi_pad=1.5, lo_pad=1.5)       # 0 base
+    b1.bar(23.0, hi_pad=1.2, lo_pad=1.5)       # 1 base
+    b1.raw(23.0, 26.5, 20.5, 25.5)             # 2 FVG1 bar 1 (hi=26.5)
+    b1.raw(25.5, 48.0, 24.5, 46.5)             # 3 displacement 1
+    b1.raw(46.5, 58.0, 39.5, 56.5)             # 4 FVG1 bar 3 (lo=39.5 > 26.5 -> FVG1=26.5..39.5!) & FVG2 bar 1 (hi=58.0)
+    b1.raw(56.5, 79.0, 55.5, 77.5)             # 5 displacement 2
+    b1.raw(77.5, 86.0, 70.0, 84.5)             # 6 FVG2 bar 3 (lo=70.0 > 58.0 -> FVG2=58.0..70.0!)
+    b1.bar(82.0, hi_pad=1.8, lo_pad=2.0)       # 7 pause
+    b1.bar(88.5, hi_pad=1.8, lo_pad=1.5)       # 8 continuation
+    b1.bar(86.0, hi_pad=1.5, lo_pad=2.0)       # 9 pause
+    b1.bar(92.0, hi_pad=1.8, lo_pad=1.5)       # 10 high
+    c1 = b1.build()
+    f1_b, f1_t = validate_fvg(c1, 3, "bull", name="g42_p1_f1")
+    f2_b, f2_t = validate_fvg(c1, 5, "bull", name="g42_p1_f2")
+
+    p1 = Panel(36, 128, 578, 554, len(c1), 10, 102)
+    doc.grid(p1)
+    # Subtle outer Liquidity Void bracket
+    doc.zone(
+        p1.cx(2.4), p1.py(78.0), p1.cx(6.6), p1.py(26.0),
+        fill=BLUE, fill_opacity=0.07, stroke=BLUE, stroke_w=1.1, dash="4,3", midline=False,
+    )
+    doc.fvg_box(p1, 2.5, 10.2, f1_b, f1_t, fill_opacity=0.22)
+    doc.fvg_box(p1, 4.5, 10.2, f2_b, f2_t, fill_opacity=0.22)
+    doc.candles(p1, c1)
+    doc.text(p1.cx(8.8), p1.py((f1_b + f1_t) / 2.0) + 3.5, "FVG 1", color=TEAL, size=10.2, weight=800, anchor="middle")
+    doc.text(p1.cx(8.8), p1.py((f2_b + f2_t) / 2.0) + 3.5, "FVG 2", color=TEAL, size=10.2, weight=800, anchor="middle")
+    doc.text(p1.cx(4.5), p1.py(89.0), t["void_lbl"], color=BLUE, size=10.5, weight=800, anchor="middle")
+    doc.pill(p1.cx(6.0), p1.py(16.0), t["void_warn"], stroke=RED, fill="#fff7f7", font_size=10.0, h=22)
+
+    # ---- Panel 2: Split VI (left half) vs. Vacuum Block (right half) ----
+    # Left mini-panel: Volume Imbalance (Close=46, Next Open=55, WICKS OVERLAP at 51!)
+    p2a = Panel(629, 165, 888, 540, 5, 15, 95, pad_left=22, pad_right=22, bw=16.0)
+    # Right mini-panel: Vacuum Block (High=44, Next Low=64 -> LITERAL AIR POCKET 44..64!)
+    p2b = Panel(912, 165, 1171, 540, 5, 15, 95, pad_left=22, pad_right=22, bw=16.0)
+    doc.grid(p2a)
+    doc.grid(p2b)
+    doc.add('<line x1="900" y1="138" x2="900" y2="550" stroke="#ece7d5" stroke-width="1.4" stroke-dasharray="4,4"/>')
+
+    # VI candles
+    c2a = [
+        (28.0, 36.0, 26.0, 34.0),
+        (34.0, 53.0, 33.0, 46.0),  # close=46, upper wick up to 53!
+        (55.0, 69.0, 49.0, 66.0),  # open=55, lower wick down to 49 -> wicks overlap 49..53, bodies gapped 46..55!
+        (66.0, 74.0, 51.0, 62.0),  # retest dips into VI
+        (62.0, 84.0, 60.0, 81.0),
+    ]
+    doc.zone(
+        p2a.cx(1.0), p2a.py(55.0), p2a.cx(4.2), p2a.py(46.0),
+        fill=AMBER, fill_opacity=0.22, stroke=AMBER, stroke_w=1.1, midline=True,
+    )
+    doc.candles(p2a, c2a)
+    doc.pill(758.5, 144.0, t["vi_hdr"], stroke=AMBER, fill="#fff7ed", font_size=10.2, h=22)
+    doc.text(758.5, 526.0, t["vi_sub"], color=MUTED, size=9.6, weight=700, anchor="middle")
+    doc.text(p2a.cx(3.4), p2a.py(50.5) + 3, "VI", color=AMBER, size=10.2, weight=800, anchor="middle")
+
+    # Vacuum Block candles (news/reopen true price gap — NO trading between 43 and 62!)
+    c2b = [
+        (28.0, 36.0, 26.0, 34.0),
+        (34.0, 43.0, 32.5, 41.0),  # High = 43.0
+        (64.0, 75.0, 62.0, 73.0),  # Low = 62.0 -> 43..62 is a literal empty Vacuum Block!
+        (73.0, 76.0, 56.0, 67.0),  # dips into vacuum
+        (67.0, 86.0, 65.0, 84.0),
+    ]
+    doc.zone(
+        p2b.cx(1.0), p2b.py(62.0), p2b.cx(4.2), p2b.py(43.0),
+        fill=RED, fill_opacity=0.14, stroke=RED, stroke_w=1.15, dash="4,3", midline=True,
+    )
+    doc.candles(p2b, c2b)
+    doc.pill(1041.5, 144.0, t["vac_hdr"], stroke=RED, fill="#fff7f7", font_size=10.2, h=22)
+    doc.text(1041.5, 526.0, t["vac_sub"], color=MUTED, size=9.6, weight=700, anchor="middle")
+    doc.text(p2b.cx(3.1), p2b.py(52.5) + 3, "Vacuum", color=RED, size=10.0, weight=800, anchor="middle")
+
+    # ---- Panel 3: NWOG (Weekly Opening Gap) acting as a brick wall / magnet ----
+    # Fri close (bar 3 close=74) -> Sun 18:00 open gap down (bar 4 open=56) => NWOG = 56..74 (CE=65)
+    # Intraday rally tries to break up, smashes right into NWOG lower edge / CE (bar 11..12) and rejects hard!
+    c3 = [
+        (80.0, 82.0, 72.0, 74.0),  # 0 Fri
+        (74.0, 78.0, 71.0, 76.0),  # 1 Fri
+        (76.0, 77.5, 72.0, 73.5),  # 2 Fri
+        (73.5, 76.0, 71.5, 74.0),  # 3 Fri 17:00 close = 74.0
+        # Gap down to Sun 18:00 open = 58.0 -> NWOG 58.0..74.0 (CE = 66.0)
+        (58.0, 60.0, 48.0, 50.0),  # 4 Sun 18:00 open
+        (50.0, 52.0, 40.0, 42.0),  # 5
+        (42.0, 44.0, 31.0, 33.0),  # 6
+        (33.0, 40.0, 31.5, 39.0),  # 7 bounce
+        (39.0, 48.0, 37.5, 46.5),  # 8
+        (46.5, 56.5, 45.0, 55.0),  # 9 approaches NWOG
+        (55.0, 66.5, 54.0, 57.0),  # 10 wick taps NWOG CE (66.0) and rejects!
+        (57.0, 58.5, 43.0, 44.5),  # 11 sharp drop away from NWOG wall
+        (44.5, 46.0, 32.0, 34.0),  # 12
+        (34.0, 36.0, 22.0, 24.0),  # 13
+    ]
+    p3 = Panel(1222, 128, 1764, 554, len(c3), 12, 95)
+    doc.grid(p3)
+    # Vertical week divider between Fri (3) and Sun (4)
+    x_wk = (p3.cx(3) + p3.cx(4)) / 2.0
+    doc.add(f'<line x1="{x_wk:.1f}" y1="{p3.y1:.1f}" x2="{x_wk:.1f}" y2="{p3.y2:.1f}" stroke="{PURPLE}" stroke-width="1.2" stroke-dasharray="4,4"/>')
+    # NWOG zone (58..74)
+    doc.zone(
+        x_wk, p3.py(74.0), p3.cx(13.3), p3.py(58.0),
+        fill=PURPLE, fill_opacity=0.14, stroke=PURPLE, stroke_w=1.2, midline=True, mid_stroke=PURPLE,
+    )
+    doc.candles(p3, c3)
+    doc.text(p3.cx(1.5), p3.py(86.0), t["fri"], color=MUTED, size=9.8, weight=800, anchor="middle")
+    doc.text(p3.cx(5.2), p3.py(86.0), t["sun"], color=PURPLE, size=9.8, weight=800, anchor="middle")
+    doc.text(p3.cx(9.5), p3.py(77.0), t["nwog"], color=PURPLE, size=10.2, weight=800, anchor="middle")
+    doc.dot(p3.cx(10), p3.py(66.0), color=RED, r=4.2)
+    doc.callout(p3.cx(9.2), p3.py(22.0), p3.cx(10.0), p3.py(57.0), t["wall"], stroke=RED, fill="#fff7f7", font_size=9.8)
+
+    doc.baseline(36, 578, 574)
+    doc.baseline(629, 1171, 574)
+    doc.baseline(1222, 1764, 574)
+    doc.footer_box(36, 578, 594, t["f1"], tone="blue")
+    doc.footer_box(629, 1171, 594, t["f2"], tone="amber")
+    doc.footer_box(1222, 1764, 594, t["f3"], tone="purple")
+    return doc.to_svg()
+
+
 STAGE23_BUILDERS: dict[str, Callable[[str], str]] = {
     "g22_breaker_mitigation": build_g22,
     "g23_flip_propulsion": build_g23,
@@ -1289,4 +1484,5 @@ STAGE23_BUILDERS: dict[str, Callable[[str], str]] = {
     "g07_gestao_2r": build_g07,
     "g37_framework_5_passos": build_g37,
     "g38_candle_science_orderflow": build_g38,
+    "g42_voids_vi_vacuum_nwog": build_g42,
 }
