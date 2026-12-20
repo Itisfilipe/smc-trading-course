@@ -126,76 +126,98 @@ def build_f01(loc: str) -> str:
 
 
 # ============================================================================
-# 2. g15_choch_sem_bos (1440x620)
+# 2. g15_choch_sem_bos (1800x680) — All 3 post-CHoCH paths (Reversal, Congestion, Failed)
 # ============================================================================
 G15_TEXT = {
     "pt-br": {
-        "title": "Como a reversão se confirma: CHoCH → Pullback (LH) → BOS",
-        "sub": "O BOS nunca ocorre na mesma vela do CHoCH — exige pullback válido (≥ 3–4 velas) e só depois rompimento do Fundo 1",
-        "p1": "1. Virada confirmada (CHoCH + Pullback LH + BOS)",
-        "p2": "2. CHoCH falho (sem BOS → alta retoma o comando)",
+        "title": "O Que Acontece Depois de um CHoCH: os 3 Caminhos",
+        "sub": "Um CHoCH não confirma reversão — ele abre uma potencial congestão (range). Só um novo BOS de corpo confirma a nova tendência",
+        "p1": "1. Reversão Confirmada (CHoCH → Pullback → BOS)",
+        "p2": "2. Congestão / Range (CHoCHs alternados sem BOS)",
+        "p3": "3. CHoCH Falho (Sweep → retoma tendência antiga)",
         "orig": "HH (origem)",
         "orig_ok": "Origem respeitada",
-        "c1": "① CHoCH (fecha abaixo)",
+        "c1": "① CHoCH ↓",
         "c2": "② Pullback → LH",
-        "c3": "③ BOS (rompe Fundo 1)",
+        "c3": "③ Novo BOS (confirma)",
         "f1_lbl": "Fundo 1",
-        "fail_c1": "① CHoCH (indício)",
-        "fail_c2": "② Fecha acima da origem → CHoCH falhou",
+        "rng_box": "CONGESTÃO / RANGE (SEM BOS)",
+        "rng_c1": "① CHoCH ↓",
+        "rng_c2": "② CHoCH ↑",
+        "rng_c3": "③ CHoCH ↓",
+        "rng_warn": "Sem BOS = Range (não opere continuação)",
+        "fail_c1": "① CHoCH (só sweep)",
+        "fail_c2": "② Rompe origem → CHoCH falhou",
         "never_bos": "Nunca fechou abaixo (sem BOS)",
-        "foot1": "Sequência completa: corpo fecha abaixo do HL (①), recua em pullback válido formando LH (②) e fecha abaixo do Fundo 1 (③).",
-        "foot2": "Sem BOS abaixo do Fundo 1, o preço rompe a origem HH e retoma a alta. CHoCHs alternados sem BOS = range.",
+        "foot1": "Virada só confirma no ③ novo BOS abaixo do Fundo 1 após pullback (LH).",
+        "foot2": "CHoCHs alternados sem BOS = range; virar a mão cedo demais gera stops.",
+        "foot3": "Sem BOS abaixo do Fundo 1, romper HH prova que o CHoCH foi só sweep.",
     },
     "en-us": {
-        "title": "How a Reversal Confirms: CHoCH → Pullback (LH) → BOS",
-        "sub": "BOS never prints on the CHoCH bar — price must pull back (≥ 3–4 isolated bars) to form LH and then break Low 1",
-        "p1": "1. Confirmed Reversal (CHoCH + LH Pullback + BOS)",
-        "p2": "2. Failed CHoCH (No BOS → Uptrend Resumes)",
+        "title": "What Happens After a CHoCH: The 3 Outcomes",
+        "sub": "A CHoCH does not confirm a reversal — it opens a potential range (congestion). Only a new body-close BOS confirms the new trend",
+        "p1": "1. Confirmed Reversal (CHoCH → Pullback → BOS)",
+        "p2": "2. Congestion / Range (Alternating CHoCHs, No BOS)",
+        "p3": "3. Failed CHoCH (Sweep → Old Trend Resumes)",
         "orig": "HH (origin)",
         "orig_ok": "Origin respected",
-        "c1": "① CHoCH (body closes below)",
+        "c1": "① CHoCH ↓",
         "c2": "② Pullback → LH",
-        "c3": "③ BOS (breaks Low 1)",
+        "c3": "③ New BOS (confirms)",
         "f1_lbl": "Low 1",
-        "fail_c1": "① CHoCH (early alert)",
-        "fail_c2": "② Closes above origin → CHoCH failed",
+        "rng_box": "CONGESTION / RANGE (NO BOS)",
+        "rng_c1": "① CHoCH ↓",
+        "rng_c2": "② CHoCH ↑",
+        "rng_c3": "③ CHoCH ↓",
+        "rng_warn": "No BOS = Range (do not trade continuation)",
+        "fail_c1": "① CHoCH (just sweep)",
+        "fail_c2": "② Breaks origin → CHoCH failed",
         "never_bos": "Never closed below (no BOS)",
-        "foot1": "Full sequence: body closes below HL (①), pulls back cleanly into LH (②), then body-closes below Low 1 (③).",
-        "foot2": "Without a BOS below Low 1, price breaks the HH origin and resumes higher. Alternating CHoCHs without BOS = chop.",
+        "foot1": "Reversal only confirms on ③ new BOS below Low 1 after a valid LH pullback.",
+        "foot2": "Alternating CHoCHs with no BOS = range; flipping early gets you chopped.",
+        "foot3": "With no BOS below Low 1, clearing HH proves the CHoCH was just a sweep.",
     },
     "es-latam": {
-        "title": "Cómo se confirma el giro: CHoCH → Retroceso (LH) → BOS",
-        "sub": "El BOS nunca ocurre en la vela del CHoCH — primero retrocede (≥ 3–4 velas aisladas) formando LH y luego rompe Mínimo 1",
-        "p1": "1. Giro confirmado (CHoCH + Retroceso LH + BOS)",
-        "p2": "2. CHoCH fallido (sin BOS → retoma la tendencia alcista)",
+        "title": "Qué Pasa Después de un CHoCH: los 3 Caminos",
+        "sub": "Un CHoCH no confirma reversión — abre una potencial congestión (rango). Solo un nuevo BOS de cuerpo confirma la nueva tendencia",
+        "p1": "1. Reversión Confirmada (CHoCH → Retroceso → BOS)",
+        "p2": "2. Congestión / Rango (CHoCHs alternados sin BOS)",
+        "p3": "3. CHoCH Fallido (Sweep → retoma tendencia previa)",
         "orig": "HH (origen)",
         "orig_ok": "Origen respetado",
-        "c1": "① CHoCH (cierre debajo)",
+        "c1": "① CHoCH ↓",
         "c2": "② Retroceso → LH",
-        "c3": "③ BOS (rompe Mínimo 1)",
+        "c3": "③ Nuevo BOS (confirma)",
         "f1_lbl": "Mínimo 1",
-        "fail_c1": "① CHoCH (indicio)",
-        "fail_c2": "② Cierra sobre origen → CHoCH falló",
+        "rng_box": "CONGESTIÓN / RANGO (SIN BOS)",
+        "rng_c1": "① CHoCH ↓",
+        "rng_c2": "② CHoCH ↑",
+        "rng_c3": "③ CHoCH ↓",
+        "rng_warn": "Sin BOS = Rango (no operes continuación)",
+        "fail_c1": "① CHoCH (solo sweep)",
+        "fail_c2": "② Rompe origen → CHoCH falló",
         "never_bos": "Nunca cerró debajo (sin BOS)",
-        "foot1": "Secuencia completa: cuerpo cierra debajo del HL (①), retrocede formando LH (②) y cierra debajo del Mínimo 1 (③).",
-        "foot2": "Sin BOS debajo del Mínimo 1, el precio rompe el origen HH y retoma el alza. CHoCHs alternados sin BOS = rango.",
+        "foot1": "El giro solo se confirma en ③ nuevo BOS bajo Mínimo 1 tras retroceso LH.",
+        "foot2": "CHoCHs alternados sin BOS = rango; cambiar de lado antes te tritura.",
+        "foot3": "Sin BOS bajo Mínimo 1, romper HH prueba que el CHoCH fue solo un sweep.",
     },
 }
 
 
 def build_g15(loc: str) -> str:
     t = G15_TEXT[loc]
-    doc = SVGDoc(1440, 620, t["title"], t["sub"])
+    doc = SVGDoc(1800, 680, t["title"], t["sub"])
     doc.panel_header(36, 98, t["p1"])
-    doc.panel_header(746, 98, t["p2"])
+    doc.panel_header(629, 98, t["p2"])
+    doc.panel_header(1222, 98, t["p3"])
 
-    # Panel 1: H(2) -> 4-bar PB HL(6) -> HH(10) -> 5-bar drop breaking HL to Low1(15) -> 4-bar PB LH(19) -> 5-bar BOS drop(24)
+    # ---- Panel 1: Confirmed Reversal (CHoCH -> Pullback LH -> New BOS) ----
     b1 = SeriesBuilder(30.0)
     b1.leg(58.0, 3, end_hi=60.5)             # 0..2 (H at 2)
-    b1.leg(43.0, 4, end_lo=41.0)             # 3..6 (4 bear PB bars -> HL at 6 = 41.0)
-    b1.leg(81.0, 4, end_hi=83.5)             # 7..10 (HH origin at 10 = 83.5, BOS above H!)
+    b1.leg(43.0, 4, end_lo=41.0)             # 3..6 (4 bear PB -> HL at 6 = 41.0)
+    b1.leg(81.0, 4, end_hi=83.5)             # 7..10 (HH origin at 10 = 83.5)
     b1.leg(27.0, 5, end_lo=24.5)             # 11..15 (CHoCH below HL=41.0, Low1 at 15 = 24.5)
-    b1.leg(54.0, 4, end_hi=56.5)             # 16..19 (4 bull PB bars -> LH at 19 = 56.5 < HH)
+    b1.leg(54.0, 4, end_hi=56.5)             # 16..19 (4 bull PB -> LH at 19 = 56.5 < HH)
     b1.leg(9.0, 5, end_lo=6.5)               # 20..24 (BOS below Low1=24.5!)
     c1 = b1.build()
     ch1 = next(i for i in range(11, 16) if c1[i][3] < c1[6][2])
@@ -204,58 +226,95 @@ def build_g15(loc: str) -> str:
     validate_break(c1, 6, ch1, "bear", name="g15_p1", label="CHoCH")
     validate_break(c1, 15, bs1, "bear", name="g15_p1", label="BOS")
 
-    p1 = Panel(36, 128, 696, 514, len(c1), 0, 98)
+    p1 = Panel(36, 128, 578, 554, len(c1), 0, 98)
     doc.grid(p1)
     doc.candles(p1, c1)
-    # Origin line
     doc.hline(p1.cx(10), p1.cx(24), p1.py(c1[10][1]), color=MUTED, sw=1.2, dash="4,4")
-    doc.text(p1.cx(10), p1.py(c1[10][1]) - 9, t["orig"], color=INK, size=10.5, weight=800, anchor="middle")
-    doc.text(p1.cx(24), p1.py(c1[10][1]) - 7, t["orig_ok"], color=MUTED, size=10, weight=700, anchor="end")
-    # HL & CHoCH
-    doc.text(p1.cx(6), p1.py(c1[6][2]) + 14, "HL", color=INK, size=10.5, weight=800, anchor="middle")
+    doc.text(p1.cx(10), p1.py(c1[10][1]) - 9, t["orig"], color=INK, size=10.2, weight=800, anchor="middle")
+    doc.text(p1.cx(24), p1.py(c1[10][1]) - 7, t["orig_ok"], color=MUTED, size=9.8, weight=700, anchor="end")
+    doc.text(p1.cx(6), p1.py(c1[6][2]) + 14, "HL", color=INK, size=10.2, weight=800, anchor="middle")
     doc.hline(p1.cx(6), p1.cx(ch1 + 0.5), p1.py(c1[6][2]), color=RED, sw=1.55, dash="5,4")
-    doc.pill(p1.cx(10.5), p1.py(c1[6][2]) + 22, t["c1"], stroke=RED, fill="#fff7f7", font_size=10.2, h=22)
-    # LH callout
-    doc.callout(p1.cx(19), p1.py(c1[19][1]) - 30, p1.cx(19), p1.py(c1[19][1]) - 3, t["c2"], stroke=ORANGE, fill="#fff7ed", font_size=10.2)
-    # Low1 & BOS
-    doc.text(p1.cx(15) - 4, p1.py(c1[15][2]) + 14, t["f1_lbl"], color=INK, size=10.5, weight=800, anchor="end")
+    doc.pill(p1.cx(9.8), p1.py(c1[6][2]) + 22, t["c1"], stroke=RED, fill="#fff7f7", font_size=10.0, h=21)
+    doc.callout(p1.cx(19), p1.py(c1[19][1]) - 28, p1.cx(19), p1.py(c1[19][1]) - 3, t["c2"], stroke=ORANGE, fill="#fff7ed", font_size=10.0)
+    doc.text(p1.cx(15) - 4, p1.py(c1[15][2]) + 14, t["f1_lbl"], color=INK, size=10.0, weight=800, anchor="end")
     doc.hline(p1.cx(15), p1.cx(bs1 + 0.6), p1.py(c1[15][2]), color=BLUE, sw=1.55, dash="5,4")
-    doc.pill(p1.cx(19.2), p1.py(c1[15][2]) + 22, t["c3"], stroke=BLUE, fill="#eff6ff", font_size=10.2, h=22)
+    doc.pill(p1.cx(19.2), p1.py(c1[15][2]) + 22, t["c3"], stroke=BLUE, fill="#eff6ff", font_size=10.0, h=21)
 
-    # Panel 2: Failed CHoCH — same H(2) -> 4-bar HL(6) -> HH(10) -> CHoCH to Low1(15) -> rally breaks HH(21..24)
-    b2 = SeriesBuilder(30.0)
-    b2.leg(58.0, 3, end_hi=60.5)             # 0..2 (H at 2)
-    b2.leg(43.0, 4, end_lo=41.0)             # 3..6 (4 bear PB -> HL at 6)
-    b2.leg(76.0, 4, end_hi=78.5)             # 7..10 (HH origin at 10 = 78.5)
-    b2.leg(27.0, 5, end_lo=24.5)             # 11..15 (CHoCH below HL -> Low1 at 15 = 24.5)
-    b2.leg(53.0, 3, end_hi=55.5)             # 16..18 (initial bounce)
-    b2.leg(40.0, 2, end_lo=38.0)             # 19..20 (higher low, NEVER breaks Low1=24.5!)
-    b2.leg(92.0, 4, end_hi=94.5)             # 21..24 (breaks HH=78.5 -> CHoCH failed!)
+    # ---- Panel 2: Congestion / Range (Alternating CHoCHs without BOS) ----
+    # H(2) -> 3-bar HL(5, 48) -> HH(8, 84) -> CHoCH down to L1(12, 27)
+    # -> bounce H1(15, 62) -> dip L2(18, 41) -> CHoCH up breaking H1(62) to H2(21, 74 < HH 84)
+    # -> CHoCH down breaking L2(41) to L3(24, 33 > L1 27) -> bounce mid-range(26, 52)
+    b2 = SeriesBuilder(36.0)
+    b2.leg(60.0, 3, end_hi=62.5)             # 0..2 -> H at 2
+    b2.leg(49.5, 3, end_lo=47.5)             # 3..5 -> HL at 5 = 47.5
+    b2.leg(81.5, 3, end_hi=84.0)             # 6..8 -> HH origin at 8 = 84.0
+    b2.leg(29.0, 4, end_lo=26.5)             # 9..12 -> CHoCH ↓ below HL(47.5), L1 at 12 = 26.5
+    b2.leg(59.5, 3, end_hi=62.0)             # 13..15 -> H1 at 15 = 62.0
+    b2.leg(43.0, 3, end_lo=40.5)             # 16..18 -> L2 at 18 = 40.5 (never breaks L1=26.5)
+    b2.leg(72.0, 3, end_hi=74.5)             # 19..21 -> CHoCH ↑ above H1(62.0), H2=74.5 < HH(84)
+    b2.leg(35.0, 3, end_lo=32.5)             # 22..24 -> CHoCH ↓ below L2(40.5), L3=32.5 > L1(26.5)
+    b2.leg(53.0, 2, end_hi=55.5)             # 25..26 -> back inside range!
     c2 = b2.build()
-    ch2 = next(i for i in range(11, 16) if c2[i][3] < c2[6][2])
-    fail2 = next(i for i in range(21, 25) if c2[i][3] > c2[10][1])
-    validate_swings(c2, [(2, "H"), (6, "L"), (10, "H"), (15, "L")], name="g15_p2", min_gap=4, min_opp_candles=4)
-    validate_break(c2, 6, ch2, "bear", name="g15_p2", label="CHoCH")
-    validate_break(c2, 10, fail2, "bull", name="g15_p2", label="FailBreak")
+    ch2_1 = next(i for i in range(9, 13) if c2[i][3] < c2[5][2])
+    ch2_2 = next(i for i in range(19, 22) if c2[i][3] > c2[15][1])
+    ch2_3 = next(i for i in range(22, 25) if c2[i][3] < c2[18][2])
+    validate_swings(c2, [(2, "H"), (5, "L"), (8, "H"), (12, "L"), (15, "H"), (18, "L"), (21, "H"), (24, "L")], name="g15_p2", min_gap=3, min_opp_candles=3)
+    validate_break(c2, 5, ch2_1, "bear", name="g15_p2", label="CHoCH1")
+    validate_break(c2, 15, ch2_2, "bull", name="g15_p2", label="CHoCH2")
+    validate_break(c2, 18, ch2_3, "bear", name="g15_p2", label="CHoCH3")
 
-    p2 = Panel(746, 128, 1404, 514, len(c2), 0, 102)
+    p2 = Panel(629, 128, 1171, 554, len(c2), 0, 100)
     doc.grid(p2)
+    # Shaded congestion range box between HH(84) and L1(26.5) starting from CHoCH
+    doc.zone(
+        p2.cx(11.3), p2.py(84.0), p2.cx(26.4), p2.py(26.5),
+        fill="#f59e0b", fill_opacity=0.10, stroke=AMBER, stroke_w=1.2, dash="5,4", midline=False,
+    )
+    doc.text(p2.cx(18.8), p2.py(84.0) - 7, t["rng_box"], color=AMBER, size=9.8, weight=800, anchor="middle")
     doc.candles(p2, c2)
-    doc.text(p2.cx(6), p2.py(c2[6][2]) + 14, "HL", color=INK, size=10.5, weight=800, anchor="middle")
-    doc.hline(p2.cx(6), p2.cx(ch2 + 0.5), p2.py(c2[6][2]), color=RED, sw=1.55, dash="5,4")
-    doc.pill(p2.cx(10.5), p2.py(c2[6][2]) + 22, t["fail_c1"], stroke=RED, fill="#fff7f7", font_size=10.2, h=22)
-    # Origin broken
-    doc.text(p2.cx(10), p2.py(c2[10][1]) - 9, t["orig"], color=INK, size=10.5, weight=800, anchor="middle")
-    doc.hline(p2.cx(10), p2.cx(fail2 + 0.6), p2.py(c2[10][1]), color=GREEN, sw=1.6, dash="5,4")
-    doc.pill(p2.cx(17.5), p2.py(c2[10][1]) - 22, t["fail_c2"], stroke=GREEN, fill="#edfbf3", font_size=10.2, h=22)
-    # Never broke Low1
-    doc.hline(p2.cx(15), p2.cx(24), p2.py(c2[15][2]), color=MUTED, sw=1.2, dash="4,4")
-    doc.text(p2.cx(19.5), p2.py(c2[15][2]) + 14, t["never_bos"], color=MUTED, size=10, weight=700, anchor="middle")
+    doc.text(p2.cx(8), p2.py(c2[8][1]) - 9, t["orig"], color=INK, size=10.2, weight=800, anchor="middle")
+    doc.text(p2.cx(5), p2.py(c2[5][2]) + 14, "HL", color=INK, size=10.2, weight=800, anchor="middle")
+    # 3 alternating CHoCH lines
+    doc.struct_line(p2, 5, ch2_1 + 0.5, c2[5][2], t["rng_c1"], color=RED, above=False, font_size=9.8)
+    doc.struct_line(p2, 15, ch2_2 + 0.5, c2[15][1], t["rng_c2"], color=GREEN, above=True, font_size=9.8)
+    doc.struct_line(p2, 18, ch2_3 + 0.5, c2[18][2], t["rng_c3"], color=RED, above=False, font_size=9.8)
+    doc.text(p2.cx(12), p2.py(c2[12][2]) + 14, t["f1_lbl"], color=MUTED, size=9.8, weight=700, anchor="middle")
+    doc.pill(p2.cx(18.8), p2.py(11.0), t["rng_warn"], stroke=AMBER, fill="#fff7ed", font_size=10.0, h=22)
 
-    doc.baseline(36, 696, 536)
-    doc.baseline(746, 1404, 536)
-    doc.footer_box(36, 696, 554, t["foot1"], tone="blue")
-    doc.footer_box(746, 1404, 554, t["foot2"], tone="green")
+    # ---- Panel 3: Failed CHoCH (Sweep -> Origin HH Broken -> Old Trend Resumes) ----
+    b3 = SeriesBuilder(30.0)
+    b3.leg(58.0, 3, end_hi=60.5)             # 0..2 (H at 2)
+    b3.leg(43.0, 4, end_lo=41.0)             # 3..6 (4 bear PB -> HL at 6)
+    b3.leg(76.0, 4, end_hi=78.5)             # 7..10 (HH origin at 10 = 78.5)
+    b3.leg(27.0, 5, end_lo=24.5)             # 11..15 (CHoCH below HL -> Low1 at 15 = 24.5)
+    b3.leg(53.0, 3, end_hi=55.5)             # 16..18 (initial bounce)
+    b3.leg(40.0, 2, end_lo=38.0)             # 19..20 (higher low, NEVER breaks Low1=24.5)
+    b3.leg(92.0, 4, end_hi=94.5)             # 21..24 (breaks HH=78.5 -> CHoCH failed!)
+    c3 = b3.build()
+    ch3 = next(i for i in range(11, 16) if c3[i][3] < c3[6][2])
+    fail3 = next(i for i in range(21, 25) if c3[i][3] > c3[10][1])
+    validate_swings(c3, [(2, "H"), (6, "L"), (10, "H"), (15, "L")], name="g15_p3", min_gap=4, min_opp_candles=4)
+    validate_break(c3, 6, ch3, "bear", name="g15_p3", label="CHoCH")
+    validate_break(c3, 10, fail3, "bull", name="g15_p3", label="FailBreak")
+
+    p3 = Panel(1222, 128, 1764, 554, len(c3), 0, 102)
+    doc.grid(p3)
+    doc.candles(p3, c3)
+    doc.text(p3.cx(6), p3.py(c3[6][2]) + 14, "HL", color=INK, size=10.2, weight=800, anchor="middle")
+    doc.hline(p3.cx(6), p3.cx(ch3 + 0.5), p3.py(c3[6][2]), color=RED, sw=1.55, dash="5,4")
+    doc.pill(p3.cx(10.0), p3.py(c3[6][2]) + 22, t["fail_c1"], stroke=RED, fill="#fff7f7", font_size=10.0, h=21)
+    doc.text(p3.cx(10), p3.py(c3[10][1]) - 9, t["orig"], color=INK, size=10.2, weight=800, anchor="middle")
+    doc.hline(p3.cx(10), p3.cx(fail3 + 0.6), p3.py(c3[10][1]), color=GREEN, sw=1.6, dash="5,4")
+    doc.pill(p3.cx(17.4), p3.py(c3[10][1]) - 22, t["fail_c2"], stroke=GREEN, fill="#edfbf3", font_size=10.0, h=21)
+    doc.hline(p3.cx(15), p3.cx(24), p3.py(c3[15][2]), color=MUTED, sw=1.2, dash="4,4")
+    doc.text(p3.cx(19.5), p3.py(c3[15][2]) + 14, t["never_bos"], color=MUTED, size=9.8, weight=700, anchor="middle")
+
+    doc.baseline(36, 578, 574)
+    doc.baseline(629, 1171, 574)
+    doc.baseline(1222, 1764, 574)
+    doc.footer_box(36, 578, 594, t["foot1"], tone="blue")
+    doc.footer_box(629, 1171, 594, t["foot2"], tone="amber")
+    doc.footer_box(1222, 1764, 594, t["foot3"], tone="green")
     return doc.to_svg()
 
 
@@ -1595,12 +1654,184 @@ def build_g36(loc: str) -> str:
     return doc.to_svg()
 
 
+# ============================================================================
+# 13. g39_eqh_eql_trendline (1800x680) — Smooth vs. Jagged EQH/EQL + Trendline Liquidity
+# ============================================================================
+G39_TEXT = {
+    "pt-br": {
+        "title": "Liquidez Fabricada: EQH / EQL (Limpos × Serrilhados) e Linha de Tendência",
+        "sub": "Topos/fundos relativamente iguais atraem muito mais quando são limpos e nivelados (“smooth”) do que serrilhados (“jagged”); linhas de tendência empilham stops em diagonal",
+        "p1": "1. EQH Limpos (“Smooth”) · Ímã Forte (BSL)",
+        "p2": "2. Topos Serrilhados (“Jagged”) · Alvo Mais Fraco",
+        "p3": "3. Linha de Tendência (3+ Toques) · Liquidez Diagonal",
+        "eqh_lbl": "BSL · EQH Limpos (Smooth)",
+        "stops_pool": "$$$ Stops concentrados",
+        "sweep_bsl": "Varredura da BSL",
+        "jag_lbl": "Serrilhado (Jagged): stops dispersos",
+        "jag_weak": "Sem teto nivelado → atração fraca",
+        "tl_lbl": "LTA “perfeita” (3+ toques)",
+        "tl_ssl": "$$$ SSL acumulada abaixo da LTA",
+        "tl_sweep": "Deslocamento varre todos os stops",
+        "foot1": "Quanto mais limpos e nivelados (“smooth”) os topos/fundos, mais forte é o DOL.",
+        "foot2": "Topos/fundos irregulares e serrilhados (“jagged”) espalham stops e atraem menos.",
+        "foot3": "Linhas de tendência com 3+ toques não são suporte: concentram stops esperando varredura.",
+    },
+    "en-us": {
+        "title": "Engineered Liquidity: Smooth vs. Jagged EQH / EQL & Trendlines",
+        "sub": "Relatively equal highs/lows are far stronger liquidity magnets when clean and smooth rather than jagged; clean trendlines stack stops diagonally",
+        "p1": "1. Smooth EQH · High-Quality Magnet (BSL)",
+        "p2": "2. Jagged Highs · Scattered & Weaker Draw",
+        "p3": "3. Clean Trendline (3+ Touches) · Diagonal Liquidity",
+        "eqh_lbl": "BSL · Smooth Relatively Equal Highs",
+        "stops_pool": "$$$ Tight stop pool",
+        "sweep_bsl": "BSL swept cleanly",
+        "jag_lbl": "Jagged / uneven highs: scattered stops",
+        "jag_weak": "No clean shelf → weaker draw on liquidity",
+        "tl_lbl": "“Textbook” trendline (3+ touches)",
+        "tl_ssl": "$$$ Stacked SSL under trendline",
+        "tl_sweep": "Displacement wipes all stops",
+        "foot1": "Clean, smooth relatively equal highs/lows pack stops tightly — prime DOL target.",
+        "foot2": "Jagged, uneven highs/lows scatter stops across levels — a much weaker magnet.",
+        "foot3": "Textbook 3+ touch trendlines aren’t support: they engineer a diagonal stop shelf.",
+    },
+    "es-latam": {
+        "title": "Liquidez Fabricada: EQH / EQL (Limpios × Dentados) y Línea de Tendencia",
+        "sub": "Los máximos/mínimos relativamente iguales atraen mucho más cuando son limpios y parejos (“smooth”) que irregulares (“jagged”); las líneas de tendencia apilan stops",
+        "p1": "1. EQH Limpios (“Smooth”) · Imán Fuerte (BSL)",
+        "p2": "2. Máximos Dentados (“Jagged”) · Objetivo Más Débil",
+        "p3": "3. Línea de Tendencia (3+ Toques) · Liquidez Diagonal",
+        "eqh_lbl": "BSL · EQH Limpios (Smooth)",
+        "stops_pool": "$$$ Stops concentrados",
+        "sweep_bsl": "Barrida limpia de BSL",
+        "jag_lbl": "Dentado (Jagged): stops dispersos",
+        "jag_weak": "Sin techo parejo → atracción más débil",
+        "tl_lbl": "LTA “perfecta” (3+ toques)",
+        "tl_ssl": "$$$ SSL apilada bajo la LTA",
+        "tl_sweep": "Desplazamiento barre todos los stops",
+        "foot1": "Cuanto más limpios y parejos (“smooth”) sean los extremos, más fuerte es el DOL.",
+        "foot2": "Extremos irregulares o dentados (“jagged”) dispersan stops y atraen mucho menos.",
+        "foot3": "Las líneas de tendencia con 3+ toques no son soporte: apilan stops para ser barridos.",
+    },
+}
+
+
+def build_g39(loc: str) -> str:
+    t = G39_TEXT[loc]
+    doc = SVGDoc(1800, 680, t["title"], t["sub"])
+    doc.panel_header(36, 98, t["p1"])
+    doc.panel_header(629, 98, t["p2"])
+    doc.panel_header(1222, 98, t["p3"])
+
+    # ---- Panel 1: Smooth Relatively Equal Highs (BSL magnet -> clean sweep) ----
+    # Three crisp, ultra-smooth highs at 70.0, 70.4, 69.8 with clean 3-4 bar pullbacks -> swept cleanly!
+    b1 = SeriesBuilder(30.0)
+    b1.leg(67.5, 3, end_hi=70.0)             # 0..2 -> Smooth High 1 = 70.0
+    b1.leg(47.0, 4, end_lo=44.5)             # 3..6 -> pullback
+    b1.leg(68.0, 4, end_hi=70.4)             # 7..10 -> Smooth High 2 = 70.4
+    b1.leg(49.0, 4, end_lo=46.5)             # 11..14 -> pullback
+    b1.leg(67.3, 4, end_hi=69.8)             # 15..18 -> Smooth High 3 = 69.8
+    b1.leg(54.0, 3, end_lo=51.5)             # 19..21 -> shallow dip before launch
+    b1.leg(91.5, 4, end_hi=94.0)             # 22..25 -> energetic run sweeping BSL!
+    c1 = b1.build()
+    validate_swings(c1, [(2, "H"), (6, "L"), (10, "H"), (14, "L"), (18, "H"), (21, "L")], name="g39_p1", min_gap=3, min_opp_candles=3)
+
+    p1 = Panel(36, 128, 578, 554, len(c1), 15, 102)
+    doc.grid(p1)
+    # Shaded BSL stop pool band right above the smooth ceiling (70.4..78.5)
+    doc.zone(
+        p1.cx(1.5), p1.py(79.5), p1.cx(23.6), p1.py(70.4),
+        fill=PURPLE, fill_opacity=0.11, stroke=PURPLE, stroke_w=0.9, dash="3,3", midline=False,
+    )
+    doc.hline(p1.cx(1.5), p1.cx(24.0), p1.py(70.4), color=PURPLE, sw=1.7, dash="5,4")
+    doc.text(p1.cx(10.5), p1.py(74.8) + 3, t["stops_pool"], color=PURPLE, size=10.2, weight=800, anchor="middle")
+    doc.text(p1.cx(10.5), p1.py(82.0), t["eqh_lbl"], color=PURPLE, size=10.5, weight=800, anchor="middle")
+    doc.candles(p1, c1)
+    for idx in (2, 10, 18):
+        doc.dot(p1.cx(idx), p1.py(c1[idx][1]), color=PURPLE, r=4.0)
+    doc.callout(p1.cx(19.2), p1.py(94.5), p1.cx(24.0), p1.py(c1[24][1]), t["sweep_bsl"], stroke=GREEN, fill="#edfbf3", font_size=10.0)
+
+    # ---- Panel 2: Jagged / Uneven Highs (Scattered stops -> weaker draw) ----
+    # Staggered, choppy heights: 83.5, 65.0, 74.5, 58.0, 67.5 — no clean equal shelf!
+    b2 = SeriesBuilder(32.0)
+    b2.leg(80.5, 4, end_hi=83.5)             # 0..3 -> Peak 1 = 83.5 (tall spike)
+    b2.leg(47.0, 4, end_lo=44.5)             # 4..7 -> drop
+    b2.leg(62.5, 3, end_hi=65.0)             # 8..10 -> Peak 2 = 65.0 (way lower)
+    b2.leg(42.0, 3, end_lo=39.5)             # 11..13 -> drop
+    b2.leg(72.0, 4, end_hi=74.5)             # 14..17 -> Peak 3 = 74.5 (staggered middle)
+    b2.leg(44.0, 3, end_lo=41.5)             # 18..20 -> drop
+    b2.leg(56.5, 3, end_hi=59.0)             # 21..23 -> Peak 4 = 59.0 (choppy lower)
+    b2.leg(46.0, 2, end_lo=44.0)             # 24..25 -> drifts sideways
+    c2 = b2.build()
+    validate_swings(c2, [(3, "H"), (7, "L"), (10, "H"), (13, "L"), (17, "H"), (20, "L"), (23, "H")], name="g39_p2", min_gap=3, min_opp_candles=3)
+
+    p2 = Panel(629, 128, 1171, 554, len(c2), 15, 102)
+    doc.grid(p2)
+    doc.candles(p2, c2)
+    # Draw jagged zig-zag connector across the uneven peaks + tiny scattered stop marks
+    jagged_pts = [(3, c2[3][1]), (10, c2[10][1]), (17, c2[17][1]), (23, c2[23][1])]
+    poly_str = " ".join(f"{p2.cx(i):.1f},{p2.py(pr):.1f}" for i, pr in jagged_pts)
+    doc.add(f'<polyline points="{poly_str}" fill="none" stroke="{MUTED}" stroke-width="1.5" stroke-dasharray="4,4"/>')
+    for idx, pr in jagged_pts:
+        doc.dot(p2.cx(idx), p2.py(pr), color=MUTED, r=3.8)
+        doc.text(p2.cx(idx), p2.py(pr) - 9, "$", color=MUTED, size=10.2, weight=700, anchor="middle")
+    doc.pill(p2.cx(15.2), p2.py(93.5), t["jag_lbl"], stroke=AMBER, fill="#fff7ed", font_size=10.0, h=22)
+    doc.text(p2.cx(15.2), p2.py(23.0), t["jag_weak"], color=MUTED, size=10.2, weight=700, anchor="middle")
+
+    # ---- Panel 3: Trendline Liquidity (3+ Textbook Touches -> Diagonal Stop Sweep) ----
+    # Ascending touches along y = 26 + 1.85*i:
+    # Touch 1 @ idx 2 (lo=30.0), Touch 2 @ idx 7 (lo=39.2), Touch 3 @ idx 12 (lo=48.5), Touch 4 @ idx 17 (lo=57.8)
+    # Then sharp bearish displacement slicing through the trendline & wiping every stop down to 22.0!
+    b3 = SeriesBuilder(42.0)
+    b3.leg(32.5, 3, end_lo=30.0)             # 0..2 -> Touch 1 = 30.0
+    b3.leg(54.0, 3, end_hi=56.5)             # 3..5 -> rally 1
+    b3.leg(41.5, 2, end_lo=39.2)             # 6..7 -> Touch 2 = 39.2
+    b3.leg(63.5, 3, end_hi=66.0)             # 8..10 -> rally 2
+    b3.leg(51.0, 2, end_lo=48.5)             # 11..12 -> Touch 3 = 48.5
+    b3.leg(74.0, 3, end_hi=76.5)             # 13..15 -> rally 3
+    b3.leg(60.0, 2, end_lo=57.8)             # 16..17 -> Touch 4 = 57.8
+    b3.leg(79.5, 2, end_hi=82.0)             # 18..19 -> weak final bounce
+    b3.leg(24.0, 5, end_lo=21.0)             # 20..24 -> displacement wiping ALL trendline stops!
+    c3 = b3.build()
+    validate_swings(c3, [(2, "L"), (5, "H"), (7, "L"), (10, "H"), (12, "L"), (15, "H"), (17, "L"), (19, "H")], name="g39_p3", min_gap=2, min_opp_candles=2)
+
+    p3 = Panel(1222, 128, 1764, 554, len(c3), 12, 98)
+    doc.grid(p3)
+    # Shaded diagonal SSL stop shelf right below the trendline
+    tl_x1, tl_y1 = p3.cx(1.5), p3.py(29.0)
+    tl_x2, tl_y2 = p3.cx(20.6), p3.py(64.4)
+    band_dy = 28.0
+    doc.add(
+        f'<polygon points="{tl_x1:.1f},{tl_y1:.1f} {tl_x2:.1f},{tl_y2:.1f} '
+        f'{tl_x2:.1f},{tl_y2 + band_dy:.1f} {tl_x1:.1f},{tl_y1 + band_dy:.1f}" '
+        f'fill="{PURPLE}" fill-opacity="0.12"/>'
+    )
+    doc.add(
+        f'<line x1="{tl_x1:.1f}" y1="{tl_y1:.1f}" x2="{tl_x2:.1f}" y2="{tl_y2:.1f}" '
+        f'stroke="{PURPLE}" stroke-width="1.8" stroke-dasharray="6,4"/>'
+    )
+    doc.candles(p3, c3)
+    for num, idx in enumerate((2, 7, 12, 17), start=1):
+        doc.badge(p3.cx(idx), p3.py(c3[idx][2]) + 14, str(num), bg=PURPLE, r=8.5)
+    doc.text(p3.cx(9.5), p3.py(88.5), t["tl_lbl"], color=PURPLE, size=10.5, weight=800, anchor="middle")
+    doc.text(p3.cx(11.8), p3.py(26.5), t["tl_ssl"], color=PURPLE, size=10.0, weight=800, anchor="middle")
+    doc.callout(p3.cx(19.0), p3.py(17.5), p3.cx(23.5), p3.py(c3[23][2]), t["tl_sweep"], stroke=RED, fill="#fff7f7", font_size=10.0)
+
+    doc.baseline(36, 578, 574)
+    doc.baseline(629, 1171, 574)
+    doc.baseline(1222, 1764, 574)
+    doc.footer_box(36, 578, 594, t["foot1"], tone="purple")
+    doc.footer_box(629, 1171, 594, t["foot2"], tone="amber")
+    doc.footer_box(1222, 1764, 594, t["foot3"], tone="red")
+    return doc.to_svg()
+
+
 STAGE1_BUILDERS: dict[str, Callable[[str], str]] = {
     "f01_estrutura": build_f01,
     "g15_choch_sem_bos": build_g15,
     "g31_estrutura_completa": build_g31,
     "f04_liquidez": build_f04,
     "g16_strong_weak_liquidez": build_g16,
+    "g39_eqh_eql_trendline": build_g39,
     "g04_sweep": build_g04,
     "g09_premium_discount": build_g09,
     "f03_order_block": build_f03,
