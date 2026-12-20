@@ -55,6 +55,10 @@
       revealCase: "Revelar leitura e desfecho",
       hideCase: "Ocultar novamente",
       curtainLabel: "Clique para revelar",
+      expandCases: "Expandir todos",
+      collapseCases: "Recolher todos",
+      expandExamples: "Expandir exemplos",
+      collapseExamples: "Recolher exemplos",
     },
     en: {
       numberFormat: "en-US",
@@ -106,6 +110,10 @@
       revealCase: "Reveal read & outcome",
       hideCase: "Hide again",
       curtainLabel: "Click to reveal",
+      expandCases: "Expand all",
+      collapseCases: "Collapse all",
+      expandExamples: "Expand examples",
+      collapseExamples: "Collapse examples",
     },
     es: {
       numberFormat: "es-419",
@@ -157,6 +165,10 @@
       revealCase: "Revelar lectura y resultado",
       hideCase: "Ocultar de nuevo",
       curtainLabel: "Clic para revelar",
+      expandCases: "Expandir todos",
+      collapseCases: "Contraer todos",
+      expandExamples: "Expandir ejemplos",
+      collapseExamples: "Contraer ejemplos",
     },
   };
 
@@ -1006,7 +1018,7 @@
   // --- Playbook interactive checklist Copy (Markdown) & Clear ---
   function buildChecklistMarkdown(container) {
     const lines = [];
-    const title = container.querySelector(".pb-ck-head h4")?.textContent?.trim();
+    const title = (container.querySelector(".pb-ck-head h4") || container.querySelector("summary"))?.textContent?.trim();
     if (title) lines.push("## " + title, "");
     container.querySelectorAll(".checklist").forEach(block => {
       const sub = block.querySelector("p strong")?.textContent?.trim();
@@ -1103,10 +1115,36 @@
       btn.textContent = T.studyOff;
       btn.setAttribute("aria-pressed", "false");
       btn.addEventListener("click", () => syncStudyUI(!document.body.classList.contains("study-mode")));
+
+      // Collect sibling details.case-card elements belonging to this section
+      const secCards = [];
+      let cur = anchor.nextElementSibling;
+      while (cur && !/^H[23]$/.test(cur.tagName)) {
+        if (cur.matches("details.case-card")) secCards.push(cur);
+        cur = cur.nextElementSibling;
+      }
+
+      const expBtn = document.createElement("button");
+      expBtn.type = "button";
+      expBtn.className = "cases-toggle";
+      expBtn.textContent = T.expandCases;
+      const syncExpBtn = () => {
+        const allOpen = secCards.length > 0 && secCards.every(c => c.open);
+        expBtn.textContent = allOpen ? T.collapseCases : T.expandCases;
+      };
+      expBtn.addEventListener("click", () => {
+        const openAll = !secCards.every(c => c.open);
+        secCards.forEach(c => { c.open = openAll; });
+        syncExpBtn();
+      });
+      secCards.forEach(c => c.addEventListener("toggle", syncExpBtn));
+
       const hint = document.createElement("span");
       hint.className = "study-hint";
       hint.textContent = T.studyHint;
-      bar.append(btn, hint);
+      bar.append(btn);
+      if (secCards.length) bar.append(expBtn);
+      bar.append(hint);
       anchor.insertAdjacentElement("afterend", bar);
       studyButtons.push(btn);
     });
@@ -1142,5 +1180,28 @@
         }
       }
     });
+  }
+
+  // --- Global toggle for all foldable visual examples ---
+  const btnExamples = document.getElementById("btn-examples");
+  if (btnExamples) {
+    const folds = Array.from(document.querySelectorAll("details.example-fold"));
+    const syncExBtn = () => {
+      const allOpen = folds.length > 0 && folds.every(d => d.open);
+      const lbl = btnExamples.querySelector(".btn-label");
+      const text = allOpen ? T.collapseExamples : T.expandExamples;
+      if (lbl) lbl.textContent = text;
+      btnExamples.title = text;
+      btnExamples.setAttribute("aria-label", text);
+      btnExamples.setAttribute("aria-pressed", String(allOpen));
+      btnExamples.classList.toggle("active-toggle", allOpen);
+    };
+    btnExamples.addEventListener("click", () => {
+      const openAll = !folds.every(d => d.open);
+      folds.forEach(d => { d.open = openAll; });
+      syncExBtn();
+    });
+    folds.forEach(d => d.addEventListener("toggle", syncExBtn));
+    syncExBtn();
   }
 })();

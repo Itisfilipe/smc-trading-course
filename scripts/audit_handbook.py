@@ -38,7 +38,7 @@ def audit_html() -> list[str]:
         imgs = re.findall(r'<img\s+[^>]*src="([^"]+)"', txt)
         img_names = [Path(x).name for x in imgs]
         headings = re.findall(r'<h([234])[^>]*id="([^"]+)"', txt)
-        cases = re.findall(r'<div class="case-card">', txt)
+        cases = re.findall(r'<(?:div|details) class="case-card">', txt)
         figs = re.findall(r'<figure>', txt)
         stats[loc] = {
             "ids": ids,

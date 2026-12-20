@@ -905,6 +905,379 @@ def build_g07(loc: str) -> str:
     return doc.to_svg()
 
 
+# ============================================================================
+# 9. g37_framework_5_passos (1440x660)
+# ============================================================================
+G37_TEXT = {
+    "pt-br": {
+        "title": "Arquitetura SMC / ICT em 5 Passos e Motor de Entrega",
+        "sub": "A mesma espinha dorsal alimenta qualquer playbook — entenda os 5 níveis para criar e adaptar seus próprios modelos",
+        "p1": "1. Os 5 Passos de Decisão (de fora para dentro)",
+        "p2": "2. Ciclo Liquidez ↔ Valor Justo · Order Flow Leg × Liquidity Leg",
+        "s1": "1. Bias + DOL (Alvo)",
+        "s2": "2. Narrativa (POI)",
+        "s3": "3. Context Area (POI → DOL)",
+        "s4": "4. Gatilho LTF",
+        "s5_sl": "5. Stop (invalidação)",
+        "s5_be": "5. BE (nova perna)",
+        "of_leg": "Order Flow Leg",
+        "of_sub": "(deixa desequilíbrio)",
+        "of_fva": "Valor Justo (retorna aqui)",
+        "of_prot": "Origem protegida",
+        "lq_leg": "Liquidity Leg",
+        "lq_sub": "(sem desequilíbrio)",
+        "lq_swp": "Precisa varrer o fundo",
+        "erl": "Busca Liquidez (ERL)",
+        "f1": "Ordem obrigatória: ① Bias/DOL → ② Narrativa (POI) → ③ Context Area → ④ Gatilho → ⑤ Stop na invalidação e BE pós-nova perna.",
+        "f2": "O mercado só busca liquidez (ERL) ou oferece valor justo (IRL): pernas com desequilíbrio defendem a zona; pernas sem gap varrem o swing.",
+    },
+    "en-us": {
+        "title": "The 5-Step SMC / ICT Architecture & Delivery Engine",
+        "sub": "One universal backbone powers every playbook — master these 5 layers to engineer and calibrate your own models",
+        "p1": "1. The 5 Decision Layers (Outside-In)",
+        "p2": "2. Liquidity ↔ Fair Value Cycle · Order Flow Leg vs. Liquidity Leg",
+        "s1": "1. Bias + DOL (Target)",
+        "s2": "2. Narrative (POI)",
+        "s3": "3. Context Area (POI → DOL)",
+        "s4": "4. LTF Entry",
+        "s5_sl": "5. Stop (invalidation)",
+        "s5_be": "5. BE (new leg)",
+        "of_leg": "Order Flow Leg",
+        "of_sub": "(leaves imbalance)",
+        "of_fva": "Fair Value (retrace here)",
+        "of_prot": "Protected origin",
+        "lq_leg": "Liquidity Leg",
+        "lq_sub": "(no imbalance)",
+        "lq_swp": "Must sweep swing low",
+        "erl": "Seeking Liquidity (ERL)",
+        "f1": "Strict sequence: ① Bias/DOL → ② Narrative (POI) → ③ Context Area → ④ Trigger → ⑤ Stop at invalidation & BE after a new leg.",
+        "f2": "Price only seeks liquidity (ERL) or offers fair value (IRL): imbalance legs hold their zone; non-imbalance legs sweep the swing.",
+    },
+    "es-latam": {
+        "title": "Arquitectura SMC / ICT en 5 Pasos y Motor de Entrega",
+        "sub": "Una misma columna vertebral impulsa cada playbook — domina estos 5 niveles para diseñar y calibrar tus propios modelos",
+        "p1": "1. Los 5 Pasos de Decisión (de afuera hacia adentro)",
+        "p2": "2. Ciclo Liquidez ↔ Valor Justo · Order Flow Leg × Liquidity Leg",
+        "s1": "1. Bias + DOL (Objetivo)",
+        "s2": "2. Narrativa (POI)",
+        "s3": "3. Context Area (POI → DOL)",
+        "s4": "4. Gatillo LTF",
+        "s5_sl": "5. Stop (invalidación)",
+        "s5_be": "5. BE (nueva pierna)",
+        "of_leg": "Order Flow Leg",
+        "of_sub": "(deja desequilibrio)",
+        "of_fva": "Valor Justo (retroceso)",
+        "of_prot": "Origen protegido",
+        "lq_leg": "Liquidity Leg",
+        "lq_sub": "(sin desequilibrio)",
+        "lq_swp": "Requiere barrer el piso",
+        "erl": "Busca Liquidez (ERL)",
+        "f1": "Orden obligatorio: ① Bias/DOL → ② Narrativa (POI) → ③ Context Area → ④ Gatillo → ⑤ Stop en invalidación y BE tras nueva pierna.",
+        "f2": "El mercado solo busca liquidez (ERL) u ofrece valor justo (IRL): piernas con gap defienden la zona; piernas sin gap barren el swing.",
+    },
+}
+
+
+def build_g37(loc: str) -> str:
+    t = G37_TEXT[loc]
+    doc = SVGDoc(1440, 660, t["title"], t["sub"])
+    doc.panel_header(36, 98, t["p1"])
+    doc.panel_header(746, 98, t["p2"])
+
+    # Panel 1: 5-step architecture (strict >=4-bar isolated swings)
+    # H0(2, 86) -> 4-bar drop to L1(6, 20) [POI] -> 4-bar rally to H1(10, 58) -> 4-bar PB to L2(14, 33) [Entry]
+    # -> 4-bar break of H1 to H2(18, 72) [BE] -> 4-bar rally sweeping DOL(86) to 91(22)
+    b1 = SeriesBuilder(58.0)
+    b1.leg(83.5, 3, end_hi=86.0)             # 0..2 -> H0 (DOL) at 2 = 86.0
+    b1.leg(22.5, 4, end_lo=20.0)             # 3..6 -> 4 bear bars -> L1 at 6 = 20.0 (POI)
+    b1.leg(55.5, 4, end_hi=58.0)             # 7..10 -> 4 bull bars -> H1 at 10 = 58.0
+    b1.leg(35.0, 4, end_lo=33.0)             # 11..14 -> 4 bear PB into discount/zone -> L2 at 14 = 33.0
+    b1.leg(69.5, 4, end_hi=72.0)             # 15..18 -> 4 bull bars breaking H1(58) -> H2 at 18 = 72.0
+    b1.raw(69.5, 70.5, 62.0, 63.5)           # 19 -> brief retest
+    b1.bar(74.0, hi_pad=1.5, lo_pad=1.2)     # 20
+    b1.bar(83.0, hi_pad=1.5, lo_pad=1.2)     # 21
+    b1.bar(90.0, hi=92.5, lo_pad=1.2)        # 22 -> sweeps DOL (86.0)!
+    c1 = b1.build()
+    bos1 = next(i for i in range(15, 19) if c1[i][3] > c1[10][1])
+    validate_swings(c1, [(2, "H"), (6, "L"), (10, "H"), (14, "L")], name="g37_p1", min_gap=4, min_opp_candles=4)
+    validate_break(c1, 10, bos1, "bull", name="g37_p1", label="BOS")
+
+    p1 = Panel(36, 128, 696, 540, len(c1), 8, 102)
+    doc.grid(p1)
+    dol_y = c1[2][1]
+    poi_bot, poi_top = c1[6][2], c1[6][2] + 15.0
+    # Context Area corridor (POI top to DOL)
+    doc.zone(p1.cx(6), p1.py(dol_y), p1.cx(22.4), p1.py(poi_top),
+             fill="#dbeafe", fill_opacity=0.38, stroke="none", stroke_w=0, midline=False)
+    doc.text(p1.cx(12.8), p1.py(78.5), t["s3"], color=BLUE, size=10.0, weight=800, anchor="middle")
+    # Narrative POI box
+    doc.ob_box(p1, 5.6, 16.5, poi_bot, poi_top)
+    doc.text(p1.cx(9.4), p1.py(poi_bot + 4.8), t["s2"], color=INK, size=9.8, weight=800, anchor="middle")
+    doc.candles(p1, c1)
+    # DOL target line
+    doc.hline(p1.cx(2), p1.cx(22.5), p1.py(dol_y), color=GREEN, sw=1.8, dash="6,4")
+    doc.pill(p1.cx(12.5), p1.py(dol_y) - 18, t["s1"], stroke=GREEN, solid=True, font_size=10.0)
+    # Trigger marker
+    doc.dot(p1.cx(14), p1.py(c1[14][2]), color=ORANGE, r=4.2)
+    doc.pill(p1.cx(14.5), p1.py(23.5), t["s4"], stroke=ORANGE, solid=True, font_size=9.5)
+    # Stop line below L1 origin
+    doc.hline(p1.cx(6.0), p1.cx(22.5), p1.py(15.5), color=RED_BRIGHT, sw=1.5, dash="4,4")
+    doc.text(p1.cx(14.5), p1.py(15.5) + 13, t["s5_sl"], color=RED, size=9.5, weight=800, anchor="middle")
+    # BOS + BE line
+    doc.hline(p1.cx(10), p1.cx(bos1 + 0.6), p1.py(c1[10][1]), color=PURPLE, sw=1.5, dash="5,4")
+    doc.pill(p1.cx(19.6), p1.py(47.0), t["s5_be"], stroke=PURPLE, solid=True, font_size=9.5)
+
+    # Panel 2: Order Flow Leg (left half) vs Liquidity Leg (right half)
+    # Left (bars 0..9): sharp impulse with clear bull FVG at bar 2 (bars 1,2,3) -> pullback into FVG (bars 5..7) -> expansion (bars 8..9)
+    # Right (bars 12..22): overlapping grind up (bars 12..16, NO FVG) -> sweeps swing low 12 at bar 19 -> rally (20..22)
+    c2 = [
+        # Order Flow Leg (bars 0..9)
+        (24.0, 26.5, 20.0, 22.0),  # 0: origin low = 20.0
+        (22.0, 32.0, 21.5, 31.0),  # 1: FVG bar 1 (hi=32.0)
+        (31.0, 56.0, 30.5, 54.0),  # 2: FVG bar 2 (displacement!)
+        (54.0, 62.0, 48.0, 60.0),  # 3: FVG bar 3 (lo=48.0 -> Bull FVG = 32..48!)
+        (60.0, 66.0, 58.0, 64.0),  # 4: H1 = 66.0
+        (64.0, 64.5, 52.0, 53.5),  # 5: PB 1
+        (53.5, 54.5, 42.0, 44.5),  # 6: PB 2 taps into FVG (32..48)!
+        (44.5, 55.0, 43.0, 54.0),  # 7: bull reaction off FVG
+        (54.0, 72.0, 53.0, 70.5),  # 8: breaks H1 -> ERL
+        (70.5, 84.0, 69.0, 82.0),  # 9: delivery to ERL
+        # Spacer (bars 10..11 skipped visually via split sub-panels)
+    ]
+    c2_r = [
+        # Liquidity Leg (bars 0..10): overlapping bars, NO FVG, must sweep low!
+        (36.0, 38.0, 28.0, 30.0),  # 0: swing low = 28.0
+        (30.0, 40.0, 29.0, 38.0),  # 1: overlap
+        (38.0, 46.0, 35.0, 43.0),  # 2: overlap (lo=35 < hi[0]=38 -> no gap)
+        (43.0, 52.0, 39.0, 49.0),  # 3: overlap (lo=39 < hi[1]=40 -> no gap)
+        (49.0, 59.0, 45.0, 56.0),  # 4: overlap (lo=45 < hi[2]=46 -> no gap)
+        (56.0, 57.5, 44.0, 45.5),  # 5: PB 1
+        (45.5, 46.5, 34.0, 36.0),  # 6: PB 2
+        (36.0, 37.0, 23.0, 31.5),  # 7: SWEEPS swing low 28.0 (lo=23.0) and closes back inside!
+        (31.5, 52.0, 31.0, 50.0),  # 8: strong reversal off sweep
+        (50.0, 69.0, 49.0, 67.5),  # 9: breaks high
+        (67.5, 83.0, 66.0, 81.0),  # 10: delivery to ERL
+    ]
+    fb2, ft2 = validate_fvg(c2, 2, "bull", name="g37_p2_of")
+    for k in range(1, 4):
+        assert c2_r[k + 1][2] <= c2_r[k - 1][1], f"g37_p2_lq unexpectedly has bull FVG at {k}"
+
+    p2l = Panel(746, 128, 1062, 540, len(c2), 8, 102, pad_left=14, pad_right=14)
+    p2r = Panel(1088, 128, 1404, 540, len(c2_r), 8, 102, pad_left=14, pad_right=14)
+    doc.grid(p2l)
+    doc.grid(p2r)
+    doc.add('<line x1="1075" y1="134" x2="1075" y2="536" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4,4"/>')
+
+    # Left sub-panel: Order Flow Leg
+    doc.fvg_box(p2l, 1.0, 7.2, fb2, ft2, fill_opacity=0.22)
+    doc.candles(p2l, c2)
+    doc.pill(p2l.cx(4.5), p2l.py(95.5), t["of_leg"], stroke=BLUE, solid=True, font_size=9.8)
+    doc.text(p2l.cx(4.5), p2l.py(88.0), t["of_sub"], color=MUTED, size=9.2, weight=700, anchor="middle")
+    doc.text(p2l.cx(4.5), p2l.py(fb2 + 4.0), t["of_fva"], color=BLUE, size=8.8, weight=800, anchor="middle")
+    doc.hline(p2l.cx(0), p2l.cx(8.5), p2l.py(20.0), color=GREEN, sw=1.4, dash="4,4")
+    doc.text(p2l.cx(4.2), p2l.py(20.0) + 14, t["of_prot"], color=GREEN, size=9.2, weight=800, anchor="middle")
+    doc.hline(p2l.cx(4), p2l.cx(9.4), p2l.py(66.0), color=GREEN, sw=1.4, dash="5,4")
+
+    # Right sub-panel: Liquidity Leg
+    doc.candles(p2r, c2_r)
+    doc.pill(p2r.cx(5.0), p2r.py(95.5), t["lq_leg"], stroke=ORANGE, solid=True, font_size=9.8)
+    doc.text(p2r.cx(5.0), p2r.py(88.0), t["lq_sub"], color=MUTED, size=9.2, weight=700, anchor="middle")
+    doc.hline(p2r.cx(0), p2r.cx(8.2), p2r.py(28.0), color=RED_BRIGHT, sw=1.5, dash="5,4")
+    doc.dot(p2r.cx(7), p2r.py(23.0), color=RED_BRIGHT, r=4.0)
+    doc.text(p2r.cx(5.2), p2r.py(15.5), t["lq_swp"], color=RED, size=9.2, weight=800, anchor="middle")
+    doc.hline(p2r.cx(4), p2r.cx(10.3), p2r.py(59.0), color=GREEN, sw=1.4, dash="5,4")
+
+    doc.baseline(36, 1404, 560)
+    doc.footer_box(36, 696, 578, t["f1"], tone="blue")
+    doc.footer_box(746, 1404, 578, t["f2"], tone="green")
+    return doc.to_svg()
+
+
+# ============================================================================
+# 10. g38_candle_science_orderflow (1440x660)
+# ============================================================================
+G38_TEXT = {
+    "pt-br": {
+        "title": "Ciência de Velas (Fractal) e Qualidade do FVG pela Vela 3",
+        "sub": "Uma única vela de HTF resume toda a ação do LTF; e a Vela 3 de cada FVG revela se o preço tende a retestar, falhar ou fugir",
+        "p1": "1. Ciência de Velas no POI / Liquidez (Respect × Disrespect)",
+        "p2": "2. Os 3 Tipos de FVG pela Vela 3",
+        "resp": "Respect (Rejeição)",
+        "disr": "Disrespect (Corpo)",
+        "htf": "HTF (1 vela)",
+        "ltf": "LTF (zoom interno)",
+        "poi": "POI / BSL",
+        "t1": "A. Reequilíbrio (Ideal)",
+        "t1s": "Vela 3 calma → reteste limpo",
+        "t2": "B. Rejeição (Fraco)",
+        "t2s": "Vela 3 devolve o gap",
+        "t3": "C. Breakaway (Fuga)",
+        "t3s": "Vela 3 expande → não volta",
+        "f1": "Pavio longo rejeitando nível (Respect) = reversão já formada no LTF. Corpo cheio fechando além (Disrespect) = fluxo unilateral de continuação.",
+        "f2": "Não trate todo FVG igual: busque entradas no FVG de Reequilíbrio; descarte Rejeição fraca; não espere limite fundo em Breakaway Gap.",
+    },
+    "en-us": {
+        "title": "Fractal Candle Science & Candle-3 FVG Quality",
+        "sub": "One HTF candle encapsulates the entire LTF story; and Candle 3 of any FVG tells you whether price will retest, fail, or run away",
+        "p1": "1. Candle Science at POI / Liquidity (Respect vs. Disrespect)",
+        "p2": "2. The 3 FVG Types by Candle 3",
+        "resp": "Respect (Rejection)",
+        "disr": "Disrespect (Body Close)",
+        "htf": "HTF (1 bar)",
+        "ltf": "LTF (inside zoom)",
+        "poi": "POI / BSL",
+        "t1": "A. Rebalance (Ideal)",
+        "t1s": "Calm C3 → clean retest",
+        "t2": "B. Rejection (Weak)",
+        "t2s": "C3 swallows the gap",
+        "t3": "C. Breakaway (Runaway)",
+        "t3s": "C3 expands → rarely fills",
+        "f1": "Long wick rejecting a level (Respect) = LTF reversal already built inside the wick. Full body close beyond (Disrespect) = one-sided continuation.",
+        "f2": "Not all FVGs are equal: trade Rebalance FVGs; skip weak Rejection gaps; stop waiting for deep fills on Breakaway Gaps.",
+    },
+    "es-latam": {
+        "title": "Ciencia de Velas (Fractal) y Calidad del FVG por la Vela 3",
+        "sub": "Una sola vela de HTF resume toda la acción del LTF; y la Vela 3 de cada FVG revela si el precio retesteará, fallará o escapará",
+        "p1": "1. Ciencia de Velas en POI / Liquidez (Respect × Disrespect)",
+        "p2": "2. Los 3 Tipos de FVG según la Vela 3",
+        "resp": "Respect (Rechazo)",
+        "disr": "Disrespect (Cuerpo)",
+        "htf": "HTF (1 vela)",
+        "ltf": "LTF (zoom interno)",
+        "poi": "POI / BSL",
+        "t1": "A. Reequilibrio (Ideal)",
+        "t1s": "Vela 3 calma → retest limpio",
+        "t2": "B. Rechazo (Débil)",
+        "t2s": "Vela 3 devora el gap",
+        "t3": "C. Breakaway (Fuga)",
+        "t3s": "Vela 3 expande → no vuelve",
+        "f1": "Mecha larga rechazando nivel (Respect) = reversión ya formada en LTF. Cuerpo entero cerrando más allá (Disrespect) = flujo unilateral.",
+        "f2": "No todos los FVGs son iguales: opera FVGs de Reequilibrio; evita Rechazos débiles; no esperes límite profundo en Breakaway Gaps.",
+    },
+}
+
+
+def build_g38(loc: str) -> str:
+    t = G38_TEXT[loc]
+    doc = SVGDoc(1440, 660, t["title"], t["sub"])
+    doc.panel_header(36, 98, t["p1"])
+    doc.panel_header(746, 98, t["p2"])
+
+    # Panel 1: Top half = Respect (HTF long upper wick -> LTF up then down)
+    #          Bottom half = Disrespect (HTF full bull body close -> LTF one-sided up)
+    # Actually side-by-side inside Panel 1 (left = Respect, right = Disrespect) looks WAY cleaner!
+    p1l = Panel(36, 128, 354, 540, 8, 8, 102, pad_left=18, pad_right=14, bw=14.0)
+    p1r = Panel(378, 128, 696, 540, 8, 8, 102, pad_left=18, pad_right=14, bw=14.0)
+    doc.grid(p1l)
+    doc.grid(p1r)
+    doc.add('<line x1="366" y1="134" x2="366" y2="536" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="4,4"/>')
+
+    # Respect sub-panel: HTF single bar on left, LTF 5 bars on right
+    c_resp_htf = [(52.0, 84.0, 26.0, 32.0)]
+    c_resp_ltf = [
+        (52.0, 66.0, 50.0, 65.0),
+        (65.0, 84.0, 64.0, 80.0),
+        (80.0, 82.0, 56.0, 58.0),
+        (58.0, 61.0, 41.0, 43.0),
+        (43.0, 45.0, 26.0, 32.0),
+    ]
+    doc.ob_box(p1l, -0.3, 7.4, 68.0, 79.0)
+    doc.text(344.0, p1l.py(71.5), t["poi"], color=INK, size=9.0, weight=800, anchor="end")
+    p1l_htf = Panel(36, 128, 106, 540, 1, 8, 102, pad_left=35, pad_right=35, bw=24.0)
+    p1l_ltf = Panel(150, 128, 350, 540, len(c_resp_ltf), 8, 102, pad_left=16, pad_right=16, bw=15.0)
+    doc.candles(p1l_htf, c_resp_htf)
+    doc.text(127.0, p1l.py(52.0), "→", color=BLUE, size=20.0, weight=800, anchor="middle")
+    doc.candles(p1l_ltf, c_resp_ltf)
+    doc.pill(p1l.cx(3.5), p1l.py(95.5), t["resp"], stroke=RED, solid=True, font_size=9.8)
+    doc.text(p1l_htf.cx(0), p1l.py(15.0), t["htf"], color=MUTED, size=8.8, weight=700, anchor="middle")
+    doc.text(p1l_ltf.cx(2), p1l.py(15.0), t["ltf"], color=MUTED, size=8.8, weight=700, anchor="middle")
+
+    # Disrespect sub-panel: HTF full bull body closing firmly above 63, LTF one-sided bull!
+    c_disr_htf = [(26.0, 85.0, 23.0, 82.0)]
+    c_disr_ltf = [
+        (26.0, 40.0, 23.0, 38.0),
+        (38.0, 53.0, 37.0, 52.0),
+        (52.0, 64.0, 50.0, 63.0),
+        (63.0, 76.0, 62.0, 74.0),
+        (74.0, 85.0, 72.0, 82.0),
+    ]
+    doc.ob_box(p1r, -0.3, 7.4, 52.0, 63.0)
+    doc.text(686.0, p1r.py(55.5), t["poi"], color=INK, size=9.0, weight=800, anchor="end")
+    p1r_htf = Panel(378, 128, 448, 540, 1, 8, 102, pad_left=35, pad_right=35, bw=24.0)
+    p1r_ltf = Panel(492, 128, 692, 540, len(c_disr_ltf), 8, 102, pad_left=16, pad_right=16, bw=15.0)
+    doc.candles(p1r_htf, c_disr_htf)
+    doc.text(469.0, p1r.py(52.0), "→", color=BLUE, size=20.0, weight=800, anchor="middle")
+    doc.candles(p1r_ltf, c_disr_ltf)
+    doc.pill(p1r.cx(3.5), p1r.py(95.5), t["disr"], stroke=GREEN, solid=True, font_size=9.8)
+    doc.text(p1r_htf.cx(0), p1r.py(15.0), t["htf"], color=MUTED, size=8.8, weight=700, anchor="middle")
+    doc.text(p1r_ltf.cx(2), p1r.py(15.0), t["ltf"], color=MUTED, size=8.8, weight=700, anchor="middle")
+
+    # Panel 2: 3 FVG Types by Candle 3 (3 clean mini-columns inside x: 746..1404)
+    # A. Rebalance FVG (Ideal): C1(hi=36) + C2(bull 34->64) + small calm C3(lo=56, 58->61) -> C4 taps 48 -> C5 expands 78!
+    c_a = [
+        (22.0, 36.0, 20.0, 34.0),  # C1 (hi=36)
+        (34.0, 64.0, 32.5, 62.0),  # C2 (displacement)
+        (62.0, 65.0, 56.0, 59.5),  # C3 (small calm pause! lo=56 -> clean FVG 36..56!)
+        (59.5, 60.5, 46.0, 52.0),  # C4 (clean sting into FVG!)
+        (52.0, 79.0, 51.0, 77.0),  # C5 (strong continuation!)
+    ]
+    fa_b, fa_t = validate_fvg(c_a, 1, "bull", name="g38_a")
+
+    # B. Rejection FVG (Weak): C1(hi=36) + C2(bull 34->64) + big bearish C3 snapping back to lo=40 (tiny weak gap 36..40!) -> fails down!
+    c_b = [
+        (22.0, 36.0, 20.0, 34.0),  # C1 (hi=36)
+        (34.0, 64.0, 32.5, 62.0),  # C2 (displacement)
+        (62.0, 63.0, 40.5, 43.0),  # C3 (huge bear snapback! leaves tiny gap 36..40.5)
+        (43.0, 46.0, 31.0, 33.0),  # C4 (breaks right through gap)
+        (33.0, 35.0, 21.0, 23.0),  # C5 (fails)
+    ]
+    fb_b, fb_t = validate_fvg(c_b, 1, "bull", name="g38_b")
+
+    # C. Breakaway Gap (Runaway): C1(hi=32) + C2(bull 30->58) + strong expanding C3(lo=50, 56->78) -> C4/C5 run to 90 without returning!
+    c_c = [
+        (18.0, 32.0, 16.0, 30.0),  # C1 (hi=32)
+        (30.0, 58.0, 29.0, 56.0),  # C2 (displacement)
+        (56.0, 77.0, 50.0, 75.0),  # C3 (strong expansion! lo=50 -> FVG 32..50 never retested!)
+        (75.0, 84.0, 71.0, 82.0),  # C4 (runs away)
+        (82.0, 91.0, 79.0, 89.0),  # C5 (reaches DOL!)
+    ]
+    fc_b, fc_t = validate_fvg(c_c, 1, "bull", name="g38_c")
+
+    pa = Panel(746, 128, 954, 540, len(c_a), 8, 104, pad_left=18, pad_right=18, bw=15.0)
+    pb = Panel(972, 128, 1180, 540, len(c_b), 8, 104, pad_left=18, pad_right=18, bw=15.0)
+    pc = Panel(1198, 128, 1404, 540, len(c_c), 8, 104, pad_left=18, pad_right=18, bw=15.0)
+    for px in (pa, pb, pc):
+        doc.grid(px)
+    doc.add('<line x1="963" y1="134" x2="963" y2="536" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,4"/>')
+    doc.add('<line x1="1189" y1="134" x2="1189" y2="536" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="4,4"/>')
+
+    # Draw A
+    doc.fvg_box(pa, 0.2, 4.4, fa_b, fa_t, fill_opacity=0.22)
+    doc.candles(pa, c_a)
+    doc.pill(pa.cx(2.0), pa.py(97.0), t["t1"], stroke=GREEN, solid=True, font_size=9.2)
+    doc.text(pa.cx(2.0), pa.py(89.5), t["t1s"], color=MUTED, size=8.8, weight=700, anchor="middle")
+    doc.text(pa.cx(2.0), pa.py(c_a[2][1]) - 8, "C3", color=GREEN, size=9.2, weight=800, anchor="middle")
+
+    # Draw B
+    doc.fvg_box(pb, 0.2, 4.4, fb_b, fb_t, fill_opacity=0.25)
+    doc.candles(pb, c_b)
+    doc.pill(pb.cx(2.0), pb.py(97.0), t["t2"], stroke=RED, solid=True, font_size=9.2)
+    doc.text(pb.cx(2.0), pb.py(89.5), t["t2s"], color=MUTED, size=8.8, weight=700, anchor="middle")
+    doc.text(pb.cx(2.0), pb.py(c_b[2][1]) - 8, "C3", color=RED, size=9.2, weight=800, anchor="middle")
+
+    # Draw C
+    doc.fvg_box(pc, 0.2, 4.4, fc_b, fc_t, fill_opacity=0.22)
+    doc.candles(pc, c_c)
+    doc.pill(pc.cx(2.0), pc.py(97.0), t["t3"], stroke=BLUE, solid=True, font_size=9.2)
+    doc.text(pc.cx(2.0), pc.py(89.5), t["t3s"], color=MUTED, size=8.8, weight=700, anchor="middle")
+    doc.text(pc.cx(2.0), pc.py(c_c[2][1]) - 8, "C3", color=BLUE, size=9.2, weight=800, anchor="middle")
+
+    doc.baseline(36, 1404, 560)
+    doc.footer_box(36, 696, 578, t["f1"], tone="blue")
+    doc.footer_box(746, 1404, 578, t["f2"], tone="green")
+    return doc.to_svg()
+
+
 STAGE23_BUILDERS: dict[str, Callable[[str], str]] = {
     "g22_breaker_mitigation": build_g22,
     "g23_flip_propulsion": build_g23,
@@ -914,4 +1287,6 @@ STAGE23_BUILDERS: dict[str, Callable[[str], str]] = {
     "g25_bpr_fvg_continuacao": build_g25,
     "g10_irl_erl": build_g10,
     "g07_gestao_2r": build_g07,
+    "g37_framework_5_passos": build_g37,
+    "g38_candle_science_orderflow": build_g38,
 }
