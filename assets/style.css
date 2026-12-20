@@ -31,7 +31,7 @@
   .warn { border-left-color: var(--red); background: #fff5f5; }
   .tip { border-left-color: var(--green); background: #f3fbf5; }
   .note { border-left-color: var(--amber); background: #fffbea; }
-  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; margin-right: 4px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 10px; margin-right: 4px; white-space: nowrap; }
   .favor { background: #dafbe1; color: var(--green); } .contra { background: #ffebe9; color: var(--red); }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .checklist label { display: block; margin: 4px 0; cursor: pointer; }
@@ -287,7 +287,10 @@ figure img:focus-visible { outline-offset: 1px }
   nav .lang-switch { flex-wrap:wrap }
   nav { overscroll-behavior:contain }
   .checklist label { min-height:44px; padding-block:8px }
-  main { overflow-wrap:anywhere }
+  main { overflow-wrap:break-word }
+  main table { display:block; width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; overflow-wrap:normal; word-break:normal; font-size:13.5px }
+  main table th, main table td { overflow-wrap:normal; word-break:normal; padding:7px 9px; line-height:1.45 }
+  main table td:last-child { min-width:190px }
   .mobile-bar { padding-inline:8px }
   .mobile-bar .mob-title { min-width:0 }
 }
@@ -328,27 +331,27 @@ figure img:focus-visible { outline-offset: 1px }
   .path:has(a[download]) strong {grid-column:1/-1}
 }
 table.zone-times {overflow-wrap:normal;word-break:normal}
-@media (max-width:660px) {
-  .zone-times :is(th,td) {padding:6px 5px;line-height:1.45}
+table.plan-compare {overflow-wrap:normal;word-break:normal}
+@media screen and (max-width:700px) {
+  table.plan-compare th, table.plan-compare td {min-width:160px; padding:7px 9px; line-height:1.45}
+  table.plan-compare th[scope=row], table.plan-compare tr:first-child th:first-child {min-width:110px}
 }
-table.plan-compare {overflow-wrap:normal}
-@media screen and (max-width:600px) {
-  .plan-compare {border:1px solid var(--line)}
-  .plan-compare tbody {display:block}
-  .plan-compare tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .plan-compare :is(th,td) {padding:6px 8px;border:0;line-height:1.45}
-  .plan-compare tr:first-child th:first-child {position:absolute;clip-path:inset(50%);padding:0}
-  .plan-compare th[scope=row] {grid-column:1/-1;border-block:1px solid var(--line)}
-  .plan-compare tr > :last-child {border-left:1px solid var(--line)}
+table.amd {width:100%}
+table.amd th:first-child {width:23%}
+table.amd th:nth-child(2) {width:29%}
+.calc-kpi {overflow-wrap:break-word}
+@media screen and (max-width:700px) {
+  table.amd {display:block; overflow-x:auto; table-layout:auto}
+  table.amd th:first-child, table.amd th:nth-child(2) {width:auto; min-width:115px}
+  table.amd td {min-width:115px}
+  table.amd td:last-child {min-width:210px}
 }
-  table.amd {display:table;width:100%;table-layout:fixed}
-  table.amd th:first-child {width:23%}
-  table.amd th:nth-child(2) {width:29%}
-  table.amd th,table.amd td,.calc-kpi {overflow-wrap:anywhere}
-  @media(max-width:560px) {
-    table.amd th,table.amd td {padding:6px 4px}
-    table.amd th:first-child {width:31%}
-  }
+@media screen and (max-width:640px) {
+  #btn-top { width:34px; height:34px; right:10px; bottom:14px; font-size:15px; opacity:0.86 }
+  details.case-card > summary, details.example-fold > summary { padding:9px 12px; font-size:0.9rem }
+  details.case-card > :not(summary), details.example-fold > :not(summary) { margin-left:10px; margin-right:10px }
+  .study-bar { padding:8px 10px; gap:8px }
+}
 
   /* Language switcher */
   .lang-switch { display: flex; gap: 4px; margin: 0 0 10px; }
@@ -379,7 +382,7 @@ details.case-card {
 }
 details.case-card:hover { border-color: var(--blue); }
 details.case-card > summary {
-  list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  list-style: none; display: flex; flex-wrap: nowrap; align-items: center; gap: 10px;
   padding: 11px 16px; cursor: pointer; font-weight: 700; font-size: 0.97rem; line-height: 1.35;
   user-select: none;
 }
@@ -391,7 +394,7 @@ details.case-card[open] > summary::before { transform: rotate(90deg); color: var
 details.case-card[open] > summary {
   border-bottom: 1px solid var(--line); margin-bottom: 0;
 }
-details.case-card > summary .badge { margin-left: auto; }
+details.case-card > summary .badge { margin-left: auto; flex-shrink: 0; white-space: nowrap; }
 details.case-card > :not(summary) { margin-left: 16px; margin-right: 16px; }
 details.case-card > p { margin-top: 12px; margin-bottom: 8px; }
 details.case-card > figure { margin-top: 10px; margin-bottom: 14px; }
