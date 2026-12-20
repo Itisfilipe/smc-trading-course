@@ -171,7 +171,7 @@
 </details>
 
 <div class="box rule">
-  <p><strong>Busca motivos para no entrar:</strong> antes de hacer clic, pregúntate <em>“¿qué invalidaría esta lectura ahora mismo?”</em> — flujo fuerte en contra en la temporalidad menor, barrera de temporalidad mayor en el camino o liquidez intacta detrás del stop. Los tres playbooks del manual son solo ejemplos prácticos de esta lógica; entiende la base y usa la <a href="#criar-playbook">Sección 6.11</a> para armar el tuyo.</p>
+  <p><strong>Sesgo correcto, fase equivocada — el error más común:</strong> puedes acertar la dirección del día y aun así llevarte tres stops si cliqueas durante la pierna de <em>reequilibrio</em> creyendo que ya es la expansión. Antes de hacer clic, pregúntate <em>“¿en qué fase del ciclo estamos y qué invalidaría esta lectura ahora mismo?”</em> (flujo fuerte en contra en la temporalidad menor, barrera de HTF en el camino o liquidez intacta detrás del stop). Los tres playbooks del manual son solo ejemplos prácticos de esta lógica; entiende la base y usa la <a href="#criar-playbook">Sección 6.11</a> para armar el tuyo.</p>
 </div>
 
 <!-- ===================================================================== -->
@@ -180,9 +180,10 @@
 <p class="lesson">Antes de buscar entrada, asegúrate de saber quién controla la tendencia, dónde están los stops y si el precio está caro o barato.</p>
 
 <h3 id="swings">1.1 Swings y Tendencia (HH, HL, LH, LL)</h3>
+<p>Una tendencia alcista hace <strong>HH/HL</strong>; una bajista hace <strong>LH/LL</strong>. Lo que tumba a la mayoría de los traders no es eso — es <strong>marcar swings falsos</strong>, contaminando cada BOS, CHoCH y Fibonacci que viene después:</p>
 <ul>
-  <li><strong>Alcista:</strong> máximos más altos (<strong>HH</strong>) y mínimos más altos (<strong>HL</strong>). <strong>Bajista:</strong> máximos más bajos (<strong>LH</strong>) y mínimos más bajos (<strong>LL</strong>).</li>
-  <li><strong>Swing válido:</strong> se confirma al cierre de la 3ª vela (la central arriba de sus vecinas en el máximo; debajo en el mínimo). En <strong>M15/M1</strong>, exige un retroceso de <strong>al menos 3 velas aisladas</strong> (de color opuesto y sin compartir velas entre pivotes). En <strong>D1/H4</strong>, el fractal de 3 velas ya alcanza para marcar liquidez.</li>
+  <li><strong>Regla del retroceso aislado (M15/M1):</strong> un swing solo vale si el pullback tiene <strong>al menos 3 velas aisladas</strong> (de color opuesto y <strong>sin compartir velas</strong> entre pivotes consecutivos). Una velita suelta en medio de un impulso no es un swing.</li>
+  <li><strong>Temporalidad mayor (D1/H4):</strong> el fractal clásico de 3 velas (vela central arriba o debajo de sus dos vecinas) ya alcanza para marcar liquidez externa.</li>
 </ul>
 
 <details class="example-fold">
@@ -193,36 +194,39 @@
   </figure>
 </details>
 
-<h3 id="bos-choch">1.2 BOS, CHoCH y Fake BOS</h3>
-<p>Mientras el <strong>swing protegido</strong> (el mínimo que generó el último máximo roto, o viceversa) no se rompa, la tendencia sigue vigente:</p>
-<ul>
-  <li><strong>BOS (Break of Structure):</strong> cierre de <strong>cuerpo</strong> más allá del último extremo a favor de la tendencia. Confirma continuidad y mueve el swing protegido al nuevo origen.</li>
-  <li><strong>CHoCH (Change of Character):</strong> primera ruptura <em>contra</em> el swing protegido. Es solo una alerta — no confirma giro por sí sola.</li>
-  <li><strong>Giro confirmado en 3 pasos:</strong> ① el CHoCH marca un nuevo extremo (<strong>Mínimo 1</strong>); ② retroceso válido (≥ 3 velas aisladas) sin romper el origen; ③ <strong>BOS de cuerpo</strong> debajo del Mínimo 1. Si el precio rompe el origen antes del BOS, el CHoCH muere; CHoCHs para ambos lados sin BOS = lateralización.</li>
-  <li><strong>Fake BOS:</strong> la mecha perfora el nivel, pero el cuerpo cierra adentro (y la vela siguiente tampoco cierra fuera). La punta de la mecha pasa a ser la nueva referencia del próximo BOS, pero el <strong>swing protegido (CHoCH) sigue en el mismo lugar</strong>.</li>
-</ul>
+<h3 id="bos-choch">1.2 BOS, CHoCH y la Trampa de la Congestión</h3>
+<p><strong>BOS</strong> (cuerpo cerrando más allá del último extremo a favor de la tendencia) confirma continuidad y actualiza el <strong>swing protegido</strong>. <strong>CHoCH</strong> es la primera ruptura contra ese swing protegido. Hasta ahí es simple — el error caro ocurre <em>después</em> de que el CHoCH rompe.</p>
+<p><strong>Un CHoCH no confirma reversión; abre una potencial congestión (rango).</strong> Quien ya cambia de lado creyendo que la tendencia giró suele quedar triturado en la lateralización. A partir del CHoCH, solo existen <strong>tres caminos</strong>:</p>
+<ol>
+  <li><strong>Reversión confirmada (solo en el nuevo BOS):</strong> el CHoCH marca un nuevo extremo (<strong>Mínimo 1</strong>), el precio hace un pullback válido (≥ 3 velas aisladas) <em>sin romper el origen</em> y recién ahí cierra <strong>con cuerpo</strong> debajo del Mínimo 1 (nuevo <strong>BOS</strong>). Solo entonces existe la nueva tendencia.</li>
+  <li><strong>Congestión / Rango:</strong> el precio empieza a imprimir CHoCHs alternados hacia ambos lados <em>sin</em> confirmar BOS. Mientras ningún BOS de cuerpo elija lado, estás en un rango — no operes continuación.</li>
+  <li><strong>CHoCH fallido (solo sweep):</strong> antes de entregar el nuevo BOS, el precio vuelve a romper el origen del movimiento. El CHoCH fue solo una barrida de liquidez y la tendencia anterior nunca murió.</li>
+</ol>
+<p><strong>Fake BOS (mecha sin cuerpo):</strong> si solo la mecha perfora el nivel y el cuerpo cierra adentro (y la vela siguiente tampoco cierra fuera), la punta de la mecha pasa a ser la nueva referencia del próximo BOS — <strong>pero el swing protegido (CHoCH) no se mueve</strong>. Mover el CHoCH con una ruptura de mecha genera giros falsos todo el tiempo.</p>
+<p><strong>Estructura Interna × Externa (trampa clásica):</strong> dentro de un solo retroceso de M15 hasta el Discount, el precio imprime varios BOS internos a favor de la corrección. Confundir esa <em>estructura interna</em> con una reversión te hace vender directo en el Discount del HTF — hasta que el swing externo protegido rompa <em>y</em> confirme un nuevo BOS, todo lo que pase dentro de la pierna es solo corrección.</p>
 
 <div class="box note">
   <p><strong>Otros nombres en ICT:</strong> <strong>MSS</strong> es un CHoCH fuerte con desplazamiento tras un sweep; <strong>CISD</strong> es el cierre más allá de la apertura de la secuencia que buscó liquidez. Aquí lo llamamos <strong>CHoCH</strong> en el Playbook 1, <strong>MSS / CHoCH</strong> en el Playbook 2 e <strong>Inversion FVGs</strong> en el Playbook 3.</p>
 </div>
 
 <details class="example-fold">
-  <summary>Ejemplos visuales · CHoCH → Pullback → BOS y Mapa Completo de Estructura <span class="fold-tag">2 gráficos</span></summary>
+  <summary>Ejemplos visuales · CHoCH → Congestión o Reversión (BOS) y Mapa Completo <span class="fold-tag">2 gráficos</span></summary>
   <figure>
     <img src="../assets/img/es-latam/g15_choch_sem_bos.png" alt="Secuencia de giro confirmado (CHoCH, retroceso formando LH y BOS rompiendo Mínimo 1) a la izquierda frente a un CHoCH fallido rompiendo el origen HH a la derecha." width="1440" height="620" loading="lazy" decoding="async">
-    <figcaption><strong>CHoCH → Pullback → BOS × CHoCH fallido.</strong> Izquierda: la reversión solo confirma en el BOS debajo del Mínimo 1. Derecha: romper el origen HH invalida el CHoCH.</figcaption>
+    <figcaption><strong>CHoCH → Pullback → BOS × CHoCH fallido.</strong> Izquierda: la reversión solo se confirma en el nuevo BOS debajo del Mínimo 1. Derecha: romper el origen HH prueba que el CHoCH fue solo un sweep.</figcaption>
   </figure>
   <figure>
     <img src="../assets/img/es-latam/g31_estrutura_completa.png" alt="Mapa completo y continuo de estructura de mercado: BOS real, BOS confirmado en la 2ª vela, Fake BOS elevando el listón, Fake BOS como sweep de BSL, 1er CHoCH solo con mecha, congestión con múltiples CHoCHs sin BOS, retroceso LH y BOS bajista confirmando el giro." width="2200" height="920" loading="lazy" decoding="async">
-    <figcaption><strong>Mapa completo de estructura (clic para ampliar).</strong> ① BOS real; ② confirmación en la 2ª vela; ③ Fake BOS eleva la referencia sin mover el HL protegido; ④ Fake BOS como sweep; ⑤ 1er CHoCH; ⑥ múltiples CHoCHs = chop; ⑦ pullback LH; ⑧ BOS bajista confirma la tendencia.</figcaption>
+    <figcaption><strong>Mapa completo de estructura (clic para ampliar).</strong> Fíjate en ⑤ y ⑥: el 1er CHoCH abre congestión (CHoCHs alternados sin BOS = rango); la tendencia bajista solo se confirma en ⑧ cuando el nuevo BOS cierra con cuerpo.</figcaption>
   </figure>
 </details>
 
 <h3 id="bsl-ssl">1.3 Liquidez (BSL / SSL) y Extremos Fuertes × Débiles</h3>
+<p>La <strong>BSL</strong> está arriba de máximos; la <strong>SSL</strong>, debajo de mínimos. Lo que de verdad define tu objetivo y tu protección no es marcar cada máximo o mínimo, sino separar lo que es objetivo de lo que es barrera:</p>
 <ul>
-  <li><strong>BSL (Buy-Side Liquidity):</strong> stops de cortos y compras de ruptura arriba de máximos. <strong>SSL (Sell-Side Liquidity):</strong> stops de largos y ventas de ruptura debajo de mínimos.</li>
-  <li><strong>Orden de importancia:</strong> Mensual → Semanal → PDH/PDL → Sesiones (Asia, Londres, pre-mercado) → H4/M15. La liquidez de M1 solo cuenta después de que el precio ya reaccionó a un nivel mayor.</li>
-  <li><strong>Fuerte × Débil y EQH/EQL:</strong> un extremo <em>fuerte</em> generó BOS y suele ser defendido; un extremo <em>débil</em> no rompió nada y se vuelve objetivo (DOL). Los máximos y mínimos iguales (<strong>EQH/EQL</strong>) acumulan stops obvios y atraen el precio.</li>
+  <li><strong>Fuerte × Débil:</strong> un extremo <em>fuerte</em> produjo BOS y suele ser defendido (no apuestes en su contra porque sí); un extremo <em>débil</em> falló en romper estructura y se vuelve tu objetivo (DOL).</li>
+  <li><strong>EQH / EQL y líneas de tendencia (liquidez fabricada):</strong> máximos o mínimos iguales y líneas de tendencia limpias con 3+ toques no son barreras — son acumulaciones obvias de stops esperando a ser barridas.</li>
+  <li><strong>Jerarquía:</strong> Mensual → Semanal → PDH/PDL → Sesiones (Asia, Londres, pre-mercado) → H4/M15. Los máximos y mínimos de M1 solo importan <em>después</em> de que el precio tocó un nivel mayor.</li>
 </ul>
 
 <details class="example-fold">
@@ -234,11 +238,11 @@
 </details>
 
 <h3 id="sweep">1.4 Sweeps, Lectura de Velas (Respect × Disrespect) y Stop</h3>
-<p>Una sola vela de temporalidad mayor muestra lo que pasó por dentro en la temporalidad menor. Cuando el precio toca un nivel de liquidez o un POI, el cierre dice casi todo:</p>
+<p>Una vela de temporalidad mayor muestra lo que pasó por dentro en la temporalidad menor. Nunca intentes adivinar un sweep <em>antes</em> de que la vela cierre — el cierre separa rechazo de ruptura real:</p>
 <ul>
-  <li><strong>Respect (Sweep / Rechazo):</strong> una mecha larga perfora el nivel y el cuerpo <strong>cierra de vuelta adentro</strong>. Por dentro de esa mecha, la temporalidad menor ya subió, giró y empujó en contra — señal de que el nivel fue respetado.</li>
-  <li><strong>Disrespect (Ruptura real):</strong> un <strong>cuerpo lleno cierra firme más allá</strong> del nivel. En la temporalidad menor hubo flujo de un solo lado, favoreciendo continuación (o inversión de la zona).</li>
-  <li><strong>Inducement y Stop:</strong> swings internos o EQH/EQL parados justo delante de un POI real funcionan como carnada. <strong>Nunca</strong> dejes el stop pegado delante de liquidez intacta; colócalo siempre más allá del punto donde la lectura deja de tener sentido.</li>
+  <li><strong>Respect (Sweep / Rechazo):</strong> una mecha larga perfora el nivel y el cuerpo <strong>cierra de vuelta adentro</strong>. Por dentro de esa mecha, la temporalidad menor ya giró en contra. <strong>Trampa:</strong> barrer un máximo o mínimo <em>no</em> es reversión automática — si el HTF va en tendencia fuerte rumbo a un DOL más lejano, un sweep intermedio suele ser solo combustible de continuación. La reversión exige sweep en un <strong>POI de HTF o tras entregar el DOL</strong> + desplazamiento en contra.</li>
+  <li><strong>Disrespect (Ruptura real):</strong> un <strong>cuerpo lleno cierra firme más allá</strong> del nivel. Hubo flujo de un solo lado en la temporalidad menor, favoreciendo continuación (o inversión de la zona).</li>
+  <li><strong>Inducement (el error más común en el stop):</strong> swings internos o EQH/EQL parados delante de un POI real son carnada, no protección. Poner tu stop delante de liquidez intacta convierte tu stop en el objetivo del mercado.</li>
 </ul>
 
 <details class="example-fold">
@@ -254,10 +258,11 @@
 </details>
 
 <h3 id="range">1.5 Premium, Discount y OTE</h3>
-<p>Traza Fibonacci del origen (<strong>1</strong>) al extremo (<strong>0</strong>) del último BOS (el rango de la temporalidad mayor siempre manda):</p>
+<p>Vender arriba del 50% (<strong>Premium</strong>) y comprar debajo del 50% (<strong>Discount</strong>, mejor en <strong>OTE 62%–79%</strong>) es lo básico. Las tres trampas que de verdad salen caras:</p>
 <ul>
-  <li><strong>Premium (&gt; 50%):</strong> caro — busca ventas. <strong>Discount (&lt; 50%):</strong> barato — busca compras. <strong>Equilibrium (0,5):</strong> mitad del rango.</li>
-  <li><strong>OTE (62%–79% · centro 70,5%):</strong> zona de mejor riesgo-beneficio del lado correcto. Cuando el precio entrega el extremo opuesto (0), deja de perseguirlo y espera un nuevo retroceso o rango.</li>
+  <li><strong>Fibonacci en la pierna equivocada:</strong> ancla siempre en el <strong>último BOS del HTF (1 en el origen → 0 en el extremo)</strong>. Tirar Fib en un retroceso chico de M1 te engaña y te hace comprar “Discount” de M1 en pleno Premium de M15.</li>
+  <li><strong>Premium/Discount es filtro, no gatillo:</strong> no compres a ciegas solo porque tocó el 70,5% sin reacción — ni vendas contra una tendencia fuerte solo por estar en Premium. Las tendencias fuertes cerca del DOL suelen retroceder poco y <em>no te deben</em> un regreso al 50%.</li>
+  <li><strong>Rango vencido:</strong> en cuanto el precio rompe el extremo opuesto (0) y entrega el objetivo, el rango anterior murió — perseguir rupturas ahí es comprar máximos justo antes de una corrección profunda.</li>
 </ul>
 
 <details class="example-fold">
@@ -272,7 +277,7 @@
 <div class="concept-meta"><span><strong>Uso:</strong> zona de entrada (POI) del Playbook 1</span><span><strong>Refinamiento:</strong> 50% MT</span></div>
 <p>En el <strong>Playbook 1</strong> usamos una regla directa: marca la <strong>vela entera (con mechas)</strong> en el extremo que generó el <strong>CHoCH</strong> en M1, de cualquier color. En la entrada <strong>Sniper</strong> (BOS en M1), marca la última vela de <strong>color opuesto</strong> antes del BOS. Si el bloque queda demasiado grande y baja el objetivo a menos de 3R, mantén el stop detrás del bloque y mueve la orden límite al <strong>50% (MT)</strong>. <em>(En el ICT clásico el MT se mide en los cuerpos consecutivos; en el Playbook 1 usamos la vela entera por simplicidad — elige un criterio y mantén siempre el mismo.)</em></p>
 
-<p><strong>Por qué no marcar cada pullback:</strong> casi todo retroceso de tendencia forma un “OB de continuación”. En el Playbook 1, el único OB de continuación que operamos es el <strong>BOS OB de la Sniper</strong> justo después de un CHoCH limpio dentro del Discount o Premium de M15.</p>
+<p><strong>Trampas de Order Block que más stops cobran:</strong> (1) <strong>No toda última vela contraria es OB</strong> — sin desplazamiento real saliendo de ella (o sweep previo), el precio pasa de largo; (2) <strong>Un OB ya mitigado pierde fuerza</strong> — cada toque consume órdenes, así que evita operar el 2º o 3er retest de la misma caja; (3) <strong>No marques cada pullback</strong> — casi todo retroceso deja un “OB de continuación”. En el Playbook 1, el único OB de continuación que operamos es el <strong>BOS OB de la Sniper</strong> justo después de un CHoCH limpio dentro del Discount o Premium de M15.</p>
 
 <details class="example-fold">
   <summary>Ejemplo visual · OB Operativo (CHoCH × BOS Sniper) <span class="fold-tag">1 gráfico</span></summary>
@@ -313,7 +318,7 @@
   <tr><td>M15</td><td>M1 (o M2–M5)</td><td>Day trading / Precisión</td></tr>
 </table>
 
-<p><strong>Refinamiento por la reacción:</strong> no dejes orden ciega en un micro-OB escondido al fondo de una zona de M15. Espera a que el precio toque la zona, haga retroceso aislado + BOS + CHoCH en M1 y usa el OB que realmente giró el movimiento.</p>
+<p><strong>Trampa del exceso de refinamiento (saltar de temporalidades):</strong> bajar de H4 → H1 → M15 → M5 → M1 → 15s buscando un stop de 2 ticks te hace perder el 70% de los buenos movimientos sin fill y te saca por ruido mientras el HTF sigue intacto. Fija <strong>un solo par HTF/LTF</strong> y refina por la <strong>reacción</strong>: espera a que el precio toque la zona de M15, haga retroceso aislado + BOS + CHoCH en M1 y usa el OB que realmente giró el movimiento.</p>
 
 <details class="example-fold">
   <summary>Ejemplos visuales · Alineación MTF y Refinamiento por la Reacción <span class="fold-tag">2 gráficos</span></summary>
@@ -355,9 +360,9 @@
 <h3 id="ob-mapa">2.1 El Mapa del M15</h3>
 <p>Con <strong>velas cerradas</strong> en M15, define dirección, mitad del rango y objetivo antes de mirar M1:</p>
 <ol>
-  <li><strong>Dirección:</strong> marca el último BOS (tendencia confirmada) o el último CHoCH (alerta de giro).</li>
-  <li><strong>Rango (Fibonacci 1 → 0):</strong> traza del origen al fin de la pierna del último BOS — <strong>o de la propia pierna del CHoCH, si el precio acaba de girar y aún no hizo el primer BOS en la nueva dirección</strong>. Un nuevo BOS sin retroceso previo de ~50% solo estira el rango (acórtalo si pasa de 1.500 pts en WIN).</li>
-  <li><strong>Lo que realmente manda:</strong> <strong>estructura de M15 + lado correcto del 50% (Premium para venta, Discount para compra) + Order Block en M1</strong>. OBs intactos de M15, OBs intermedios o bases de Oferta/Demanda (<em>Drop-Base-Drop</em> / <em>Rally-Base-Rally</em>) en la mitad correcta sirven como confluencia extra — sin necesidad de que el precio vuelva hasta 1.0. Revisa H4/D1 solo para no chocar de frente con una barrera mayor.</li>
+  <li><strong>Dirección:</strong> marca el último BOS (tendencia confirmada) o el último CHoCH (recuerda: tras un CHoCH sin nuevo BOS, el M15 todavía puede lateralizar).</li>
+  <li><strong>Rango (Fibonacci 1 → 0) — cuándo <em>no</em> redibujar:</strong> traza del origen al fin de la pierna del último BOS (o de la pierna del CHoCH, si acaba de girar y aún no hubo el primer BOS en la nueva dirección). <strong>Error clásico:</strong> un nuevo BOS <em>sin</em> retroceso previo de ~50% <strong>no</strong> reinicia el rango — solo estira la punta 0; redibujarlo antes de tiempo mueve el 50% al lugar equivocado (acórtalo solo si la pierna pasa de 1.500 pts en WIN).</li>
+  <li><strong>Lo que realmente manda:</strong> <strong>estructura de M15 + lado correcto del 50% + Order Block en M1</strong>. Una vela de reacción en M15 <em>no es entrada</em> — solo te da permiso para bajar a M1. OBs intactos de M15, OBs intermedios o bases de Oferta/Demanda (<em>Drop-Base-Drop</em> / <em>Rally-Base-Rally</em>) en la mitad correcta dan precisión extra sin tener que tocar 1.0. Revisa H4/D1 solo para no chocar de frente con una barrera mayor.</li>
 </ol>
 
 <details class="example-fold">
@@ -413,7 +418,7 @@
 <h3 id="ob-ordem">2.3 Orden, Stop, Objetivo y Gestión</h3>
 <ul>
   <li><strong>Orden:</strong> límite 2–3 ticks delante del OB. Si el OB es demasiado grande (&lt; 3R al objetivo), mantén el stop estructural detrás del bloque y mueve la entrada al <strong>50% MT</strong> (recuperando ≥ 3R).</li>
-  <li><strong>Stop y Objetivo:</strong> stop 3 ticks más allá del extremo/OB y detrás de cualquier liquidez pegada; exige <strong>≥ 3R libres</strong> hasta la primera barrera real (jamás achiques el stop artificialmente).</li>
+  <li><strong>Stop y Objetivo (nunca fabriques 3R):</strong> stop 3 ticks más allá del extremo/OB y detrás de cualquier liquidez pegada; exige <strong>≥ 3R libres</strong> hasta la primera barrera real. Si no da 3R, mueve la <em>entrada</em> al 50% MT o descarta el trade — <strong>nunca</strong> aprietes el stop dentro del OB solo para que cierre la cuenta.</li>
   <li><strong>Gestión:</strong> calcula contratos en la <a href="#kit-calc">Calculadora</a> y programa BE automático en <strong>+1,5R</strong> antes de enviar la orden.</li>
 </ul>
 
@@ -590,7 +595,8 @@
 <ul>
   <li><strong>Una vela en HTF son varios FVGs en LTF:</strong> una vela fuerte en temporalidad mayor es una seguidilla de FVGs respetados en temporalidad menor. Una mecha larga de rechazo (<strong>Respect</strong>) muestra que ya hubo giro allí adentro; un cuerpo lleno cerrando más allá del gap (<strong>Disrespect</strong>) invalida el FVG y abre espacio para inversión.</li>
   <li><strong>No todo FVG es igual — mira la vela 3:</strong> (1) <strong>Reequilibrio (ideal):</strong> vela 3 calma/chica deja un gap limpio para retesteo; (2) <strong>Rechazo (débil):</strong> vela 3 contraria ya se come casi todo el gap; (3) <strong>Breakaway Gap (fuga):</strong> vela 3 de expansión fuerte acelerando directo al objetivo — rara vez vuelve a llenarse, así que no te quedes esperando una orden límite profunda ahí.</li>
-  <li><strong>Defensa y uso único:</strong> mecha respetando el CE (o perforando y cerrando fuera) mantiene la zona viva si reacciona en 1–2 velas (3–4 velas atrapadas adentro = chop); un cuerpo cerrado más allá del borde opuesto invalida el gap. Todo FVG es de uso único.</li>
+  <li><strong>FVGs apilados (¿cuál aguanta?) y el mito de “todo gap se cierra”:</strong> cuando un solo impulso deja 2–3 FVGs apilados, colgar una orden a ciegas en el primero casi siempre te saca en stop hasta el gap más profundo. Trata toda la pila como una sola zona: prioriza el FVG en <strong>Discount/Premium</strong> o superpuesto a un OB/Breaker, o espera confirmación en LTF. Y recuerda: <strong>el mercado no está obligado a llenar cada FVG</strong> — operar contra tendencia apostando al “cierre del gap atrás” es una trampa clásica en días de Breakaway Gap.</li>
+  <li><strong>Defensa por precio, tiempo y uso único:</strong> una mecha respetando el CE mantiene la zona viva <em>siempre que reaccione rápido (1–2 velas)</em> — si el precio pasa 3–4 velas atascado dentro del gap, la urgencia desapareció aunque no rompa el borde. Un cuerpo cerrado más allá del borde opuesto invalida el gap; todo FVG es de uso único.</li>
 </ul>
 
 <details class="example-fold">
@@ -618,7 +624,7 @@
 <ul>
   <li><strong>Order Flow Leg × Liquidity Leg:</strong> una pierna que deja <strong>FVG</strong> (<em>Order Flow Leg</em>) crea una zona de valor justo a mitad de camino — por eso el precio suele rechazar ahí sin necesidad de volver más allá del origen (lo que define tu <strong>stop</strong>). Cuando aparece un <em>nuevo</em> FVG a favor más allá de tu entrada, el precio pierde el motivo para regresar y ya tienes base para mover a <strong>breakeven</strong>. En cambio, una pierna superpuesta <em>sin FVG</em> (<em>Liquidity Leg</em>) no tiene zona de equilibrio en el medio y tiende a barrer el swing extremo antes de seguir.</li>
   <li><strong>Inducement (falso “CHoCH” antes del FVG):</strong> cuando el precio rompe un mínimo interno justo arriba de un FVG intacto, muchas veces solo está limpiando stops antes de defender el CE y seguir la tendencia original.</li>
-  <li><strong id="poi">POI Relevante (3 ingredientes):</strong> ① barrió liquidez; ② salió con desplazamiento dejando FVG; ③ rompió estructura (BOS/CHoCH). Dentro de la pierna, el 1er FVG (<strong>1ª Línea de Defensa</strong>) funciona mejor cuando se superpone a un OB/Breaker o está cerca del objetivo; fuera de eso, prefiere zonas más profundas arriba del origen (<strong>Última Línea de Defensa</strong>). Los buenos POIs reaccionan ya en el <strong>1er toque</strong>.</li>
+  <li><strong id="poi">POI Relevante (3 ingredientes) y 1ª vs. Última Línea:</strong> ① barrió liquidez; ② salió con desplazamiento dejando FVG; ③ rompió estructura. <strong>Cuidado con el 1er FVG de la pierna (1ª Línea de Defensa):</strong> solo, suele ser barrido como inducement; confía en él únicamente cuando se superpone a un OB/Breaker o el objetivo (DOL) está muy cerca — fuera de eso, espera zonas más profundas arriba del origen (<strong>Última Línea de Defensa</strong>). Los buenos POIs reaccionan en el <strong>1er toque</strong>.</li>
 </ul>
 
 <details class="example-fold">
@@ -640,7 +646,7 @@
 <h3 id="bb">3.3 Breaker Block (BB), Unicorn y Área de Valor Justo</h3>
 <div class="concept-meta"><span><strong>Señal:</strong> Sweep (B &gt; H) + ruptura del pivote A</span><span><strong>Confluencia:</strong> BB + FVG (Unicorn)</span></div>
 <p><strong>Secuencia H → A → B → C:</strong> a la baja, el precio hace techo <strong>H</strong>, corrige hasta <strong>A</strong>, barre H haciendo <strong>B &gt; H</strong> y cae rompiendo <strong>A</strong> hasta <strong>C</strong>. El bloque en <strong>A</strong> que no aguantó la subida se vuelve <strong>Breaker Block</strong> de resistencia en el retest (al alza es el espejo: <code>B &lt; L</code> antes de romper <code>A</code>). Si <code>B</code> <em>no</em> barre <code>H</code>, es un <strong>Mitigation Block</strong>.</p>
-<p>En la práctica, OB, Breaker y Mitigation son variaciones de la misma idea: una franja donde compradores y vendedores negociaron antes de que el precio se dispare para un lado — la diferencia del Breaker es el combustible extra de la barrida de liquidez. Cuando el desplazamiento que rompe <strong>A</strong> deja un <strong>FVG</strong> encima del <strong>BB</strong>, tenemos el <strong>Unicorn</strong>.</p>
+<p>En la práctica, OB, Breaker y Mitigation son variaciones de la misma idea: una franja donde compradores y vendedores negociaron antes de que el precio se dispare para un lado. El <strong>Breaker</strong> tiene más fuerza justamente porque la barrida (<code>B &gt; H</code>) atrapó a traders de ruptura que ahora tienen que salir en stop en el regreso a <strong>A</strong>. Cuando el desplazamiento que rompe <strong>A</strong> deja un <strong>FVG</strong> encima del <strong>BB</strong>, tenemos el <strong>Unicorn</strong>.</p>
 
 <details class="example-fold">
   <summary>Ejemplo visual · Breaker Block (BB) × Mitigation Block (MB) <span class="fold-tag">1 gráfico</span></summary>
@@ -651,7 +657,7 @@
 </details>
 
 <h3 id="sessoes">3.4 Sesiones, Killzones y Calendario Económico</h3>
-<p>El horario define la volatilidad: el <strong>calendario económico</strong> muestra qué días tienen más chance de expandir, y las <strong>Killzones</strong> concentran el volumen intradía. Deja el gráfico en el huso nativo del activo (<code>America/New_York</code> para NQ/ES/FX; BRT para WIN) y quédate fuera a la hora de <strong>CPI, NFP y FOMC</strong>.</p>
+<p><strong>La trampa del horario muerto:</strong> un patrón de manual de MSS + FVG a las <code>12:15 ET</code> (almuerzo de NY) se ve exactamente igual en el gráfico que un setup a las <code>09:45 ET</code>, pero sin flujo institucional detrás falla mucho más. El <strong>calendario económico</strong> muestra qué días expanden y las <strong>Killzones</strong> concentran el volumen intradía. Deja el gráfico en el huso nativo (<code>America/New_York</code> para NQ/ES/FX; BRT para WIN) y quédate fuera en <strong>CPI, NFP y FOMC</strong>.</p>
 
 <table class="zone-times">
   <tr><th scope="col">Sesión / Killzone</th><th scope="col">Forex / Global (ET)</th><th scope="col">Índices EE. UU. · NQ/ES (ET)</th><th scope="col">Papel típico</th></tr>
@@ -662,7 +668,7 @@
 </table>
 
 <h3 id="smt">3.5 Divergencia SMT y Estudio Top-Down Real</h3>
-<p>Cuando activos correlacionados (<strong>NQ × ES × YM</strong> o <strong>EUR/USD × GBP/USD</strong>) llegan a un <strong>POI de HTF</strong> y uno barre el extremo mientras el otro no logra hacerlo (<em>siempre por las mechas</em>), aparece una <strong>divergencia SMT</strong>. Úsala solo como refuerzo dentro de una zona activa: en compras, prefiere el activo más fuerte (aguantó arriba del mínimo); en ventas, el más débil (falló en el máximo).</p>
+<p>Cuando activos correlacionados (<strong>NQ × ES × YM</strong> o <strong>EUR/USD × GBP/USD</strong>) llegan a un <strong>POI de HTF</strong> y uno barre el extremo mientras el otro falla (<em>siempre por las mechas</em>), aparece una <strong>divergencia SMT</strong>. <strong>Error clásico:</strong> operar una SMT aleatoria en medio de la nada — solo tiene valor dentro de una zona de HTF activa. En compras, prefiere el activo más fuerte (aguantó arriba del mínimo); en ventas, el más débil (falló en el máximo).</p>
 
 <details class="example-fold">
   <summary>Ejemplos visuales · Divergencia SMT y Estudio Real Top-Down (CME NQ · H4 → M15 → M1) <span class="fold-tag">2 gráficos · 1 real</span></summary>
@@ -705,7 +711,7 @@
 <ul>
   <li><strong>Orden y Stop:</strong> límite en el borde del FVG / cruce BB+FVG (o CE 50% si es ancho). Stop conservador más allá del extremo del sweep (o más allá del BB/FVG si no hay EQL/EQH pegado detrás).</li>
   <li><strong>Objetivo y BE:</strong> mínimo <strong>+2R</strong> (rango 2R–3R) antes del DOL; BE en <strong>+1R</strong> o tras el 1er BOS/nuevo FVG en LTF.</li>
-  <li><strong>4 Vetos:</strong> (1) sin sweep real o POI, probablemente es solo inducement; (2) ruptura lenta sin FVG muestra falta de fuerza; (3) no compres en Premium (ni vendas en Discount) post-MSS; (4) evita almuerzo de NY (<code>12:00–13:30 ET</code>), viernes a la tarde y noticias.</li>
+  <li><strong>4 Vetos (las trampas del Modelo 2022):</strong> (1) <strong>¿sweep de qué?</strong> barrer un mínimo interno cualquiera en medio del rango sin tocar un POI de HTF ni liquidez de sesión es inducement, no Modelo 2022; (2) ruptura lenta sin FVG = falta de urgencia; (3) <strong>MSS tardío:</strong> si el desplazamiento ya recorrió casi todo el camino al DOL (o solo dejó FVG en Premium en una compra), el trade ya pasó — no persigas con &lt; 2R restantes; (4) evita almuerzo de NY (<code>12:00–13:30 ET</code>), viernes por la tarde y noticias.</li>
 </ul>
 
 <h3 id="ict2022-checklist">4.3 Checklist del Playbook 2 (Modelo ICT 2022)</h3>
@@ -751,7 +757,7 @@
 
 <h3 id="ifvg">5.1 Inversion FVG (iFVG)</h3>
 <div class="concept-meta"><span><strong>Uso:</strong> cambio de lado</span><span><strong>Confirmación:</strong> cuerpo cerrado más allá de toda la franja</span></div>
-<p>Cuando una vela <strong>cierra con el cuerpo entero del otro lado de un FVG</strong> (Disrespect completo), el gap cambia de papel y se vuelve un <strong>Inversion FVG (iFVG)</strong> — lo que era resistencia pasa a ser soporte y viceversa. Después de un sweep o toque en POI, ese cierre es la señal más rápida de que el control cambió de manos.</p>
+<p>Cuando una vela <strong>cierra con el cuerpo entero del otro lado de un FVG</strong> (Disrespect completo), el gap cambia de papel y se vuelve un <strong>Inversion FVG (iFVG)</strong> — lo que era resistencia pasa a ser soporte y viceversa. <strong>Trampa:</strong> un micro-FVG roto en medio de una consolidación no vale nada. El iFVG solo tiene ventaja real cuando invierte <strong>justo después de un sweep de liquidez o reacción en un POI de HTF</strong>, probando que quienes defendían esa zona acaban de perder el control.</p>
 
 <details class="example-fold">
   <summary>Ejemplo visual · Formación del Inversion FVG (Alcista × Bajista) <span class="fold-tag">1 gráfico</span></summary>
@@ -785,11 +791,11 @@
   <li><strong>Liquidity Void:</strong> estirón direccional veloz con múltiples FVGs apilados — no intentes adivinar techo/piso en contra.</li>
   <li><strong>Volume Imbalance (VI):</strong> pequeño salto entre cierre y apertura adyacentes (con mechas solapadas) — nivel sensible intradía.</li>
   <li><strong>Vacuum Block:</strong> gap por choque súbito de liquidez (Payroll/CPI o reapertura).</li>
-  <li><strong>NDOG / NWOG:</strong> gap de apertura diario (<code>17:00–18:00 ET</code>) y semanal (viernes <code>17:00</code> → domingo <code>18:00 ET</code>). Los últimos 5 NWOGs suelen frenar o atraer al precio en CME.</li>
+  <li><strong>NDOG / NWOG:</strong> gap de apertura diario (<code>17:00–18:00 ET</code>) y semanal (viernes <code>17:00</code> → domingo <code>18:00 ET</code>). Los últimos 5 NWOGs actúan tanto de imanes como de <strong>muros</strong> — entrar de frente a un NWOG abierto antes de +1R suele frenar el trade en seco.</li>
 </ul>
 
 <h3 id="amd">5.4 AMD (Power of Three) y Market Maker Model</h3>
-<p><strong>AMD / PO3</strong> conecta horario, liquidez y forma de la vela: <strong>Acumulación</strong> (rango formando BSL/SSL) → <strong>Manipulación / Judas Swing</strong> (falsa ruptura cerca de <code>00:00</code> o <code>09:30 ET</code>) → <strong>Distribución</strong> (expansión hasta el lado opuesto). En velas: <strong>OLHC</strong> al alza y <strong>OHLC</strong> a la baja. Dentro del ciclo IRL ↔ ERL de una temporalidad mayor, esto forma el <strong>Market Maker Model (MMXM)</strong>: consolidación → caída al POI de HTF → reversión (CHoCH/iFVG) → vuelta limpiando la liquidez que quedó en el camino.</p>
+<p><strong>AMD / PO3</strong> conecta horario, liquidez y forma de la vela: <strong>Acumulación</strong> (rango formando BSL/SSL) → <strong>Manipulación / Judas Swing</strong> (falsa ruptura cerca de <code>00:00</code> o <code>09:30 ET</code>) → <strong>Distribución</strong> (expansión al lado opuesto). En velas: <strong>OLHC</strong> al alza y <strong>OHLC</strong> a la baja. <strong>Dos trampas:</strong> (1) no intentes adivinar la punta exacta del Judas Swing — esperar a que el precio recupere la apertura confirma que la manipulación terminó; (2) el AMD falla cuando el rango del día <em>ya se gastó</em> (si Londres ya expandió y entregó PDH/PDL, NY tiende a lateralizar o revertir). Encajado en el ciclo IRL ↔ ERL de una temporalidad mayor, dibuja el <strong>Market Maker Model (MMXM)</strong>: consolidación → caída al POI de HTF → reversión (CHoCH/iFVG) → vuelta limpiando la liquidez que quedó en el camino.</p>
 
 <details class="example-fold">
   <summary>Ejemplo visual · Ciclo AMD Intradía (Asia → Londres → NY) <span class="fold-tag">1 gráfico</span></summary>
@@ -912,8 +918,8 @@
 
 <h3 id="fvg-gestao">6.6 Filtros de Camino, Gestión 2R y Casos Especiales</h3>
 <ul>
-  <li><strong>Cero barrera antes de +1R:</strong> apertura sin vencer, NWOG o POI contrario de 15m/H4 (últimas 3 sesiones) ubicado &lt; +1R = <strong>omite el trade</strong>. Exige DOL libre ≥ +2R.</li>
-  <li><strong>Stop, BE y Objetivo:</strong> stop estrictamente <em>fuera</em> del borde lejano del FVG defendido y extremo barrido (+ buffer); <strong>BE (+1–2 ticks) en +1R</strong>; salida total en <strong>+2R</strong> (máx. 2 trades/día; corte en 2 stops o 1 ganancia llena).</li>
+  <li><strong>Cero barrera antes de +1R (el filtro más fuerte del Playbook 3):</strong> un gatillo de manual en M1 que entra de frente a una apertura sin vencer, NWOG o POI contrario de 15m/H4 (últimas 3 sesiones) ubicado a &lt; +1R suele devolverse antes siquiera de que armes BE — <strong>omite el trade</strong>. Exige DOL libre ≥ +2R.</li>
+  <li><strong>Stop fuera del FVG, BE y Objetivo:</strong> meter el stop <em>dentro</em> del FVG o pegado a una apertura para subir el lotaje garantiza que una mecha normal al CE te saque antes de que el trade corra +2R sin ti. Déjalo siempre fuera del borde lejano del FVG defendido y del extremo barrido (+ buffer); <strong>BE (+1–2 ticks) en +1R</strong>; salida total en <strong>+2R</strong> (máx. 2 trades/día; corte en 2 stops o 1 ganancia llena).</li>
   <li><strong>Casos especiales:</strong> <strong>Noticias (08:30):</strong> opera solo tras cerrar la vela del dato (retest/iFVG del FVG de la noticia); <strong>ATH:</strong> nunca vendas techo a ciegas — opera iFVG de pullbacks o quédate fuera en chop; <strong>Macros (xx:50–xx:10):</strong> referencia de aceleración, no dirección aislada.</li>
 </ul>
 
