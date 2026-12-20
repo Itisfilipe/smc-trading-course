@@ -2,7 +2,7 @@
 
 SMC / ICT   ·   ES-LATAM   ·   A.1
 
-Para estudio y simulación. SMC/ICT es un framework de análisis — calibra horarios, buffers y límites a tu mercado (Playbook 1: B3 IND/WIN BRT; Playbook 2: CME NQ/MNQ ET).
+Para estudio y simulación. SMC/ICT es un framework de análisis — calibra horarios, buffers y límites a tu mercado (Playbook 1: B3 IND/WIN BRT; Playbook 2: ICT 2022 Universal; Playbook 3: CME NQ/MNQ ET).
 
 - **Fecha**  …
 - **Zona horaria**  …
@@ -58,7 +58,7 @@ Indica los límites en la moneda de la cuenta. Incluye los costos y el margen de
 
 ## 5. El método por escrito
 
-Copia el checklist de tu método (OB o FVG/iFVG) y escribe, con tus propias palabras, dónde entras, dónde va el stop, cuál es el objetivo y cuándo mueves a breakeven.
+Copia el checklist de tu método (OB, ICT 2022 o FVG/iFVG) y escribe, con tus propias palabras, dónde entras, dónde va el stop, cuál es el objetivo y cuándo mueves a breakeven.
 
 - **Contexto y zona**  …
 - **Gatillo y entrada**  …

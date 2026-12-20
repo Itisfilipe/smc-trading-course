@@ -178,7 +178,7 @@ G23_TEXT = {
         "parent": "OB padre (soporte original)",
         "pb_lbl": "PB · MT 50%",
         "f1": "La reacción en la oferta crea un nuevo OB; cuando el precio rompe la oferta arriba, el 1º retest en el Flip es gatillo.",
-        "f2": "El retroceso aislado toca el OB padre y dispara BOS: el 50% (MT) del PB suele defender el siguiente recuo.",
+        "f2": "El retroceso aislado toca el OB padre y dispara BOS: el 50% (MT) del PB suele defender el siguiente retroceso.",
     },
 }
 
@@ -623,7 +623,7 @@ G25_TEXT = {
         "irl_ok": "IRL respeitado",
         "fvg_c": "FVG cont. (CE)",
         "ent_dn": "Entrada (fecha abaixo)",
-        "f1": "No iFVG entra-se no fechamento da inversão; no BPR espera-se o reteste na interseção dos dois gaps.",
+        "f1": "O iFVG pode acionar no fechamento da inversão (Playbook 3) ou no reteste; no BPR, espere sempre o reteste na interseção.",
         "f2": "O IRL segura sem inverter, o pullback isolado + BOS cria novo FVG e o 1º reteste gera entrada.",
     },
     "en-us": {
@@ -637,7 +637,7 @@ G25_TEXT = {
         "irl_ok": "IRL respected",
         "fvg_c": "Cont. FVG (CE)",
         "ent_dn": "Entry (closes below)",
-        "f1": "With an iFVG you execute on the inversion close; with a BPR you wait for the retest of the overlap.",
+        "f1": "An iFVG can trigger on the inversion close (Playbook 3) or on retest; on a BPR, always wait for the overlap retest.",
         "f2": "IRL holds without inverting, the isolated pullback + BOS prints a fresh FVG, and the first retest triggers entry.",
     },
     "es-latam": {
@@ -651,7 +651,7 @@ G25_TEXT = {
         "irl_ok": "IRL respetado",
         "fvg_c": "FVG cont. (CE)",
         "ent_dn": "Entrada (cierra debajo)",
-        "f1": "En el iFVG se entra al cierre de la inversión; en el BPR se espera el retest en la intersección.",
+        "f1": "El iFVG puede operarse al cierre de la inversión (Playbook 3) o en retest; en el BPR, espera siempre el retest del cruce.",
         "f2": "El IRL defiende sin invertirse, el retroceso aislado + BOS crea un nuevo FVG y el 1º retest da gatillo.",
     },
 }

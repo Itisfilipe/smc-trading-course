@@ -469,36 +469,36 @@ def build_f08(loc: str) -> str:
 # ============================================================================
 F09_TEXT = {
     "pt-br": {
-        "title": "OB Muito Grande: Refinamento no MT (50% do Corpo)",
-        "sub": "Quando a borda do OB deixa o stop caro demais (abaixo de 3R), posicione a entrada no meio do corpo (MT) após o CHoCH",
+        "title": "OB Muito Grande: Refinamento no MT (50% da Vela)",
+        "sub": "Quando a borda do OB deixa o stop caro demais (abaixo de 3R), posicione a entrada nos 50% da vela inteira (MT) após o CHoCH",
         "p1": "1. OB de Baixa Grande · Venda no MT (50%)",
         "p2": "2. OB de Alta Grande · Compra no MT (50%)",
         "mt": "MT · 50%",
         "stop": "Stop -1R",
         "tp": "Alvo ≥ +3R",
-        "f1": "Entrar no MT (50% do corpo) encurta o stop estrutural e recupera a relação risco/retorno ≥ 3R.",
+        "f1": "Entrar nos 50% da vela inteira (MT no Playbook 1) corta o stop estrutural pela metade e recupera ≥ 3R.",
         "f2": "Aceite perder alguns toques rasos na borda em troca de um stop curto e assimetria limpa.",
     },
     "en-us": {
-        "title": "Oversized Order Block: Refining Entry at MT (50% Body)",
-        "sub": "When the OB edge makes the stop too wide (< 3R), shift the limit order to the 50% Mean Threshold after the CHoCH",
+        "title": "Oversized Order Block: Refining Entry at 50% MT (Full Candle)",
+        "sub": "When the OB edge makes the stop too wide (< 3R), shift the limit order to the 50% midpoint of the full OB candle after the CHoCH",
         "p1": "1. Oversized Bearish OB · Short at MT (50%)",
         "p2": "2. Oversized Bullish OB · Long at MT (50%)",
         "mt": "MT · 50%",
         "stop": "Stop -1R",
         "tp": "Target ≥ +3R",
-        "f1": "Entering at 50% MT cuts your structural stop in half and restores ≥ 3R asymmetry.",
+        "f1": "Entering at 50% MT (full operational candle in Playbook 1) cuts your structural stop in half and restores ≥ 3R.",
         "f2": "Accept missing occasional shallow edge taps in exchange for a tight stop and clean R:R.",
     },
     "es-latam": {
-        "title": "OB Muy Grande: Refinamiento en el MT (50% del Cuerpo)",
-        "sub": "Cuando el borde del OB encarece el stop (< 3R), mueve la orden límite al 50% del cuerpo (MT) tras el CHoCH",
+        "title": "OB Muy Grande: Refinamiento en el MT (50% de la Vela)",
+        "sub": "Cuando el borde del OB encarece el stop (< 3R), mueve la orden límite al 50% de la vela completa (MT) tras el CHoCH",
         "p1": "1. OB Bajista Grande · Venta en MT (50%)",
         "p2": "2. OB Alcista Grande · Compra en MT (50%)",
         "mt": "MT · 50%",
         "stop": "Stop -1R",
         "tp": "Objetivo ≥ +3R",
-        "f1": "Entrar en el MT (50%) acorta el stop estructural y recupera una asimetría ≥ 3R.",
+        "f1": "Entrar en el 50% de la vela completa (MT en Playbook 1) acorta el stop estructural a la mitad y recupera ≥ 3R.",
         "f2": "Acepta perder algunos toques superficiales en el borde a cambio de un stop corto y limpio.",
     },
 }
@@ -528,8 +528,8 @@ def build_f09(loc: str) -> str:
 
     p1 = Panel(36, 128, 616, 514, len(c1), 10, 96)
     doc.grid(p1)
-    mt1 = (c1[8][0] + c1[8][3]) / 2.0
-    doc.ob_box(p1, 8, 15.6, c1[8][0], c1[8][3])
+    mt1 = (c1[8][2] + c1[8][1]) / 2.0
+    doc.ob_box(p1, 8, 15.6, c1[8][2], c1[8][1])
     p_stop1 = c1[8][1] + 2.5
     R1 = p_stop1 - mt1
     doc.rr_box(p1, 15.0, 19.3, mt1, p_stop1, mt1 - 3.0 * R1, lbl_entry=t["mt"], lbl_stop=t["stop"], lbl_target=t["tp"])
@@ -553,8 +553,8 @@ def build_f09(loc: str) -> str:
 
     p2 = Panel(746, 128, 1324, 514, len(c2), 4, 90)
     doc.grid(p2)
-    mt2 = (c2[8][0] + c2[8][3]) / 2.0
-    doc.ob_box(p2, 8, 15.6, c2[8][3], c2[8][0])
+    mt2 = (c2[8][2] + c2[8][1]) / 2.0
+    doc.ob_box(p2, 8, 15.6, c2[8][2], c2[8][1])
     p_stop2 = c2[8][2] - 2.5
     R2 = mt2 - p_stop2
     doc.rr_box(p2, 15.0, 19.3, mt2, p_stop2, mt2 + 3.0 * R2, lbl_entry=t["mt"], lbl_stop=t["stop"], lbl_target=t["tp"])
