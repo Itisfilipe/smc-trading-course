@@ -5,7 +5,7 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Manual de SMC / ICT — Estructura, Liquidez, PD Arrays y Ejecución</title>
-<meta name="description" content="Manual completo y autocontenido de Smart Money Concepts (SMC) e ICT: estructura de mercado, liquidez, Order Blocks, FVG, iFVG, Breaker, AMD, tres playbooks progresivos (Básico WIN, Intermedio ICT 2022 y Avanzado NQ) con 23 gráficos reales y Kit del Trader interactivo.">
+<meta name="description" content="Manual completo y autocontenido de Smart Money Concepts (SMC) e ICT: estructura de mercado, liquidez, Order Blocks, FVG, iFVG, Breaker, AMD, tres playbooks progresivos (Básico WIN, Intermedio ICT 2022 y Avanzado NQ) con 27 gráficos reales y Kit del Trader interactivo.">
 <link rel="alternate" hreflang="pt-BR" href="https://itisfilipe.github.io/smc-trading-course/pt-br/">
 <link rel="alternate" hreflang="en-US" href="https://itisfilipe.github.io/smc-trading-course/en-us/">
 <link rel="alternate" hreflang="es-419" href="https://itisfilipe.github.io/smc-trading-course/es-latam/">
@@ -230,7 +230,7 @@
 <p>Una tendencia alcista hace <strong>HH/HL</strong>; una bajista hace <strong>LH/LL</strong>. Lo que tumba a la mayoría de los traders no es eso — es <strong>marcar swings falsos</strong>, contaminando cada BOS, CHoCH y Fibonacci que viene después:</p>
 <ul>
   <li><strong>Fractal de 3 velas (regla general SMC/ICT):</strong> una vela central más alta o más baja que sus dos vecinas marca un swing en cualquier temporalidad (en D1/H4 ya alcanza para liquidez externa).</li>
-  <li><strong>Filtro del retroceso aislado (Playbook 1 · M15/M1):</strong> para cortar ruido intradía, el Playbook 1 exige que el pullback tenga <strong>al menos 3 velas aisladas</strong> (de color opuesto y <strong>sin compartir velas</strong> entre pivotes consecutivos). Una velita suelta en medio de un impulso no cuenta como swing estructural en ese modelo.</li>
+  <li><strong>Filtro del retroceso aislado (Playbook 1 · M15/M1):</strong> para cortar ruido intradía, el Playbook 1 exige que el pullback tenga <strong>al menos 3 velas aisladas</strong> (incluyendo al menos 1 de color opuesto y <strong>sin compartir velas</strong> entre pivotes consecutivos). Una velita suelta en medio de un impulso no cuenta como swing estructural en ese modelo.</li>
 </ul>
 
 <details class="example-fold">
@@ -289,10 +289,10 @@
 </details>
 
 <h3 id="sweep">1.4 Sweeps, Lectura de Velas (Respect × Disrespect) y Stop</h3>
-<p>Una vela de temporalidad mayor muestra lo que pasó por dentro en la temporalidad menor. Nunca intentes adivinar un sweep <em>antes</em> de que la vela cierre — el cierre separa rechazo de ruptura real:</p>
+<p>Cada vela de temporalidad mayor es el <strong>resumen</strong> (en OHLC) de una secuencia de velas en temporalidad menor. No muestra el recorrido exacto por dentro, pero el <strong>cierre</strong> da una pista fuerte de rechazo o aceptación en ese nivel — por eso nunca intentes adivinar un sweep <em>antes</em> de que la vela cierre:</p>
 <ul>
-  <li><strong>Respect (Sweep / Rechazo):</strong> una mecha larga perfora el nivel y el cuerpo <strong>cierra de vuelta adentro</strong>. Por dentro de esa mecha, la temporalidad menor ya giró en contra. <strong>Trampa:</strong> barrer un máximo o mínimo <em>no</em> es reversión automática — si el HTF va en tendencia fuerte rumbo a un DOL más lejano, un sweep intermedio suele ser solo combustible de continuación. La reversión exige sweep en un <strong>POI de HTF o tras entregar el DOL</strong> + desplazamiento en contra.</li>
-  <li><strong>Disrespect (Ruptura real):</strong> un <strong>cuerpo lleno cierra firme más allá</strong> del nivel. Hubo flujo de un solo lado en la temporalidad menor, favoreciendo continuación (o inversión de la zona).</li>
+  <li><strong>Respect (Sweep / Rechazo):</strong> una mecha larga perfora el nivel y el cuerpo <strong>cierra de vuelta adentro</strong> — señal típica de rechazo (y a menudo de giro) en la temporalidad menor. <strong>Trampa:</strong> barrer un máximo o mínimo <em>no</em> es reversión automática — si el HTF va en tendencia fuerte rumbo a un DOL más lejano, un sweep intermedio suele ser solo combustible de continuación. La reversión exige sweep en un <strong>POI de HTF o tras entregar el DOL</strong> + desplazamiento en contra.</li>
+  <li><strong>Disrespect (Ruptura real):</strong> un <strong>cuerpo lleno cierra firme más allá</strong> del nivel — señal de aceptación y flujo dominante hacia ese lado en la temporalidad menor, favoreciendo continuación (o inversión de la zona).</li>
   <li><strong>Inducement (el error más común en el stop):</strong> swings internos o EQH/EQL parados delante de un POI real son carnada, no protección. Poner tu stop delante de liquidez intacta convierte tu stop en el objetivo del mercado.</li>
 </ul>
 
@@ -369,7 +369,7 @@
   <tr><td>M15</td><td>M1 (o M2–M5)</td><td>Day trading / Precisión</td></tr>
 </table>
 
-<p><strong>Trampa del exceso de refinamiento (saltar de temporalidades):</strong> bajar de H4 → H1 → M15 → M5 → M1 → 15s buscando un stop de 2 ticks te hace perder el 70% de los buenos movimientos sin fill y te saca por ruido mientras el HTF sigue intacto. Fija <strong>un solo par HTF/LTF</strong> y refina por la <strong>reacción</strong>: espera a que el precio llegue a la zona de M15 (con retroceso aislado y BOS hacia ella), imprima un <strong>CHoCH a favor en M1</strong> y usa el OB que realmente giró el movimiento.</p>
+<p><strong>Trampa del exceso de refinamiento (saltar de temporalidades):</strong> bajar de H4 → H1 → M15 → M5 → M1 → 15s buscando un stop de 2 ticks te hace perder el 70% de los buenos movimientos sin fill y te saca por ruido mientras el HTF sigue intacto. Fija <strong>un solo par HTF/LTF</strong> y refina por la <strong>reacción</strong>: espera a que el precio entre a la zona de M15, construya swings aislados en M1 e imprima un <strong>CHoCH a favor</strong> — usando el OB que realmente giró el movimiento.</p>
 
 <details class="example-fold">
   <summary>Ejemplos visuales · Alineación MTF y Refinamiento por la Reacción <span class="fold-tag">2 gráficos</span></summary>
@@ -644,7 +644,7 @@
 <div class="concept-meta"><span><strong>Siglas ICT:</strong> BISI (alcista) · SIBI (bajista)</span><span><strong>Mitad del gap:</strong> CE (50%)</span></div>
 <p>Un <strong>FVG</strong> es un desequilibrio de 3 velas donde solo negoció un lado en la vela del medio: en el <strong>BISI (alcista)</strong>, el mínimo de la vela 3 queda arriba del máximo de la vela 1; en el <strong>SIBI (bajista)</strong>, el máximo de la vela 3 queda debajo del mínimo de la vela 1. Espera a que cierre la vela 3 antes de marcarlo y usa la mitad del gap — <strong>CE (50%)</strong> — para medir si la zona está aguantando.</p>
 <ul>
-  <li><strong>Una vela en HTF son varios FVGs en LTF:</strong> una vela fuerte en temporalidad mayor es una seguidilla de FVGs respetados en temporalidad menor. Una mecha larga de rechazo (<strong>Respect</strong>) muestra que ya hubo giro allí adentro; un cuerpo lleno cerrando más allá del gap (<strong>Disrespect</strong>) invalida el FVG y abre espacio para inversión.</li>
+  <li><strong>Lectura fractal (vela HTF ↔ estructura LTF):</strong> una vela fuerte en temporalidad mayor suele desplegarse en desplazamiento y FVGs en temporalidad menor. Una mecha larga de rechazo (<strong>Respect</strong>) sugiere defensa del nivel (confirma el giro en LTF cuando busques gatillo); un cuerpo lleno cerrando más allá del gap (<strong>Disrespect</strong>) invalida el FVG y abre espacio para inversión.</li>
   <li><strong>No todo FVG es igual — mira la vela 3:</strong> (1) <strong>Reequilibrio (ideal):</strong> vela 3 calma/chica deja un gap limpio para retesteo; (2) <strong>Rechazo (débil):</strong> vela 3 contraria ya se come casi todo el gap; (3) <strong>Breakaway Gap (fuga):</strong> vela 3 de expansión fuerte acelerando directo al objetivo — rara vez vuelve a llenarse, así que no te quedes esperando una orden límite profunda ahí.</li>
   <li><strong>FVGs apilados (¿cuál aguanta?) y el mito de “todo gap se cierra”:</strong> cuando un solo impulso deja 2–3 FVGs apilados, colgar una orden a ciegas en el primero casi siempre te saca en stop hasta el gap más profundo. Trata toda la pila como una sola zona: prioriza el FVG en <strong>Discount/Premium</strong> o superpuesto a un OB/Breaker, o espera confirmación en LTF. Y recuerda: <strong>el mercado no está obligado a llenar cada FVG</strong> — operar contra tendencia apostando al “cierre del gap atrás” es una trampa clásica en días de Breakaway Gap.</li>
   <li><strong>Defensa por precio, tiempo y 1er toque:</strong> una mecha respetando el CE mantiene la zona viva <em>siempre que reaccione rápido (1–2 velas)</em> — si el precio pasa 3–4 velas atascado dentro del gap, la urgencia desapareció aunque no rompa el borde. Un cuerpo cerrado más allá del borde opuesto invalida el gap; aunque los FVGs de HTF pueden aguantar toques parciales hasta ser cerrados, <strong>el 1er retest tiene la mayor probabilidad</strong> (en estos playbooks operamos solo el 1er toque).</li>
@@ -662,7 +662,7 @@
   </figure>
   <figure>
     <img src="../assets/img/es-latam/g38_candle_science_orderflow.png" alt="Lectura de velas fractal (Respect vs Disrespect en 1 vela HTF expandida en LTF) a la izquierda y los 3 tipos de FVG según la Vela 3 (Reequilibrio, Rechazo y Breakaway Gap) a la derecha." width="1440" height="660" loading="lazy" decoding="async">
-    <figcaption><strong>Lectura de Velas y Vela 3.</strong> Izquierda: mecha de Respect = reversión ya formada en LTF; cuerpo de Disrespect = flujo de un solo lado. Derecha: prefiere Reequilibrio, evita Rechazo débil y no esperes retest profundo en Breakaway Gap.</figcaption>
+    <figcaption><strong>Lectura de Velas y Vela 3.</strong> Izquierda: mecha de Respect señala rechazo en el nivel (a menudo con giro en LTF); cuerpo de Disrespect indica aceptación y flujo dominante. Derecha: prefiere Reequilibrio, evita Rechazo débil y no esperes retest profundo en Breakaway Gap.</figcaption>
   </figure>
 </details>
 
@@ -994,11 +994,11 @@
 
 <table>
   <tr><th>Setup</th><th>Tipo</th><th>Confirmación</th><th>Stop técnico</th></tr>
-  <tr><td><strong>iFVG (FPFVG / sweep)</strong></td><td>T1</td><td>Cuerpo cierra más allá del FVG + aperturas</td><td>Fuera del FVG / vela gatillo</td></tr>
-  <tr><td><strong>Rechazo (FPFVG)</strong></td><td>T2</td><td>1er retest + cierre fuerte afuera (mecha ≤ cuerpo)</td><td>Fuera de la vela gatillo / extremo defendido</td></tr>
-  <tr><td><strong>FVG Continuación</strong></td><td>T2</td><td>IRL preservado + nuevo FVG post-BOS + 1er retest en CE</td><td>Fuera del FVG de continuación</td></tr>
-  <tr><td><strong>BPR / Breaker Cont.</strong></td><td>T2</td><td>Retest en cruce BPR o Breaker + cierre afuera</td><td>Fuera del FVG mayor / Breaker</td></tr>
-  <tr><td><strong>NWOG / iFVG 15m / V-Rev</strong></td><td>T1/T2</td><td>Envolvente cruzando nivel/origen (T1) o rechazo (T2)</td><td>Fuera del nivel defendido / extremo barrido</td></tr>
+  <tr><td><strong>iFVG (FPFVG / sweep)</strong></td><td>T1</td><td>Cuerpo cierra más allá del FVG + aperturas</td><td>Más allá del borde lejano del FVG y extremo barrido</td></tr>
+  <tr><td><strong>Rechazo (FPFVG)</strong></td><td>T2</td><td>1er retest + cierre fuerte afuera (mecha ≤ cuerpo)</td><td>Más allá del borde lejano del FPFVG y extremo defendido</td></tr>
+  <tr><td><strong>FVG Continuación</strong></td><td>T2</td><td>IRL preservado + nuevo FVG post-BOS + 1er retest en CE</td><td>Más allá del borde lejano del FVG de continuación</td></tr>
+  <tr><td><strong>BPR / Breaker Cont.</strong></td><td>T2</td><td>Retest en cruce BPR o Breaker + cierre afuera</td><td>Más allá del FVG mayor / Breaker</td></tr>
+  <tr><td><strong>NWOG / iFVG 15m / Reversión en V</strong></td><td>T1/T2</td><td>Envolvente cruzando nivel u origen de la barrida (T1) o rechazo (T2)</td><td>Más allá del nivel defendido / extremo barrido</td></tr>
 </table>
 
 <h3 id="fvg-gestao">6.6 Filtros de Camino, Gestión 2R y Casos Especiales</h3>
@@ -1181,7 +1181,7 @@
         <label><input type="checkbox" data-key="pb2-clean">FVG limpio/singular (si hay FVGs apilados, esperar a limpiar todo el bloque).</label>
       </div>
       <div class="checklist box rule"><p><strong>3. Calidad de la Vela Gatillo (M1–M5)</strong></p>
-        <label><input type="checkbox" data-key="pb2-t1"><strong>Tipo 1 (iFVG / V):</strong> cierre de cuerpo más allá de todo el FVG opuesto y aperturas (y estructura en correcciones HTF/Asia).</label>
+        <label><input type="checkbox" data-key="pb2-t1"><strong>Tipo 1 (iFVG / Reversión en V):</strong> cierre de cuerpo más allá de todo el FVG opuesto y aperturas (y estructura en correcciones HTF/Asia).</label>
         <label><input type="checkbox" data-key="pb2-t2"><strong>Tipo 2 (Rechazo / BPR / Cont.):</strong> respetó CE 50% y cerró firme fuera (cuerpo lleno o martillo/estrella fugaz).</label>
         <label><input type="checkbox" data-key="pb2-wick">Sin mecha opuesta &gt; cuerpo (superior en compras / inferior en ventas) y sin estirarse &gt; 2× FVG.</label>
         <label><input type="checkbox" data-key="pb2-barrier">Camino libre hasta +1R: ninguna apertura sin vencer ni POI de 15m/H4 opuesto antes de +1R.</label>
@@ -1200,7 +1200,7 @@
 <table class="plan-compare">
   <tr><th scope="col">Criterio</th><th scope="col">Playbook 1 · Order Block (Básico · Cap. 2)</th><th scope="col">Playbook 2 · Modelo ICT 2022 (Intermedio · Cap. 4)</th><th scope="col">Playbook 3 · FVG / iFVG (Avanzado · Cap. 6)</th></tr>
   <tr><th scope="row">Mercado / Perfil</th><td><strong>B3 IND / WIN (BRT · tick 5 pts)</strong></td><td><strong>Universal / Multi-Mercado</strong> (Índices, FX, Oro, Cripto)</td><td><strong>CME NQ / MNQ (ET · tick 0,25 pt)</strong></td></tr>
-  <tr><th scope="row">Mapa / Contexto</th><td>Estructura M15 + Premium/Discount 50% (OB M15 opcional)</td><td>Sesgo + DOL HTF, Killzone (Londres/NY AM) y Sweep en POI</td><td>DOL H4/M15, 5 Aperturas, NWOG, AMD, Semáforo y SMT</td></tr>
+  <tr><th scope="row">Mapa / Contexto</th><td>Estructura M15 + Premium/Discount 50% (OB M15 opcional)</td><td>Sesgo + DOL HTF, Killzone (Londres / NY AM / NY PM) y Sweep en POI</td><td>DOL H4/M15, 5 Aperturas, NWOG, AMD, Semáforo y SMT</td></tr>
   <tr><th scope="row">Gatillo / Zona</th><td>OB extremo del CHoCH (Risk/Confirmation) u OB del BOS (Sniper · última vela contraria) en M1</td><td>MSS / CHoCH con desplazamiento → <strong>FVG (+ BB opcional = Unicorn)</strong> en Discount/Premium</td><td>FPFVG, iFVG, FVG Cont., BPR, Breaker</td></tr>
   <tr><th scope="row">Tipo de Orden</th><td>Límite 2–3 ticks delante del OB</td><td>Límite en borde FVG / BB+FVG (o CE 50%)</td><td>Mercado al cierre M1–M5</td></tr>
   <tr><th scope="row">Stop Loss</th><td>3 ticks más allá del OB y liquidez cercana</td><td>Más allá del extremo del sweep (o del BB/FVG)</td><td>Estrictamente fuera del FVG defendido y extremo barrido</td></tr>
@@ -1469,7 +1469,7 @@
     <div class="checklist box rule"><p><strong>Risk Entry (a favor del M15)</strong></p>
       <label><input type="checkbox" data-key="caixa-preco-no-premium-venda-ou-discount-compra-do-m15">Precio en premium (ventas) o discount (compras) del M15.</label>
       <label><input type="checkbox" data-key="caixa-choch-de-swing-no-m1-com-fechamento-quebrou-o-sw">CHoCH de swing en M1 con cierre de cuerpo.</label>
-      <label><input type="checkbox" data-key="caixa-swings-independentes-tres-velas-ou-mais-uma-de-c">Swings independientes (≥3 velas, color opuesto, sin compartir).</label>
+      <label><input type="checkbox" data-key="caixa-swings-independentes-tres-velas-ou-mais-uma-de-c">Swings independientes (≥3 velas aisladas, al menos 1 de color opuesto, sin compartir).</label>
       <label><input type="checkbox" data-key="caixa-ordem-no-ob-que-originou-o-choch-ainda-nao-consu">Orden en OB intacto origen del CHoCH.</label>
       <label><input type="checkbox" data-key="caixa-sem-liquidez-alem-ob-risk">Sin liquidez intacta pegada detrás del stop.</label>
       <label><input type="checkbox" data-key="caixa-poi-do-m15-por-perto-reforca-nao-e-obrigatorio">POI de M15 cercano (confluencia).</label>
@@ -1477,7 +1477,7 @@
     <div class="checklist box rule"><p><strong>Sniper Entry (a favor del M15)</strong></p>
       <label><input type="checkbox" data-key="caixa-preco-no-premium-venda-ou-discount-compra-do-m15-2">Precio en premium (ventas) o discount (compras) del M15.</label>
       <label><input type="checkbox" data-key="caixa-choch-e-depois-bos-no-m1-na-mesma-direcao-com-sw">CHoCH + BOS en M1 con swings independientes.</label>
-      <label><input type="checkbox" data-key="caixa-ordem-no-ob-do-bos-ou-base-inside-bar-ou-imbalan">Orden en OB intacto del BOS (o base de consolidación).</label>
+      <label><input type="checkbox" data-key="caixa-ordem-no-ob-do-bos-ou-base-inside-bar-ou-imbalan">Orden en OB intacto del BOS (última vela de color opuesto).</label>
       <label><input type="checkbox" data-key="caixa-sem-liquidez-alem-ob-sniper">Sin liquidez intacta pegada detrás del stop.</label>
       <label><input type="checkbox" data-key="caixa-ob-do-choch-reservado-para-a-reentrada-se-a-snip">OB del CHoCH reservado para reentrada única si salta.</label>
     </div>
@@ -1536,7 +1536,7 @@
       <label><input type="checkbox" data-key="caixa-fpfvg-marcado-e-de-bom-tamanho-para-a-volatilida">FPFVG bien proporcionado (o POI + sweep + iFVG en Asia/HTF).</label>
       <label><input type="checkbox" data-key="caixa-reacao-a-um-sweep-ou-a-um-poi-de-15m-ou-continua">Reacción a sweep, POI 15m/H4 o continuación/Breaker.</label>
       <label><input type="checkbox" data-key="caixa-regiao-e-estrutura-marcadas-qual-swing-a-reacao">Zona limpia (sin FVGs opuestos apilados).</label>
-      <label><input type="checkbox" data-key="caixa-familia-1-ifvg-o-corpo-fechou-alem-do-fvg-e-da-e"><strong>Tipo 1 (iFVG/V):</strong> cuerpo cerró más allá de toda la zona + aperturas.</label>
+      <label><input type="checkbox" data-key="caixa-familia-1-ifvg-o-corpo-fechou-alem-do-fvg-e-da-e"><strong>Tipo 1 (iFVG / Reversión en V):</strong> cuerpo cerró más allá de toda la zona + aperturas.</label>
       <label><input type="checkbox" data-key="caixa-familia-2-falha-a-vela-de-entrada-fecha-na-direc"><strong>Tipo 2 (Rechazo/BPR/Cont.):</strong> cierre firme fuera de zona (no vela en contra).</label>
       <label><input type="checkbox" data-key="caixa-corpo-forte-o-pavio-contra-nao-e-maior-que-o-cor">Mecha contraria ≤ cuerpo (envolvente presente en Tipo 1).</label>
       <label><input type="checkbox" data-key="caixa-e-a-primeira-vela-que-cumpre-tudo-e-nao-fechou-a">Primera vela fuerte y no sobreextendida (&le; 2× ancho del FVG).</label>
@@ -1711,7 +1711,7 @@
   <tr><td>MSS</td><td><em>Market Structure Shift</em>: CHoCH tras sweep de liquidez con desplazamiento (generalmente dejando FVG). <a href="#bos-choch">Cap. 1.2</a></td></tr>
   <tr><td>MT (Mean Threshold)</td><td>Punto medio (50%) de un Order Block — medido en el <em>cuerpo</em> en ICT clásico, o en toda la vela operativa (con mechas) en el Playbook 1.</td></tr>
   <tr><td>NDOG / NWOG</td><td><em>New Day / New Week Opening Gap</em>: gap entre el cierre de sesión/semana y la reapertura. <a href="#voids-gaps">Cap. 5.3</a></td></tr>
-  <tr><td>OB (Order Block)</td><td>Vela del extremo que origina el CHoCH (cualquier color en el Playbook 1), o la última vela de color opuesto antes de un BOS. <a href="#ob-conceito">Cap. 1.6</a></td></tr>
+  <tr><td>OB (Order Block)</td><td>Última vela (o bloque de velas) de color opuesto antes de un desplazamiento/BOS. En la regla operativa del Playbook 1: vela completa del extremo del CHoCH (cualquier color) o última vela contraria antes del BOS. <a href="#ob-conceito">Cap. 1.6</a></td></tr>
   <tr><td>OTE</td><td><em>Optimal Trade Entry</em>: zona de retroceso de 62%–79% (punto central 70,5%). <a href="#range">Cap. 1.5</a></td></tr>
   <tr><td>PB (Propulsion Block)</td><td>Nueva vela contraria que toca un OB padre y actúa como escalón de aceleración. <a href="#flip-pb">Cap. 1.6</a></td></tr>
   <tr><td>PD Array</td><td>Término general para cualquier zona institucional en premium o discount (OB, FVG, BB, MB, RB, NWOG, etc.).</td></tr>

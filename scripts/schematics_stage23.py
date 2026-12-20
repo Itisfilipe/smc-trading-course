@@ -1099,7 +1099,7 @@ def build_g37(loc: str) -> str:
 G38_TEXT = {
     "pt-br": {
         "title": "Ciência de Velas (Fractal) e Qualidade do FVG pela Vela 3",
-        "sub": "Uma única vela de HTF resume toda a ação do LTF; e a Vela 3 de cada FVG revela se o preço tende a retestar, falhar ou fugir",
+        "sub": "A vela de HTF resume o LTF em OHLC (sinal de rejeição ou aceitação); a Vela 3 do FVG ajuda a ler reteste, fraqueza ou fuga",
         "p1": "1. Ciência de Velas no POI / Liquidez (Respect × Disrespect)",
         "p2": "2. Os 3 Tipos de FVG pela Vela 3",
         "resp": "Respect (Rejeição)",
@@ -1113,12 +1113,12 @@ G38_TEXT = {
         "t2s": "Vela 3 devolve o gap",
         "t3": "C. Breakaway (Fuga)",
         "t3s": "Vela 3 expande → não volta",
-        "f1": "Pavio longo rejeitando nível (Respect) = reversão já formada no LTF. Corpo cheio fechando além (Disrespect) = fluxo unilateral de continuação.",
+        "f1": "Pavio longo rejeitando nível (Respect) = forte sinal de rejeição (muitas vezes com virada no LTF). Corpo além (Disrespect) = aceitação.",
         "f2": "Não trate todo FVG igual: busque entradas no FVG de Reequilíbrio; descarte Rejeição fraca; não espere limite fundo em Breakaway Gap.",
     },
     "en-us": {
         "title": "Fractal Candle Science & Candle-3 FVG Quality",
-        "sub": "One HTF candle encapsulates the entire LTF story; and Candle 3 of any FVG tells you whether price will retest, fail, or run away",
+        "sub": "An HTF bar summarizes LTF action into OHLC (rejection vs. acceptance); Candle 3 of an FVG signals retest, weakness, or runaway flow",
         "p1": "1. Candle Science at POI / Liquidity (Respect vs. Disrespect)",
         "p2": "2. The 3 FVG Types by Candle 3",
         "resp": "Respect (Rejection)",
@@ -1132,12 +1132,12 @@ G38_TEXT = {
         "t2s": "C3 swallows the gap",
         "t3": "C. Breakaway (Runaway)",
         "t3s": "C3 expands → rarely fills",
-        "f1": "Long wick rejecting a level (Respect) = LTF reversal already built inside the wick. Full body close beyond (Disrespect) = one-sided continuation.",
+        "f1": "Long wick rejecting a level (Respect) = strong rejection footprint (often an LTF shift). Full body beyond (Disrespect) = acceptance.",
         "f2": "Not all FVGs are equal: trade Rebalance FVGs; skip weak Rejection gaps; stop waiting for deep fills on Breakaway Gaps.",
     },
     "es-latam": {
         "title": "Ciencia de Velas (Fractal) y Calidad del FVG por la Vela 3",
-        "sub": "Una sola vela de HTF resume toda la acción del LTF; y la Vela 3 de cada FVG revela si el precio retesteará, fallará o escapará",
+        "sub": "Una vela HTF resume el LTF en OHLC (rechazo o aceptación); la Vela 3 del FVG señala retest, debilidad o escape",
         "p1": "1. Ciencia de Velas en POI / Liquidez (Respect × Disrespect)",
         "p2": "2. Los 3 Tipos de FVG según la Vela 3",
         "resp": "Respect (Rechazo)",
@@ -1151,7 +1151,7 @@ G38_TEXT = {
         "t2s": "Vela 3 devora el gap",
         "t3": "C. Breakaway (Fuga)",
         "t3s": "Vela 3 expande → no vuelve",
-        "f1": "Mecha larga rechazando nivel (Respect) = reversión ya formada en LTF. Cuerpo entero cerrando más allá (Disrespect) = flujo unilateral.",
+        "f1": "Mecha larga rechazando nivel (Respect) = señal fuerte de rechazo (a menudo con giro en LTF). Cuerpo allá (Disrespect) = aceptación.",
         "f2": "No todos los FVGs son iguales: opera FVGs de Reequilibrio; evita Rechazos débiles; no esperes límite profundo en Breakaway Gaps.",
     },
 }

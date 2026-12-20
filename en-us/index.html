@@ -5,7 +5,7 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SMC / ICT Handbook — Market Structure, Liquidity, PD Arrays &amp; Execution</title>
-<meta name="description" content="Complete, self-contained Smart Money Concepts (SMC) and ICT handbook: market structure, liquidity, Order Blocks, FVG, iFVG, Breaker, AMD, three progressive playbooks (Basic WIN, Intermediate ICT 2022, and Advanced NQ) with 23 real historical charts, and an interactive Trader's Kit.">
+<meta name="description" content="Complete, self-contained Smart Money Concepts (SMC) and ICT handbook: market structure, liquidity, Order Blocks, FVG, iFVG, Breaker, AMD, three progressive playbooks (Basic WIN, Intermediate ICT 2022, and Advanced NQ) with 27 real historical charts, and an interactive Trader's Kit.">
 <link rel="alternate" hreflang="pt-BR" href="https://itisfilipe.github.io/smc-trading-course/pt-br/">
 <link rel="alternate" hreflang="en-US" href="https://itisfilipe.github.io/smc-trading-course/en-us/">
 <link rel="alternate" hreflang="es-419" href="https://itisfilipe.github.io/smc-trading-course/es-latam/">
@@ -230,7 +230,7 @@
 <p>An uptrend prints <strong>HH/HL</strong>; a downtrend prints <strong>LH/LL</strong>. That’s not what trips up most traders — what breaks everything downstream is <strong>marking fake swings</strong>, which poisons every BOS, CHoCH, and Fibonacci you draw afterward:</p>
 <ul>
   <li><strong>3-bar fractal (general SMC/ICT rule):</strong> a middle candle higher or lower than both neighbors marks a swing on any timeframe (on D1/H4 that is already enough to map external liquidity).</li>
-  <li><strong>Isolated pullback filter (Playbook 1 · M15/M1):</strong> to cut intraday noise, Playbook 1 requires a pullback of <strong>at least 3 isolated candles</strong> (opposite color, <strong>no shared bars</strong> between consecutive pivots). One stray candle mid-impulse does not count as a structural swing in that playbook.</li>
+  <li><strong>Isolated pullback filter (Playbook 1 · M15/M1):</strong> to cut intraday noise, Playbook 1 requires a pullback of <strong>at least 3 isolated candles</strong> (including at least 1 opposite-color bar, <strong>no shared bars</strong> between consecutive pivots). One stray candle mid-impulse does not count as a structural swing in that playbook.</li>
 </ul>
 
 <details class="example-fold">
@@ -289,10 +289,10 @@
 </details>
 
 <h3 id="sweep">1.4 Sweeps, Reading Candles (Respect × Disrespect) &amp; Stops</h3>
-<p>A higher-timeframe candle shows what happened inside it on the lower timeframe. Never try to fade a sweep <em>before</em> the candle closes — the close is what separates rejection from a true breakout:</p>
+<p>Each higher-timeframe candle is an OHLC <strong>summary</strong> of a sequence of lower-timeframe bars. It doesn’t reveal the exact path inside, but its <strong>close</strong> gives a strong footprint of rejection vs. acceptance at a level — which is why you never try to fade a sweep <em>before</em> the candle closes:</p>
 <ul>
-  <li><strong>Respect (Sweep / Rejection):</strong> a long wick pokes past the level and the body <strong>closes back inside</strong>. Inside that wick, the lower timeframe already flipped the other way. <strong>Gotcha:</strong> sweeping a high or low is <em>not</em> an automatic reversal — in a strong HTF trend heading toward a further DOL, an intermediate sweep is usually just continuation fuel. A real reversal requires sweeping at an <strong>HTF POI or after DOL delivery</strong> + opposing displacement.</li>
-  <li><strong>Disrespect (True Breakout):</strong> a <strong>full body closes firmly beyond</strong> the level. Lower-timeframe flow was one-sided, favoring continuation (or a flip of the zone).</li>
+  <li><strong>Respect (Sweep / Rejection):</strong> a long wick pokes past the level and the body <strong>closes back inside</strong> — a typical footprint of lower-timeframe rejection (and often a shift). <strong>Gotcha:</strong> sweeping a high or low is <em>not</em> an automatic reversal — in a strong HTF trend heading toward a further DOL, an intermediate sweep is usually just continuation fuel. A real reversal requires sweeping at an <strong>HTF POI or after DOL delivery</strong> + opposing displacement.</li>
+  <li><strong>Disrespect (True Breakout):</strong> a <strong>full body closes firmly beyond</strong> the level — signaling acceptance and dominant directional flow on the lower timeframe, favoring continuation (or a flip of the zone).</li>
   <li><strong>Inducement (the #1 stop mistake):</strong> internal swings or EQH/EQL sitting right in front of a real POI are bait, not protection. Parking your stop ahead of untouched liquidity turns your stop into the market’s target.</li>
 </ul>
 
@@ -369,7 +369,7 @@
   <tr><td>M15</td><td>M1 (or M2–M5)</td><td>Day trading / Precision</td></tr>
 </table>
 
-<p><strong>The over-refining / timeframe-hopping trap:</strong> jumping down H4 → H1 → M15 → M5 → M1 → 15s chasing a 2-tick stop makes you miss 70% of winners with no fill and get stopped out by noise while the HTF idea stays intact. Stick to <strong>one HTF/LTF pair</strong> and refine off the <strong>reaction</strong>: let price reach the M15 zone (with an isolated pullback and BOS into it), print a <strong>with-bias CHoCH on M1</strong>, and use the OB that actually turned the move.</p>
+<p><strong>The over-refining / timeframe-hopping trap:</strong> jumping down H4 → H1 → M15 → M5 → M1 → 15s chasing a 2-tick stop makes you miss 70% of winners with no fill and get stopped out by noise while the HTF idea stays intact. Stick to <strong>one HTF/LTF pair</strong> and refine off the <strong>reaction</strong>: let price enter the M15 zone, build clean isolated swings on M1, and print a <strong>with-bias CHoCH</strong> — then use the OB that actually turned the move.</p>
 
 <details class="example-fold">
   <summary>Visual examples · MTF Alignment &amp; Reaction-Based Refinement <span class="fold-tag">2 charts</span></summary>
@@ -644,7 +644,7 @@
 <div class="concept-meta"><span><strong>ICT terms:</strong> BISI (bullish) · SIBI (bearish)</span><span><strong>Midpoint:</strong> CE (50%)</span></div>
 <p>An <strong>FVG</strong> is a 3-candle imbalance where only one side traded on the middle candle: in a <strong>BISI (bullish)</strong>, candle 3’s low sits above candle 1’s high; in a <strong>SIBI (bearish)</strong>, candle 3’s high sits below candle 1’s low. Wait for candle 3 to close before marking it, and use the midpoint — <strong>CE (50%)</strong> — to see if the zone is holding.</p>
 <ul>
-  <li><strong>One HTF candle is a chain of LTF FVGs:</strong> a strong HTF candle is really a string of respected FVGs on the lower timeframe. A long rejection wick (<strong>Respect</strong>) shows price already reversed inside it; a full body closing past the gap (<strong>Disrespect</strong>) invalidates the FVG and opens the door for a flip.</li>
+  <li><strong>Fractal candle reading (HTF bar ↔ LTF structure):</strong> a strong HTF candle frequently unfolds into displacement and FVGs on the lower timeframe. A long rejection wick (<strong>Respect</strong>) signals defense at the level (confirm the shift on LTF when looking for a trigger); a full body closing past the gap (<strong>Disrespect</strong>) invalidates the FVG and opens the door for a flip.</li>
   <li><strong>Not all FVGs are equal — check candle 3:</strong> (1) <strong>Rebalancing (ideal):</strong> a calm, small candle 3 leaves a clean gap to retest; (2) <strong>Rejection (weak):</strong> an opposing candle 3 immediately eats most of the gap; (3) <strong>Breakaway Gap:</strong> an expanding candle 3 accelerating straight toward the target — it rarely pulls back to fill, so don’t sit waiting for a deep limit inside it.</li>
   <li><strong>Stacked FVGs (which one holds?) &amp; the “every gap must fill” myth:</strong> when a single impulse leaves 2–3 stacked FVGs, hanging a blind limit on the first one usually gets stopped on a dip to the deeper gap. Treat the stack as one zone: prioritize the FVG in <strong>Discount/Premium</strong> or overlapping an OB/Breaker, or wait for LTF confirmation. And remember: <strong>the market doesn’t owe you a fill on every FVG</strong> — fading a strong trend betting it has to fill the gap left behind is a classic trap on Breakaway Gap days.</li>
   <li><strong>Price defense, time defense &amp; 1st touch:</strong> a wick respecting CE keeps the zone alive <em>only if price reacts quickly (1–2 bars)</em> — if price sits trapped inside the gap for 3–4 bars, urgency is gone even before the border breaks. A body close past the far edge invalidates the gap; while HTF FVGs can survive partial taps until closed through, <strong>the 1st retest is highest probability</strong> (the playbooks here only trade the 1st touch).</li>
@@ -662,7 +662,7 @@
   </figure>
   <figure>
     <img src="../assets/img/en-us/g38_candle_science_orderflow.png" alt="Reading candles across timeframes (Respect vs Disrespect on one HTF candle expanded on LTF) on the left and the 3 FVG types by Candle 3 (Rebalancing, Rejection, and Breakaway Gap) on the right." width="1440" height="660" loading="lazy" decoding="async">
-    <figcaption><strong>Reading Candles &amp; Candle 3.</strong> Left: a Respect wick = reversal already formed on LTF; a Disrespect body = one-sided flow. Right: favor Rebalancing FVGs, skip weak Rejections, and don’t wait for a deep retest on Breakaway Gaps.</figcaption>
+    <figcaption><strong>Reading Candles &amp; Candle 3.</strong> Left: a Respect wick signals rejection at the level (often with an LTF shift inside); a Disrespect body signals acceptance and dominant flow. Right: favor Rebalancing FVGs, skip weak Rejections, and don’t wait for a deep retest on Breakaway Gaps.</figcaption>
   </figure>
 </details>
 
@@ -995,11 +995,11 @@
 
 <table>
   <tr><th>Setup</th><th>Type</th><th>Confirmation</th><th>Technical stop</th></tr>
-  <tr><td><strong>iFVG (FPFVG / sweep)</strong></td><td>T1</td><td>Body closes past FVG + opens</td><td>Outside FVG / trigger candle</td></tr>
-  <tr><td><strong>Rejection (FPFVG)</strong></td><td>T2</td><td>1st retest + strong close outside (wick ≤ body)</td><td>Outside trigger candle / defended extreme</td></tr>
-  <tr><td><strong>Continuation FVG</strong></td><td>T2</td><td>IRL preserved + post-BOS FVG + 1st retest at CE</td><td>Outside continuation FVG</td></tr>
-  <tr><td><strong>BPR / Cont. Breaker</strong></td><td>T2</td><td>Retest into BPR overlap or Breaker + close outside</td><td>Outside larger FVG / Breaker</td></tr>
-  <tr><td><strong>NWOG / 15m iFVG / V-Rev</strong></td><td>T1/T2</td><td>Engulf through level/origin (T1) or rejection (T2)</td><td>Outside defended level / swept extreme</td></tr>
+  <tr><td><strong>iFVG (FPFVG / sweep)</strong></td><td>T1</td><td>Body closes past FVG + opens</td><td>Beyond far edge of FVG &amp; swept extreme</td></tr>
+  <tr><td><strong>Rejection (FPFVG)</strong></td><td>T2</td><td>1st retest + strong close outside (wick ≤ body)</td><td>Beyond far edge of FPFVG &amp; defended extreme</td></tr>
+  <tr><td><strong>Continuation FVG</strong></td><td>T2</td><td>IRL preserved + post-BOS FVG + 1st retest at CE</td><td>Beyond far edge of continuation FVG</td></tr>
+  <tr><td><strong>BPR / Cont. Breaker</strong></td><td>T2</td><td>Retest into BPR overlap or Breaker + close outside</td><td>Beyond larger FVG / Breaker</td></tr>
+  <tr><td><strong>NWOG / 15m iFVG / V-Reversal</strong></td><td>T1/T2</td><td>Engulf through level or sweep origin (T1) or rejection (T2)</td><td>Beyond defended level / swept extreme</td></tr>
 </table>
 
 <h3 id="fvg-gestao">6.6 Path Filters, 2R Management &amp; Edge Cases</h3>
@@ -1182,7 +1182,7 @@
         <label><input type="checkbox" data-key="pb2-clean">Singular clean FVG (when opposing FVGs are stacked, wait to clear the whole stack).</label>
       </div>
       <div class="checklist box rule"><p><strong>3. Trigger Candle Quality (M1–M5)</strong></p>
-        <label><input type="checkbox" data-key="pb2-t1"><strong>Type 1 (iFVG / V):</strong> full body closes beyond the entire opposing FVG and opens (plus structure on HTF pullbacks/Asia).</label>
+        <label><input type="checkbox" data-key="pb2-t1"><strong>Type 1 (iFVG / V-Reversal):</strong> full body closes beyond the entire opposing FVG and opens (plus structure on HTF pullbacks/Asia).</label>
         <label><input type="checkbox" data-key="pb2-t2"><strong>Type 2 (Rejection / BPR / Cont.):</strong> respected CE 50% and closed firmly outside (strong full body or hammer/shooting star).</label>
         <label><input type="checkbox" data-key="pb2-wick">No opposing wick &gt; body (upper on longs / lower on shorts) and not overextended &gt; 2× FVG.</label>
         <label><input type="checkbox" data-key="pb2-barrier">Clear path to +1R: no uncleared open or opposing 15m/H4 POI blocking before +1R.</label>
@@ -1201,7 +1201,7 @@
 <table class="plan-compare">
   <tr><th scope="col">Criteria</th><th scope="col">Playbook 1 · Order Block (Basic · Ch. 2)</th><th scope="col">Playbook 2 · ICT 2022 Model (Intermediate · Ch. 4)</th><th scope="col">Playbook 3 · FVG / iFVG (Advanced · Ch. 6)</th></tr>
   <tr><th scope="row">Market / Profile</th><td><strong>B3 IND / WIN (BRT · 5-pt tick)</strong></td><td><strong>Universal / Multi-Market</strong> (Indices, FX, Gold, Crypto)</td><td><strong>CME NQ / MNQ (ET · 0.25-pt tick)</strong></td></tr>
-  <tr><th scope="row">Context / Map</th><td>M15 Structure + 50% Premium/Discount (M15 OB optional)</td><td>HTF Bias + DOL, Killzone (London/NY AM) &amp; POI Sweep</td><td>H4/M15 DOL, 5 Opens, NWOG, AMD, Traffic Light &amp; SMT</td></tr>
+  <tr><th scope="row">Context / Map</th><td>M15 Structure + 50% Premium/Discount (M15 OB optional)</td><td>HTF Bias + DOL, Killzone (London / NY AM / NY PM) &amp; POI Sweep</td><td>H4/M15 DOL, 5 Opens, NWOG, AMD, Traffic Light &amp; SMT</td></tr>
   <tr><th scope="row">Trigger / Zone</th><td>CHoCH extreme OB (Risk/Confirmation) or Sniper BOS OB (last opposing candle) on M1</td><td>Displacement MSS / CHoCH → <strong>FVG (+ optional BB = Unicorn)</strong> in Discount/Premium</td><td>FPFVG, iFVG, Cont. FVG, BPR, Breaker</td></tr>
   <tr><th scope="row">Order Type</th><td>Limit 2–3 ticks ahead of OB edge</td><td>Limit at FVG / BB+FVG edge (or 50% CE)</td><td>Market on M1–M5 trigger close</td></tr>
   <tr><th scope="row">Stop Loss</th><td>3 ticks beyond OB &amp; adjacent liquidity</td><td>Beyond sweep extreme (or beyond BB/FVG)</td><td>Strictly outside defended FVG &amp; swept extreme</td></tr>
@@ -1470,7 +1470,7 @@
     <div class="checklist box rule"><p><strong>Risk Entry (with M15)</strong></p>
       <label><input type="checkbox" data-key="caixa-preco-no-premium-venda-ou-discount-compra-do-m15">Price in M15 premium (shorts) or discount (longs).</label>
       <label><input type="checkbox" data-key="caixa-choch-de-swing-no-m1-com-fechamento-quebrou-o-sw">M1 swing CHoCH with candle body close.</label>
-      <label><input type="checkbox" data-key="caixa-swings-independentes-tres-velas-ou-mais-uma-de-c">Independent swings (≥3 bars, opposite color, no shared bar).</label>
+      <label><input type="checkbox" data-key="caixa-swings-independentes-tres-velas-ou-mais-uma-de-c">Independent swings (≥3 isolated bars, at least 1 opposite color, no shared bar).</label>
       <label><input type="checkbox" data-key="caixa-ordem-no-ob-que-originou-o-choch-ainda-nao-consu">Order on intact OB that originated the CHoCH.</label>
       <label><input type="checkbox" data-key="caixa-sem-liquidez-alem-ob-risk">No intact liquidity sitting right behind stop.</label>
       <label><input type="checkbox" data-key="caixa-poi-do-m15-por-perto-reforca-nao-e-obrigatorio">M15 POI nearby (confluence).</label>
@@ -1478,7 +1478,7 @@
     <div class="checklist box rule"><p><strong>Sniper Entry (with M15)</strong></p>
       <label><input type="checkbox" data-key="caixa-preco-no-premium-venda-ou-discount-compra-do-m15-2">Price in M15 premium (shorts) or discount (longs).</label>
       <label><input type="checkbox" data-key="caixa-choch-e-depois-bos-no-m1-na-mesma-direcao-com-sw">M1 CHoCH + BOS with independent swings.</label>
-      <label><input type="checkbox" data-key="caixa-ordem-no-ob-do-bos-ou-base-inside-bar-ou-imbalan">Order on intact BOS OB (or consolidation base).</label>
+      <label><input type="checkbox" data-key="caixa-ordem-no-ob-do-bos-ou-base-inside-bar-ou-imbalan">Order on intact BOS OB (last opposite-color bar).</label>
       <label><input type="checkbox" data-key="caixa-sem-liquidez-alem-ob-sniper">No intact liquidity sitting right behind stop.</label>
       <label><input type="checkbox" data-key="caixa-ob-do-choch-reservado-para-a-reentrada-se-a-snip">CHoCH OB reserved for single re-entry if stopped.</label>
     </div>
@@ -1537,7 +1537,7 @@
       <label><input type="checkbox" data-key="caixa-fpfvg-marcado-e-de-bom-tamanho-para-a-volatilida">Well-proportioned FPFVG (or POI + sweep + iFVG in Asia/HTF).</label>
       <label><input type="checkbox" data-key="caixa-reacao-a-um-sweep-ou-a-um-poi-de-15m-ou-continua">Reaction to sweep, 15m/H4 POI, or continuation/Breaker.</label>
       <label><input type="checkbox" data-key="caixa-regiao-e-estrutura-marcadas-qual-swing-a-reacao">Clean zone (no stacked opposing FVGs).</label>
-      <label><input type="checkbox" data-key="caixa-familia-1-ifvg-o-corpo-fechou-alem-do-fvg-e-da-e"><strong>Type 1 (iFVG/V):</strong> body closed past entire zone + opens.</label>
+      <label><input type="checkbox" data-key="caixa-familia-1-ifvg-o-corpo-fechou-alem-do-fvg-e-da-e"><strong>Type 1 (iFVG / V-Reversal):</strong> body closed past entire zone + opens.</label>
       <label><input type="checkbox" data-key="caixa-familia-2-falha-a-vela-de-entrada-fecha-na-direc"><strong>Type 2 (Rejection/BPR/Cont.):</strong> strong close outside zone (not on counter bar).</label>
       <label><input type="checkbox" data-key="caixa-corpo-forte-o-pavio-contra-nao-e-maior-que-o-cor">Opposing wick ≤ body (engulfing present on Type 1).</label>
       <label><input type="checkbox" data-key="caixa-e-a-primeira-vela-que-cumpre-tudo-e-nao-fechou-a">First strong candle and not overextended (&le; 2× FVG width).</label>
@@ -1712,7 +1712,7 @@
   <tr><td>MSS</td><td><em>Market Structure Shift</em>: CHoCH following a liquidity sweep with displacement (typically leaving an FVG). <a href="#bos-choch">Ch. 1.2</a></td></tr>
   <tr><td>MT (Mean Threshold)</td><td>50% midpoint of an Order Block — measured on the candle <em>body</em> in classic ICT, or across the full operational OB candle (wicks included) in Playbook 1.</td></tr>
   <tr><td>NDOG / NWOG</td><td><em>New Day / New Week Opening Gap</em>: gap from session/weekly close to reopen. <a href="#voids-gaps">Ch. 5.3</a></td></tr>
-  <tr><td>OB (Order Block)</td><td>Extreme candle launching the CHoCH (any color in Playbook 1), or the last opposite-color candle before a BOS. <a href="#ob-conceito">Ch. 1.6</a></td></tr>
+  <tr><td>OB (Order Block)</td><td>Last opposite-color candle (or consecutive cluster) before a displacement/BOS. Under Playbook 1’s operational rule: full extreme candle launching the CHoCH (any color) or last opposite-color candle before a BOS. <a href="#ob-conceito">Ch. 1.6</a></td></tr>
   <tr><td>OTE</td><td><em>Optimal Trade Entry</em>: 62%–79% retracement zone (70.5% sweet spot). <a href="#range">Ch. 1.5</a></td></tr>
   <tr><td>PB (Propulsion Block)</td><td>Fresh opposing candle dipping into a parent OB and acting as an acceleration launchpad. <a href="#flip-pb">Ch. 1.6</a></td></tr>
   <tr><td>PD Array</td><td>Umbrella term for any institutional pricing zone in premium or discount (OB, FVG, BB, MB, RB, NWOG, etc.).</td></tr>
