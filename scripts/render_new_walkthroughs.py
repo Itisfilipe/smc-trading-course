@@ -504,114 +504,114 @@ def render_g41(bars: dict, loc: str) -> str:
 ICT22_TEXT = {
     "ict22_01_bull_nq": {
         "pt-br": {
-            "title": "ICT 2022 Caso 1 · Compra Unicorn (Sweep + MSS + BB/FVG) · NY AM",
-            "sub": "CME NQ/MNQ · 2026-07-21 (ET) · Limite 29,117.00 (Fib 0.528 Discount) · Stop 29,063.25 (53.75 pts) · BE +1R (29,170.75) · +2R (29,224.50)",
-            "badge": "+2R GAIN",
-            "p1": "1. M15 · Contexto de Sessão, Sweep na Abertura 00:00 e DOL Externo (Pre-NY BSL)",
-            "p2": "2. M1 · Sweep SSL → MSS com Deslocamento → Limite Unicorn (BB + FVG) no Discount → +2R",
+            "title": "ICT 2022 Caso 1 · Compra Limite no FVG em Discount · NY AM",
+            "sub": "CME NQ/MNQ · 2025-11-20 (ET) · Limite 25,187.50 (Fib 0.50 Discount) · Stop 25,166.75 (20.75 pts) · BE +1,5R (25,218.75) · +3R (25,249.75)",
+            "badge": "+3R GAIN",
+            "p1": "1. M15 · Fluxo Altista Pós-08:30 e DOL Externo (BSL 25,299.75)",
+            "p2": "2. M1 · Sweep SSL (08:41) → Deslocamento + MSS + FVG → Limite no Discount → +3R",
             "zoom": "Zoom M1 ↓",
-            "swp": "① Sweep SSL (00:00 Open)",
-            "mss": "② MSS + Deslocamento",
-            "uni": "③ Unicorn (BB + FVG · Discount)",
-            "eq": "50% EQ MSS (29,120.00)",
-            "tp_lbl": "+2R (10:31)",
-            "entry": "Entrada 29,117.00",
-            "stop": "Stop 29,063.25",
-            "be": "BE 29,170.75",
-            "target": "Alvo 29,224.50",
-            "foot": "Sweep da SSL (10:10) na Killzone NY AM → deslocamento +50 pts com MSS e Unicorn (BB+FVG) → limite no Discount (10:21) entrega +2R às 10:31.",
+            "swp": "Sweep SSL (08:41)",
+            "mss": "MSS (25,205.25)",
+            "uni": "FVG Discount (25,183.75–25,188.25)",
+            "eq": "50% EQ (25,187.50)",
+            "tp_lbl": "+3R (08:51)",
+            "entry": "Entrada 25,187.50",
+            "stop": "Stop 25,166.75",
+            "be": "BE 25,218.75",
+            "target": "Alvo +3R 25,249.75",
+            "foot": "Entrada limitada antes da confirmação exige mínimo +3R: sweep (08:41) + deslocamento com FVG no Discount → fill 08:45, BE +1,5R e +3R às 08:51.",
         },
         "en-us": {
-            "title": "ICT 2022 Case 1 · Bullish Unicorn (Sweep + MSS + BB/FVG) · NY AM",
-            "sub": "CME NQ/MNQ · 2026-07-21 (ET) · Limit 29,117.00 (Fib 0.528 Discount) · Stop 29,063.25 (53.75 pts) · BE +1R (29,170.75) · +2R (29,224.50)",
-            "badge": "+2R WIN",
-            "p1": "1. M15 · Session Context, 00:00 Open SSL Sweep & External DOL (Pre-NY BSL)",
-            "p2": "2. M1 · SSL Sweep → Displacement MSS → Unicorn (BB + FVG) Discount Limit → +2R",
+            "title": "ICT 2022 Case 1 · Bullish Discount FVG Limit · NY AM",
+            "sub": "CME NQ/MNQ · 2025-11-20 (ET) · Limit 25,187.50 (Fib 0.50 Discount) · Stop 25,166.75 (20.75 pts) · BE +1.5R (25,218.75) · +3R (25,249.75)",
+            "badge": "+3R WIN",
+            "p1": "1. M15 · Post-08:30 Bullish Expansion & External DOL (BSL 25,299.75)",
+            "p2": "2. M1 · SSL Sweep (08:41) → Displacement + MSS + FVG → Discount Limit → +3R",
             "zoom": "M1 Zoom ↓",
-            "swp": "① SSL Sweep (00:00 Open)",
-            "mss": "② Displacement MSS",
-            "uni": "③ Unicorn (BB + FVG · Discount)",
-            "eq": "50% MSS EQ (29,120.00)",
-            "tp_lbl": "+2R (10:31)",
-            "entry": "Entry 29,117.00",
-            "stop": "Stop 29,063.25",
-            "be": "BE 29,170.75",
-            "target": "Target 29,224.50",
-            "foot": "NY AM Killzone SSL sweep (10:10) → +50-pt displacement MSS leaving Unicorn (BB+FVG) → Discount limit fill (10:21) delivers +2R at 10:31.",
+            "swp": "SSL Sweep (08:41)",
+            "mss": "MSS (25,205.25)",
+            "uni": "Discount FVG (25,183.75–25,188.25)",
+            "eq": "50% EQ (25,187.50)",
+            "tp_lbl": "+3R (08:51)",
+            "entry": "Entry 25,187.50",
+            "stop": "Stop 25,166.75",
+            "be": "BE 25,218.75",
+            "target": "Target +3R 25,249.75",
+            "foot": "Pre-confirmation limit orders require at least +3R: sweep (08:41) + displacement FVG in Discount → fill 08:45, BE +1.5R, and +3R at 08:51.",
         },
         "es-latam": {
-            "title": "ICT 2022 Caso 1 · Compra Unicorn (Sweep + MSS + BB/FVG) · NY AM",
-            "sub": "CME NQ/MNQ · 2026-07-21 (ET) · Límite 29,117.00 (Fib 0.528 Discount) · Stop 29,063.25 (53.75 pts) · BE +1R (29,170.75) · +2R (29,224.50)",
-            "badge": "+2R GAIN",
-            "p1": "1. M15 · Contexto de Sesión, Sweep en Apertura 00:00 y DOL Externo (Pre-NY BSL)",
-            "p2": "2. M1 · Sweep SSL → MSS con Desplazamiento → Límite Unicorn (BB + FVG) en Discount → +2R",
+            "title": "ICT 2022 Caso 1 · Compra Límite en FVG Discount · NY AM",
+            "sub": "CME NQ/MNQ · 2025-11-20 (ET) · Límite 25,187.50 (Fib 0.50 Discount) · Stop 25,166.75 (20.75 pts) · BE +1,5R (25,218.75) · +3R (25,249.75)",
+            "badge": "+3R GAIN",
+            "p1": "1. M15 · Flujo Alcista Post-08:30 y DOL Externo (BSL 25,299.75)",
+            "p2": "2. M1 · Sweep SSL (08:41) → Desplazamiento + MSS + FVG → Límite Discount → +3R",
             "zoom": "Zoom M1 ↓",
-            "swp": "① Sweep SSL (00:00 Open)",
-            "mss": "② MSS + Desplazamiento",
-            "uni": "③ Unicorn (BB + FVG · Discount)",
-            "eq": "50% EQ MSS (29,120.00)",
-            "tp_lbl": "+2R (10:31)",
-            "entry": "Entrada 29,117.00",
-            "stop": "Stop 29,063.25",
-            "be": "BE 29,170.75",
-            "target": "Objetivo 29,224.50",
-            "foot": "Sweep de SSL (10:10) en Killzone NY AM → desplazamiento +50 pts con MSS y Unicorn (BB+FVG) → límite en Discount (10:21) entrega +2R a las 10:31.",
+            "swp": "Sweep SSL (08:41)",
+            "mss": "MSS (25,205.25)",
+            "uni": "FVG Discount (25,183.75–25,188.25)",
+            "eq": "50% EQ (25,187.50)",
+            "tp_lbl": "+3R (08:51)",
+            "entry": "Entrada 25,187.50",
+            "stop": "Stop 25,166.75",
+            "be": "BE 25,218.75",
+            "target": "Objetivo +3R 25,249.75",
+            "foot": "La entrada límite antes de confirmar exige mínimo +3R: sweep (08:41) + desplazamiento con FVG en Discount → fill 08:45, BE +1,5R y +3R a las 08:51.",
         },
     },
     "ict22_02_bear_nq": {
         "pt-br": {
-            "title": "ICT 2022 Caso 2 · Venda MSS + FVG/Breaker no Premium · NY PM",
-            "sub": "CME NQ/MNQ · 2026-11-17 (ET) · Limite 27,040.00 (Fib 0.511 Premium) · Stop 27,084.00 (44.00 pts) · BE +1R (26,996.00) · +2R (26,952.00)",
-            "badge": "+2R GAIN",
-            "p1": "1. M15 · Fluxo Baixista da Manhã, Sweep na Abertura 13:30 e DOL (Lunch Low)",
-            "p2": "2. M1 · Sweep BSL (13:30) → MSS com Deslocamento → Limite FVG no Premium → +2R",
+            "title": "ICT 2022 Caso 2 · Venda Limite (Alvo +3R) Protegida no BE · NY PM",
+            "sub": "CME NQ/MNQ · 2026-11-17 (ET) · Limite 27,040.00 (Fib 0.511 Premium) · Stop 27,084.00 (44.00 pts) · BE +1,5R (26,974.00) · Alvo +3R (26,908.00)",
+            "badge": "0R BE",
+            "p1": "1. M15 · Fluxo Baixista da Manhã, Sweep na Abertura 13:30 e DOL (Lunch Low · 5.61R)",
+            "p2": "2. M1 · Sweep BSL (13:30) → MSS + FVG/Breaker → Limite Premium (chega a +2,36R, sai no BE 0R)",
             "zoom": "Zoom M1 ↓",
-            "swp": "① Sweep BSL (13:30 Open)",
-            "mss": "② MSS + Deslocamento",
-            "uni": "③ FVG + BB (Premium)",
+            "swp": "Sweep BSL (13:30)",
+            "mss": "MSS (27,050.00)",
+            "uni": "FVG + BB (Premium)",
             "eq": "50% EQ MSS (27,039.00)",
-            "tp_lbl": "+2R (13:47)",
+            "tp_lbl": "BE 0R (14:14)",
             "entry": "Entrada 27,040.00",
             "stop": "Stop 27,084.00",
-            "be": "BE 26,996.00",
-            "target": "Alvo 26,952.00",
-            "foot": "Sweep na abertura NY PM (13:30) → deslocamento −52.5 pts fechando abaixo do swing (13:35) com FVG/BB → limite no Premium (13:37) entrega +2R às 13:47.",
+            "be": "BE +1,5R 26,974.00",
+            "target": "Alvo +3R 26,908.00",
+            "foot": "Ordem limite mirando +3R: fill 13:37, arma BE (+1,5R) às 13:40, anda até +2,36R (26,936.25) e devolve saindo zerado (0R) às 14:14.",
         },
         "en-us": {
-            "title": "ICT 2022 Case 2 · Bearish MSS + FVG/Breaker in Premium · NY PM",
-            "sub": "CME NQ/MNQ · 2026-11-17 (ET) · Limit 27,040.00 (Fib 0.511 Premium) · Stop 27,084.00 (44.00 pts) · BE +1R (26,996.00) · +2R (26,952.00)",
-            "badge": "+2R WIN",
-            "p1": "1. M15 · Bearish Morning Flow, 13:30 Open Sweep & External DOL (Lunch Low)",
-            "p2": "2. M1 · BSL Sweep (13:30) → Displacement MSS → Premium FVG Limit → +2R",
+            "title": "ICT 2022 Case 2 · Bearish Limit (+3R Target) Protected at BE · NY PM",
+            "sub": "CME NQ/MNQ · 2026-11-17 (ET) · Limit 27,040.00 (Fib 0.511 Premium) · Stop 27,084.00 (44.00 pts) · BE +1.5R (26,974.00) · Target +3R (26,908.00)",
+            "badge": "0R BE",
+            "p1": "1. M15 · Bearish Morning Flow, 13:30 Open Sweep & External DOL (Lunch Low · 5.61R)",
+            "p2": "2. M1 · BSL Sweep (13:30) → MSS + FVG/Breaker → Premium Limit (runs +2.36R, exits BE 0R)",
             "zoom": "M1 Zoom ↓",
-            "swp": "① BSL Sweep (13:30 Open)",
-            "mss": "② Displacement MSS",
-            "uni": "③ FVG + BB (Premium)",
+            "swp": "BSL Sweep (13:30)",
+            "mss": "MSS (27,050.00)",
+            "uni": "FVG + BB (Premium)",
             "eq": "50% MSS EQ (27,039.00)",
-            "tp_lbl": "+2R (13:47)",
+            "tp_lbl": "BE 0R (14:14)",
             "entry": "Entry 27,040.00",
             "stop": "Stop 27,084.00",
-            "be": "BE 26,996.00",
-            "target": "Target 26,952.00",
-            "foot": "NY PM open sweep (13:30) → −52.5-pt displacement MSS (13:35) leaving FVG/BB → Premium limit fill (13:37) delivers +2R at 13:47.",
+            "be": "BE +1.5R 26,974.00",
+            "target": "Target +3R 26,908.00",
+            "foot": "Limit order targeting +3R: fills at 13:37, arms BE (+1.5R) at 13:40, reaches +2.36R (26,936.25), and exits scratch (0R) at 14:14.",
         },
         "es-latam": {
-            "title": "ICT 2022 Caso 2 · Venta MSS + FVG/Breaker en Premium · NY PM",
-            "sub": "CME NQ/MNQ · 2026-11-17 (ET) · Límite 27,040.00 (Fib 0.511 Premium) · Stop 27,084.00 (44.00 pts) · BE +1R (26,996.00) · +2R (26,952.00)",
-            "badge": "+2R GAIN",
-            "p1": "1. M15 · Flujo Bajista de la Mañana, Sweep en Apertura 13:30 y DOL (Lunch Low)",
-            "p2": "2. M1 · Sweep BSL (13:30) → MSS con Desplazamiento → Límite FVG en Premium → +2R",
+            "title": "ICT 2022 Caso 2 · Venta Límite (Objetivo +3R) Protegida en BE · NY PM",
+            "sub": "CME NQ/MNQ · 2026-11-17 (ET) · Límite 27,040.00 (Fib 0.511 Premium) · Stop 27,084.00 (44.00 pts) · BE +1,5R (26,974.00) · Objetivo +3R (26,908.00)",
+            "badge": "0R BE",
+            "p1": "1. M15 · Flujo Bajista de la Mañana, Sweep en Apertura 13:30 y DOL (Lunch Low · 5.61R)",
+            "p2": "2. M1 · Sweep BSL (13:30) → MSS + FVG/Breaker → Límite Premium (llega a +2,36R, sale BE 0R)",
             "zoom": "Zoom M1 ↓",
-            "swp": "① Sweep BSL (13:30 Open)",
-            "mss": "② MSS + Desplazamiento",
-            "uni": "③ FVG + BB (Premium)",
+            "swp": "Sweep BSL (13:30)",
+            "mss": "MSS (27,050.00)",
+            "uni": "FVG + BB (Premium)",
             "eq": "50% EQ MSS (27,039.00)",
-            "tp_lbl": "+2R (13:47)",
+            "tp_lbl": "BE 0R (14:14)",
             "entry": "Entrada 27,040.00",
             "stop": "Stop 27,084.00",
-            "be": "BE 26,996.00",
-            "target": "Objetivo 26,952.00",
-            "foot": "Sweep en apertura NY PM (13:30) → desplazamiento −52.5 pts con MSS (13:35) dejando FVG/BB → límite en Premium (13:37) entrega +2R a las 13:47.",
+            "be": "BE +1,5R 26,974.00",
+            "target": "Objetivo +3R 26,908.00",
+            "foot": "Orden límite buscando +3R: llena 13:37, arma BE (+1,5R) a las 13:40, llega a +2,36R (26,936.25) y sale en cero (0R) a las 14:14.",
         },
     },
 }
@@ -621,31 +621,35 @@ def render_ict22(bars: dict, case_id: str, loc: str) -> str:
     t = ICT22_TEXT[case_id][loc]
     is_bull = case_id == "ict22_01_bull_nq"
     if is_bull:
-        m15 = bars["pb2"]["pb2_06_bpr"]["m15"]
-        m1 = [b for b in bars["pb2"]["pb2_06_bpr"]["m1"] if "09:56" <= b[0][11:16] <= "10:36"]
-        dol_px = 29246.25
-        open00 = 29073.0
-        swp_ts, swp_px = "10:10", 29064.25
-        mss_sw_ts, mss_lvl, mss_brk_ts = "10:14", 29137.25, "10:18"
-        bb_ts, bb_lo, bb_hi = "10:14", 29117.0, 29137.25
-        fvg_ts, fvg_lo, fvg_hi = "10:18", 29105.25, 29147.0
-        eq_px = 29120.0
-        entry, stop, be_px, tp_px = 29117.0, 29063.25, 29170.75, 29224.5
-        fill_ts, tp_ts = "10:21", "10:31"
+        m15 = bars["pb2"]["pb2_10_news"]["m15"]
+        m1 = [b for b in bars["pb2"]["pb2_10_news"]["m1"] if "08:28" <= b[0][11:16] <= "08:56"]
+        dol_px = 25299.75
+        swp_lvl = 25172.5
+        swp_ts, swp_px = "08:41", 25167.75
+        mss_sw_ts, mss_lvl, mss_brk_ts = "08:39", 25205.25, "08:44"
+        bb_ts, bb_lo, bb_hi = None, None, None
+        fvg_ts, fvg_lo, fvg_hi = "08:41", 25183.75, 25188.25
+        eq_px = 25187.5
+        entry, stop, be_px, tp_px = 25187.5, 25166.75, 25218.75, 25249.75
+        fill_ts, exit_ts = "08:45", "08:51"
+        exit_px = tp_px
+        badge_col, badge_bg, foot_tone = GREEN, "#edfbf3", "green"
     else:
         m15 = bars["pb2"]["pb2_09_pm_be"]["m15"]
-        m1 = [b for b in bars["pb2"]["pb2_09_pm_be"]["m1"] if "13:20" <= b[0][11:16] <= "13:52"]
+        m1 = [b for b in bars["pb2"]["pb2_09_pm_be"]["m1"] if "13:20" <= b[0][11:16] <= "14:16"]
         dol_px = 26793.0
-        open00 = None
+        swp_lvl = 27077.5
         swp_ts, swp_px = "13:30", 27083.0
         mss_sw_ts, mss_lvl, mss_brk_ts = "13:33", 27050.0, "13:35"
         bb_ts, bb_lo, bb_hi = "13:33", 27050.0, 27078.0
         fvg_ts, fvg_lo, fvg_hi = "13:35", 27032.75, 27055.75
         eq_px = 27039.0
-        entry, stop, be_px, tp_px = 27040.0, 27084.0, 26996.0, 26952.0
-        fill_ts, tp_ts = "13:37", "13:47"
+        entry, stop, be_px, tp_px = 27040.0, 27084.0, 26974.0, 26908.0
+        fill_ts, exit_ts = "13:37", "14:14"
+        exit_px = entry
+        badge_col, badge_bg, foot_tone = AMBER, "#fffbeb", "amber"
 
-    parts = svg_header(1440, 1180, t["title"], t["sub"], badge=(t["badge"], GREEN, "#edfbf3"))
+    parts = svg_header(1440, 1180, t["title"], t["sub"], badge=(t["badge"], badge_col, badge_bg))
     px0, px1 = 36.0, 1280.0
 
     # ---- Panel 1: M15 Context ----
@@ -657,12 +661,9 @@ def render_ict22(bars: dict, case_id: str, loc: str) -> str:
     y15_lo, y15_hi = lo15 - sp15 * 0.10, hi15 + sp15 * 0.12
     cx15, py15, bw15 = draw_panel_frame(parts, m15, px0, m15_y0, px1, m15_y1, y15_lo, y15_hi, is_win=False, date_fmt="dhm", right_pad_bars=2.0)
     parts.append(f'<line x1="{px0:.1f}" y1="{py15(dol_px):.1f}" x2="{px1:.1f}" y2="{py15(dol_px):.1f}" stroke="{PURPLE}" stroke-width="1.6" stroke-dasharray="6,4"/>')
-    if open00 is not None:
-        parts.append(f'<line x1="{px0:.1f}" y1="{py15(open00):.1f}" x2="{px1:.1f}" y2="{py15(open00):.1f}" stroke="{AMBER}" stroke-width="1.2" stroke-dasharray="4,3"/>')
     draw_candles(parts, m15, cx15, py15, bw15)
-    # Orange zoom box matching M1 span
     m1_start, m1_end = m1[0][0][:16], m1[-1][0][:16]
-    z_idxs = [i for i, b in enumerate(m15) if m1_start[:13] <= b[0][:13] and b[0][:16] >= m1_start[:14] + "00" and b[0][:16] <= m1_end]
+    z_idxs = [i for i, b in enumerate(m15) if b[0][:16] >= m1_start[:14] + "00" and b[0][:16] <= m1_end]
     if not z_idxs:
         z_idxs = [len(m15) - 6, len(m15) - 2]
     zi0, zi1 = max(0, min(z_idxs) - 1), min(len(m15) - 1, max(z_idxs))
@@ -672,10 +673,7 @@ def render_ict22(bars: dict, case_id: str, loc: str) -> str:
     zy0, zy1 = py15(zhi) - 7, py15(zlo) + 7
     parts.append(f'<rect x="{zx0:.1f}" y="{zy0:.1f}" width="{zx1 - zx0:.1f}" height="{zy1 - zy0:.1f}" rx="5" fill="{ORANGE}" fill-opacity="0.06" stroke="{ORANGE}" stroke-width="1.6" stroke-dasharray="5,3"/>')
     draw_pill(parts, (zx0 + zx1) / 2.0, zy1 + 15.0, t["zoom"], stroke=ORANGE, fill="#fff7ed", font_size=9.5, h=19)
-    r15 = [{"y": py15(dol_px), "label": f"DOL {dol_px:,.2f}", "fill": PURPLE}]
-    if open00 is not None:
-        r15.append({"y": py15(open00), "label": f"00:00 {open00:,.2f}", "fill": AMBER})
-    draw_rail_tags(parts, r15, px1, m15_y0, m15_y1)
+    draw_rail_tags(parts, [{"y": py15(dol_px), "label": f"DOL {dol_px:,.2f}", "fill": PURPLE}], px1, m15_y0, m15_y1)
 
     # ---- Panel 2: M1 ICT 2022 Execution ----
     parts.append(f'<text x="36" y="514" font-size="13.5" font-weight="800" fill="{INK}">{esc(t["p2"])}</text>')
@@ -692,29 +690,32 @@ def render_ict22(bars: dict, case_id: str, loc: str) -> str:
     i_swp = idx_of(swp_ts)
     i_mss_sw = idx_of(mss_sw_ts)
     i_mss_brk = idx_of(mss_brk_ts)
-    i_bb = idx_of(bb_ts)
     i_fvg = idx_of(fvg_ts)
     i_fill = idx_of(fill_ts)
-    i_tp = idx_of(tp_ts)
+    i_exit = idx_of(exit_ts)
 
-    # 1. Breaker Block box (amber) + FVG box (cyan) -> Unicorn overlap
-    parts.append(
-        f'<rect x="{cx1(i_bb) - bw1 / 2:.1f}" y="{py1(bb_hi):.1f}" width="{cx1(i_fill + 1.5) - (cx1(i_bb) - bw1 / 2):.1f}" '
-        f'height="{max(6.0, py1(bb_lo) - py1(bb_hi)):.1f}" fill="#f59e0b" fill-opacity="0.16" stroke="{AMBER}" stroke-width="1.1" stroke-dasharray="4,3"/>'
-    )
+    # 1. Optional Breaker Block box (amber) + FVG box (cyan)
+    if bb_ts is not None:
+        i_bb = idx_of(bb_ts)
+        parts.append(
+            f'<rect x="{cx1(i_bb) - bw1 / 2:.1f}" y="{py1(bb_hi):.1f}" width="{cx1(i_fill + 1.5) - (cx1(i_bb) - bw1 / 2):.1f}" '
+            f'height="{max(6.0, py1(bb_lo) - py1(bb_hi)):.1f}" fill="#f59e0b" fill-opacity="0.16" stroke="{AMBER}" stroke-width="1.1" stroke-dasharray="4,3"/>'
+        )
     parts.append(
         f'<rect x="{cx1(i_fvg) - bw1 / 2:.1f}" y="{py1(fvg_hi):.1f}" width="{cx1(i_fill + 2.0) - (cx1(i_fvg) - bw1 / 2):.1f}" '
-        f'height="{max(6.0, py1(fvg_lo) - py1(fvg_hi)):.1f}" fill="#06b6d4" fill-opacity="0.22" stroke="{TEAL}" stroke-width="1.2"/>'
+        f'height="{max(6.0, py1(fvg_lo) - py1(fvg_hi)):.1f}" fill="#06b6d4" fill-opacity="0.24" stroke="{TEAL}" stroke-width="1.2"/>'
     )
-    # 50% MSS Equilibrium line
     parts.append(f'<line x1="{cx1(i_swp):.1f}" y1="{py1(eq_px):.1f}" x2="{cx1(i_fill + 2.0):.1f}" y2="{py1(eq_px):.1f}" stroke="{MUTED}" stroke-width="1.1" stroke-dasharray="3,3"/>')
-    parts.append(f'<text x="{cx1(i_swp) + 4:.1f}" y="{py1(eq_px) - 5:.1f}" font-size="9.0" font-weight="700" fill="{MUTED}">{esc(t["eq"])}</text>')
+    if is_bull:
+        parts.append(f'<text x="{cx1(i_fill + 2.2):.1f}" y="{py1(eq_px) + 12:.1f}" font-size="9.0" font-weight="700" fill="{MUTED}" text-anchor="start">{esc(t["eq"])}</text>')
+    else:
+        parts.append(f'<text x="{cx1(i_fill + 2.2):.1f}" y="{py1(eq_px) - 5:.1f}" font-size="9.0" font-weight="700" fill="{MUTED}" text-anchor="start">{esc(t["eq"])}</text>')
 
-    # 2. RR Position Box from fill to tp
-    rx_s, rx_e = cx1(i_fill), cx1(min(len(m1) - 1, i_tp + 1.5))
+    # 2. RR Position Box
+    rx_s, rx_e = cx1(i_fill), cx1(min(len(m1) - 1, i_exit + 1.2))
     ye, ys, yt, yb = py1(entry), py1(stop), py1(tp_px), py1(be_px)
     parts.append(f'<rect x="{rx_s:.1f}" y="{min(ye, ys):.1f}" width="{rx_e - rx_s:.1f}" height="{abs(ys - ye):.1f}" fill="#ef4444" fill-opacity="0.13"/>')
-    parts.append(f'<rect x="{rx_s:.1f}" y="{min(ye, yt):.1f}" width="{rx_e - rx_s:.1f}" height="{abs(yt - ye):.1f}" fill="#22c55e" fill-opacity="0.13"/>')
+    parts.append(f'<rect x="{rx_s:.1f}" y="{min(ye, yt):.1f}" width="{rx_e - rx_s:.1f}" height="{abs(yt - ye):.1f}" fill="#22c55e" fill-opacity="0.11"/>')
     parts.append(f'<line x1="{rx_s:.1f}" y1="{ye:.1f}" x2="{px1:.1f}" y2="{ye:.1f}" stroke="{INK}" stroke-width="1.35"/>')
     parts.append(f'<line x1="{rx_s:.1f}" y1="{ys:.1f}" x2="{px1:.1f}" y2="{ys:.1f}" stroke="{RED}" stroke-width="1.35" stroke-dasharray="4,3"/>')
     parts.append(f'<line x1="{rx_s:.1f}" y1="{yb:.1f}" x2="{px1:.1f}" y2="{yb:.1f}" stroke="{AMBER}" stroke-width="1.2" stroke-dasharray="3,3"/>')
@@ -723,20 +724,14 @@ def render_ict22(bars: dict, case_id: str, loc: str) -> str:
     # 3. Candles on top
     draw_candles(parts, m1, cx1, py1, bw1)
 
-    # 4. Structural annotations (Sweep, MSS, Unicorn, Fill, +2R)
-    if open00 is not None:
-        parts.append(f'<line x1="{px0:.1f}" y1="{py1(open00):.1f}" x2="{cx1(i_swp + 2):.1f}" y2="{py1(open00):.1f}" stroke="{PURPLE}" stroke-width="1.3" stroke-dasharray="5,4"/>')
-    else:
-        # 13:27 high swept at 13:30
-        i_prev_h = idx_of("13:27")
-        parts.append(f'<line x1="{cx1(i_prev_h):.1f}" y1="{py1(27077.5):.1f}" x2="{cx1(i_swp + 1):.1f}" y2="{py1(27077.5):.1f}" stroke="{PURPLE}" stroke-width="1.3" stroke-dasharray="5,4"/>')
+    # 4. Structural annotations
+    i_prev = idx_of("08:36" if is_bull else "13:27")
+    parts.append(f'<line x1="{cx1(i_prev):.1f}" y1="{py1(swp_lvl):.1f}" x2="{cx1(i_swp + 1):.1f}" y2="{py1(swp_lvl):.1f}" stroke="{PURPLE}" stroke-width="1.3" stroke-dasharray="5,4"/>')
 
-    # Sweep marker
-    sy_off = 22.0 if is_bull else -22.0
+    sy_off = 32.0 if is_bull else -22.0
     parts.append(f'<circle cx="{cx1(i_swp):.1f}" cy="{py1(swp_px):.1f}" r="4.5" fill="{PURPLE}" stroke="#ffffff" stroke-width="1.5"/>')
     draw_pill(parts, cx1(i_swp), py1(swp_px) + sy_off, t["swp"], stroke=PURPLE, fill="#f5f3ff", font_size=9.5, h=20)
 
-    # MSS line
     mss_col = GREEN if is_bull else RED
     parts.append(f'<line x1="{cx1(i_mss_sw):.1f}" y1="{py1(mss_lvl):.1f}" x2="{cx1(i_mss_brk + 0.8):.1f}" y2="{py1(mss_lvl):.1f}" stroke="{mss_col}" stroke-width="1.6" stroke-dasharray="5,3"/>')
     if is_bull:
@@ -744,14 +739,16 @@ def render_ict22(bars: dict, case_id: str, loc: str) -> str:
     else:
         parts.append(f'<text x="{cx1(i_mss_sw) + 2:.1f}" y="{py1(mss_lvl) + 14:.1f}" font-size="9.8" font-weight="800" fill="{mss_col}" text-anchor="end">{esc(t["mss"])}</text>')
 
-    # Unicorn label
-    uni_y = py1(fvg_hi) - 34.0 if is_bull else py1(fvg_lo) + 22.0
-    draw_pill(parts, cx1(i_fvg) + (8.0 if is_bull else -24.0), uni_y, t["uni"], stroke=TEAL, fill="#ecfeff", font_size=9.4, h=20)
+    if is_bull:
+        draw_pill(parts, cx1(i_fvg) + 64.0, py1(fvg_lo) + 22.0, t["uni"], stroke=TEAL, fill="#ecfeff", font_size=9.3, h=20)
+    else:
+        draw_pill(parts, cx1(i_fvg) - 24.0, py1(fvg_lo) + 22.0, t["uni"], stroke=TEAL, fill="#ecfeff", font_size=9.3, h=20)
 
-    # Fill & +2R dots
+    # Fill & Exit dots
     parts.append(f'<circle cx="{cx1(i_fill):.1f}" cy="{ye:.1f}" r="4.8" fill="{INK}" stroke="#ffffff" stroke-width="1.5"/>')
-    parts.append(f'<circle cx="{cx1(i_tp):.1f}" cy="{yt:.1f}" r="5.0" fill="{GREEN}" stroke="#ffffff" stroke-width="1.5"/>')
-    draw_pill(parts, cx1(i_tp), yt + (-20.0 if is_bull else 20.0), t["tp_lbl"], stroke=GREEN, fill="#edfbf3", font_size=9.8, h=21)
+    y_ex = py1(exit_px)
+    parts.append(f'<circle cx="{cx1(i_exit):.1f}" cy="{y_ex:.1f}" r="5.0" fill="{badge_col}" stroke="#ffffff" stroke-width="1.5"/>')
+    draw_pill(parts, cx1(i_exit) - (0.0 if is_bull else 24.0), y_ex + (-22.0 if is_bull else -20.0), t["tp_lbl"], stroke=badge_col, fill=badge_bg, font_size=9.8, h=21)
 
     draw_rail_tags(
         parts,
@@ -765,7 +762,7 @@ def render_ict22(bars: dict, case_id: str, loc: str) -> str:
     )
 
     parts.append(f'<line x1="36" y1="1102" x2="1404" y2="1102" stroke="{DIVIDER}" stroke-width="1.25"/>')
-    draw_footer(parts, 36, 1404, 1118, t["foot"], tone="green")
+    draw_footer(parts, 36, 1404, 1118, t["foot"], tone=foot_tone)
     parts.append("</svg>")
     return "\n".join(parts)
 
