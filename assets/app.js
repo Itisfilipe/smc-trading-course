@@ -51,10 +51,14 @@
       clearListDone: "Limpo ✓",
       studyOff: "Modo estudo: ocultar desfechos",
       studyOn: "Modo estudo ativo · Mostrar tudo",
-      studyHint: "Esconde o resultado e o lado direito de cada gráfico para testar sua leitura antes de revelar.",
+      studyHint: "Esconde título, resumo, cabeçalho e toda a parte pós-entrada em M15 e M1 para testar sua leitura às cegas.",
       revealCase: "Revelar leitura e desfecho",
       hideCase: "Ocultar novamente",
-      curtainLabel: "Clique para revelar",
+      curtainLabel: "Clique para revelar o desfecho",
+      maskTop: "Modo estudo · Leia M15 e M1 antes de revelar",
+      maskM15: "M15 futuro oculto",
+      maskM1Hdr: "2. M1 · Gráfico antes do desfecho",
+      blindSuffix: "Estudo às cegas",
       expandCases: "Expandir todos",
       collapseCases: "Recolher todos",
       expandExamples: "Expandir exemplos",
@@ -106,10 +110,14 @@
       clearListDone: "Cleared ✓",
       studyOff: "Study mode: hide outcomes",
       studyOn: "Study mode on · Show all",
-      studyHint: "Masks the verdict and right side of each chart so you can test your read before revealing.",
+      studyHint: "Hides titles, notes, headers, and all post-entry M15 and M1 bars so you can read each chart blind.",
       revealCase: "Reveal read & outcome",
       hideCase: "Hide again",
-      curtainLabel: "Click to reveal",
+      curtainLabel: "Click to reveal outcome",
+      maskTop: "Study mode · Read M15 & M1 before revealing",
+      maskM15: "Future M15 hidden",
+      maskM1Hdr: "2. M1 · Chart before outcome",
+      blindSuffix: "Blind study",
       expandCases: "Expand all",
       collapseCases: "Collapse all",
       expandExamples: "Expand examples",
@@ -161,10 +169,14 @@
       clearListDone: "Limpio ✓",
       studyOff: "Modo estudio: ocultar resultados",
       studyOn: "Modo estudio activo · Mostrar todo",
-      studyHint: "Oculta el veredicto y el lado derecho de cada gráfico para probar tu lectura antes de revelar.",
+      studyHint: "Oculta títulos, notas, encabezados y todo lo posterior a la entrada en M15 y M1 para practicar a ciegas.",
       revealCase: "Revelar lectura y resultado",
       hideCase: "Ocultar de nuevo",
-      curtainLabel: "Clic para revelar",
+      curtainLabel: "Clic para revelar resultado",
+      maskTop: "Modo estudio · Lee M15 y M1 antes de revelar",
+      maskM15: "M15 futuro oculto",
+      maskM1Hdr: "2. M1 · Gráfico antes del resultado",
+      blindSuffix: "Estudio a ciegas",
       expandCases: "Expandir todos",
       collapseCases: "Contraer todos",
       expandExamples: "Expandir ejemplos",
@@ -942,6 +954,7 @@
 
   function openZoom(img) {
     if (!zoomBox || !zoomImg) return;
+    if (document.body.classList.contains("study-mode") && img.closest(".case-card:not(.revealed)")) return;
     lastZoomTrigger = img;
     zoomImg.src = img.src;
     zoomImg.alt = img.alt;
@@ -1085,6 +1098,33 @@
   });
 
   // --- Study Mode: hide/reveal outcomes on real chart cases ---
+  const STUDY_CUTS = {
+    pb1_01_risk_short: [72.6, 45.6],
+    pb1_02_risk_long: [61.8, 47.1],
+    pb1_03_risk_mt50: [63.0, 47.1],
+    pb1_04_sniper_win: [45.6, 48.0],
+    pb1_05_sniper_reentry: [57.4, 49.2],
+    pb1_06_sniper_cancel: [60.1, 52.9],
+    pb1_07_confirm_win: [65.4, 45.1],
+    pb1_08_confirm_be: [65.8, 45.1],
+    pb1_09_risk_loss: [69.2, 42.7],
+    pb1_10_veto_skip: [66.8, 49.0],
+    pb2_01_t1_long: [71.4, 50.7],
+    pb2_02_t1_short: [69.8, 53.4],
+    pb2_03_t2_long: [69.8, 50.6],
+    pb2_04_t2_short: [71.4, 50.7],
+    pb2_05_cont_fvg: [71.4, 50.7],
+    pb2_06_bpr: [71.4, 50.7],
+    pb2_07_breaker: [68.1, 51.5],
+    pb2_08_t1_loss: [71.4, 50.7],
+    pb2_09_pm_be: [68.1, 51.3],
+    pb2_10_news: [69.8, 50.7],
+    pb2_11_veto_barrier: [71.4, 47.4],
+    pb2_12_chop: [66.4, 48.3],
+    ict22_01_bull_nq: [70.9, 48.2],
+    ict22_02_bear_nq: [69.2, 27.0],
+  };
+
   const caseCards = Array.from(document.querySelectorAll(".case-card"));
   if (caseCards.length) {
     const studyButtons = [];
@@ -1103,7 +1143,7 @@
       }
     };
 
-    ["ob-exemplos", "fvg-exemplos"].forEach(secId => {
+    ["ob-exemplos", "ict2022-exemplos", "fvg-exemplos"].forEach(secId => {
       const h = document.getElementById(secId);
       if (!h) return;
       const anchor = h.nextElementSibling && h.nextElementSibling.tagName === "P" ? h.nextElementSibling : h;
@@ -1150,8 +1190,36 @@
     });
 
     caseCards.forEach(card => {
+      const summary = card.querySelector("summary");
       const fig = card.querySelector("figure");
       const img = fig?.querySelector("img");
+      const firstStrong = card.querySelector(":scope > p strong");
+
+      // Mask spoiler title in <summary> during Study Mode
+      if (summary) {
+        const badge = summary.querySelector(".badge");
+        const realSpan = document.createElement("span");
+        realSpan.className = "case-title-real";
+        const nodes = [];
+        for (const node of Array.from(summary.childNodes)) {
+          if (node === badge) break;
+          nodes.push(node);
+        }
+        nodes.forEach(n => realSpan.appendChild(n));
+        const rawTitle = realSpan.textContent.trim();
+        const casePrefix = rawTitle.split("·")[0].trim() || rawTitle;
+        const dateChunk = firstStrong ? firstStrong.textContent.replace(/:$/, "").trim() : "";
+        const blindSpan = document.createElement("span");
+        blindSpan.className = "case-title-blind";
+        blindSpan.textContent = dateChunk ? `${casePrefix} · ${dateChunk} · ${T.blindSuffix}` : `${casePrefix} · ${T.blindSuffix}`;
+        if (badge) {
+          summary.insertBefore(realSpan, badge);
+          summary.insertBefore(blindSpan, badge);
+        } else {
+          summary.append(realSpan, blindSpan);
+        }
+      }
+
       const toggleCard = () => {
         const rev = card.classList.toggle("revealed");
         btn.textContent = rev ? T.hideCase : T.revealCase;
@@ -1164,10 +1232,29 @@
       if (fig) {
         fig.insertAdjacentElement("beforebegin", btn);
         if (img) {
+          const stem = (img.getAttribute("src") || "").split("/").pop().replace(/\.png$/i, "");
+          const [m15Cut, m1Cut] = STUDY_CUTS[stem] || [68, 46];
           const wrap = document.createElement("div");
           wrap.className = "case-fig-wrap";
+          wrap.style.setProperty("--m15-cut", m15Cut + "%");
+          wrap.style.setProperty("--m1-cut", m1Cut + "%");
           img.parentNode.insertBefore(wrap, img);
           wrap.appendChild(img);
+
+          const maskTop = document.createElement("div");
+          maskTop.className = "case-mask case-mask-top";
+          maskTop.textContent = T.maskTop;
+
+          const maskM15 = document.createElement("div");
+          maskM15.className = "case-mask case-mask-m15";
+          const m15Lbl = document.createElement("span");
+          m15Lbl.textContent = T.maskM15;
+          maskM15.appendChild(m15Lbl);
+
+          const maskM1Hdr = document.createElement("div");
+          maskM1Hdr.className = "case-mask case-mask-m1hdr";
+          maskM1Hdr.textContent = T.maskM1Hdr;
+
           const curtain = document.createElement("button");
           curtain.type = "button";
           curtain.className = "case-curtain";
@@ -1176,7 +1263,11 @@
           lbl.textContent = T.curtainLabel;
           curtain.appendChild(lbl);
           curtain.addEventListener("click", toggleCard);
-          wrap.appendChild(curtain);
+
+          const maskBot = document.createElement("div");
+          maskBot.className = "case-mask case-mask-bottom";
+
+          wrap.append(maskTop, maskM15, maskM1Hdr, curtain, maskBot);
         }
       }
     });
